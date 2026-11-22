@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru" class="animator-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аниматор топологии удержания</title>
+  <link rel="canonical" href="https://amaaov.github.io/demo/holding_topology_animator/ru.html">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Red+Hat+Mono:wght@500;700&amp;family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../pages/20260819100800_grip_algebra/grip_algebra_article.css">
+  <link rel="stylesheet" href="animator.css">
+  <script>if (window.parent !== window) document.documentElement.classList.add("is-embedded");</script>
+  <script type="module" src="animator.js"></script>
+</head>
+<body>
+  <main class="animator">
+    <header class="animator-header">
+      <h1>Аниматор топологии удержания</h1>
+      <a href="../../pages/20260819100800_grip_algebra.html#simulator">Статья о топологии удержания</a>
+    </header>
+      <section class="prose court-block" aria-label="Симулятор сайтсвопа">
+        <form id="court-controls" class="is-inspector-collapsed" novalidate>
+          <div class="simulator-toolbar">
+            <div class="pattern-entry">
+              <input id="pattern-source" name="source" aria-label="Сайтсвоп" value="3" inputmode="text" autocomplete="off" spellcheck="false" dir="ltr">
+              <output id="pattern-status" class="control-status" aria-live="polite"></output>
+            </div>
+            <div class="playback-controls" role="group" aria-label="Воспроизведение">
+              <button id="play-pattern" type="button" aria-pressed="false">Пуск</button>
+              <button id="loop-pattern" type="button" aria-pressed="true">Цикл</button>
+              <button id="step-pattern" type="button" aria-label="Шаг ¼ доли">Шаг</button>
+              <button id="restart-pattern" type="button">Сначала</button>
+              <button id="toggle-inspector" type="button" aria-expanded="false" aria-controls="simulator-inspector">Настройки</button>
+            </div>
+          </div>
+          <aside id="simulator-inspector" class="simulator-inspector" aria-label="Настройки времени и рисунка">
+            <div class="simulator-splitter" role="separator" aria-orientation="vertical" aria-valuemin="196" aria-valuemax="360" aria-valuenow="280" tabindex="0"></div>
+            <div class="timing-controls">
+              <div class="range-control">
+                <label for="dwell-control">выдержка</label>
+                <output id="dwell-readout" for="dwell-control">0.75</output>
+                <input id="dwell-control" type="range" name="dwell" min="0" max="1" step="0.01" value="0.75">
+              </div>
+              <div class="range-control">
+                <label for="tempo-control">BPM</label>
+                <output id="tempo-readout" for="tempo-control">150</output>
+                <input id="tempo-control" type="range" name="tempo" min="60" max="360" step="5" value="150">
+              </div>
+              <label class="check-control"><input type="checkbox" name="holdTwos" checked> считать неперекрёстную 2 удержанием</label>
+              <label class="check-control"><input type="checkbox" name="patternReverse"> реверс паттерна</label>
+              <label class="check-control"><input type="checkbox" name="patternCosmology"> случайная космология</label>
+              <label class="check-control"><input type="checkbox" name="courtSound"> Звук</label>
+              <div class="sound-controls" hidden>
+                <div class="sound-rack"></div>
+              </div>
+            </div>
+          </aside>
+          <div class="simulator-drawers">
+            <details id="generator-drawer" class="generator-drawer" data-remember="open">
+            <summary>Найти или сгенерировать сайтсвоп</summary>
+            <div class="generator-grid">
+              <label class="mask-control">маска <input name="mask" value="5??00" autocomplete="off" spellcheck="false" dir="ltr"></label>
+              <label>ритм
+                <select name="timing">
+                  <option value="async">асинхронный</option>
+                  <option value="sync">синхронный</option>
+                  <option value="hybrid">гибридные пакеты</option>
+                </select>
+              </label>
+              <label>предметы <input type="number" name="objectCount" min="1" max="8" value="3"></label>
+              <label>период <input type="number" name="periodBeats" min="1" max="10" value="5"></label>
+              <label>бросок <input type="number" name="maximumThrow" min="1" max="15" value="7"></label>
+              <label>зерно <input type="number" name="seed" min="0" step="1" value="17"></label>
+            </div>
+            <div class="generator-actions">
+              <button id="search-mask" type="button" aria-label="Найти по маске">Найти</button>
+              <button id="random-pattern" type="button" aria-label="Случайная корректная подстановка">Случайно</button>
+            </div>
+            <p class="control-help"><code>?</code> обозначает один неизвестный бросок в сжатой записи. Обычная пара <code>(?,?)</code> занимает две доли; <code>!</code> убирает пустую долю после неё. Поиск просматривает не более 250 000 состояний и показывает не более 24 результатов. Порядок воспроизводится по зерну и зависит от обхода поиска. Случайный гибрид требует положительного действия в каждом семействе ритма; ручная маска читается буквально.</p>
+            <output id="generator-status" class="control-status" aria-live="polite"></output>
+            <details id="suggestions-details" class="suggestions-drawer" hidden>
+              <summary id="suggestions-summary">Варианты (0)</summary>
+              <ol id="suggestions-list"></ol>
+            </details>
+            </details>
+            <details id="examples-drawer" class="pattern-drawer" data-remember="open">
+              <summary>Примеры (19)</summary>
+              <div class="pattern-choice-list">
+                <button type="button" data-pattern-source="02"><code>02</code><span>один удерживаемый предмет</span></button>
+                <button type="button" data-pattern-source="2[22]"><code>2[22]</code><span>мультиплексное удержание трёх</span></button>
+                <button type="button" data-pattern-source="3"><code>3</code><span>каскад</span></button>
+                <button type="button" data-pattern-source="441"><code>441</code><span>асинхронный цикл трёх предметов</span></button>
+                <button type="button" data-pattern-source="531"><code>531</code><span>цикл с разными высотами</span></button>
+                <button type="button" data-pattern-source="55500"><code>55500</code><span>периодический флеш</span></button>
+                <button type="button" data-pattern-source="76"><code>76</code><span>приземления без захвата</span></button>
+                <button type="button" data-pattern-source="55500+552-"><code>55500+552-</code><span>флеш, добавление, сброс</span></button>
+                <button type="button" data-pattern-source="[25]550022[22]2"><code>[25]550022[22]2</code><span>удержание, классический флеш, удержание</span></button>
+                <button type="button" data-pattern-source="[27][27]7700022[22][22]"><code>[27][27]7700022[22][22]</code><span>удержание–флеш–удержание четырёх</span></button>
+                <button type="button" data-pattern-source="[229][29][29]99000022[22][22][222][22]"><code>[229][29][29]…[222][22]</code><span>удержание–флеш–удержание пяти</span></button>
+                <button type="button" data-pattern-source="555001[22]2[23]"><code>555001[22]2[23]</code><span>флеш к полному удержанию</span></button>
+                <button type="button" data-pattern-source="[55]5000[22]2"><code>[55]5000[22]2</code><span>полное удержание и полный полёт</span></button>
+                <button type="button" data-pattern-source="(2,2)(4x,2)(0,4x)(0,2)"><code>(2,2)(4x,2)(0,4x)(0,2)</code><span>по одному в флеш двух, затем удержание</span></button>
+                <button type="button" data-pattern-source="([26x],2)(2,6x)(6x,0)(0,2)(2,2)(2,[22])(2,[26x])(6x,2)(0,6x)(2,0)(2,2)([22],2)"><code>([26x],2)(2,6x)…([22],2)</code><span>3-up, затем удержание</span></button>
+                <button type="button" data-pattern-source="([22],[22])([28x],[22])(6x,[22])(0,[26x])(0,6x)(0,[22])(2,[22])"><code>([22],[22])([28x],[22])…(2,[22])</code><span>по одному в флеш четырёх, затем удержание</span></button>
+                <button type="button" data-pattern-source="([44],4)(0,0)([22],2)"><code>([44],4)(0,0)([22],2)</code><span>синхронные освобождение и удержание</span></button>
+                <button type="button" data-pattern-source="5(2,4)1"><code>5(2,4)1</code><span>асинхронные и синхронные пакеты</span></button>
+                <button type="button" data-pattern-source="(0,5)!(5,0)!(0,5)!(1,0)!"><code>(0,5)!(5,0)!(0,5)!(1,0)!</code><span>гибрид с подавленными долями</span></button>
+              </div>
+            </details>
+          </div>
+          <div class="simulator-stage">
+            <output id="accessible-state" class="accessible-state">Полиморфия: удерживается 1, в лизе 2.</output>
+            <div class="court-frame">
+              <canvas id="toss-court" aria-hidden="true"></canvas>
+            </div>
+            <canvas id="occupancy-tape" aria-hidden="true"></canvas>
+            <p id="state-path"></p>
+            <div id="hexagon-panel" hidden>
+          <svg viewBox="-28 -18 176 148" aria-hidden="true">
+            <polygon points="60,8 104,34 104,76 60,102 16,76 16,34" fill="none" stroke="#1d1914" stroke-width="1"/>
+            <g data-hex data-held="1">
+              <circle cx="60" cy="8" r="7"></circle>
+              <text class="hex-label" x="60" y="-4">{1}</text>
+            </g>
+            <g data-hex data-held="2">
+              <circle cx="104" cy="34" r="7"></circle>
+              <text class="hex-label" x="130" y="34">{1,2}</text>
+            </g>
+            <g data-hex data-held="1">
+              <circle cx="104" cy="76" r="7"></circle>
+              <text class="hex-label" x="122" y="80">{2}</text>
+            </g>
+            <g data-hex data-held="2">
+              <circle cx="60" cy="102" r="7"></circle>
+              <text class="hex-label" x="60" y="122">{2,3}</text>
+            </g>
+            <g data-hex data-held="1">
+              <circle cx="16" cy="76" r="7"></circle>
+              <text class="hex-label" x="-4" y="80">{3}</text>
+            </g>
+            <g data-hex data-held="2">
+              <circle cx="16" cy="34" r="7"></circle>
+              <text class="hex-label" x="-8" y="34">{3,1}</text>
+            </g>
+              </svg>
+            </div>
+          </div>
+        </form>
+        <details id="hypothesis-drawer" class="hypothesis-drawer" data-remember="open">
+          <summary>Сравнить два рисунка</summary>
+          <p>Выберите вопрос, и два самых далёких рисунка в текущей выборке загружаются на корт.</p>
+          <label class="hypothesis-question" for="hypothesis-select">Вопрос</label>
+          <select id="hypothesis-select" name="hypothesis">
+            <option value="release-concentration">Когда освобождения собираются в одну долю, больше ли времени в α?</option>
+            <option value="zero-packets">Когда больше долей без броска, больше ли времени в α?</option>
+            <option value="empty-run">Когда пустые доли идут подряд дольше, растёт ли самый длинный эпизод α?</option>
+            <option value="fragmentation">Могут ли два рисунка делить одно время в α при разной частоте заходов?</option>
+            <option value="pair-exposure">Когда больше предметов в полёте, растёт ли число пар?</option>
+            <option value="height-dispersion">Когда высоты бросков разъезжаются, растёт ли смешанное удержание?</option>
+            <option value="switching-density">Когда меняется семейство ритма, чаще ли заходы в α?</option>
+            <option value="identity-cycle">Может ли короткий период записи скрывать длинный цикл предметов и рук?</option>
+            <option value="microstate-turnover">Когда смешанное удержание растёт, быстрее ли меняются роли предметов?</option>
+          </select>
+          <div id="hypothesis-demonstration" class="hypothesis-demonstration" aria-live="polite"></div>
+          <div class="hypothesis-plot-shell">
+            <span id="hypothesis-y-label" class="plot-label plot-label--y"></span>
+            <svg id="hypothesis-plot" viewBox="0 0 360 220" aria-label="Выбираемый график сравнения сайтсвопов"></svg>
+            <span id="hypothesis-x-label" class="plot-label plot-label--x"></span>
+          </div>
+          <output id="hypothesis-status" class="control-status"></output>
+          <dl class="metric-readout" aria-label="Измерения текущего рисунка">
+            <div><dt>рисунок</dt><dd id="metric-pattern">3</dd></div>
+            <div><dt>предметы</dt><dd id="metric-objects">3</dd></div>
+            <div><dt>период записи</dt><dd id="metric-period">1</dd></div>
+            <div><dt>цикл маршрута предметов и рук</dt><dd id="metric-state-cycle">6</dd></div>
+            <div><dt>P(α)</dt><dd id="metric-alpha">0</dd></div>
+            <div><dt>P(ακ)</dt><dd id="metric-polymorphy">1</dd></div>
+            <div><dt>P(κ)</dt><dd id="metric-kappa">0</dd></div>
+            <div><dt>заходы в α/с</dt><dd id="metric-alpha-rate">0</dd></div>
+            <div><dt>макс. эпизод α, с</dt><dd id="metric-alpha-bout">0</dd></div>
+            <div><dt>пары в полёте</dt><dd id="metric-pair-exposure">1</dd></div>
+            <div><dt>макс. пакет освобождений</dt><dd id="metric-packet">1</dd></div>
+            <div><dt>смены удержания/с</dt><dd id="metric-turnover">0</dd></div>
+          </dl>
+        </details>
+      </section>
+  </main>
+</body>
+</html>

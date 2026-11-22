@@ -3,7 +3,9 @@
   "private": true,
   "description": "Playwright coverage for interactive demos under demo/",
   "scripts": {
+    "pretest": "npm run test:holding",
     "test": "playwright test",
+    "test:holding": "node --test --experimental-test-coverage --test-coverage-include='holding_calculator/*.mjs' holding_calculator/tests/*.test.mjs",
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "report": "playwright show-report",

@@ -6,7 +6,7 @@ import {
   fitDisplayCanvas,
   inspectorWidthFromPointer,
 } from "../simulator_layout.js";
-import { beatSecondsFromBeatsPerMinute } from "../siteswap_ui.js";
+import { beatSecondsFromBeatsPerMinute } from "../schedule.js";
 
 test("fitDisplayCanvas writes a device-pixel backing store and ignores a repeat", () => {
   const canvas = { width: 300, height: 150 };

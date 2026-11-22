@@ -188,3 +188,19 @@ test("remembered details restore their open state", () => {
   assert.equal(drawer.open, true);
   assert.deepEqual(collectRememberedDetails(root), { "examples-drawer": true });
 });
+
+test("saving the embedded animator or the article workbench preserves the other settings", () => {
+  const storage = memoryStorage();
+  const ranges = { "formal-passage-objects": "8" };
+  const named = { source: "441" };
+  writeStoredSettings(storage, { named, ranges });
+
+  const source = namedControl({ name: "source", value: "55500" });
+  rememberInteractiveSettings({ storage, form: { elements: [source] } });
+  assert.deepEqual(readStoredSettings(storage).ranges, ranges);
+
+  const range = { id: "formal-passage-objects", value: "12" };
+  rememberInteractiveSettings({ storage, workbench: { querySelectorAll: () => [range] } });
+  assert.equal(readStoredSettings(storage).named.source, "55500");
+  assert.equal(readStoredSettings(storage).ranges[range.id], "12");
+});

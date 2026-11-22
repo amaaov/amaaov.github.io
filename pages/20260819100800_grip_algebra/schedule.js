@@ -2,6 +2,13 @@ import { MIXED_SIGN, occupancyState } from "./holding.js";
 import { scheduleEvents, siteswapHighest, siteswapPeriod } from "./siteswap.js";
 import { schedulePlayable } from "./siteswap_episode.js";
 
+export function beatSecondsFromBeatsPerMinute(beatsPerMinute) {
+  if (!Number.isFinite(beatsPerMinute) || beatsPerMinute <= 0) {
+    throw new Error("beats per minute must be a positive finite tempo");
+  }
+  return 60 / beatsPerMinute;
+}
+
 export function dwellBeats(dwellRatio) {
   return 2 * dwellRatio;
 }

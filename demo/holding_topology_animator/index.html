@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" class="animator-page">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Holding Topology Animator</title>
+  <link rel="canonical" href="https://amaaov.github.io/demo/holding_topology_animator/index.html">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Red+Hat+Mono:wght@500;700&amp;family=Red+Hat+Text:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../pages/20260819100800_grip_algebra/grip_algebra_article.css">
+  <link rel="stylesheet" href="animator.css">
+  <script>if (window.parent !== window) document.documentElement.classList.add("is-embedded");</script>
+  <script type="module" src="animator.js"></script>
+</head>
+<body>
+  <main class="animator">
+    <header class="animator-header">
+      <h1>Holding Topology Animator</h1>
+      <a href="../../pages/20260819100800_grip_algebra_en.html#simulator">Holding Topology article</a>
+    </header>
+      <section class="prose court-block" aria-label="Siteswap court">
+        <form id="court-controls" class="is-inspector-collapsed" novalidate>
+          <div class="simulator-toolbar">
+            <div class="pattern-entry">
+              <input id="pattern-source" name="source" aria-label="Siteswap" value="3" inputmode="text" autocomplete="off" spellcheck="false" dir="ltr">
+              <output id="pattern-status" class="control-status" aria-live="polite"></output>
+            </div>
+            <div class="playback-controls" role="group" aria-label="Playback">
+              <button id="play-pattern" type="button" aria-pressed="false">Play</button>
+              <button id="loop-pattern" type="button" aria-pressed="true">Loop</button>
+              <button id="step-pattern" type="button" aria-label="Step ¼ beat">Step</button>
+              <button id="restart-pattern" type="button">Restart</button>
+              <button id="toggle-inspector" type="button" aria-expanded="false" aria-controls="simulator-inspector">Settings</button>
+            </div>
+          </div>
+          <aside id="simulator-inspector" class="simulator-inspector" aria-label="Timing and pattern controls">
+            <div class="simulator-splitter" role="separator" aria-orientation="vertical" aria-valuemin="196" aria-valuemax="360" aria-valuenow="280" tabindex="0"></div>
+            <div class="timing-controls">
+              <div class="range-control">
+                <label for="dwell-control">dwell</label>
+                <output id="dwell-readout" for="dwell-control">0.75</output>
+                <input id="dwell-control" type="range" name="dwell" min="0" max="1" step="0.01" value="0.75">
+              </div>
+              <div class="range-control">
+                <label for="tempo-control">BPM</label>
+                <output id="tempo-readout" for="tempo-control">150</output>
+                <input id="tempo-control" type="range" name="tempo" min="60" max="360" step="5" value="150">
+              </div>
+              <label class="check-control"><input type="checkbox" name="holdTwos" checked> read non-crossing 2 as hold</label>
+              <label class="check-control"><input type="checkbox" name="patternReverse"> reverse pattern</label>
+              <label class="check-control"><input type="checkbox" name="patternCosmology"> random cosmology</label>
+              <label class="check-control"><input type="checkbox" name="courtSound"> Sound</label>
+              <div class="sound-controls" hidden>
+                <div class="sound-rack"></div>
+              </div>
+            </div>
+          </aside>
+          <div class="simulator-drawers">
+            <details id="generator-drawer" class="generator-drawer" data-remember="open">
+            <summary>Find or generate siteswap</summary>
+            <div class="generator-grid">
+              <label class="mask-control">mask <input name="mask" value="5??00" autocomplete="off" spellcheck="false" dir="ltr"></label>
+              <label>rhythm
+                <select name="timing">
+                  <option value="async">asynchronous</option>
+                  <option value="sync">synchronous</option>
+                  <option value="hybrid">hybrid packets</option>
+                </select>
+              </label>
+              <label>objects <input type="number" name="objectCount" min="1" max="8" value="3"></label>
+              <label>period <input type="number" name="periodBeats" min="1" max="10" value="5"></label>
+              <label>throw <input type="number" name="maximumThrow" min="1" max="15" value="7"></label>
+              <label>seed <input type="number" name="seed" min="0" step="1" value="17"></label>
+            </div>
+            <div class="generator-actions">
+              <button id="search-mask" type="button" aria-label="Find by mask">Find</button>
+              <button id="random-pattern" type="button" aria-label="Random legal completion">Random</button>
+            </div>
+            <p class="control-help"><code>?</code> is one unknown compressed throw. A normal pair such as <code>(?,?)</code> occupies two beats; <code>!</code> suppresses its spacer. Search inspects at most 250,000 states and displays at most 24 results. Its seeded order is reproducible and search-biased. Random hybrids require a positive action in each rhythm family; manual masks are literal.</p>
+            <output id="generator-status" class="control-status" aria-live="polite"></output>
+            <details id="suggestions-details" class="suggestions-drawer" hidden>
+              <summary id="suggestions-summary">Matches (0)</summary>
+              <ol id="suggestions-list"></ol>
+            </details>
+            </details>
+            <details id="examples-drawer" class="pattern-drawer" data-remember="open">
+              <summary>Examples (19)</summary>
+              <div class="pattern-choice-list">
+                <button type="button" data-pattern-source="02"><code>02</code><span>one held object</span></button>
+                <button type="button" data-pattern-source="2[22]"><code>2[22]</code><span>three-object multiplex hold</span></button>
+                <button type="button" data-pattern-source="3"><code>3</code><span>cascade</span></button>
+                <button type="button" data-pattern-source="441"><code>441</code><span>asynchronous three-object cycle</span></button>
+                <button type="button" data-pattern-source="531"><code>531</code><span>height-dispersed cycle</span></button>
+                <button type="button" data-pattern-source="55500"><code>55500</code><span>periodic flash</span></button>
+                <button type="button" data-pattern-source="76"><code>76</code><span>landings without a catch</span></button>
+                <button type="button" data-pattern-source="55500+552-"><code>55500+552-</code><span>flash, add, dump</span></button>
+                <button type="button" data-pattern-source="[25]550022[22]2"><code>[25]550022[22]2</code><span>hold, classic flash, hold</span></button>
+                <button type="button" data-pattern-source="[27][27]7700022[22][22]"><code>[27][27]7700022[22][22]</code><span>4-object hold-flash-hold</span></button>
+                <button type="button" data-pattern-source="[229][29][29]99000022[22][22][222][22]"><code>[229][29][29]…[222][22]</code><span>5-object hold-flash-hold</span></button>
+                <button type="button" data-pattern-source="555001[22]2[23]"><code>555001[22]2[23]</code><span>flash into all-held</span></button>
+                <button type="button" data-pattern-source="[55]5000[22]2"><code>[55]5000[22]2</code><span>all-held and all-airborne</span></button>
+                <button type="button" data-pattern-source="(2,2)(4x,2)(0,4x)(0,2)"><code>(2,2)(4x,2)(0,4x)(0,2)</code><span>2-object one-by-one then hold</span></button>
+                <button type="button" data-pattern-source="([26x],2)(2,6x)(6x,0)(0,2)(2,2)(2,[22])(2,[26x])(6x,2)(0,6x)(2,0)(2,2)([22],2)"><code>([26x],2)(2,6x)…([22],2)</code><span>3-up then hold</span></button>
+                <button type="button" data-pattern-source="([22],[22])([28x],[22])(6x,[22])(0,[26x])(0,6x)(0,[22])(2,[22])"><code>([22],[22])([28x],[22])…(2,[22])</code><span>4-object one-by-one then hold</span></button>
+                <button type="button" data-pattern-source="([44],4)(0,0)([22],2)"><code>([44],4)(0,0)([22],2)</code><span>synchronous release and hold</span></button>
+                <button type="button" data-pattern-source="5(2,4)1"><code>5(2,4)1</code><span>mixed asynchronous and synchronous packets</span></button>
+                <button type="button" data-pattern-source="(0,5)!(5,0)!(0,5)!(1,0)!"><code>(0,5)!(5,0)!(0,5)!(1,0)!</code><span>suppressed-beat hybrid</span></button>
+              </div>
+            </details>
+          </div>
+          <div class="simulator-stage">
+            <output id="accessible-state" class="accessible-state">Polymorphy: 1 tained, 2 leased.</output>
+            <div class="court-frame">
+              <canvas id="toss-court" aria-hidden="true"></canvas>
+            </div>
+            <canvas id="occupancy-tape" aria-hidden="true"></canvas>
+            <p id="state-path"></p>
+            <div id="hexagon-panel" hidden>
+          <svg viewBox="-28 -18 176 148" aria-hidden="true">
+            <polygon points="60,8 104,34 104,76 60,102 16,76 16,34" fill="none" stroke="#1d1914" stroke-width="1"/>
+            <g data-hex data-held="1">
+              <circle cx="60" cy="8" r="7"></circle>
+              <text class="hex-label" x="60" y="-4">{1}</text>
+            </g>
+            <g data-hex data-held="2">
+              <circle cx="104" cy="34" r="7"></circle>
+              <text class="hex-label" x="130" y="34">{1,2}</text>
+            </g>
+            <g data-hex data-held="1">
+              <circle cx="104" cy="76" r="7"></circle>
+              <text class="hex-label" x="122" y="80">{2}</text>
+            </g>
+            <g data-hex data-held="2">
+              <circle cx="60" cy="102" r="7"></circle>
+              <text class="hex-label" x="60" y="122">{2,3}</text>
+            </g>
+            <g data-hex data-held="1">
+              <circle cx="16" cy="76" r="7"></circle>
+              <text class="hex-label" x="-4" y="80">{3}</text>
+            </g>
+            <g data-hex data-held="2">
+              <circle cx="16" cy="34" r="7"></circle>
+              <text class="hex-label" x="-8" y="34">{3,1}</text>
+            </g>
+              </svg>
+            </div>
+          </div>
+        </form>
+        <details id="hypothesis-drawer" class="hypothesis-drawer" data-remember="open">
+          <summary>Compare two patterns</summary>
+          <p>Pick a question, and the two farthest patterns in the current sample load into the court.</p>
+          <label class="hypothesis-question" for="hypothesis-select">Question</label>
+          <select id="hypothesis-select" name="hypothesis">
+            <option value="release-concentration">When releases cluster in one beat, is more time spent in α?</option>
+            <option value="zero-packets">When more beats throw nothing, is more time spent in α?</option>
+            <option value="empty-run">When empty beats run longer, does the longest α bout grow?</option>
+            <option value="fragmentation">Can two patterns share the same α time with different entry rates?</option>
+            <option value="pair-exposure">When more objects stay airborne, do pairwise meetings rise?</option>
+            <option value="height-dispersion">When throw heights spread, does mixed retention grow?</option>
+            <option value="switching-density">When rhythm family switches, do α entries rise?</option>
+            <option value="identity-cycle">Can a short written period hide a longer prop-and-hand cycle?</option>
+            <option value="microstate-turnover">When mixed retention grows, do object roles change faster?</option>
+          </select>
+          <div id="hypothesis-demonstration" class="hypothesis-demonstration" aria-live="polite"></div>
+          <div class="hypothesis-plot-shell">
+            <span id="hypothesis-y-label" class="plot-label plot-label--y"></span>
+            <svg id="hypothesis-plot" viewBox="0 0 360 220" aria-label="Selectable siteswap comparison plot"></svg>
+            <span id="hypothesis-x-label" class="plot-label plot-label--x"></span>
+          </div>
+          <output id="hypothesis-status" class="control-status"></output>
+          <dl class="metric-readout" aria-label="Current pattern measurements">
+            <div><dt>pattern</dt><dd id="metric-pattern">3</dd></div>
+            <div><dt>objects</dt><dd id="metric-objects">3</dd></div>
+            <div><dt>notation period</dt><dd id="metric-period">1</dd></div>
+            <div><dt>prop-and-hand routing cycle</dt><dd id="metric-state-cycle">6</dd></div>
+            <div><dt>P(α)</dt><dd id="metric-alpha">0</dd></div>
+            <div><dt>P(ακ)</dt><dd id="metric-polymorphy">1</dd></div>
+            <div><dt>P(κ)</dt><dd id="metric-kappa">0</dd></div>
+            <div><dt>α entries/s</dt><dd id="metric-alpha-rate">0</dd></div>
+            <div><dt>longest α bout, s</dt><dd id="metric-alpha-bout">0</dd></div>
+            <div><dt>airborne pairs</dt><dd id="metric-pair-exposure">1</dd></div>
+            <div><dt>max release packet</dt><dd id="metric-packet">1</dd></div>
+            <div><dt>object grip changes/s</dt><dd id="metric-turnover">0</dd></div>
+          </dl>
+        </details>
+      </section>
+  </main>
+</body>
+</html>

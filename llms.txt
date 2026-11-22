@@ -67,4 +67,6 @@ Thematic pairs with essays on this site — probabilistic media, inner formation
 - [Chord Progressions demo](https://amaaov.github.io/demo/chord_progressions/index.html): Chord progression tool
 - [Running Entropy demo](https://amaaov.github.io/demo/running_entropy/index.html): WebGL demoscene experience
 - [Kompone demo](https://amaaov.github.io/demo/scenes/kompone/kompone/index.html): Snake game variant
+- [Holding Topology Animator](https://amaaov.github.io/demo/holding_topology_animator/index.html): Animate siteswap patterns and compare holding states ([Русский](https://amaaov.github.io/demo/holding_topology_animator/ru.html))
+- [Holding Calculator](https://amaaov.github.io/demo/holding_calculator/index.html): Estimate catch counts, dwell, and time spent in each holding state
 - [Holding Topology FM-1](https://amaaov.github.io/demo/holding_topology_fm1/index.html): FM-1 device-face simulator with juggling LCD, working knobs, siteswap sequences, Lyra / RND-inspired feedback synth

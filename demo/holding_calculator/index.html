@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate holding states, dwell, and unheld object counts from a repeating siteswap.">
+  <title>Holding Calculator</title>
+  <link rel="canonical" href="https://amaaov.github.io/demo/holding_calculator/index.html">
+  <link rel="stylesheet" href="calculator.css">
+  <script type="module" src="controls.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../../demos.html">Demos</a>
+      <h1>Holding Calculator</h1>
+      <p>Estimate holding states and mechanical demands for a repeating juggling pattern.</p>
+      <div class="chart-jump"><a href="#chart-heading">View holding charts</a> · <a href="#mechanics-heading">Height and force</a></div>
+    </header>
+    <div class="workspace">
+      <section aria-labelledby="input-heading">
+        <h2 id="input-heading">Inputs</h2>
+        <p id="input-help">Enter the values you know. Clear a field to let the calculator estimate it. The siteswap slider selects a preset.</p>
+        <p id="duration-help">Enter a duration as <code>90</code>, <code>1:30</code>, <code>1.30</code>, <code>1 30</code>, or <code>1 minute 30 seconds</code>. For fractional seconds, use <code>1.30 s</code>. Dwell accepts decimal seconds such as <code>0.25</code>.</p>
+        <a class="mobile-results" href="#output-heading">View calculated values</a>
+        <form id="holding-inputs" aria-describedby="input-help" novalidate>
+          <label class="hold-option"><input type="checkbox" name="holdTwos" checked> <span>Treat a non-crossing <code>2</code> as a hold</span></label>
+        </form>
+        <p class="field-help" id="pace-help">Catch rate over the repeating cycle. A short window can have a different rate.</p>
+        <p class="field-help" id="dwell-help">Percentage of two beats, the time between catches by the same hand in an alternating cascade.</p>
+        <p class="field-help" id="phase-help">Leave start phase open for cycle averages. Enter a phase in beats to measure from that point in the repeating pattern.</p>
+        <noscript><p>Enable JavaScript to calculate the holding values.</p></noscript>
+      </section>
+      <section class="results" aria-labelledby="output-heading">
+        <h2 id="output-heading" tabindex="-1">Calculated values</h2>
+        <p id="calculation-status" role="status"></p>
+        <dl id="holding-output"></dl>
+        <section class="timing-notes" id="timing-notes" aria-labelledby="timing-heading" hidden>
+          <h3 id="timing-heading">Timing used</h3>
+          <p id="timing-summary"></p>
+          <details id="timing-alternatives" hidden>
+            <summary>Other matching timings</summary>
+            <ul id="alternative-timings"></ul>
+          </details>
+        </section>
+        <details>
+          <summary>Calculation rules</summary>
+          <p><strong>ακ</strong> means some objects are held, <strong>α</strong> means all are unheld, and <strong>κ</strong> means all are held.</p>
+          <p>Cycle averages assume a steady repeat and round inferred catch counts. With a start phase, the calculator counts catches after the start through the end. If catches set the length of the window, it ends at the final catch and keeps any simultaneous catches together.</p>
+          <p>Dwell time is the usual catch-to-throw interval. Mean held share per object averages the percentage of time spent in a hand across all objects. The model shortens dwell for a <code>1</code> or crossing <code>2</code> when needed to leave at least 5% of a beat for flight. Minimum and maximum counts cover intervals with positive duration.</p>
+          <p>A <code>0</code> is an empty throw slot. A drop changes the set of objects in play. Use the animator for episodes with drops or additions.</p>
+          <p>The object count comes from the siteswap. Flight times summarize the throws in one cycle. A blank siteswap field lets the calculator try presets. When timing is open, the default is 150 CPM for a cascade and scales with catches per beat for other patterns. The default dwell is 75%, or 50% for patterns with a <code>1</code>. The display rounds to two decimal places.</p>
+        </details>
+        <a class="animator-link" href="../holding_topology_animator/index.html">Open Holding Topology Animator</a>
+      </section>
+    </div>
+    <section class="charts" aria-labelledby="chart-heading">
+      <h2 id="chart-heading" tabindex="-1">Holding over time</h2>
+      <p id="chart-empty" hidden>Enter a valid pattern and timing to see the charts.</p>
+      <div id="chart-content" hidden>
+        <p id="chart-scope"></p>
+        <div class="chart-grid">
+          <figure id="timeline-figure">
+            <figcaption>Unheld objects by time</figcaption>
+            <canvas id="holding-timeline" aria-hidden="true"></canvas>
+            <label for="timeline-interval">Inspect time interval</label>
+            <input type="range" id="timeline-interval" min="0" max="0" value="0" step="1">
+            <p class="interval-readout" id="timeline-readout"></p>
+          </figure>
+          <figure>
+            <figcaption>Share of time by unheld count</figcaption>
+            <ul class="distribution" id="holding-distribution"></ul>
+          </figure>
+        </div>
+        <div class="chart-grid chart-detail">
+          <div>
+            <h3>State bouts</h3>
+            <p id="bout-scope"></p>
+            <table>
+              <thead><tr><th scope="col">State</th><th scope="col">Count</th><th scope="col">Longest</th></tr></thead>
+              <tbody id="holding-bouts"></tbody>
+            </table>
+          </div>
+          <details>
+            <summary>How dwell changes holding</summary>
+            <p>State shares over one repeating cycle. The marker shows the current dwell.</p>
+            <canvas id="holding-sensitivity" aria-hidden="true"></canvas>
+            <table>
+              <thead><tr><th scope="col">Dwell</th><th scope="col" class="curve-key" data-state="ak">ακ</th><th scope="col" class="curve-key" data-state="a">α</th><th scope="col" class="curve-key" data-state="k">κ</th></tr></thead>
+              <tbody id="holding-sensitivity-values"></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="charts" aria-labelledby="mechanics-heading">
+      <h2 id="mechanics-heading" tabindex="-1">Height and force</h2>
+      <p>Estimates use a full repeating cycle, equal release and catch heights, and negligible air resistance. Objects share the same mass.</p>
+      <div class="chart-grid">
+        <div>
+          <h3>Mechanical inputs</h3>
+          <div id="mechanics-inputs" class="mechanics-inputs"></div>
+          <details class="observation-form">
+            <summary>Fatigue observations</summary>
+            <p>Use comparable peak upward force readings before and after the run. Record the time to the first sustained break in ακ or a missed catch.</p>
+            <div id="observation-inputs" class="mechanics-inputs"></div>
+          </details>
+        </div>
+        <div>
+          <h3>Mechanical results</h3>
+          <dl id="mechanics-output"></dl>
+          <h3>Can the pattern stay in ακ?</h3>
+          <p id="mechanics-status"></p>
+          <p id="mechanics-alternative" hidden></p>
+          <p id="capacity-status" hidden></p>
+          <p>The peak force lower bound concerns the combined vertical force on the objects. A higher available force leaves coordination and catch accuracy open.</p>
+          <details>
+            <summary>How these estimates work</summary>
+            <p>Throw height is the apex above release. Enter the highest throw to fit timing. Enter either mass or weight to set the load.</p>
+            <p>For a uniform alternating cascade, mean contact force is the mean vertical force on one object between catch and release. Enter it with mass or weight to fit dwell, or with known timing to fit mass.</p>
+            <p>Force readings and break times describe an observed run. The calculator reports capacity change and compares the readings with the modeled demand.</p>
+          </details>
+        </div>
+      </div>
+      <figure class="chart-detail" aria-labelledby="height-caption">
+        <figcaption id="height-caption">Throw height over time</figcaption>
+        <p>Height in metres above release over one cycle. Identical trajectories can overlap. A dashed line marks the height limit when visible.</p>
+        <p id="height-empty" hidden></p>
+        <canvas id="throw-height-chart" aria-hidden="true"></canvas>
+        <div class="throw-inspector">
+          <label for="height-throw">Inspect throw in the cycle</label>
+          <input type="range" id="height-throw" min="0" max="0" value="0" step="1">
+          <p class="interval-readout" id="height-readout"></p>
+        </div>
+        <details id="height-detail">
+          <summary>Throw heights and flight times</summary>
+          <table>
+            <thead><tr><th scope="col">Throw</th><th scope="col">Release</th><th scope="col">Flight</th><th scope="col">Apex</th></tr></thead>
+            <tbody id="height-values"></tbody>
+          </table>
+        </details>
+      </figure>
+    </section>
+  </main>
+</body>
+</html>

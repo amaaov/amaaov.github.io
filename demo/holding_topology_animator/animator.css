@@ -1,0 +1,82 @@
+.animator {
+  display: flow-root;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.animator-header {
+  padding: 1.5rem 1rem 0;
+}
+
+.animator-header h1 {
+  margin: 0;
+  line-height: 1.1;
+}
+
+.animator-header a {
+  color: var(--line);
+}
+
+.is-embedded,
+.is-embedded body {
+  background: color-mix(in srgb, var(--court) 10%, var(--paper));
+}
+
+.is-embedded body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.is-embedded .animator-header {
+  display: none;
+}
+
+.is-embedded .court-block {
+  margin: 0;
+}
+
+@media (max-width: 37rem) {
+  #court-controls {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "toolbar"
+      "stage"
+      "inspector"
+      "drawers";
+  }
+
+  #court-controls.is-inspector-collapsed {
+    grid-template-areas:
+      "toolbar"
+      "stage"
+      "drawers";
+  }
+
+  .simulator-splitter {
+    display: none;
+  }
+
+  .simulator-stage {
+    border-right: 0;
+  }
+
+  .simulator-stage:has(#hexagon-panel:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "lamps"
+      "state"
+      "court"
+      "tape"
+      "path"
+      "hexagon";
+    gap: 0;
+  }
+
+  #hexagon-panel {
+    border-left: 0;
+  }
+
+  .simulator-inspector {
+    overflow: visible;
+  }
+}

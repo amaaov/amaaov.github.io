@@ -5,10 +5,30 @@
     <description>amaaov public page: explore my values and commitments, work-time topics, and after-work interests. Join me in problem-solving, engineering, and creative performances.</description>
     <link>https://amaaov.github.io/</link>
     <language>en</language>
-    <lastBuildDate>Fri, 13 Nov 2026 07:19:45 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 22 Nov 2026 11:18:00 +0000</lastBuildDate>
     <atom:link href="https://amaaov.github.io/feed.xml" rel="self" type="application/rss/xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
 
+    <item>
+      <title>Holding Calculator</title>
+      <description>Estimate catch counts, dwell, and time spent in each holding state.</description>
+      <link>https://amaaov.github.io/demo/holding_calculator/index.html</link>
+      <guid>https://amaaov.github.io/demo/holding_calculator/index.html</guid>
+      <pubDate>Sun, 22 Nov 2026 11:00:00 +0000</pubDate>
+      <category>demo</category>
+      <category>juggling</category>
+      <category>holding</category>
+    </item>
+    <item>
+      <title>Holding Topology Animator</title>
+      <description>Animate siteswap patterns and compare holding states.</description>
+      <link>https://amaaov.github.io/demo/holding_topology_animator/index.html</link>
+      <guid>https://amaaov.github.io/demo/holding_topology_animator/index.html</guid>
+      <pubDate>Sun, 22 Nov 2026 11:00:00 +0000</pubDate>
+      <category>demo</category>
+      <category>juggling</category>
+      <category>holding</category>
+    </item>
     <item>
       <title>The Digital Within the Living</title>
       <description>The digital world as a human creation within the living world, and the consequences of clearing land and maintaining software.</description>
@@ -18,6 +38,17 @@
       <category>essay</category>
       <category>urban nature</category>
       <category>software maintenance</category>
+    </item>
+    <item>
+      <title>Holding Topology FM-1</title>
+      <description>FM-1 device-face simulator with juggling LCD, working knobs, siteswap sequences, and Lyra / RND-inspired feedback synth.</description>
+      <link>https://amaaov.github.io/demo/holding_topology_fm1/index.html</link>
+      <guid>https://amaaov.github.io/demo/holding_topology_fm1/index.html</guid>
+      <pubDate>Sun, 08 Nov 2026 06:18:39 +0000</pubDate>
+      <category>demo</category>
+      <category>juggling</category>
+      <category>holding</category>
+      <category>synth</category>
     </item>
     <item>
       <title>Спонтанность и афезис</title>
@@ -78,19 +109,19 @@
       <category>essay</category>
     </item>
     <item>
-      <title>Holding Topology</title>
-      <description>Binary object relations produce system-level polymorphy, circulation, and buffering in physical retention. Boris Fontanov.</description>
-      <link>https://amaaov.github.io/pages/20260819100800_grip_algebra_en.html</link>
-      <guid>https://amaaov.github.io/pages/20260819100800_grip_algebra_en.html</guid>
+      <title>Топология удержания</title>
+      <description>Двоичные отношения предметов порождают полиморфию, циркуляцию и запас на уровне системы удержания. Борис Фонтанов.</description>
+      <link>https://amaaov.github.io/pages/20260819100800_grip_algebra.html</link>
+      <guid>https://amaaov.github.io/pages/20260819100800_grip_algebra.html</guid>
       <pubDate>Wed, 19 Aug 2026 07:08:00 +0000</pubDate>
       <category>essay</category>
       <category>juggling</category>
     </item>
     <item>
-      <title>Топология удержания</title>
-      <description>Двоичные отношения предметов порождают полиморфию, циркуляцию и запас на уровне системы удержания. Борис Фонтанов.</description>
-      <link>https://amaaov.github.io/pages/20260819100800_grip_algebra.html</link>
-      <guid>https://amaaov.github.io/pages/20260819100800_grip_algebra.html</guid>
+      <title>Holding Topology</title>
+      <description>Binary object relations produce system-level polymorphy, circulation, and buffering in physical retention. Boris Fontanov.</description>
+      <link>https://amaaov.github.io/pages/20260819100800_grip_algebra_en.html</link>
+      <guid>https://amaaov.github.io/pages/20260819100800_grip_algebra_en.html</guid>
       <pubDate>Wed, 19 Aug 2026 07:08:00 +0000</pubDate>
       <category>essay</category>
       <category>juggling</category>
@@ -136,17 +167,6 @@
       <category>law</category>
     </item>
     <item>
-      <title>Second Order Freedom</title>
-      <description>An ethical test of personal choice through the norms, infrastructure, and refusal costs produced by its repetition.</description>
-      <link>https://amaaov.github.io/pages/20260808124000_second_order_freedom_en.html</link>
-      <guid>https://amaaov.github.io/pages/20260808124000_second_order_freedom_en.html</guid>
-      <pubDate>Sat, 08 Aug 2026 09:40:00 +0000</pubDate>
-      <category>essay</category>
-      <category>ethics</category>
-      <category>infrastructure</category>
-      <category>freedom</category>
-    </item>
-    <item>
       <title>Свобода второго порядка</title>
       <description>Этическая проверка личного выбора через норму, инфраструктуру и цену отказа, возникающие после его массового повторения.</description>
       <link>https://amaaov.github.io/pages/20260808124000_second_order_freedom.html</link>
@@ -158,15 +178,15 @@
       <category>freedom</category>
     </item>
     <item>
-      <title>Continuity</title>
-      <description>Three clocks of human continuity: system records, embodied memory, and the place preserved by relationships.</description>
-      <link>https://amaaov.github.io/pages/20260808123000_continuity_en.html</link>
-      <guid>https://amaaov.github.io/pages/20260808123000_continuity_en.html</guid>
-      <pubDate>Sat, 08 Aug 2026 09:30:00 +0000</pubDate>
+      <title>Second Order Freedom</title>
+      <description>An ethical test of personal choice through the norms, infrastructure, and refusal costs produced by its repetition.</description>
+      <link>https://amaaov.github.io/pages/20260808124000_second_order_freedom_en.html</link>
+      <guid>https://amaaov.github.io/pages/20260808124000_second_order_freedom_en.html</guid>
+      <pubDate>Sat, 08 Aug 2026 09:40:00 +0000</pubDate>
       <category>essay</category>
-      <category>identity</category>
-      <category>archives</category>
-      <category>relationships</category>
+      <category>ethics</category>
+      <category>infrastructure</category>
+      <category>freedom</category>
     </item>
     <item>
       <title>Непрерывность</title>
@@ -180,15 +200,15 @@
       <category>relationships</category>
     </item>
     <item>
-      <title>Antidigitism</title>
-      <description>They owe us a living. Our living does not owe them data.</description>
-      <link>https://amaaov.github.io/pages/20260808122000_antidigitism_en.html</link>
-      <guid>https://amaaov.github.io/pages/20260808122000_antidigitism_en.html</guid>
-      <pubDate>Sat, 08 Aug 2026 09:20:00 +0000</pubDate>
+      <title>Continuity</title>
+      <description>Three clocks of human continuity: system records, embodied memory, and the place preserved by relationships.</description>
+      <link>https://amaaov.github.io/pages/20260808123000_continuity_en.html</link>
+      <guid>https://amaaov.github.io/pages/20260808123000_continuity_en.html</guid>
+      <pubDate>Sat, 08 Aug 2026 09:30:00 +0000</pubDate>
       <category>essay</category>
-      <category>digital rights</category>
-      <category>infrastructure</category>
-      <category>anarchism</category>
+      <category>identity</category>
+      <category>archives</category>
+      <category>relationships</category>
     </item>
     <item>
       <title>Антидигитизм</title>
@@ -202,15 +222,15 @@
       <category>anarchism</category>
     </item>
     <item>
-      <title>Hobby Crisis</title>
-      <description>How friendship-based amateur practice came to demand media evidence, growth, and an economic future.</description>
-      <link>https://amaaov.github.io/pages/20260808121000_hobby_crisis_en.html</link>
-      <guid>https://amaaov.github.io/pages/20260808121000_hobby_crisis_en.html</guid>
-      <pubDate>Sat, 08 Aug 2026 09:10:00 +0000</pubDate>
+      <title>Antidigitism</title>
+      <description>They owe us a living. Our living does not owe them data.</description>
+      <link>https://amaaov.github.io/pages/20260808122000_antidigitism_en.html</link>
+      <guid>https://amaaov.github.io/pages/20260808122000_antidigitism_en.html</guid>
+      <pubDate>Sat, 08 Aug 2026 09:20:00 +0000</pubDate>
       <category>essay</category>
-      <category>hobbies</category>
-      <category>media</category>
-      <category>amateur culture</category>
+      <category>digital rights</category>
+      <category>infrastructure</category>
+      <category>anarchism</category>
     </item>
     <item>
       <title>Кризис хобби</title>
@@ -224,10 +244,21 @@
       <category>amateur culture</category>
     </item>
     <item>
-      <title>Collection, Selection, Formatting</title>
-      <description>How generative reproduction captures experience, builds collections, formats distinctions, selects variants, and assigns responsibility.</description>
-      <link>https://amaaov.github.io/pages/20260808120000_collection_selection_formatting_en.html</link>
-      <guid>https://amaaov.github.io/pages/20260808120000_collection_selection_formatting_en.html</guid>
+      <title>Hobby Crisis</title>
+      <description>How friendship-based amateur practice came to demand media evidence, growth, and an economic future.</description>
+      <link>https://amaaov.github.io/pages/20260808121000_hobby_crisis_en.html</link>
+      <guid>https://amaaov.github.io/pages/20260808121000_hobby_crisis_en.html</guid>
+      <pubDate>Sat, 08 Aug 2026 09:10:00 +0000</pubDate>
+      <category>essay</category>
+      <category>hobbies</category>
+      <category>media</category>
+      <category>amateur culture</category>
+    </item>
+    <item>
+      <title>Коллекция, отбор и форматирование</title>
+      <description>Как порождающее воспроизводство захватывает опыт, строит коллекции, форматирует признаки, отбирает варианты и распределяет ответственность.</description>
+      <link>https://amaaov.github.io/pages/20260808120000_collection_selection_formatting.html</link>
+      <guid>https://amaaov.github.io/pages/20260808120000_collection_selection_formatting.html</guid>
       <pubDate>Sat, 08 Aug 2026 09:00:00 +0000</pubDate>
       <category>essay</category>
       <category>philosophy</category>
@@ -235,10 +266,10 @@
       <category>software development</category>
     </item>
     <item>
-      <title>Коллекция, отбор и форматирование</title>
-      <description>Как порождающее воспроизводство захватывает опыт, строит коллекции, форматирует признаки, отбирает варианты и распределяет ответственность.</description>
-      <link>https://amaaov.github.io/pages/20260808120000_collection_selection_formatting.html</link>
-      <guid>https://amaaov.github.io/pages/20260808120000_collection_selection_formatting.html</guid>
+      <title>Collection, Selection, Formatting</title>
+      <description>How generative reproduction captures experience, builds collections, formats distinctions, selects variants, and assigns responsibility.</description>
+      <link>https://amaaov.github.io/pages/20260808120000_collection_selection_formatting_en.html</link>
+      <guid>https://amaaov.github.io/pages/20260808120000_collection_selection_formatting_en.html</guid>
       <pubDate>Sat, 08 Aug 2026 09:00:00 +0000</pubDate>
       <category>essay</category>
       <category>philosophy</category>
@@ -310,28 +341,6 @@
       <category>howto</category>
     </item>
     <item>
-      <title>Poi Juggling Skill Quest — Cumulative BN Charter</title>
-      <description>Full poi juggling attestation programme as a mobile-first MMORPG quest log: BN foundation, digit-locked siteswaps, plane authorship, grades Entry–4C.</description>
-      <link>https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest.html</link>
-      <guid>https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest.html</guid>
-      <pubDate>Sun, 02 Aug 2026 06:45:00 +0000</pubDate>
-      <category>juggling</category>
-      <category>poi</category>
-      <category>sport</category>
-      <category>programme</category>
-    </item>
-    <item>
-      <title>Квест навыков: жонглирование пои — накопительный BN-устав</title>
-      <description>Полная аттестационная программа жонглирования пои как мобильный журнал квеста MMORPG: фундамент BN, сайтсвопы с цифровой блокировкой, авторство плоскости, грейды Entry–4C.</description>
-      <link>https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest_ru.html</link>
-      <guid>https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest_ru.html</guid>
-      <pubDate>Sun, 02 Aug 2026 06:45:00 +0000</pubDate>
-      <category>juggling</category>
-      <category>poi</category>
-      <category>sport</category>
-      <category>programme</category>
-    </item>
-    <item>
       <title>Poi as a Sport-Juggling Prop</title>
       <description>Selective conventions for toss poi in sport juggling: modality, plane, entry, and reference executions. Continuation of On the Modality of Spinning. Boris Fontanov. EN and RU.</description>
       <link>https://amaaov.github.io/pages/20260802120000_poi_as_sport_juggling_prop.html</link>
@@ -354,20 +363,52 @@
       <category>sport</category>
     </item>
     <item>
-      <title>Temporary Chat for Years</title>
-      <description>A fairy tale from reality: internet friends, temporary chats, and calls that happen after months and years.</description>
-      <link>https://amaaov.github.io/pages/20260718201500_vremennyi_chat_na_gody_en.html</link>
-      <guid>https://amaaov.github.io/pages/20260718201500_vremennyi_chat_na_gody_en.html</guid>
-      <pubDate>Sat, 18 Jul 2026 17:15:00 +0000</pubDate>
-      <category>essay</category>
-      <category>fairy tale</category>
-      <category>friendship</category>
+      <title>Poi Juggling Skill Quest — Cumulative BN Charter</title>
+      <description>Full poi juggling attestation programme as a mobile-first MMORPG quest log: BN foundation, digit-locked siteswaps, plane authorship, grades Entry–4C.</description>
+      <link>https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest.html</link>
+      <guid>https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest.html</guid>
+      <pubDate>Sun, 02 Aug 2026 06:45:00 +0000</pubDate>
+      <category>juggling</category>
+      <category>poi</category>
+      <category>sport</category>
+      <category>programme</category>
+    </item>
+    <item>
+      <title>Квест навыков: жонглирование пои — накопительный BN-устав</title>
+      <description>Полная аттестационная программа жонглирования пои как мобильный журнал квеста MMORPG: фундамент BN, сайтсвопы с цифровой блокировкой, авторство плоскости, грейды Entry–4C.</description>
+      <link>https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest_ru.html</link>
+      <guid>https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest_ru.html</guid>
+      <pubDate>Sun, 02 Aug 2026 06:45:00 +0000</pubDate>
+      <category>juggling</category>
+      <category>poi</category>
+      <category>sport</category>
+      <category>programme</category>
+    </item>
+    <item>
+      <title>Morse channel</title>
+      <description>Morse translator with tap, microphone, and image decode, plus CW synthesizer.</description>
+      <link>https://amaaov.github.io/demo/morse/</link>
+      <guid>https://amaaov.github.io/demo/morse/</guid>
+      <pubDate>Sun, 26 Jul 2026 21:23:39 +0000</pubDate>
+      <category>demo</category>
+      <category>morse</category>
+      <category>audio</category>
     </item>
     <item>
       <title>Временный чат на годы</title>
       <description>Сказка из реальности: друзья-интернетчики, временные чаты и созвоны, которые случаются через месяцы и годы.</description>
       <link>https://amaaov.github.io/pages/20260718201500_vremennyi_chat_na_gody.html</link>
       <guid>https://amaaov.github.io/pages/20260718201500_vremennyi_chat_na_gody.html</guid>
+      <pubDate>Sat, 18 Jul 2026 17:15:00 +0000</pubDate>
+      <category>essay</category>
+      <category>fairy tale</category>
+      <category>friendship</category>
+    </item>
+    <item>
+      <title>Temporary Chat for Years</title>
+      <description>A fairy tale from reality: internet friends, temporary chats, and calls that happen after months and years.</description>
+      <link>https://amaaov.github.io/pages/20260718201500_vremennyi_chat_na_gody_en.html</link>
+      <guid>https://amaaov.github.io/pages/20260718201500_vremennyi_chat_na_gody_en.html</guid>
       <pubDate>Sat, 18 Jul 2026 17:15:00 +0000</pubDate>
       <category>essay</category>
       <category>fairy tale</category>
@@ -459,10 +500,10 @@
       <category>programming</category>
     </item>
     <item>
-      <title>On the Modality of Spinning</title>
-      <description>Limitations and transformations of siteswap when applied to flexible props. Boris Fontanov, 2025.</description>
-      <link>https://amaaov.github.io/pages/20260612120000_o_modalnosti_krucheniya_en.html</link>
-      <guid>https://amaaov.github.io/pages/20260612120000_o_modalnosti_krucheniya_en.html</guid>
+      <title>О модальности кручения</title>
+      <description>Ограничения и трансформации сайтсвопа при применении к гибким реквизитам. Борис Фонтанов, 2025.</description>
+      <link>https://amaaov.github.io/pages/20260612120000_o_modalnosti_krucheniya.html</link>
+      <guid>https://amaaov.github.io/pages/20260612120000_o_modalnosti_krucheniya.html</guid>
       <pubDate>Fri, 12 Jun 2026 12:00:00 +0000</pubDate>
       <category>juggling</category>
       <category>poi</category>
@@ -471,10 +512,10 @@
       <category>essay</category>
     </item>
     <item>
-      <title>О модальности кручения</title>
-      <description>Ограничения и трансформации сайтсвопа при применении к гибким реквизитам. Борис Фонтанов, 2025.</description>
-      <link>https://amaaov.github.io/pages/20260612120000_o_modalnosti_krucheniya.html</link>
-      <guid>https://amaaov.github.io/pages/20260612120000_o_modalnosti_krucheniya.html</guid>
+      <title>On the Modality of Spinning</title>
+      <description>Limitations and transformations of siteswap when applied to flexible props. Boris Fontanov, 2025.</description>
+      <link>https://amaaov.github.io/pages/20260612120000_o_modalnosti_krucheniya_en.html</link>
+      <guid>https://amaaov.github.io/pages/20260612120000_o_modalnosti_krucheniya_en.html</guid>
       <pubDate>Fri, 12 Jun 2026 12:00:00 +0000</pubDate>
       <category>juggling</category>
       <category>poi</category>
@@ -503,15 +544,6 @@
       <category>philosophy</category>
     </item>
     <item>
-      <title>People with Spark</title>
-      <description>A novella-essay on the boundary between live human contact and systems that replace trust with verification. Ug, the campfire, the courtyard, the scene, work, media, and spark.</description>
-      <link>https://amaaov.github.io/pages/20260607120000_lyudi_bez_prikola_en.html</link>
-      <guid>https://amaaov.github.io/pages/20260607120000_lyudi_bez_prikola_en.html</guid>
-      <pubDate>Sat, 07 Jun 2026 12:00:00 +0000</pubDate>
-      <category>essay</category>
-      <category>fiction</category>
-    </item>
-    <item>
       <title>Люди с приколом</title>
       <description>Новелла-эссе о границе между живым контактом и системами, которые заменяют доверие проверкой. Уг, костёр, двор, движуха, работа, медиа и прикол.</description>
       <link>https://amaaov.github.io/pages/20260607120000_lyudi_bez_prikola.html</link>
@@ -519,6 +551,15 @@
       <pubDate>Sat, 07 Jun 2026 12:00:00 +0000</pubDate>
       <category>essay</category>
       <category>russian</category>
+      <category>fiction</category>
+    </item>
+    <item>
+      <title>People with Spark</title>
+      <description>A novella-essay on the boundary between live human contact and systems that replace trust with verification. Ug, the campfire, the courtyard, the scene, work, media, and spark.</description>
+      <link>https://amaaov.github.io/pages/20260607120000_lyudi_bez_prikola_en.html</link>
+      <guid>https://amaaov.github.io/pages/20260607120000_lyudi_bez_prikola_en.html</guid>
+      <pubDate>Sat, 07 Jun 2026 12:00:00 +0000</pubDate>
+      <category>essay</category>
       <category>fiction</category>
     </item>
     <item>
@@ -544,18 +585,6 @@
       <category>performance art</category>
     </item>
     <item>
-      <title>Past Year Review 24/25</title>
-      <description>Past Year Review 24/25: A reflective essay on work culture, productivity simulation, and authentic contribution. A meditation on moving from performance to presence in modern work environments.</description>
-      <link>https://amaaov.github.io/pages/20250712000000_past_year_review.html</link>
-      <guid>https://amaaov.github.io/pages/20250712000000_past_year_review.html</guid>
-      <pubDate>Fri, 12 Jul 2025 00:00:00 +0000</pubDate>
-      <category>reflection</category>
-      <category>work culture</category>
-      <category>productivity</category>
-      <category>essay</category>
-      <category>authenticity</category>
-    </item>
-    <item>
       <title>Stay X Fresh lyrics</title>
       <description>Stay X Fresh lyrics collection: punk and hardcore songs written by Sasha in 2008-2010, performed with Artem. Raw, aggressive lyrics about society, freedom, and resistance.</description>
       <link>https://amaaov.github.io/pages/20250821090000_stay_x_fresh_lyrics.html</link>
@@ -568,17 +597,6 @@
       <category>Russian</category>
     </item>
     <item>
-      <title>2024 okaupunki lyrics</title>
-      <description>2024 okaupunki lyrics collection: original ideas processed through GPT and Suno sound generator. Explore juggling-inspired poetry, multilingual verses, and experimental music concepts.</description>
-      <link>https://amaaov.github.io/pages/2024_okaupunki_lyrics.html</link>
-      <guid>https://amaaov.github.io/pages/2024_okaupunki_lyrics.html</guid>
-      <pubDate>Thu, 01 Nov 2024 12:00:00 +0000</pubDate>
-      <category>lyrics</category>
-      <category>poetry</category>
-      <category>music</category>
-      <category>juggling</category>
-    </item>
-    <item>
       <title>Suno Multitrack Player</title>
       <description>Multi-track audio player for Suno-generated music with individual track controls and waveform visualization. Features Russian songs with separate vocal, drum, bass, and synth tracks.</description>
       <link>https://amaaov.github.io/pages/20250821113700_suno_multitrack_example.html</link>
@@ -589,6 +607,69 @@
       <category>multitrack</category>
       <category>player</category>
       <category>suno</category>
+    </item>
+    <item>
+      <title>Running Entropy</title>
+      <description>Interactive WebGL demoscene experience.</description>
+      <link>https://amaaov.github.io/demo/running_entropy/index.html</link>
+      <guid>https://amaaov.github.io/demo/running_entropy/index.html</guid>
+      <pubDate>Tue, 19 Aug 2025 07:43:17 +0000</pubDate>
+      <category>demo</category>
+      <category>webgl</category>
+      <category>demoscene</category>
+    </item>
+    <item>
+      <title>Kompone</title>
+      <description>WebGL snake that grows by eating electrical components.</description>
+      <link>https://amaaov.github.io/demo/scenes/kompone/kompone/index.html</link>
+      <guid>https://amaaov.github.io/demo/scenes/kompone/kompone/index.html</guid>
+      <pubDate>Tue, 19 Aug 2025 07:43:17 +0000</pubDate>
+      <category>demo</category>
+      <category>webgl</category>
+      <category>game</category>
+    </item>
+    <item>
+      <title>Past Year Review 24/25</title>
+      <description>Past Year Review 24/25: A reflective essay on work culture, productivity simulation, and authentic contribution. A meditation on moving from performance to presence in modern work environments.</description>
+      <link>https://amaaov.github.io/pages/20250712000000_past_year_review.html</link>
+      <guid>https://amaaov.github.io/pages/20250712000000_past_year_review.html</guid>
+      <pubDate>Fri, 12 Jul 2025 00:00:00 +0000</pubDate>
+      <category>reflection</category>
+      <category>work culture</category>
+      <category>productivity</category>
+      <category>essay</category>
+      <category>authenticity</category>
+    </item>
+    <item>
+      <title>Chord Progressions</title>
+      <description>Interactive chord progression synthesizer with real-time audio controls.</description>
+      <link>https://amaaov.github.io/demo/chord_progressions/index.html</link>
+      <guid>https://amaaov.github.io/demo/chord_progressions/index.html</guid>
+      <pubDate>Thu, 20 Feb 2025 06:26:01 +0000</pubDate>
+      <category>demo</category>
+      <category>music</category>
+      <category>chords</category>
+    </item>
+    <item>
+      <title>Trainer</title>
+      <description>Ear-training drill on the circle of fifths with keyboard, MIDI, or microphone.</description>
+      <link>https://amaaov.github.io/demo/trainer/index.html</link>
+      <guid>https://amaaov.github.io/demo/trainer/index.html</guid>
+      <pubDate>Thu, 20 Feb 2025 06:26:01 +0000</pubDate>
+      <category>demo</category>
+      <category>music</category>
+      <category>training</category>
+    </item>
+    <item>
+      <title>2024 okaupunki lyrics</title>
+      <description>2024 okaupunki lyrics collection: original ideas processed through GPT and Suno sound generator. Explore juggling-inspired poetry, multilingual verses, and experimental music concepts.</description>
+      <link>https://amaaov.github.io/pages/2024_okaupunki_lyrics.html</link>
+      <guid>https://amaaov.github.io/pages/2024_okaupunki_lyrics.html</guid>
+      <pubDate>Thu, 01 Nov 2024 12:00:00 +0000</pubDate>
+      <category>lyrics</category>
+      <category>poetry</category>
+      <category>music</category>
+      <category>juggling</category>
     </item>
   </channel>
 </rss>

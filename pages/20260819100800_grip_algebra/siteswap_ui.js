@@ -7,18 +7,12 @@ import {
   scatterLayout,
 } from "./hypothesis_explorer.js";
 import { siteswapIsValid } from "./siteswap.js";
+import { beatSecondsFromBeatsPerMinute } from "./schedule.js";
 import { schedulePlayable, siteswapCanPlay } from "./siteswap_episode.js";
 import { retuneCosmologyBase } from "./court_cosmology_sound.js";
 import { writeSoundDisplays } from "./court_sound_synth.js";
 
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
-
-export function beatSecondsFromBeatsPerMinute(beatsPerMinute) {
-  if (!Number.isFinite(beatsPerMinute) || beatsPerMinute <= 0) {
-    throw new Error("beats per minute must be a positive finite tempo");
-  }
-  return 60 / beatsPerMinute;
-}
 
 const COPY = {
   en: {

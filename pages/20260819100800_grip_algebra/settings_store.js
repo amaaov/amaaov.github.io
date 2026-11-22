@@ -156,12 +156,14 @@ export function rememberInteractiveSettings({
   rememberRoot,
   inspector,
 } = {}) {
+  const stored = readStoredSettings(storage);
+  const controls = rememberRoot ?? form;
   writeStoredSettings(storage, {
-    named: collectNamedControlValues(rememberRoot ?? form),
-    ranges: collectIdentifiedRangeValues(workbench),
-    details: collectRememberedDetails(rememberRoot ?? form),
+    named: controls ? collectNamedControlValues(controls) : stored.named,
+    ranges: workbench ? collectIdentifiedRangeValues(workbench) : stored.ranges,
+    details: controls ? collectRememberedDetails(controls) : stored.details,
     inspector: inspector
       ? { width: inspector.width(), collapsed: inspector.collapsed() }
-      : undefined,
+      : stored.inspector,
   });
 }
