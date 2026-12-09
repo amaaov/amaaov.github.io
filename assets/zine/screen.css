@@ -1,0 +1,68 @@
+:root {
+  color: #26252a;
+  font-family: system-ui, sans-serif;
+}
+
+body { margin: 0; }
+[hidden] { display: none !important; }
+
+@media screen {
+  body { background: #eeece6; }
+  .zine-controls { max-width: 68rem; margin: auto; padding: 2rem 1rem .75rem; }
+  .zine-controls nav a { color: #423b6b; text-underline-offset: .23em; }
+  .zine-controls h1 {
+    margin: 1rem 0 .25rem;
+    font: 500 clamp(2.55rem, 7vw, 4.6rem) / 1 Georgia, serif;
+    letter-spacing: -.045em;
+  }
+  .zine-intro { color: #554f59; margin: 0 0 1.65rem; }
+  #zine-type { max-width: 18rem; }
+  #article-controls, #maze-form { margin-top: 1rem; }
+  .zine-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) auto;
+    justify-content: start;
+    gap: .6rem;
+    align-items: end;
+    margin-bottom: .4rem;
+  }
+  .zine-actions:has(> div[hidden]) { grid-template-columns: auto; }
+  .zine-controls label { display: block; margin-bottom: .3rem; font-weight: 650; }
+  .zine-controls button, .zine-controls select, .zine-controls input {
+    box-sizing: border-box;
+    min-height: 2.75rem;
+    font: inherit;
+    border: 1px solid #817a89;
+    border-radius: .4rem;
+    padding: .45rem .65rem;
+  }
+  .zine-controls select, .zine-controls input { width: 100%; background: #fff; color: inherit; }
+  .zine-controls button { background: #353053; color: #fff; cursor: pointer; }
+  .zine-controls button:disabled { color: #5c5665; background: #ddd9e2; cursor: default; }
+  .zine-controls :focus-visible { outline: 3px solid #7053ad; outline-offset: 2px; }
+  .zine-link { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .35rem .6rem; }
+  .zine-link label { flex-basis: 100%; margin: 0; }
+  .zine-link input { flex: 1; min-width: 0; }
+  .zine-link button { color: #353053; background: transparent; }
+  #status { margin: 1rem 0 .5rem; }
+  #status[data-error] { color: #8b2525; }
+  #instructions { max-width: 66ch; margin: 0; color: #554f59; line-height: 1.5; }
+  #instructions p, #instructions details { margin: 0 0 .4rem; }
+  #instructions summary { cursor: pointer; }
+  #preview { margin: 0 auto; padding: .25rem 1rem 2rem; }
+  .zine-side { width: fit-content; margin: 0 auto 1.4rem; }
+  .zine-side-label { margin: 0 0 .4rem; font-size: .875rem; color: #554f59; }
+  .zine-sheet { zoom: var(--preview-scale, 1); box-shadow: 0 1px 6px #27203c32; }
+  .zine-sheet::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 50%;
+    border-inline-start: 1px dashed #b8b1c1;
+    pointer-events: none;
+  }
+
+  @media (max-width: 30rem) {
+    .zine-controls { padding-top: 1.25rem; }
+    .zine-actions { grid-template-columns: 1fr; }
+  }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Make a zine · amaaåv</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="assets/zine/screen.css">
+  <link rel="stylesheet" href="assets/zine/paper.css">
+  <script type="module" src="assets/zine/zine.js"></script>
+</head>
+<body>
+  <main>
+    <div class="zine-controls">
+      <nav aria-label="Site"><a href="pages.html">All articles</a></nav>
+      <h1>Make a zine</h1>
+      <p class="zine-intro">Fold double-sided A4 sheets into an A5 booklet.</p>
+      <label for="zine-type">Zine type</label>
+      <select id="zine-type">
+        <option value="article">Article</option>
+        <option value="labyrinths">Labyrinths</option>
+      </select>
+      <div id="article-controls">
+        <label for="article">Article</label>
+        <select id="article" disabled>
+          <option value="">Choose from the article index</option>
+        </select>
+        <form class="zine-link" id="article-form">
+          <label for="article-link">Article link</label>
+          <input id="article-link" type="text" inputmode="url" autocomplete="off" spellcheck="false" required>
+          <button type="submit">Preview link</button>
+        </form>
+      </div>
+      <form id="maze-form" class="zine-actions" hidden>
+        <div>
+          <label for="maze-count">Pages</label>
+          <select id="maze-count"></select>
+        </div>
+        <button type="submit">Generate labyrinths</button>
+      </form>
+      <p id="status" role="status">Choose an article to preview its sheets.</p>
+      <div id="instructions" hidden>
+        <div class="zine-actions">
+          <div id="flip-choice">
+            <label for="flip-edge">Two-sided flip edge</label>
+            <select id="flip-edge" aria-describedby="print-settings">
+              <option value="short">Short edge (recommended)</option>
+              <option value="long">Long edge</option>
+            </select>
+          </div>
+          <button id="print" type="button" aria-describedby="print-settings" disabled>Print zine</button>
+        </div>
+        <p id="print-settings">In the print dialog, turn on double-sided printing and select <strong id="flip-instruction">Flip on short edge</strong>. Use A4 landscape at 100%, one page per side, no margins, and no headers or footers.</p>
+        <details id="flip-help">
+          <summary>Did the back print upside down?</summary>
+          <p>When reprinting the same PDF, switch to the other flip edge in the print dialog. If your printer only offers long-edge printing, select Long edge above and print again or save a new PDF.</p>
+        </details>
+        <p>Stack the sheets flat with their fronts facing up, sheet 1 on top and the last sheet at the bottom. Fold the whole stack in half with page 1 facing out, then glue along the fold.</p>
+      </div>
+      <noscript><p>Enable JavaScript to make a zine.</p></noscript>
+    </div>
+    <div id="preview" aria-label="Sheet preview"></div>
+  </main>
+  <div id="measuring" aria-hidden="true"></div>
+</body>
+</html>
