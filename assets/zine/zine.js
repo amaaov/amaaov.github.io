@@ -4,6 +4,10 @@ import { prepareContent } from "./media.js";
 import { loadArticleFonts, sampleArticle } from "./article-document.js";
 import { mazePageCounts } from "./maze.js";
 import { mazePages } from "./maze-pages.js";
+import { letterPages } from "./letter-pages.js";
+import { fontPicker } from "./font-picker.js";
+import { FontLoadError, prepareWebFonts } from "./web-fonts.js";
+import { addCharacterSets } from "./character-sets.js";
 
 const type = document.querySelector("#zine-type");
 const articleControls = document.querySelector("#article-controls");
@@ -12,6 +16,10 @@ const form = document.querySelector("#article-form");
 const input = document.querySelector("#article-link");
 const mazeForm = document.querySelector("#maze-form");
 const mazeCount = document.querySelector("#maze-count");
+const letterForm = document.querySelector("#letter-form");
+const fontControls = document.querySelector("#font-picker");
+const generateLetters = document.querySelector("#generate-letters");
+const letterSizeHelp = document.querySelector("#letter-size-help");
 const print = document.querySelector("#print");
 const status = document.querySelector("#status");
 const instructions = document.querySelector("#instructions");
@@ -24,7 +32,10 @@ const measuring = document.querySelector("#measuring");
 let articleValue;
 let selectedPath = "";
 let pending;
+let letterRequest;
 let articleFontStyles;
+let refreshCharacterSets;
+const fonts = fontPicker(fontControls, dirtyLetterPreview);
 
 function showStatus(message, error = false) {
   status.textContent = message;
@@ -116,12 +127,52 @@ function showLabyrinths() {
   resetPreview();
   const count = Number(mazeCount.value);
   try {
-    preview.append(impose(mazePages(count), false, { numberFirst: true }));
+    preview.append(impose(mazePages(count, measuring), false, { numberPages: false }));
     showStatus(`${count / 4} A4 ${count === 4 ? "sheet" : "sheets"} · ${count} A5 labyrinths`);
     instructions.hidden = false;
     print.disabled = false;
   } catch {
     showStatus("Could not make the labyrinths. Try generating them again.", true);
+  }
+}
+
+async function showLetterPages() {
+  letterRequest?.abort();
+  const request = new AbortController();
+  letterRequest = request;
+  resetPreview();
+  if (!letterForm.checkValidity()) {
+    showStatus("Check the letter settings and generate a new preview.", true);
+    return;
+  }
+  const fields = new FormData(letterForm);
+  const count = Number(fields.get("pages"));
+  const mixed = type.value === "letter-labyrinths";
+  const selection = {
+    characters: fields.get("characters"),
+    size: Number(fields.get("size")), pages: count, repeat: Number(fields.get("repeat")),
+  };
+  try {
+    if (fonts.hasDraft()) {
+      showStatus("Preparing fonts…");
+      await fonts.commit(request.signal, false);
+      request.signal.throwIfAborted();
+    }
+    selection.fonts = fonts.selection();
+    if (selection.fonts.some(font => font.source === "google")) {
+      showStatus("Loading fonts…");
+      selection.fonts = await prepareWebFonts(selection.fonts, selection.characters, request.signal);
+      request.signal.throwIfAborted();
+    }
+    const pages = mixed ? mazePages(count, measuring, selection) : letterPages(selection);
+    preview.append(impose(pages, false, { numberFirst: true, numberPages: !mixed }));
+    showStatus(`${count / 4} A4 ${count === 4 ? "sheet" : "sheets"} · ${count} A5 ${mixed ? "letter labyrinths" : "pages"}`);
+    instructions.hidden = false;
+    print.disabled = false;
+  } catch (error) {
+    if (request.signal.aborted) return;
+    showStatus(error instanceof RangeError || error instanceof FontLoadError ? error.message :
+      "Could not make the letter pages. Try generating them again.", true);
   }
 }
 
@@ -139,7 +190,7 @@ form.addEventListener("submit", event => {
   loadArticle(input.value);
 });
 function updateFlipEdge() {
-  const edge = type.value === "labyrinths" ? "long" : flipEdge.value;
+  const edge = type.value.endsWith("labyrinths") ? "long" : flipEdge.value;
   preview.dataset.flipEdge = edge;
   flipInstruction.textContent = `Flip on ${edge} edge`;
 }
@@ -147,14 +198,32 @@ flipEdge.addEventListener("change", updateFlipEdge);
 print.addEventListener("click", () => window.print());
 
 function updateType() {
+  letterRequest?.abort();
   const labyrinths = type.value === "labyrinths";
-  articleControls.hidden = flipChoice.hidden = flipHelp.hidden = labyrinths;
+  const mixed = type.value === "letter-labyrinths";
+  const letters = type.value === "letters" || mixed;
+  articleControls.hidden = labyrinths || letters;
+  flipChoice.hidden = flipHelp.hidden = labyrinths || mixed;
   mazeForm.hidden = !labyrinths;
+  letterForm.hidden = !letters;
+  letterSizeHelp.hidden = !mixed;
+  generateLetters.textContent = mixed ? "Generate letter labyrinths" : "Generate letter pages";
   updateFlipEdge();
+  if (labyrinths || letters) pending?.abort();
   if (labyrinths) {
-    pending?.abort();
     document.title = "Labyrinth zines · amaaåv";
     showLabyrinths();
+  } else if (letters) {
+    document.title = mixed ? "Letter labyrinth zines · amaaåv" : "Letter tracing zines · amaaåv";
+    refreshCharacterSets ??= addCharacterSets(document.querySelector("#letter-characters"), document.querySelector("#character-sets"));
+    refreshCharacterSets();
+    fonts.initialize();
+    if (fonts.selection().some(font => font.source === "google")) {
+      resetPreview();
+      showStatus("Generate pages to preview your font selection.");
+    } else {
+      showLetterPages();
+    }
   } else if (articleValue !== undefined) {
     loadArticle(articleValue);
   } else {
@@ -170,6 +239,19 @@ mazeCount.addEventListener("change", showLabyrinths);
 mazeForm.addEventListener("submit", event => {
   event.preventDefault();
   showLabyrinths();
+});
+function dirtyLetterPreview() {
+  if (letterForm.hidden) return;
+  letterRequest?.abort();
+  print.disabled = true;
+  showStatus("Generate a new preview to apply your changes.");
+}
+letterForm.addEventListener("input", event => {
+  if (!fontControls.contains(event.target)) dirtyLetterPreview();
+});
+letterForm.addEventListener("submit", event => {
+  event.preventDefault();
+  showLetterPages();
 });
 const requested = new URL(location.href).searchParams.get("article");
 if (requested) {

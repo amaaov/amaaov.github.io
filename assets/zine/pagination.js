@@ -121,7 +121,7 @@ export function paginate(article, measuring) {
   }
 }
 
-export function impose(pages, rightBound, { numberFirst = false } = {}) {
+export function impose(pages, rightBound, { numberFirst = false, numberPages = true } = {}) {
   const result = document.createDocumentFragment();
   const total = pages.length;
   const sheetCount = total / 4;
@@ -135,7 +135,7 @@ export function impose(pages, rightBound, { numberFirst = false } = {}) {
       for (const number of numbers) {
         const page = pages[number - 1];
         page.dataset.page = number;
-        if (numberFirst || number > 1) {
+        if (numberPages && (numberFirst || number > 1)) {
           page.append(element("span", "zine-folio", String(number)));
         }
         sheet.append(page);

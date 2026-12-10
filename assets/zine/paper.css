@@ -85,24 +85,14 @@
 }
 .zine-verse { white-space: pre-line; }
 
-.zine-maze {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  align-items: center;
-  color: #000;
-}
-.zine-maze p { margin: 0; text-align: center; font: 9pt system-ui, sans-serif; }
-.zine-maze svg { display: block; width: 100%; height: 145mm; }
-.zine-maze-start, .zine-maze-finish {
-  display: inline-block;
-  box-sizing: border-box;
-  width: .66em;
-  height: .66em;
-  margin-inline: .5em .35em;
-  border: .23mm solid;
-}
-.zine-maze-start { border-radius: 50%; }
-.zine-maze-finish { margin-inline-start: 1.15em; transform: rotate(45deg); }
+.zine-sheet > .zine-maze:first-child { padding: 6mm 8mm 6mm 6mm; }
+.zine-sheet > .zine-maze:last-child { padding: 6mm 6mm 6mm 8mm; }
+.zine-maze svg { display: block; width: 100%; height: 100%; }
+
+.zine-sheet > .zine-letters:first-child { padding: 8mm 11mm 10mm 8mm; }
+.zine-sheet > .zine-letters:last-child { padding: 8mm 8mm 10mm 11mm; }
+.zine-letters svg { display: block; width: 100%; height: 100%; }
+.zine-letters .zine-folio { bottom: 3mm; }
 
 #measuring { position: fixed; top: 0; left: -400mm; visibility: hidden; pointer-events: none; }
 .zine-sample { position: fixed; top: 0; left: -1200px; width: 1050px; height: 800px; visibility: hidden; }
