@@ -17,6 +17,26 @@ export function graphemes(text) {
   return Array.from(segmenter.segment(text), part => part.segment);
 }
 
+export function visibleCharacters(text) {
+  return [...new Set(graphemes(text.normalize("NFC")).filter(character =>
+    /[\p{L}\p{N}\p{P}\p{S}\p{M}]/u.test(character) &&
+    /[^\p{Default_Ignorable_Code_Point}]/u.test(character)))];
+}
+
+export function sampleCharacters(characters, count) {
+  if (!Number.isInteger(count) || count < 1) throw new RangeError("Enter a whole number above zero.");
+  if (count > characters.length) {
+    const noun = characters.length === 1 ? "character" : "characters";
+    throw new RangeError(`The selection contains only ${characters.length} distinct ${noun}.`);
+  }
+  const shuffled = [...characters];
+  for (let index = 0; index < count; index++) {
+    const swap = index + Math.floor(Math.random() * (shuffled.length - index));
+    [shuffled[index], shuffled[swap]] = [shuffled[swap], shuffled[index]];
+  }
+  return shuffled.slice(0, count);
+}
+
 const key = character => character.normalize("NFC");
 
 export function addCharacterSets(input, controls) {

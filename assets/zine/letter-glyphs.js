@@ -1,6 +1,5 @@
 import { letterTracer } from "./letter-traces.js";
 import { cssFamily } from "./font-catalogue.js";
-import { graphemes } from "./character-sets.js";
 
 const dotWidths = [".72em", "1em", "1.14em"];
 
@@ -10,10 +9,7 @@ export function svgElement(tag, attributes = {}) {
   return element;
 }
 
-export function makeGlyphs({ characters: selection, fonts: fontSelection, repeat = 0 }, size, definitions, fixedDots = false) {
-  const characters = [...new Set(graphemes(selection.normalize("NFC"))
-    .filter(character => /[\p{L}\p{N}\p{P}\p{S}\p{M}]/u.test(character) &&
-      /[^\p{Default_Ignorable_Code_Point}]/u.test(character)))];
+export function makeGlyphs({ characters, fonts: fontSelection, repeat = 0 }, size, definitions, fixedDots = false) {
   if (!characters.length) throw new RangeError("Enter at least one visible character.");
   if (!fontSelection.length) throw new RangeError("Choose at least one font.");
   const fonts = fontSelection.map(font => cssFamily(font.family ?? font.name));

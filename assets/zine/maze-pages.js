@@ -1,6 +1,5 @@
 import { makeGlyphs, svgElement } from "./letter-glyphs.js";
 import { makeMazeBook, makeWideTraceMaze } from "./maze.js";
-import { glyphMazeLayout } from "./glyph-maze.js";
 
 // These are the A5 dimensions inside the maze margins in paper.css.
 const pixelsPerMillimeter = 96 / 25.4;
@@ -65,21 +64,28 @@ function mazeTraces(selection, definitions, sample) {
   };
 }
 
-function fitWalls(svg, walls, measuring, proportional) {
+function fitWalls(svg, walls, measuring, proportional, { artwork, decoration }) {
+  const detail = decoration ? svgElement("path", { d: decoration, fill: "black", stroke: "none" }) : null;
   svg.append(walls);
+  if (detail) svg.append(detail);
   measuring.append(svg);
   let bounds;
   try {
-    bounds = walls.getBBox();
+    bounds = svg.getBBox();
   } finally {
     svg.remove();
   }
+  if (artwork) bounds = { x: 0, y: 0, width: Math.ceil(artwork.width), height: Math.ceil(artwork.height) };
   let scaleX = (width - 2 * inset) / bounds.width;
   let scaleY = (height - 2 * inset) / bounds.height;
   if (proportional) scaleX = scaleY = Math.min(scaleX, scaleY);
   const offsetX = (width - bounds.width * scaleX) / 2 - bounds.x * scaleX;
   const offsetY = (height - bounds.height * scaleY) / 2 - bounds.y * scaleY;
   walls.setAttribute("transform", `translate(${offsetX} ${offsetY}) scale(${scaleX} ${scaleY})`);
+  if (detail) detail.setAttribute("transform", walls.getAttribute("transform"));
+  if (artwork) svg.prepend(svgElement("image", {
+    ...artwork, opacity: .38, transform: walls.getAttribute("transform"),
+  }));
   return ([x, y]) => [offsetX + x * scaleX, offsetY + y * scaleY];
 }
 
@@ -91,14 +97,15 @@ function drawing(maze, traceAt, measuring, intersections) {
     d: maze.edges.filter(edge => !edge.open).map(segment).join(""),
     "vector-effect": "non-scaling-stroke", "stroke-width": `${maze.stroke}mm`,
   });
-  const kind = intersections ? "intersecting letter labyrinth" : traceAt ? "letter labyrinth" : "labyrinth";
+  const kind = maze.artwork ? "emoji labyrinth" : intersections ? "intersecting letter labyrinth" :
+    traceAt ? "letter labyrinth" : "labyrinth";
   const directions = traceAt ? " Trace each character on your route." : "";
   const svg = svgElement("svg", {
     viewBox: `0 0 ${width} ${height}`,
     role: "img", "aria-label": `${maze.name} ${kind}. Start at the circle and finish at the diamond.${directions}`,
     fill: "none", stroke: "black", "stroke-linecap": maze.cap,
   });
-  const toPage = fitWalls(svg, walls, measuring, intersections);
+  const toPage = fitWalls(svg, walls, measuring, intersections || Boolean(maze.artwork), maze);
   if (intersections) svg.append(svgElement("path", {
     d: maze.edges.filter(edge => edge.cells.length === 1).map(segment).join(""),
     transform: walls.getAttribute("transform"), "vector-effect": "non-scaling-stroke", "stroke-width": ".34mm",
@@ -138,10 +145,8 @@ function drawing(maze, traceAt, measuring, intersections) {
   return svg;
 }
 
-export function mazePages(count, measuring, { selection, intersections = false } = {}) {
-  const mazes = makeMazeBook(count, Math.random, {
-    letters: Boolean(selection), glyphLayout: intersections ? glyphMazeLayout() : undefined, seen,
-  });
+export function mazePages(count, measuring, { selection, intersections = false, glyphLayout } = {}) {
+  const mazes = makeMazeBook(count, Math.random, { letters: Boolean(selection), glyphLayout, seen });
   const sample = svgElement("svg");
   const definitions = svgElement("defs");
   let traceAt;

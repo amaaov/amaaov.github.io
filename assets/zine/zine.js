@@ -4,10 +4,12 @@ import { prepareContent } from "./media.js";
 import { loadArticleFonts, sampleArticle } from "./article-document.js";
 import { mazePageCounts } from "./maze.js";
 import { mazePages } from "./maze-pages.js";
+import { emojiMazeLayout, mazeEmojis } from "./emoji-maze.js";
+import { glyphMazeLayout } from "./glyph-maze.js";
 import { letterPages } from "./letter-pages.js";
 import { fontPicker } from "./font-picker.js";
 import { FontLoadError, prepareWebFonts } from "./web-fonts.js";
-import { addCharacterSets } from "./character-sets.js";
+import { addCharacterSets, sampleCharacters, visibleCharacters } from "./character-sets.js";
 
 const type = document.querySelector("#zine-type");
 const articleControls = document.querySelector("#article-controls");
@@ -16,7 +18,9 @@ const form = document.querySelector("#article-form");
 const input = document.querySelector("#article-link");
 const mazeForm = document.querySelector("#maze-form");
 const mazeCount = document.querySelector("#maze-count");
-const generateMaze = mazeForm.querySelector("button");
+const generateMaze = mazeForm.querySelector('button[type="submit"]');
+const mazeLetterSettings = document.querySelector("#maze-letter-settings");
+const mazeEmojiSettings = document.querySelector("#maze-emoji-settings");
 const letterForm = document.querySelector("#letter-form");
 const fontControls = document.querySelector("#font-picker");
 const generateLetters = document.querySelector("#generate-letters");
@@ -131,14 +135,33 @@ function showLabyrinths() {
   resetPreview();
   const count = Number(mazeCount.value);
   const intersections = type.value === "intersecting-letter-labyrinths";
-  const puzzles = intersections ? "intersecting letter labyrinths" : "labyrinths";
+  const emojis = type.value === "emoji-labyrinths";
+  const puzzles = type.selectedOptions[0].textContent.toLowerCase();
   try {
-    preview.append(impose(mazePages(count, measuring, { intersections }), false, { numberPages: false }));
+    let glyphLayout;
+    if (intersections || emojis) {
+      if (!mazeForm.reportValidity()) throw new RangeError("Check the selection and count, then generate a new preview.");
+      const fields = new FormData(mazeForm);
+      const isShape = emojis ? /^(?:\p{RGI_Emoji}|\p{Extended_Pictographic}\uFE0F?)$/v : /^\p{L}/u;
+      const pool = visibleCharacters(fields.get("characters")).filter(character => isShape.test(character));
+      const minimum = emojis ? 1 : 2;
+      const slots = emojis ? count : count * 2;
+      if (pool.length < minimum) {
+        throw new RangeError(emojis ? "Enter at least one emoji." : "Enter at least two different letters.");
+      }
+      const different = Number(fields.get("different")) || Math.min(pool.length, slots);
+      if (different > slots) throw new RangeError(`Choose at most ${slots} different ${emojis ? "emojis" : "letters"} for ${count} pages.`);
+      const shapes = sampleCharacters(pool, different);
+      glyphLayout = emojis ? emojiMazeLayout(shapes) : glyphMazeLayout(shapes);
+    }
+    preview.append(impose(mazePages(count, measuring, { intersections, glyphLayout }), false, { numberPages: false }));
     showStatus(`${count / 4} A4 ${count === 4 ? "sheet" : "sheets"} · ${count} A5 ${puzzles}`);
     instructions.hidden = false;
     print.disabled = false;
-  } catch {
-    showStatus("Could not make the labyrinths. Try generating them again.", true);
+  } catch (error) {
+    showStatus(error instanceof RangeError ? error.message : (intersections || emojis)
+      ? "Could not make a connected labyrinth. Try generating again or choosing different characters."
+      : "Could not make the labyrinths. Try generating them again.", true);
   }
 }
 
@@ -155,11 +178,15 @@ async function showLetterPages() {
   const count = Number(fields.get("pages"));
   const mixed = type.value === "letter-labyrinths";
   const selection = {
-    characters: fields.get("characters"),
+    characters: visibleCharacters(fields.get("characters")),
     size: Number(fields.get("size")), traceSize: Number(fields.get("traceSize")),
     pages: count, repeat: Number(fields.get("repeat")),
   };
   try {
+    if (!selection.characters.length) throw new RangeError("Enter at least one visible character.");
+    if (fields.get("randomCharacters")) {
+      selection.characters = sampleCharacters(selection.characters, Number(fields.get("randomCharacters")));
+    }
     if (fonts.hasDraft()) {
       showStatus("Preparing fonts…");
       await fonts.commit(request.signal, false);
@@ -168,7 +195,7 @@ async function showLetterPages() {
     selection.fonts = fonts.selection();
     if (selection.fonts.some(font => font.source === "google")) {
       showStatus("Loading fonts…");
-      selection.fonts = await prepareWebFonts(selection.fonts, selection.characters, request.signal);
+      selection.fonts = await prepareWebFonts(selection.fonts, selection.characters.join(" "), request.signal);
       request.signal.throwIfAborted();
     }
     const pages = mixed ? mazePages(count, measuring, { selection }) : letterPages(selection);
@@ -207,13 +234,15 @@ print.addEventListener("click", () => window.print());
 function updateType() {
   letterRequest?.abort();
   const intersections = type.value === "intersecting-letter-labyrinths";
-  const labyrinths = type.value === "labyrinths" || intersections;
+  const emojis = type.value === "emoji-labyrinths";
   const mixed = type.value === "letter-labyrinths";
+  const labyrinths = type.value.endsWith("labyrinths") && !mixed;
   const letters = type.value === "letters" || mixed;
   articleControls.hidden = labyrinths || letters;
   flipChoice.hidden = flipHelp.hidden = labyrinths || mixed;
   mazeForm.hidden = !labyrinths;
-  generateMaze.textContent = intersections ? "Generate intersecting letter labyrinths" : "Generate labyrinths";
+  mazeLetterSettings.hidden = mazeLetterSettings.disabled = !intersections;
+  mazeEmojiSettings.hidden = mazeEmojiSettings.disabled = !emojis;
   mazeInstructions.hidden = !labyrinths && !mixed;
   letterForm.hidden = !letters;
   document.querySelector("#letter-size-setting").hidden = letterSize.disabled = mixed;
@@ -223,7 +252,9 @@ function updateType() {
   updateFlipEdge();
   if (labyrinths || letters) pending?.abort();
   if (labyrinths) {
-    document.title = intersections ? "Intersecting letter labyrinth zines · amaaåv" : "Labyrinth zines · amaaåv";
+    const name = type.selectedOptions[0].textContent;
+    generateMaze.textContent = `Generate ${name.toLowerCase()}`;
+    document.title = `${name} · amaaåv`;
     showLabyrinths();
   } else if (letters) {
     document.title = mixed ? "Letter labyrinth zines · amaaåv" : "Letter tracing zines · amaaåv";
@@ -248,15 +279,29 @@ function updateType() {
 type.addEventListener("change", updateType);
 for (const count of mazePageCounts) mazeCount.add(new Option(String(count), count));
 mazeCount.addEventListener("change", showLabyrinths);
+document.querySelector("#shuffle-emojis").addEventListener("click", () => {
+  const selection = document.querySelector("#maze-emojis");
+  const current = new Set(visibleCharacters(selection.value));
+  const count = Math.max(8, Number(mazeCount.value));
+  const fresh = mazeEmojis.filter(emoji => !current.has(emoji));
+  selection.value = sampleCharacters(fresh.length >= count ? fresh : mazeEmojis, count).join(" ");
+  dirtyPreview();
+});
+mazeForm.addEventListener("input", event => {
+  if (event.target !== mazeCount) dirtyPreview();
+});
 mazeForm.addEventListener("submit", event => {
   event.preventDefault();
   showLabyrinths();
 });
+function dirtyPreview() {
+  print.disabled = true;
+  showStatus("Generate a new preview to apply your changes.");
+}
 function dirtyLetterPreview() {
   if (letterForm.hidden) return;
   letterRequest?.abort();
-  print.disabled = true;
-  showStatus("Generate a new preview to apply your changes.");
+  dirtyPreview();
 }
 letterForm.addEventListener("input", event => {
   if (!fontControls.contains(event.target)) dirtyLetterPreview();

@@ -44,9 +44,12 @@ body { margin: 0; }
   .zine-link label { flex-basis: 100%; margin: 0; }
   .zine-link input { flex: 1; min-width: 0; }
   .zine-link button { color: #353053; background: transparent; }
-  #letter-form { max-width: 46rem; }
-  #letter-form textarea { display: block; resize: vertical; }
-  #letter-form p { margin: .35rem 0 .85rem; color: #554f59; font-size: .9rem; }
+  #letter-form, #maze-form { max-width: 46rem; }
+  :is(#letter-form, #maze-form) textarea { display: block; resize: vertical; }
+  :is(#letter-form, #maze-form) p { margin: .35rem 0 .85rem; color: #554f59; font-size: .9rem; }
+  .zine-shape-settings { padding: 0; border: 0; margin: 0; min-width: 0; }
+  .zine-shape-settings textarea { margin-bottom: .65rem; }
+  .zine-shape-settings input, #random-character-count { max-width: 9rem; }
   #character-sets {
     display: flex;
     flex-wrap: wrap;
@@ -65,15 +68,15 @@ body { margin: 0; }
   #character-sets span::before { content: "+"; }
   #character-sets [aria-pressed="true"] span::before { content: "✓"; }
   #character-sets [aria-pressed="mixed"] span::before { content: "–"; }
-  .zine-font-heading {
+  .zine-field-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: .5rem;
     margin-bottom: .35rem;
   }
-  .zine-font-heading label { margin: 0; }
-  #shuffle-fonts:not(:disabled) { background: transparent; color: #353053; }
+  .zine-field-heading label { margin: 0; }
+  .zine-field-heading button:not(:disabled) { background: transparent; color: #353053; }
   #font-chips {
     display: flex;
     flex-wrap: wrap;

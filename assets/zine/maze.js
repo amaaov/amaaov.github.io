@@ -101,15 +101,22 @@ function makeMaze([name, shape, cap], random, letters, seen) {
     const point = layout.arc || name === "Cosmic web" ? layout.point : warp(layout.point, size, random);
     const edges = mesh(cells, vertex);
     const arc = layout.arc ?? mixedWalls(edges, point, random);
-    const key = silhouette(edges, point, arc);
-    if (seen.has(key)) continue;
+    let key = layout.artwork ? null : silhouette(edges, point, arc);
+    if (key && seen.has(key)) continue;
     const first = carve(cells, .55 + random() * .45, random, layout.canCross);
     if (first === null) continue;
     const { cell: start } = farthest(cells, first, layout.startCells);
     const { cell: finish, distance } = farthest(cells, start, layout.finishCells);
     if (distance < 20) continue;
+    if (layout.artwork) {
+      key = JSON.stringify([layout.name, edges.filter(edge => edge.open).map(edge => edge.cells)]);
+      if (seen.has(key)) continue;
+    }
     seen.add(key);
-    return { name: layout.name ?? name, cells, point, arc, edges, start, finish, cap, stroke: .15 + random() * .07 };
+    return {
+      name: layout.name ?? name, cells, point, arc, edges, start, finish, cap,
+      stroke: .15 + random() * .07, artwork: layout.artwork, decoration: layout.decoration,
+    };
   }
   throw new Error("Could not find a fresh connected labyrinth");
 }
@@ -123,7 +130,8 @@ export function makeMazeBook(count, random = Math.random, { letters = false, gly
     throw new RangeError("Choose a supported number of pages");
   }
   if (glyphLayout) {
-    return Array.from({ length: count }, () => makeMaze(["", glyphLayout, "square"], random, false, seen));
+    return Array.from({ length: count }, (_, index) =>
+      makeMaze(["", (size, random) => glyphLayout(size, random, index), "square"], random, false, seen));
   }
   const lead = [cosmicShape(letters), ["Orbital mosaic", orbitalMosaic, "round"]];
   const shapes = letters ? mazeShapes.filter(([name]) => !narrowTraceShapes.has(name)) : mazeShapes;

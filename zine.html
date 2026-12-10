@@ -23,6 +23,7 @@
         <option value="letters">Letter tracing</option>
         <option value="letter-labyrinths">Letter labyrinths</option>
         <option value="intersecting-letter-labyrinths">Intersecting letter labyrinths</option>
+        <option value="emoji-labyrinths">Emoji labyrinths</option>
       </select>
       <div id="article-controls">
         <label for="article">Article</label>
@@ -35,20 +36,42 @@
           <button type="submit">Preview link</button>
         </form>
       </div>
-      <form id="maze-form" class="zine-actions" hidden>
-        <div>
-          <label for="maze-count">Pages</label>
-          <select id="maze-count"></select>
+      <form id="maze-form" hidden>
+        <fieldset id="maze-letter-settings" class="zine-shape-settings" hidden disabled>
+          <label for="maze-letters">Letter selection</label>
+          <textarea id="maze-letters" name="characters" rows="2" maxlength="4000" required spellcheck="false">E H K T R X A G F Y Z M N B O S</textarea>
+          <label for="maze-letter-count">Different letters</label>
+          <input id="maze-letter-count" name="different" type="number" min="2" placeholder="Auto" aria-describedby="maze-letter-help">
+          <p id="maze-letter-help">Two letters per page. Leave the count blank to use as many different letters as fit.</p>
+        </fieldset>
+        <fieldset id="maze-emoji-settings" class="zine-shape-settings" hidden disabled>
+          <div class="zine-field-heading">
+            <label for="maze-emojis">Emoji selection</label>
+            <button type="button" id="shuffle-emojis">Shuffle emojis</button>
+          </div>
+          <textarea id="maze-emojis" name="characters" rows="2" maxlength="4000" required spellcheck="false">😺 🦋 🐙 🌈 ❤️ ⚡ 🍓 🐢</textarea>
+          <label for="maze-emoji-count">Different emojis</label>
+          <input id="maze-emoji-count" name="different" type="number" min="1" placeholder="Auto" aria-describedby="maze-emoji-help">
+          <p id="maze-emoji-help">One emoji per page. Leave the count blank to use as many different emojis as fit.</p>
+        </fieldset>
+        <div class="zine-actions">
+          <div>
+            <label for="maze-count">Pages</label>
+            <select id="maze-count"></select>
+          </div>
+          <button type="submit">Generate labyrinths</button>
         </div>
-        <button type="submit">Generate labyrinths</button>
       </form>
       <form id="letter-form" hidden>
         <label for="letter-characters">Characters</label>
         <div id="character-sets" role="group" aria-label="Character sets"></div>
         <textarea id="letter-characters" name="characters" rows="4" maxlength="4000" required aria-describedby="character-help" spellcheck="false"></textarea>
         <p id="character-help">Toggle a set or edit the list. Spaces and duplicates are skipped.</p>
+        <label for="random-character-count">Random character count</label>
+        <input id="random-character-count" name="randomCharacters" type="number" min="1" aria-describedby="random-character-help">
+        <p id="random-character-help">Draw this many different characters from the list. Leave blank to use the list in order.</p>
         <div id="font-picker">
-          <div class="zine-font-heading">
+          <div class="zine-field-heading">
             <label for="letter-fonts">Fonts</label>
             <button type="button" id="shuffle-fonts">Shuffle fonts</button>
           </div>
