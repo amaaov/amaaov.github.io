@@ -69,11 +69,11 @@ function polar(size, arch, random, { aspect = 1, winding = 0 } = {}) {
 }
 
 // Sixty-four isolated void sites share a connected grid of filaments.
-export function cosmicWeb(mask) {
+export function cosmicWeb(mask, width = 17) {
   const cells = [];
-  for (let y = 0; y < 17; y++) {
-    for (let x = 0; x < 17; x++) {
-      if (x % 2 && y % 2 && !(mask & (1n << BigInt((y >> 1) * 8 + (x >> 1))))) continue;
+  for (let y = 0; y < width; y++) {
+    for (let x = 0; x < width; x++) {
+      if (x % 2 && y % 2 && !(mask & (1n << BigInt((y >> 1) * (width >> 1) + (x >> 1))))) continue;
       cells.push(polygon(square(x, y)));
     }
   }

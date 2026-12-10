@@ -22,6 +22,7 @@
         <option value="labyrinths">Labyrinths</option>
         <option value="letters">Letter tracing</option>
         <option value="letter-labyrinths">Letter labyrinths</option>
+        <option value="intersecting-letter-labyrinths">Intersecting letter labyrinths</option>
       </select>
       <div id="article-controls">
         <label for="article">Article</label>
@@ -69,9 +70,13 @@
         </div>
         <p id="font-help">Choose a suggestion or enter device font names separated by commas. Google Fonts load from Google when you generate pages. Device fonts must be installed.</p>
         <div class="zine-letter-settings">
-          <div>
+          <div id="letter-size-setting">
             <label for="letter-size">Letter size (pt)</label>
             <input id="letter-size" name="size" type="number" min="16" max="120" step="any" value="34" required>
+          </div>
+          <div id="trace-size-setting" hidden>
+            <label for="trace-size">Trace size (mm)</label>
+            <input id="trace-size" name="traceSize" type="number" min="5" max="10" step="any" value="7" required disabled aria-describedby="letter-size-help">
           </div>
           <div>
             <label for="letter-count">Page count</label>
@@ -85,10 +90,11 @@
         </div>
         <p id="letter-count-help">Enter 4 to 40 A5 pages, in multiples of four.</p>
         <p id="letter-repeat-help">Chance that the next placement repeats the same character in the same font.</p>
-        <p id="letter-size-help" hidden>Labyrinth characters shrink to fit their cells.</p>
+        <p id="letter-size-help" hidden>Choose a trace size from 5 to 10 mm. Traces can shrink to 5 mm to fit. Narrower spaces stay empty.</p>
       </form>
       <p id="status" role="status">Choose an article to preview its sheets.</p>
       <div id="instructions" hidden>
+        <p id="maze-instructions" hidden>Start at the circle and finish at the diamond.</p>
         <div class="zine-actions">
           <div id="flip-choice">
             <label for="flip-edge">Two-sided flip edge</label>

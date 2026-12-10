@@ -16,13 +16,17 @@ const form = document.querySelector("#article-form");
 const input = document.querySelector("#article-link");
 const mazeForm = document.querySelector("#maze-form");
 const mazeCount = document.querySelector("#maze-count");
+const generateMaze = mazeForm.querySelector("button");
 const letterForm = document.querySelector("#letter-form");
 const fontControls = document.querySelector("#font-picker");
 const generateLetters = document.querySelector("#generate-letters");
 const letterSizeHelp = document.querySelector("#letter-size-help");
+const letterSize = document.querySelector("#letter-size");
+const traceSize = document.querySelector("#trace-size");
 const print = document.querySelector("#print");
 const status = document.querySelector("#status");
 const instructions = document.querySelector("#instructions");
+const mazeInstructions = document.querySelector("#maze-instructions");
 const flipEdge = document.querySelector("#flip-edge");
 const flipInstruction = document.querySelector("#flip-instruction");
 const flipChoice = document.querySelector("#flip-choice");
@@ -126,9 +130,11 @@ async function loadArticle(value) {
 function showLabyrinths() {
   resetPreview();
   const count = Number(mazeCount.value);
+  const intersections = type.value === "intersecting-letter-labyrinths";
+  const puzzles = intersections ? "intersecting letter labyrinths" : "labyrinths";
   try {
-    preview.append(impose(mazePages(count, measuring), false, { numberPages: false }));
-    showStatus(`${count / 4} A4 ${count === 4 ? "sheet" : "sheets"} · ${count} A5 labyrinths`);
+    preview.append(impose(mazePages(count, measuring, { intersections }), false, { numberPages: false }));
+    showStatus(`${count / 4} A4 ${count === 4 ? "sheet" : "sheets"} · ${count} A5 ${puzzles}`);
     instructions.hidden = false;
     print.disabled = false;
   } catch {
@@ -150,7 +156,8 @@ async function showLetterPages() {
   const mixed = type.value === "letter-labyrinths";
   const selection = {
     characters: fields.get("characters"),
-    size: Number(fields.get("size")), pages: count, repeat: Number(fields.get("repeat")),
+    size: Number(fields.get("size")), traceSize: Number(fields.get("traceSize")),
+    pages: count, repeat: Number(fields.get("repeat")),
   };
   try {
     if (fonts.hasDraft()) {
@@ -164,7 +171,7 @@ async function showLetterPages() {
       selection.fonts = await prepareWebFonts(selection.fonts, selection.characters, request.signal);
       request.signal.throwIfAborted();
     }
-    const pages = mixed ? mazePages(count, measuring, selection) : letterPages(selection);
+    const pages = mixed ? mazePages(count, measuring, { selection }) : letterPages(selection);
     preview.append(impose(pages, false, { numberFirst: true, numberPages: !mixed }));
     showStatus(`${count / 4} A4 ${count === 4 ? "sheet" : "sheets"} · ${count} A5 ${mixed ? "letter labyrinths" : "pages"}`);
     instructions.hidden = false;
@@ -199,19 +206,24 @@ print.addEventListener("click", () => window.print());
 
 function updateType() {
   letterRequest?.abort();
-  const labyrinths = type.value === "labyrinths";
+  const intersections = type.value === "intersecting-letter-labyrinths";
+  const labyrinths = type.value === "labyrinths" || intersections;
   const mixed = type.value === "letter-labyrinths";
   const letters = type.value === "letters" || mixed;
   articleControls.hidden = labyrinths || letters;
   flipChoice.hidden = flipHelp.hidden = labyrinths || mixed;
   mazeForm.hidden = !labyrinths;
+  generateMaze.textContent = intersections ? "Generate intersecting letter labyrinths" : "Generate labyrinths";
+  mazeInstructions.hidden = !labyrinths && !mixed;
   letterForm.hidden = !letters;
+  document.querySelector("#letter-size-setting").hidden = letterSize.disabled = mixed;
+  document.querySelector("#trace-size-setting").hidden = traceSize.disabled = !mixed;
   letterSizeHelp.hidden = !mixed;
   generateLetters.textContent = mixed ? "Generate letter labyrinths" : "Generate letter pages";
   updateFlipEdge();
   if (labyrinths || letters) pending?.abort();
   if (labyrinths) {
-    document.title = "Labyrinth zines · amaaåv";
+    document.title = intersections ? "Intersecting letter labyrinth zines · amaaåv" : "Labyrinth zines · amaaåv";
     showLabyrinths();
   } else if (letters) {
     document.title = mixed ? "Letter labyrinth zines · amaaåv" : "Letter tracing zines · amaaåv";

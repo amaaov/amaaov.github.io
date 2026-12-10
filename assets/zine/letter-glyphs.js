@@ -10,7 +10,7 @@ export function svgElement(tag, attributes = {}) {
   return element;
 }
 
-export function makeGlyphs({ characters: selection, fonts: fontSelection, repeat = 0 }, size, definitions) {
+export function makeGlyphs({ characters: selection, fonts: fontSelection, repeat = 0 }, size, definitions, fixedDots = false) {
   const characters = [...new Set(graphemes(selection.normalize("NFC"))
     .filter(character => /[\p{L}\p{N}\p{P}\p{S}\p{M}]/u.test(character) &&
       /[^\p{Default_Ignorable_Code_Point}]/u.test(character)))];
@@ -43,7 +43,7 @@ export function makeGlyphs({ characters: selection, fonts: fontSelection, repeat
       const id = `zine-trace-${key}`;
       let drawn = false;
       cache.set(key, {
-        width: advance, offset: left + (advance - width) / 2, left, inkWidth: width, ascent, descent,
+        width: advance, offset: left + (advance - width) / 2, inkWidth: width, ascent, descent,
         at(x, y) {
           if (!drawn) {
             const shape = svgElement("g", { id });
@@ -51,7 +51,7 @@ export function makeGlyphs({ characters: selection, fonts: fontSelection, repeat
             title.textContent = `${character} · ${fontSelection[fontIndex].name}`;
             shape.append(title);
             for (const [band, path] of draw().entries()) {
-              if (path) shape.append(svgElement("path", { d: path, "stroke-width": dotWidths[band] }));
+              if (path) shape.append(svgElement("path", { d: path, "stroke-width": fixedDots ? "1em" : dotWidths[band] }));
             }
             definitions.append(shape);
             drawn = true;
