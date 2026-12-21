@@ -1,0 +1,116 @@
+{
+  "ticksPerBeat": 10,
+  "large": {
+    "length": 10,
+    "height": 9,
+    "classes": 517407,
+    "withOne": 318177,
+    "catchOnly": 25498,
+    "releaseOnly": 25498,
+    "both": 262338,
+    "neither": 4843,
+    "rows": [
+      {
+        "dwell": 14,
+        "flight": 5,
+        "minimum": 3,
+        "distinct": 0,
+        "equalCountDifferentOrder": 0,
+        "extraImmediate": null
+      },
+      {
+        "dwell": 15,
+        "flight": 5,
+        "minimum": 3,
+        "distinct": 287836,
+        "equalCountDifferentOrder": 0,
+        "extraImmediate": null
+      },
+      {
+        "dwell": 16,
+        "flight": 5,
+        "minimum": 3,
+        "distinct": 287836,
+        "equalCountDifferentOrder": 287836,
+        "extraImmediate": 381712
+      },
+      {
+        "dwell": 17,
+        "flight": 5,
+        "minimum": 3,
+        "distinct": 313334,
+        "equalCountDifferentOrder": 25498,
+        "extraImmediate": null
+      },
+      {
+        "dwell": 17,
+        "flight": 3,
+        "minimum": 3,
+        "distinct": 313334,
+        "equalCountDifferentOrder": 234698,
+        "extraImmediate": null
+      },
+      {
+        "dwell": 17,
+        "flight": 2,
+        "minimum": 3,
+        "distinct": 287836,
+        "equalCountDifferentOrder": 0,
+        "extraImmediate": null
+      },
+      {
+        "dwell": 14,
+        "flight": 7,
+        "minimum": 5,
+        "distinct": 287836,
+        "equalCountDifferentOrder": 287836,
+        "extraImmediate": 381712
+      }
+    ]
+  },
+  "grid": {
+    "length": 7,
+    "height": 5,
+    "classes": 491,
+    "withOne": 312,
+    "catchOnly": 33,
+    "releaseOnly": 33,
+    "both": 213,
+    "neither": 33,
+    "rows": [
+      {
+        "dwell": 14,
+        "flight": 5,
+        "minimum": 3,
+        "distinct": 0,
+        "equalCountDifferentOrder": 0,
+        "extraImmediate": null
+      },
+      {
+        "dwell": 15,
+        "flight": 5,
+        "minimum": 3,
+        "distinct": 246,
+        "equalCountDifferentOrder": 0,
+        "extraImmediate": null
+      },
+      {
+        "dwell": 16,
+        "flight": 5,
+        "minimum": 3,
+        "distinct": 246,
+        "equalCountDifferentOrder": 246,
+        "extraImmediate": 302
+      },
+      {
+        "dwell": 17,
+        "flight": 5,
+        "minimum": 3,
+        "distinct": 279,
+        "equalCountDifferentOrder": 33,
+        "extraImmediate": null
+      }
+    ],
+    "settings": 1215
+  }
+}

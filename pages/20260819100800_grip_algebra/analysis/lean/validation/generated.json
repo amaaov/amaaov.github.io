@@ -1,0 +1,47 @@
+[
+  {
+    "balls": 1,
+    "words": 2026,
+    "classes": 224
+  },
+  {
+    "balls": 2,
+    "words": 73384,
+    "classes": 7797
+  },
+  {
+    "balls": 3,
+    "words": 636090,
+    "classes": 66569
+  },
+  {
+    "balls": 4,
+    "words": 1768898,
+    "classes": 184113
+  },
+  {
+    "balls": 5,
+    "words": 1768898,
+    "classes": 184113
+  },
+  {
+    "balls": 6,
+    "words": 636090,
+    "classes": 66569
+  },
+  {
+    "balls": 7,
+    "words": 73384,
+    "classes": 7797
+  },
+  {
+    "balls": 8,
+    "words": 2026,
+    "classes": 224
+  },
+  {
+    "balls": 9,
+    "words": 10,
+    "classes": 1
+  }
+]

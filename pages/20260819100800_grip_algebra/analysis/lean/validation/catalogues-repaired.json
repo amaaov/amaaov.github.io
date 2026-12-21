@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "inputs": 55986,
+    "accepted": 1248,
+    "invalidWithIntegralMean": 8502,
+    "ballChecks": 3744,
+    "periodChecks": 227,
+    "handsDoublePeriod": 55,
+    "multipleOrbits": 114
+  },
+  "generated": {
+    "1": 21,
+    "2": 92,
+    "3": 92,
+    "4": 21,
+    "5": 1
+  },
+  "differences": {}
+}

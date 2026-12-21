@@ -84,10 +84,28 @@ example : ¬ ∃ p, Questions.Feasible 5 1 p 4 := by rw [Five.optimalDeadline]; 
 example : ∃ p, Questions.Feasible 5 1 p 5 := (Five.optimalDeadline 5).mpr (by decide)
 example : ¬ Questions.Feasible 7 2 70 6 := fun h => by have := Questions.coverageDeadline h; omega
 
+open Realization in
+private def oneTwoThree (d : Nat) : List (Action 2 Nat) :=
+  [⟨0, ⟨0,1,0,1⟩, 2, false⟩, ⟨0, ⟨1,2,1,1⟩, 0, true⟩, ⟨1, ⟨2,3,0,1⟩, d, false⟩,
+   ⟨0, ⟨3,1,1,0⟩, 2, false⟩, ⟨0, ⟨4,2,0,0⟩, 0, true⟩, ⟨1, ⟨5,3,1,0⟩, d, false⟩]
+
+open Realization in
+example : [3,4,5,6,7].all (fun d => decide (Fits 6 4 (oneTwoThree d)) &&
+    replays 6 (oneTwoThree d) [1,2,3]) = true := by decide
+
+open Realization in
+example : ([3,4,5,6,7].map fun d =>
+    Questions.changes ((List.range 24).map (held 6 4 (oneTwoThree d)))) = [8,8,8,6,8] := by
+  decide +kernel
+
+#print axioms Siteswap.reversedPair
+#print axioms Siteswap.doubleCatchAt
 #print axioms HoldingTopology.Tour.deadlineBound
 #print axioms HoldingTopology.Five.optimalDeadline
 #print axioms HoldingTopology.connectedThreshold
 #print axioms Siteswap.average
+#print axioms Siteswap.exchangeAt
+#print axioms Siteswap.noExchangeBound
 
 open Lean in
 run_cmd do
@@ -106,3 +124,11 @@ run_cmd do
     checked := checked + 1
   if checked == 0 then throwError "No imported proofs found"
   logInfo m!"Checked axiom dependencies of {checked} imported theorem declarations"
+
+#check HoldingTopology.Tour.sameDeadline
+#check HoldingTopology.Seven.fullCover
+#check HoldingTopology.Seven.rapidCover
+#print axioms Timing.ShortFlight.catchBoundary
+#print axioms Timing.ShortFlight.releaseBoundary
+#check Timing.ShortFlight.independent
+#check HoldingTopology.Nine.optimum

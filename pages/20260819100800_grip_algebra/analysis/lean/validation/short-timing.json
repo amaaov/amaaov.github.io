@@ -1,0 +1,103 @@
+{
+  "words": 130,
+  "results": [
+    {
+      "dwell": 0.5,
+      "samples": 26760,
+      "fixedTraceDifferences": 0,
+      "fixedCountDifferences": 0,
+      "fixedOrderDifferences": 0,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": null,
+      "example123": {
+        "expected": 8,
+        "observed": 8
+      }
+    },
+    {
+      "dwell": 0.75,
+      "samples": 26760,
+      "fixedTraceDifferences": 130,
+      "fixedCountDifferences": 0,
+      "fixedOrderDifferences": 0,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": null,
+      "example123": {
+        "expected": 8,
+        "observed": 8
+      }
+    },
+    {
+      "dwell": 1,
+      "samples": 26760,
+      "fixedTraceDifferences": 130,
+      "fixedCountDifferences": 0,
+      "fixedOrderDifferences": 0,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": null,
+      "example123": {
+        "expected": 8,
+        "observed": 8
+      }
+    },
+    {
+      "dwell": 1.25,
+      "samples": 26760,
+      "fixedTraceDifferences": 130,
+      "fixedCountDifferences": 0,
+      "fixedOrderDifferences": 0,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": null,
+      "example123": {
+        "expected": 8,
+        "observed": 8
+      }
+    },
+    {
+      "dwell": 1.5,
+      "samples": 26760,
+      "fixedTraceDifferences": 130,
+      "fixedCountDifferences": 97,
+      "fixedOrderDifferences": 97,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": null,
+      "example123": {
+        "expected": 6,
+        "observed": 8
+      }
+    },
+    {
+      "dwell": 1.6,
+      "samples": 26760,
+      "fixedTraceDifferences": 130,
+      "fixedCountDifferences": 0,
+      "fixedOrderDifferences": 97,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": "13",
+      "example123": {
+        "expected": 8,
+        "observed": 8
+      }
+    },
+    {
+      "dwell": 1.7,
+      "samples": 26760,
+      "fixedTraceDifferences": 130,
+      "fixedCountDifferences": 97,
+      "fixedOrderDifferences": 112,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": "0134",
+      "example123": {
+        "expected": 8,
+        "observed": 6
+      }
+    }
+  ]
+}

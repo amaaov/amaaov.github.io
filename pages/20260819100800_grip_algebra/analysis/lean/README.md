@@ -75,6 +75,10 @@ For a packet in which each changed label switches once, every intermediate corne
 
 [Contact order](validation/contact-order.md) studies when changing the clock and dwell preserves the sequence of labelled states. It includes a proved sufficient condition, an open boundary criterion and an executable comparison with Juggling Lab.
 
+[Digit order and repetition](validation/word-structure.md) gives the local exchange criterion, a height bound, a census of shortest cyclic spellings and a separate simulator comparison.
+
+[Short flights and time reversal](validation/short-flights.md) includes ones, compares two timing rules, and tests six more external packages.
+
 ## 4. The geometry of return
 
 [Returns](Juggling/Returns.lean) defines a periodic walk through every allowed state. Repetition is permitted. A deadline d requires each unheld object to be held again within the next d elementary changes. Holds have no upper duration bound. This clock counts events, not seconds or siteswap beats.
@@ -87,13 +91,15 @@ A release cannot add a label. A capture adds at most one. Choose a starting stat
 
 [Five](Juggling/Five.lean) and [Certificates](Juggling/Certificates.lean) give two witnesses for n = 5 and s = 1. The 20-step tour visits all 20 states with deadline 7. The 26-step walk covers them with deadline 5. The latter requires different next catches from the same held set {4,5}. The certificates check wraparound as well as internal transitions. Together with the general bound, `Five.optimalDeadline` proves that a covering walk of some period exists exactly for d ≥ 5.
 
+[Short-flight thresholds](validation/clocks.md) gives the two timing conditions, a test with independently timed hands and the scope of the Lean inequalities.
+
 ## 5. Proof obligations and hypotheses
 
 [Questions](Juggling/Questions.lean) keeps these statements separate from theorems.
 
 - Known results to formalize include the [central levels theorem](https://arxiv.org/abs/1912.01566) for odd cubes with the parity obstruction for even cubes, and the written-word counting formula in [Tou, slide 18](https://faculty.washington.edu/etou/documents/TouE-AdvancedJugglingTalk.pdf#page=27). The latter is `Siteswap.CountingLaw`. Rotations and repetitions count separately.
 - `ClosedQueueCharacterization` asks for the equivalence with a closed collision-free queue. `ReturnTime` asks for the general return-time identity from the scaled recurrence.
-- `FiveDeadline` asks for the shortest period at each feasible deadline. The two witnesses prove upper bounds. The minimality proof requires excluding shorter walks. `SevenExclusion` and `SevenOptimum` concern seven labels and deadline seven. `TightTour` asks when the sharp deadline permits coverage without repetition. These are unproved in this library. This status makes no priority claim.
+- [Covering walks](validation/coverings.md) settles `FiveDeadline`, `SevenExclusion` and `SevenOptimum 80` by a combination of proofs and exhaustive finite exclusions. Lean verifies the witnesses, the lower bound on wait and the odd-even deadline equivalence. The minimal-period exclusions remain to be formalized. The [symmetry search](validation/symmetry.md) also counts the seven-label optima. `HoldingTopology.Nine.optimum` proves a minimum period of 252 for every deadline at least nine. The general `TightTour` question remains open here.
 - `PacketRisk` is a proposed ordering test on matched observations. It can hold vacuously without comparable pairs. Testing it requires defining exposure, matching and failure and collecting data. It cannot establish causation.
 
 Further work includes the full enumeration of prime and multiplex cycles, general stochastic laws, continuous mechanics and the proposed homeomorphism of the unrestricted mixed cubical space to a sphere. The face dimension theorem alone does not prove that homeomorphism.

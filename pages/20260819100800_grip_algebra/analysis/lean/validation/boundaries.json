@@ -1,0 +1,237 @@
+{
+  "written": 4960806,
+  "classes": 517407,
+  "summary": {
+    "withOne": 318177,
+    "both": 285676,
+    "neither": 3490,
+    "exchangeOnly": 226081,
+    "doubleCatchOnly": 2160
+  },
+  "formulaChecks": 23,
+  "naiveInvalid": 513594,
+  "twelve": 54125,
+  "writtenSeamOnly": 51813,
+  "reversal": {
+    "paired": 287836,
+    "pairedBothWays": 262338,
+    "changed": 78636,
+    "flips": 50996,
+    "witnesses": {
+      "reversal": {
+        "word": "0134",
+        "reversed": "0413",
+        "a": 1,
+        "b": 1,
+        "otherB": 0
+      }
+    }
+  },
+  "multisetsWithOne": {
+    "comparable": 9794,
+    "changed": 6712,
+    "flips": 3942
+  },
+  "rows": {
+    "1": {
+      "byBalls": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "classes": 9,
+      "withOne": 1,
+      "neither": 2,
+      "exchangeOnly": 7,
+      "doubleCatchOnly": 0,
+      "both": 0
+    },
+    "2": {
+      "byBalls": [
+        0,
+        3,
+        5,
+        7,
+        9,
+        9,
+        7,
+        5,
+        3,
+        1
+      ],
+      "classes": 20,
+      "withOne": 4,
+      "neither": 7,
+      "exchangeOnly": 9,
+      "doubleCatchOnly": 0,
+      "both": 4
+    },
+    "3": {
+      "byBalls": [
+        0,
+        7,
+        19,
+        37,
+        49,
+        49,
+        37,
+        19,
+        7,
+        1
+      ],
+      "classes": 72,
+      "withOne": 18,
+      "neither": 8,
+      "exchangeOnly": 49,
+      "doubleCatchOnly": 3,
+      "both": 12
+    },
+    "4": {
+      "byBalls": [
+        0,
+        15,
+        65,
+        159,
+        241,
+        241,
+        159,
+        65,
+        15,
+        1
+      ],
+      "classes": 228,
+      "withOne": 80,
+      "neither": 18,
+      "exchangeOnly": 142,
+      "doubleCatchOnly": 4,
+      "both": 64
+    },
+    "5": {
+      "byBalls": [
+        0,
+        31,
+        206,
+        626,
+        1056,
+        1056,
+        626,
+        206,
+        31,
+        1
+      ],
+      "classes": 766,
+      "withOne": 302,
+      "neither": 42,
+      "exchangeOnly": 464,
+      "doubleCatchOnly": 14,
+      "both": 246
+    },
+    "6": {
+      "byBalls": [
+        0,
+        63,
+        641,
+        2527,
+        4833,
+        4833,
+        2527,
+        641,
+        63,
+        1
+      ],
+      "classes": 2644,
+      "withOne": 1221,
+      "neither": 88,
+      "exchangeOnly": 1493,
+      "doubleCatchOnly": 28,
+      "both": 1035
+    },
+    "7": {
+      "byBalls": [
+        0,
+        127,
+        1947,
+        9787,
+        20987,
+        20987,
+        9787,
+        1947,
+        127,
+        1
+      ],
+      "classes": 9384,
+      "withOne": 4870,
+      "neither": 180,
+      "exchangeOnly": 4968,
+      "doubleCatchOnly": 80,
+      "both": 4156
+    },
+    "8": {
+      "byBalls": [
+        0,
+        255,
+        5793,
+        36479,
+        86817,
+        86817,
+        36479,
+        5793,
+        255,
+        1
+      ],
+      "classes": 32216,
+      "withOne": 18595,
+      "neither": 316,
+      "exchangeOnly": 15331,
+      "doubleCatchOnly": 172,
+      "both": 16397
+    },
+    "9": {
+      "byBalls": [
+        0,
+        511,
+        16867,
+        131275,
+        344551,
+        344551,
+        131275,
+        16867,
+        511,
+        1
+      ],
+      "classes": 109576,
+      "withOne": 63854,
+      "neither": 990,
+      "exchangeOnly": 51765,
+      "doubleCatchOnly": 626,
+      "both": 56195
+    },
+    "10": {
+      "byBalls": [
+        0,
+        1013,
+        47840,
+        455192,
+        1310354,
+        1310354,
+        455192,
+        47840,
+        1013,
+        1
+      ],
+      "classes": 362492,
+      "withOne": 229232,
+      "neither": 1839,
+      "exchangeOnly": 151853,
+      "doubleCatchOnly": 1233,
+      "both": 207567
+    }
+  }
+}

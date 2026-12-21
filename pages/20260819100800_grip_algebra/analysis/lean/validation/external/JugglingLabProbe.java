@@ -7,7 +7,7 @@ import jugglinglab.notation.SiteswapPattern;
 import jugglinglab.util.JuggleExceptionUser;
 
 public class JugglingLabProbe {
-    private static String sample(String source, double dwell) throws Exception {
+    private static String sample(String source, double dwell, int samplesPerBeat) throws Exception {
         SiteswapPattern notation;
         try {
             notation = new SiteswapPattern().fromString(
@@ -40,9 +40,9 @@ public class JugglingLabProbe {
                     }
                 }
             }
-            // Sample inside each quarter beat, away from closed event endpoints.
-            for (int tick = 0; tick < period * 4; tick++) {
-                double time = (tick + 0.5) / 8;
+            // Sample at midpoints, away from closed event endpoints.
+            for (int tick = 0; tick < period * samplesPerBeat; tick++) {
+                double time = (tick + 0.5) / (2 * samplesPerBeat);
                 List<Boolean> flags = new ArrayList<>();
                 for (int prop = 1; prop <= count; prop++) {
                     int path = permutation.getMapping(prop, -cycle);
@@ -61,10 +61,11 @@ public class JugglingLabProbe {
 
     public static void main(String[] args) throws Exception {
         double dwell = args.length == 0 ? 0.5 : Double.parseDouble(args[0]);
+        int samplesPerBeat = args.length < 2 ? 4 : Integer.parseInt(args[1]);
         var input = new BufferedReader(new InputStreamReader(System.in));
         for (String line; (line = input.readLine()) != null;) {
             try {
-                System.out.println(sample(line, dwell));
+                System.out.println(sample(line, dwell, samplesPerBeat));
             } catch (Exception failure) {
                 throw new IllegalStateException("Cannot animate " + line, failure);
             }

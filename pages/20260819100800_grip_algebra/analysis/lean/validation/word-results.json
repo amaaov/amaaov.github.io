@@ -1,0 +1,152 @@
+{
+  "words": 1899752,
+  "repeatedWords": 3436,
+  "classes": 199230,
+  "withExchange": 197632,
+  "withFixedProp": 53,
+  "constantAtOne": 23605,
+  "multisets": {
+    "total": 10436,
+    "comparable": 9342,
+    "differentExchangeCount": 4620,
+    "bothZeroAndPositive": 513,
+    "differentFixedCount": 17,
+    "differentPeriod": 6705
+  },
+  "fiveWithoutExchange": [
+    "28",
+    "028299",
+    "2292929",
+    "228292929",
+    "0292828289",
+    "0292890299"
+  ],
+  "byLength": {
+    "1": {
+      "words": 8,
+      "classes": 8,
+      "withExchange": 7,
+      "withFixedProp": 1,
+      "constantAtOne": 8
+    },
+    "2": {
+      "words": 40,
+      "classes": 16,
+      "withExchange": 9,
+      "withFixedProp": 4,
+      "constantAtOne": 10
+    },
+    "3": {
+      "words": 170,
+      "classes": 54,
+      "withExchange": 49,
+      "withFixedProp": 0,
+      "constantAtOne": 26
+    },
+    "4": {
+      "words": 632,
+      "classes": 148,
+      "withExchange": 134,
+      "withFixedProp": 4,
+      "constantAtOne": 58
+    },
+    "5": {
+      "words": 2328,
+      "classes": 464,
+      "withExchange": 440,
+      "withFixedProp": 0,
+      "constantAtOne": 150
+    },
+    "6": {
+      "words": 8740,
+      "classes": 1423,
+      "withExchange": 1368,
+      "withFixedProp": 8,
+      "constantAtOne": 350
+    },
+    "7": {
+      "words": 31606,
+      "classes": 4514,
+      "withExchange": 4428,
+      "withFixedProp": 0,
+      "constantAtOne": 852
+    },
+    "8": {
+      "words": 109600,
+      "classes": 13621,
+      "withExchange": 13459,
+      "withFixedProp": 13,
+      "constantAtOne": 2166
+    },
+    "9": {
+      "words": 411668,
+      "classes": 45722,
+      "withExchange": 45270,
+      "withFixedProp": 0,
+      "constantAtOne": 5546
+    },
+    "10": {
+      "words": 1334960,
+      "classes": 133260,
+      "withExchange": 132468,
+      "withFixedProp": 23,
+      "constantAtOne": 14439
+    }
+  },
+  "byBalls": {
+    "1": {
+      "classes": 34,
+      "withExchange": 0,
+      "withFixedProp": 1,
+      "constantAtOne": 1
+    },
+    "2": {
+      "classes": 1012,
+      "withExchange": 572,
+      "withFixedProp": 12,
+      "constantAtOne": 6
+    },
+    "3": {
+      "classes": 12204,
+      "withExchange": 11335,
+      "withFixedProp": 27,
+      "constantAtOne": 68
+    },
+    "4": {
+      "classes": 53181,
+      "withExchange": 52932,
+      "withFixedProp": 12,
+      "constantAtOne": 943
+    },
+    "5": {
+      "classes": 82588,
+      "withExchange": 82582,
+      "withFixedProp": 1,
+      "constantAtOne": 6203
+    },
+    "6": {
+      "classes": 43340,
+      "withExchange": 43340,
+      "withFixedProp": 0,
+      "constantAtOne": 11834
+    },
+    "7": {
+      "classes": 6650,
+      "withExchange": 6650,
+      "withFixedProp": 0,
+      "constantAtOne": 4339
+    },
+    "8": {
+      "classes": 220,
+      "withExchange": 220,
+      "withFixedProp": 0,
+      "constantAtOne": 210
+    },
+    "9": {
+      "classes": 1,
+      "withExchange": 1,
+      "withFixedProp": 0,
+      "constantAtOne": 1
+    }
+  }
+}

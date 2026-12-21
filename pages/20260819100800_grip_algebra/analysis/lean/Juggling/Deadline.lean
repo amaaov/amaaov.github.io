@@ -82,4 +82,62 @@ theorem deadlineBound (w : Tour n s p) {d : Nat} (deadline : w.Deadline d) : n �
   rw [every, start, eq] at bound
   omega
 
+private theorem captureRaises (w : Tour n s p) {t : Nat} {i : Fin n}
+    (free : w.state t i = false) (back : w.state (t+1) i = true) :
+    weight (w.state (t+1)) = weight (w.state t) + 1 := by
+  obtain ⟨j, step⟩ := w.adjacent t
+  rw [step] at back ⊢
+  by_cases eq : i = j
+  · subst j
+    simpa [free] using flipWeight (w.state t) i
+  · simp [flip, eq, free] at back
+
+/-- On the two middle layers, an extra even step never improves an odd deadline. -/
+theorem sameDeadline (w : Tour n s p) (tight : n = 2*s+3) (m : Nat) :
+    w.Deadline (2*m+2) ↔ w.Deadline (2*m+1) := by
+  refine ⟨?_, fun h => w.relax h (by omega)⟩
+  intro limit t i missing
+  obtain ⟨k, pos, cap, back⟩ := limit t i missing
+  by_cases small : k ≤ 2*m+1
+  · exact ⟨k,pos,small,back⟩
+  have large : k = 2*m+2 := by omega
+  subst k
+  by_cases held : w.state (t+(2*m+1)) i = true
+  · exact ⟨2*m+1, by omega, Nat.le_refl _, held⟩
+  have rise := w.captureRaises (Bool.eq_false_iff.mpr held) back
+  have repeatWeight : ∀ a, weight (w.state (t+2*a)) = weight (w.state t) := by
+    intro a
+    induction a with
+    | zero => simp
+    | succ a ih =>
+      rw [show t+2*(a+1) = t+2*a+2 by omega, w.repeatedWeight tight, ih]
+  have high := repeatWeight (m+1)
+  rw [Nat.mul_add, Nat.mul_one] at high
+  let prev := t+p-1
+  have prevStep : prev+1 = t+p := by have := w.positive; unfold prev; omega
+  have before : w.state prev i = false := by
+    have pair := w.twoLevels tight prev
+    rw [prevStep, w.periodic] at pair
+    have last := w.twoLevels tight (t+(2*m+1))
+    by_cases present : w.state prev i = false
+    · exact present
+    obtain ⟨j, edge⟩ := w.adjacent prev
+    have after : w.state (prev+1) i = false := by rw [prevStep, w.periodic, missing]
+    rw [edge] at after
+    have eq : i = j := by
+      by_cases ne : i = j
+      · exact ne
+      · simp [flip, ne, present] at after
+    subst j
+    have loss := flipWeight (w.state prev) i
+    rw [← edge, prevStep, w.periodic] at loss
+    simp [present] at loss
+    change weight (w.state (t+(2*m+1)+1)) = weight (w.state t) at high
+    omega
+  obtain ⟨a, ap, ac, next⟩ := limit prev i before
+  have shift : prev+a = t+(a-1)+p := by omega
+  rw [shift, w.periodic] at next
+  have ne : a ≠ 1 := by intro eq; subst a; simp [missing] at next
+  exact ⟨a-1, by omega, by omega, next⟩
+
 end HoldingTopology.Tour

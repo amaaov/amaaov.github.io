@@ -1,0 +1,170 @@
+{
+  "counts": {
+    "inputs": 55986,
+    "accepted": 1248,
+    "invalidWithIntegralMean": 8502,
+    "ballChecks": 3736,
+    "periodChecks": 227,
+    "handsDoublePeriod": 55,
+    "multipleOrbits": 114
+  },
+  "generated": {
+    "1": 21,
+    "2": 92,
+    "3": 92,
+    "4": 21,
+    "5": 1
+  },
+  "differences": {
+    "rejectedPeriod": {
+      "count": 8,
+      "examples": [
+        {
+          "word": "00505",
+          "observed": 2.5,
+          "expected": 5
+        },
+        {
+          "word": "05005",
+          "observed": 2.5,
+          "expected": 5
+        },
+        {
+          "word": "05055",
+          "observed": 2.5,
+          "expected": 5
+        },
+        {
+          "word": "05505",
+          "observed": 2.5,
+          "expected": 5
+        },
+        {
+          "word": "50050",
+          "observed": 2.5,
+          "expected": 5
+        },
+        {
+          "word": "50500",
+          "observed": 2.5,
+          "expected": 5
+        },
+        {
+          "word": "50550",
+          "observed": 2.5,
+          "expected": 5
+        },
+        {
+          "word": "55050",
+          "observed": 2.5,
+          "expected": 5
+        }
+      ]
+    },
+    "siteswap": {
+      "count": 20,
+      "examples": [
+        {
+          "word": "00505",
+          "observed": false,
+          "expected": true
+        },
+        {
+          "word": "05005",
+          "observed": false,
+          "expected": true
+        },
+        {
+          "word": "05055",
+          "observed": false,
+          "expected": true
+        },
+        {
+          "word": "05505",
+          "observed": false,
+          "expected": true
+        },
+        {
+          "word": "50050",
+          "observed": false,
+          "expected": true
+        },
+        {
+          "word": "50500",
+          "observed": false,
+          "expected": true
+        },
+        {
+          "word": "50550",
+          "observed": false,
+          "expected": true
+        },
+        {
+          "word": "55050",
+          "observed": false,
+          "expected": true
+        },
+        {
+          "word": "000303",
+          "observed": true,
+          "expected": false
+        },
+        {
+          "word": "030003",
+          "observed": true,
+          "expected": false
+        },
+        {
+          "word": "030333",
+          "observed": true,
+          "expected": false
+        },
+        {
+          "word": "033303",
+          "observed": true,
+          "expected": false
+        },
+        {
+          "word": "151155",
+          "observed": true,
+          "expected": false
+        },
+        {
+          "word": "224424",
+          "observed": true,
+          "expected": false
+        },
+        {
+          "word": "300030",
+          "observed": true,
+          "expected": false
+        },
+        {
+          "word": "303000",
+          "observed": true,
+          "expected": false
+        },
+        {
+          "word": "303330",
+          "observed": true,
+          "expected": false
+        },
+        {
+          "word": "333030",
+          "observed": true,
+          "expected": false
+        },
+        {
+          "word": "424422",
+          "observed": true,
+          "expected": false
+        },
+        {
+          "word": "551151",
+          "observed": true,
+          "expected": false
+        }
+      ]
+    }
+  }
+}

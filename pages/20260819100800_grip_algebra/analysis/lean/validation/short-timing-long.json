@@ -1,0 +1,75 @@
+{
+  "words": 182,
+  "results": [
+    {
+      "dwell": 0.5,
+      "samples": 69440,
+      "fixedTraceDifferences": 0,
+      "fixedCountDifferences": 0,
+      "fixedOrderDifferences": 0,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": null
+    },
+    {
+      "dwell": 0.75,
+      "samples": 69440,
+      "fixedTraceDifferences": 182,
+      "fixedCountDifferences": 0,
+      "fixedOrderDifferences": 0,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": null
+    },
+    {
+      "dwell": 1,
+      "samples": 69440,
+      "fixedTraceDifferences": 182,
+      "fixedCountDifferences": 0,
+      "fixedOrderDifferences": 0,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": null
+    },
+    {
+      "dwell": 1.25,
+      "samples": 69440,
+      "fixedTraceDifferences": 182,
+      "fixedCountDifferences": 0,
+      "fixedOrderDifferences": 0,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": null
+    },
+    {
+      "dwell": 1.5,
+      "samples": 69440,
+      "fixedTraceDifferences": 182,
+      "fixedCountDifferences": 149,
+      "fixedOrderDifferences": 149,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": null
+    },
+    {
+      "dwell": 1.6,
+      "samples": 69440,
+      "fixedTraceDifferences": 182,
+      "fixedCountDifferences": 0,
+      "fixedOrderDifferences": 149,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": "0003155"
+    },
+    {
+      "dwell": 1.7,
+      "samples": 69440,
+      "fixedTraceDifferences": 182,
+      "fixedCountDifferences": 149,
+      "fixedOrderDifferences": 167,
+      "earlyTraceDifferences": [],
+      "orderPredictionErrors": [],
+      "sameCountExample": "0012245"
+    }
+  ]
+}
