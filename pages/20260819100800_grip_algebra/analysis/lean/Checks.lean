@@ -132,3 +132,4 @@ run_cmd do
 #print axioms Timing.ShortFlight.releaseBoundary
 #check Timing.ShortFlight.independent
 #check HoldingTopology.Nine.optimum
+#check HoldingTopology.Reconstruction.identifies_iff
