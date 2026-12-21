@@ -133,3 +133,4 @@ run_cmd do
 #check Timing.ShortFlight.independent
 #check HoldingTopology.Nine.optimum
 #check HoldingTopology.Reconstruction.identifies_iff
+#check HoldingTopology.Reconstruction.erase_iff

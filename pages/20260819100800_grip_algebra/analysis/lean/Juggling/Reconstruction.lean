@@ -42,4 +42,25 @@ theorem identifies_iff (family : List (Record Trace)) (k : Nat) :
     rw [List.filter_eq_self.mpr (fun _ h => decide_eq_true (fits h)), size] at le
     exact Nat.not_le_of_lt small le
 
+-- Count erased slots on the same clock, including negative observations.
+theorem erase_iff {α : Type} [DecidableEq α] (a b : Nat → α)
+    (clock : List Nat) (budget : Nat) :
+    (∃ hide : Nat → Bool, (clock.filter hide).length ≤ budget ∧
+      ∀ i ∈ clock, hide i = false → a i = b i) ↔
+    (clock.filter fun i => decide (a i ≠ b i)).length ≤ budget := by
+  constructor
+  · rintro ⟨hide, cost, agree⟩
+    suffices h : (clock.filter fun i => decide (a i ≠ b i)).length ≤
+        (clock.filter hide).length from Nat.le_trans h cost
+    clear cost
+    induction clock with
+    | nil => exact Nat.le_refl _
+    | cons i rest ih =>
+      have tail := ih (fun j hj => agree j (List.mem_cons_of_mem _ hj))
+      have head := agree i (by simp)
+      cases e : hide i <;> by_cases eq : a i = b i <;>
+        simp [List.filter_cons, e, eq] at head tail ⊢ <;> omega
+  · intro cost
+    exact ⟨fun i => decide (a i ≠ b i), cost, fun i _ h => by simpa using h⟩
+
 end HoldingTopology.Reconstruction
