@@ -12,6 +12,8 @@ The browser court is not an input to this analysis. It is an illustration with n
 
 [`FORMAL_DERIVATIONS.md`](FORMAL_DERIVATIONS.md) gives the assumptions and calculus for the two-object phase law, Bernoulli stationary snapshot, uniform one-bit first passage, and Gaussian correction-band maximum. It also defines the independent Ruby–Julia measurement contract.
 
+[The Lean companion](lean/README.md) formalizes schedule balance, retention paths and return deadlines. Its separate checks compare labelled occupancy distributions with the saved Ruby and Julia outputs.
+
 ## Run
 
 Ruby 2.6 or newer and Julia 1.12 or newer are sufficient; the workflow has no third-party packages.

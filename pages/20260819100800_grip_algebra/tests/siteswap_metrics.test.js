@@ -16,7 +16,7 @@ test("compiled schedules expose identity-bearing holding flags", () => {
   const schedule = scheduleEvents("3", true, 24);
 
   for (const timeBeat of [12.25, 13.25, 14.25, 15.25]) {
-    const flags = holdingFlagsAtTime(schedule, timeBeat, 0.7, true);
+    const flags = holdingFlagsAtTime(schedule, timeBeat, 0.7);
     const occupancy = occupancyAtTime("3", timeBeat, 0.7, true);
 
     assert.deepEqual(flags, cascadeHoldingFlags(timeBeat, 0.7));

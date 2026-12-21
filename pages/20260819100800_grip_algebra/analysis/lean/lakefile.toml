@@ -1,0 +1,9 @@
+name = "juggling"
+version = "0.1.0"
+defaultTargets = ["Juggling", "Checks"]
+
+[[lean_lib]]
+name = "Juggling"
+
+[[lean_lib]]
+name = "Checks"

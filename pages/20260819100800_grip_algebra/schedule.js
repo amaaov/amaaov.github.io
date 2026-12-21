@@ -74,12 +74,12 @@ export function playbackTimeBeat(elapsedBeats, { reverse = false, windowBeats = 
   return (span - forward) % span;
 }
 
-export function eventPhase(event, timeBeat, dwellRatio, holdTwos) {
+export function eventPhase(event, timeBeat, dwellRatio) {
   const nextThrow = event.beat + event.height;
   if (timeBeat < event.beat || timeBeat >= nextThrow) {
     return null;
   }
-  const flight = throwFlight(event.height, dwellRatio, holdTwos);
+  const flight = throwFlight(event.height, dwellRatio, event.hold);
   if (!event.hold && timeBeat < event.beat + flight) {
     return "air";
   }
@@ -89,16 +89,16 @@ export function eventPhase(event, timeBeat, dwellRatio, holdTwos) {
 export function occupancyAtTime(input, timeBeat, dwellRatio, holdTwos) {
   const highest = maxThrow(input);
   const schedule = scheduleEvents(input, holdTwos, Math.ceil(timeBeat) + highest + 2);
-  const heldFlags = holdingFlagsAtTime(schedule, timeBeat, dwellRatio, holdTwos);
+  const heldFlags = holdingFlagsAtTime(schedule, timeBeat, dwellRatio);
   const held = heldFlags.filter(Boolean).length;
   return { held, airborne: schedule.ballCount - held, ballCount: schedule.ballCount, heldFlags };
 }
 
-export function holdingFlagsAtTime(schedule, timeBeat, dwellRatio, holdTwos = true) {
+export function holdingFlagsAtTime(schedule, timeBeat, dwellRatio) {
   const { events, ballCount } = schedule;
   const phaseByBall = new Map();
   for (const event of events) {
-    const phase = eventPhase(event, timeBeat, dwellRatio, holdTwos);
+    const phase = eventPhase(event, timeBeat, dwellRatio);
     if (phase) {
       phaseByBall.set(event.ball, phase);
     }

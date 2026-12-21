@@ -126,14 +126,14 @@ function holdCarryPose(hands, hand, timeBeat, events) {
   return mixPoses(idle, throwAt, easeInOut(blend));
 }
 
-function catchTimeOf(event, dwellRatio, holdTwos) {
+function catchTimeOf(event, dwellRatio) {
   if (event.hold) {
     return event.beat;
   }
-  return event.beat + throwFlight(event.height, dwellRatio, holdTwos);
+  return event.beat + throwFlight(event.height, dwellRatio, event.hold);
 }
 
-function emptyHandPose(hands, hand, timeBeat, events, dwellRatio, holdTwos) {
+function emptyHandPose(hands, hand, timeBeat, events, dwellRatio) {
   let lastThrowBeat = -Infinity;
   let nextCatchTime = Infinity;
   for (const event of events) {
@@ -148,7 +148,7 @@ function emptyHandPose(hands, hand, timeBeat, events, dwellRatio, holdTwos) {
     ) {
       lastThrowBeat = event.beat;
     }
-    const catchTime = catchTimeOf(event, dwellRatio, holdTwos);
+    const catchTime = catchTimeOf(event, dwellRatio);
     if (event.toHand === hand && catchTime > timeBeat && catchTime < nextCatchTime) {
       nextCatchTime = catchTime;
     }
@@ -236,13 +236,13 @@ export function trajectoryPositions({
   const occupied = [false, false];
   const styleAt = styleOffsetsForBeat(handStyle, timeBeat);
   const maxFlight = events.reduce((longest, event) => {
-    return Math.max(longest, throwFlight(event.height, dwellRatio, holdTwos));
+    return Math.max(longest, throwFlight(event.height, dwellRatio, event.hold));
   }, 0.3);
   const gravity = gravityForFlight(maxFlight) / Math.max(0.35, gravityScale);
   const floorY = Math.max(hands[0].y, hands[1].y) + 0.12;
 
   for (const event of events) {
-    const flight = throwFlight(event.height, dwellRatio, holdTwos);
+    const flight = throwFlight(event.height, dwellRatio, event.hold);
     const throwTime = event.beat;
     const from = event.failedCatch
       ? catchPose(hands, event.fromHand, styleAt[event.fromHand])
@@ -268,11 +268,11 @@ export function trajectoryPositions({
       }
       continue;
     }
-    const phase = eventPhase(event, timeBeat, dwellRatio, holdTwos);
+    const phase = eventPhase(event, timeBeat, dwellRatio);
     if (!phase) {
       continue;
     }
-    const catchTime = catchTimeOf(event, dwellRatio, holdTwos);
+    const catchTime = catchTimeOf(event, dwellRatio);
     const nextThrow = throwTime + event.height;
     if (phase === "air") {
       const progress = (timeBeat - throwTime) / Math.max(flight, 1e-6);
@@ -303,7 +303,7 @@ export function trajectoryPositions({
 
   for (let hand = 0; hand < 2; hand += 1) {
     if (!occupied[hand]) {
-      handNow[hand] = emptyHandPose(hands, hand, timeBeat, events, dwellRatio, holdTwos);
+      handNow[hand] = emptyHandPose(hands, hand, timeBeat, events, dwellRatio);
     }
   }
 

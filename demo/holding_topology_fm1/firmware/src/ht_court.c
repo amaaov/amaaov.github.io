@@ -176,13 +176,14 @@ static void plot_ball(uint16_t *row, int row_y, int cx, int cy, uint8_t held, ui
   plot_px(row, row_y, cx - 2, cy - 3, light);
 }
 
-static float throw_flight(uint8_t height, float dwell_ratio, uint8_t hold_twos) {
+static float throw_flight(const HtSiteswapEvent *event, float dwell_ratio) {
+  uint8_t height = event->height;
   float shannon;
   float ceiling;
   if (height == 0) {
     return 0.0f;
   }
-  if (height == 2 && hold_twos) {
+  if (height == 2 && event->hold) {
     return 0.0f;
   }
   shannon = (float)height - 2.0f * dwell_ratio;
@@ -356,7 +357,7 @@ static HtCourtVec hold_carry_pose(uint8_t hand, float time_beat, const HtSiteswa
 }
 
 static HtCourtVec empty_hand_pose(uint8_t hand, float time_beat, const HtSiteswapEvent *events,
-                                  uint16_t event_count, float dwell_ratio, uint8_t hold_twos) {
+                                  uint16_t event_count, float dwell_ratio) {
   float last_throw = -1.0e9f;
   float next_catch = 1.0e9f;
   uint16_t i;
@@ -373,7 +374,7 @@ static HtCourtVec empty_hand_pose(uint8_t hand, float time_beat, const HtSiteswa
         (float)ev->beat >= last_throw) {
       last_throw = (float)ev->beat;
     }
-    catch_time = ev->hold ? (float)ev->beat : (float)ev->beat + throw_flight(ev->height, dwell_ratio, hold_twos);
+    catch_time = ev->hold ? (float)ev->beat : (float)ev->beat + throw_flight(ev, dwell_ratio);
     if (ev->to_hand == hand && catch_time > time_beat && catch_time < next_catch) {
       next_catch = catch_time;
     }
@@ -542,7 +543,7 @@ static void capture_snap(const HtCourtFrame *frame, HtCourtSnap *snap) {
   memset(props, 0, sizeof(props));
   max_flight = 0.3f;
   for (i = 0; i < schedule.event_count; i += 1) {
-    float flight = throw_flight(schedule.events[i].height, dwell, frame->hold_twos);
+    float flight = throw_flight(&schedule.events[i], dwell);
     if (flight > max_flight) {
       max_flight = flight;
     }
@@ -569,7 +570,7 @@ static void capture_snap(const HtCourtFrame *frame, HtCourtSnap *snap) {
       continue;
     }
     ball = ev->ball;
-    flight = throw_flight(ev->height, dwell, frame->hold_twos);
+    flight = throw_flight(ev, dwell);
     throw_time = (float)ev->beat;
     catch_time = ev->hold ? throw_time : throw_time + flight;
     next_throw = throw_time + (float)(ev->height > 0 ? ev->height : 1);
@@ -667,8 +668,7 @@ static void capture_snap(const HtCourtFrame *frame, HtCourtSnap *snap) {
 
   for (i = 0; i < 2; i += 1) {
     if (!occupied[i]) {
-      hand_now[i] = empty_hand_pose((uint8_t)i, frame->time_beat, schedule.events, schedule.event_count, dwell,
-                                    frame->hold_twos);
+      hand_now[i] = empty_hand_pose((uint8_t)i, frame->time_beat, schedule.events, schedule.event_count, dwell);
     }
   }
 

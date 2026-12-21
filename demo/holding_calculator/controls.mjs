@@ -1,6 +1,7 @@
 import { calculateHolding, PRESETS } from "./calculator.mjs";
 import { renderCharts } from "./charts.mjs";
 import { formatQuantity, FRACTION_DIGITS } from "./display-values.mjs";
+import { linkedHoldingInputs } from "./linked-inputs.mjs";
 import { parseDuration } from "./duration.mjs";
 import { MECHANICS_FIELDS, renderMechanics } from "./mechanics-view.mjs";
 
@@ -196,4 +197,12 @@ function update() {
 
 form.addEventListener("submit", (event) => event.preventDefault());
 holdTwos.addEventListener("change", update);
+const linked = linkedHoldingInputs(location.search, [...controls.map(({ name }) => name), "holdTwos"]);
+if (linked) {
+  for (const { name, input, seconds } of controls) {
+    const value = linked[name];
+    input.value = value === undefined ? "" : (seconds && name !== "dwell" ? `${value} s` : value);
+  }
+  holdTwos.checked = linked.holdTwos !== "false";
+}
 update();

@@ -727,3 +727,13 @@ test("leading R or L sets schedule start hand", () => {
   assert.equal(siteswapIsValid("R3"), true);
   assert.equal(siteswapIsValid("L3"), true);
 });
+
+test("crossing twos fly until the catch even when ordinary twos stay held", () => {
+  const picture = (source, timeBeat) => courtPicture({ source, timeBeat, dwellRatio: 0.25, holdTwos: true });
+  assert.equal(picture("(2,2)", 0.75).state, HOLD_SIGN);
+  const midFlight = picture("(2x,2x)", 0.75);
+  assert.equal(midFlight.state, AIRBORNE_SIGN);
+  assert.ok(midFlight.positions.every(({ x, y }) => Number.isFinite(x) && Number.isFinite(y)));
+  assert.equal(picture("(2x,2x)", 1.5).state, HOLD_SIGN);
+  assert.equal(picture("(2x,2x)", 2).state, AIRBORNE_SIGN);
+});

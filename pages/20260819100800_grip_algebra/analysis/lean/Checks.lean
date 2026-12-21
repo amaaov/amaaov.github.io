@@ -1,0 +1,108 @@
+import Lean
+import Juggling
+
+open Siteswap
+
+example : ¬ Vanilla [0,0,2,2] := by decide
+example : Vanilla [1,3] := by decide
+
+private def doubleRelease : List (Realization.Action 2 Bool) :=
+  [⟨0, ⟨0,1,true,false⟩, 2, false⟩, ⟨0, ⟨1,3,false,true⟩, 2, false⟩,
+   ⟨1, ⟨1,1,false,true⟩, 2, false⟩, ⟨1, ⟨2,3,true,false⟩, 2, false⟩]
+
+example : Realization.Fits 4 4 doubleRelease := by decide
+example : ¬ Realization.replays 4 doubleRelease [1,3] := by decide
+example : Realization.replays 2 [⟨(0 : Fin 1), ⟨1,2,true,true⟩, 2, true⟩] [2,0] := by decide
+
+example : Vanilla [3] := by decide
+example : Vanilla [5,3,1] := by decide
+example : Vanilla [4,4,1] := by decide
+example : Vanilla [5,5,5,0,0] := by decide
+example : Vanilla [0,2] := by decide
+example : ¬ Vanilla [] := by decide
+example : ¬ Vanilla [2,1,0] := by decide
+example : packets [[2],[2,2]] := by decide
+example : packets [[2,5],[5],[5],[],[],[2],[2],[2,2],[2]] := by decide
+example : ¬ packets [[5],[5],[5],[],[],[2],[2,2]] := by decide
+
+open HoldingTopology
+
+open Realization in
+example : contactOrder 3 4 0 1 (cascade 0) = contactOrder 3 8 0 6 (cascade 0) :=
+  sameContactOrder _ (by decide) (by decide) (by decide) (by decide) _
+
+open Realization in
+example : (contactOrder 3 4 0 2 (cascade 0)).map weight = [0,1,0,1,0,1] ∧
+    (contactOrder 3 4 1 0 (cascade 0)).map weight = [1,1,1] ∧
+    (contactOrder 3 4 1 2 (cascade 0)).map weight = [1,2,1,2,1,2] := by decide
+
+example : Mixed (fun i : Fin 2 => i.val == 0) := by rw [mixedInterior]; decide
+example : ¬ Interior 4 1 1 := by decide
+example : Interior 5 1 3 := by decide
+example : ¬ Interior 5 1 4 := by decide
+
+example : (enumerate 2 2).length = 9 := by decide
+example : (enumerate 3 1).length = 8 := by decide
+example : enumerate 0 3 = [] := by decide
+example : Step [0,1,2] [3] [0,1,2] := by decide
+example : ¬ Step [0,1,2] [1] [0,1,2] := by decide
+example : Step [0,0,1] [2,2] [0,1,1] := by decide
+example : Run [0,1,2] [[5],[3],[1]] [0,1,2] := by
+  apply Run.beat (next := [0,1,4]) (by decide)
+  apply Run.beat (next := [0,2,3]) (by decide)
+  exact .beat (by decide) (.empty _)
+
+-- Synchronous (4,4) and crossing (4x,4x) use a two-beat clock.
+example : Valid 2 ([⟨0,4,false,false⟩, ⟨0,4,true,true⟩] : List (Throw Bool)) := by decide
+example : Valid 2 ([⟨0,4,false,true⟩, ⟨0,4,true,false⟩] : List (Throw Bool)) := by decide
+example : ¬ Valid 2 ([⟨0,4,false,true⟩, ⟨0,4,true,true⟩] : List (Throw Bool)) := by decide
+
+-- (2x,2x) returns each prop to its starting hand after four beats.
+private def crossingTwos (hold : Bool) : List (Realization.Action 2 Bool) :=
+  [⟨0, ⟨0,2,false,true⟩, 2, hold⟩, ⟨1, ⟨0,2,true,false⟩, 2, hold⟩,
+   ⟨0, ⟨2,2,true,false⟩, 2, hold⟩, ⟨1, ⟨2,2,false,true⟩, 2, hold⟩]
+
+example : Realization.Fits 4 4 (crossingTwos false) := by decide
+example : ¬ Realization.Fits 4 4 (crossingTwos true) := by decide
+example : [0,5,6,7,8].map (fun t => weight (Realization.held 4 4 (crossingTwos false) t)) =
+    [0,0,2,2,0] := by decide
+
+example : Connected 5 1 := connectedThreshold.mpr (by decide)
+example : ¬ Connected 4 1 := by rw [connectedThreshold]; decide
+example : ¬ Connected 2 0 := by rw [connectedThreshold]; decide
+example : ¬ FaceSize 5 1 2 := noSquare 1
+example : Timing.pair 10 4 5 = ⟨2,8,0⟩ := by decide
+example : Timing.cascade 4 2 = ⟨4,4,0⟩ := by decide
+example : Timing.cascade 4 6 = ⟨0,8,0⟩ := by decide
+example : FirstHit 5 2 (fun i => [0,30,35,35,30,0][i]?.getD 0) := by
+  refine ⟨by decide, rfl, rfl, ?_⟩
+  intro q pos lt
+  have casesQ : q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 := by omega
+  rcases casesQ with rfl | rfl | rfl | rfl <;> decide
+
+example : ¬ ∃ p, Questions.Feasible 5 1 p 4 := by rw [Five.optimalDeadline]; decide
+example : ∃ p, Questions.Feasible 5 1 p 5 := (Five.optimalDeadline 5).mpr (by decide)
+example : ¬ Questions.Feasible 7 2 70 6 := fun h => by have := Questions.coverageDeadline h; omega
+
+#print axioms HoldingTopology.Tour.deadlineBound
+#print axioms HoldingTopology.Five.optimalDeadline
+#print axioms HoldingTopology.connectedThreshold
+#print axioms Siteswap.average
+
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let mut checked := 0
+  for (name, info) in env.constants.toList do
+    let some idx := env.getModuleIdxFor? name | continue
+    unless (`Juggling).isPrefixOf env.header.moduleNames[idx.toNat]! do continue
+    if let .axiomInfo _ := info then
+      if [`Siteswap, `HoldingTopology, `Realization, `Timing, `Continuation, `Questions].any (·.isPrefixOf name) then
+        throwError "Unexpected axiom {name}"
+    unless info.isTheorem do continue
+    for ax in ← collectAxioms name do
+      unless [`propext, `Classical.choice, `Quot.sound].contains ax do
+        throwError "{name} relies on {ax}"
+    checked := checked + 1
+  if checked == 0 then throwError "No imported proofs found"
+  logInfo m!"Checked axiom dependencies of {checked} imported theorem declarations"
