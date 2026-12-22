@@ -1,0 +1,10 @@
+period,changes,ambiguous_triples,rows,scope_or_witness
+3,2,1,1,all with h(0)=0
+9,3,3,54,all with h(0)=0
+9,4,4,162,all with h(0)=0
+9,6,3,3,all with h(0)=0
+9,15,12,6,all with h(0)=0
+9,6,3,,0 1 2 3 4 5 6 7 8
+9,3,3,,0 1 3 7 4 2 6 8 5
+15,5,5,,0 1 2 3 4 6 10 7 5 9 12 14 8 11 13
+15,5,4,,0 1 2 3 4 6 10 7 5 13 8 9 12 14 11

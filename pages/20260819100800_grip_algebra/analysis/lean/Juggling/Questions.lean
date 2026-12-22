@@ -8,7 +8,7 @@ namespace Questions
 
 open HoldingTopology Siteswap
 
--- Named propositions describe remaining proof obligations.
+-- The project README tracks which named propositions have proofs.
 def ClosedQueueCharacterization : Prop :=
   ∀ word : List Nat, Vanilla word ↔
     0 < word.length ∧ ∃ q, q.Nodup ∧ Run q (word.map fun h => if h = 0 then [] else [h]) q ∧

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="canonical" href="https://amaaov.github.io/demo/grip_game/index.html">
+  <meta name="theme-color" content="#030f32">
+  <title>Grip Algebra • Rhythm game & sound play</title>
+  <meta name="description" content="Generate siteswap patterns for 3 to 7 objects. Catch to changing rhythms, remix the music and scenery or play kantele, handpan and djembe.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="lake.png" media="(min-aspect-ratio: 0.881)">
+  <link rel="preload" as="image" href="portrait.png" media="(max-aspect-ratio: 0.88)">
+  <link rel="preload" as="font" type="font/ttf" href="fonts/jersey10.ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="music.css">
+  <script type="module" src="game.mjs"></script>
+</head>
+<body>
+<main id="game" data-mode="home">
+  <div id="land"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="tapAreas">
+    <button id="pad0" data-lane="1" aria-label="Left pad" aria-keyshortcuts="A ArrowLeft"></button>
+    <button id="pad1" data-lane="2" aria-label="Right pad" aria-keyshortcuts="L ArrowRight"></button>
+  </div>
+  <section class="hud" aria-label="Score">
+    <div class="points"><span class="caps" data-en="Score" data-fi="Pisteet"></span><strong id="score">000000</strong></div>
+    <div id="hearts"></div>
+  </section>
+  <nav class="utility">
+    <button class="tile" id="sound" data-act="sound"></button>
+    <button class="tile" id="settings" data-act="options" data-icon="gear"></button>
+    <button class="tile" id="full" data-act="fullscreen" data-icon="expand"></button>
+    <button class="tile" id="pause" data-act="pause" data-icon="pause"></button>
+    <button class="tile" id="leaveLab" data-act="home" data-icon="close"></button>
+  </nav>
+
+  <div class="mast home">
+    <h1 id="brand" aria-label="Grip Algebra"></h1>
+    <div class="selectbar">
+      <button id="prev" class="tile mini" data-icon="prev" data-act="prev"></button>
+      <button id="pattern" class="choose" data-act="patterns"><span id="name"></span><span id="notation"></span></button>
+      <button id="next" class="tile mini" data-icon="next" data-act="next"></button>
+    </div>
+    <div class="variations">
+      <button id="generator" data-act="patterns" aria-haspopup="dialog"><span data-icon="dice"></span><span data-en="Generate pattern" data-fi="Luo kuvio"></span></button>
+      <button id="remix" data-act="remix" aria-keyshortcuts="V"><span data-icon="music"></span><span data-en="Remix" data-fi="Uusi tyyli"></span></button>
+    </div>
+  </div>
+
+  <section id="playhead" class="playing">
+    <div class="playtitle"><span id="current"></span> <span id="progress"></span></div>
+    <div id="meter"></div>
+    <div id="bits"></div>
+    <div id="grip"></div>
+  </section>
+
+  <div class="key left" id="key0"><span class="keycap">A</span><span class="keyLabel" data-en="Left" data-fi="Vasen"></span></div>
+  <div class="key right" id="key1"><span class="keycap">L</span><span class="keyLabel" data-en="Right" data-fi="Oikea"></span></div>
+
+  <div class="home launch">
+    <button class="gold" data-act="start" id="start" aria-keyshortcuts="Space"><span data-icon="play"></span><span data-en="Start game" data-fi="Aloita peli"></span></button>
+    <div class="hint" id="hint"></div>
+  </div>
+  <div class="foot">
+    <button id="tempo" data-act="options"><span data-icon="tempo"></span><span id="bpm"></span></button>
+    <button id="help" class="home" data-act="help"><span data-icon="help"></span><span data-en="How to play" data-fi="Peliohjeet"></span></button>
+    <button id="labButton" class="home" data-act="lab"><span data-icon="lab"></span><span data-en="Pattern lab" data-fi="Kuviolabra"></span></button>
+    <button id="playMusic" class="home" data-act="jam"><span data-icon="music"></span><span data-en="Music" data-fi="Soitto"></span></button>
+    <button id="tourButton" class="home" data-act="tour"><span data-icon="tour"></span><span data-en="Grip tour" data-fi="Otekierros"></span></button>
+    <span id="combo" class="playing"></span>
+  </div>
+
+  <div id="judge" aria-live="polite"></div>
+  <div class="playing receiver">
+    <div id="nextCaption" class="caps"></div>
+    <div id="cue"></div>
+    <button class="blue" id="both" data-lane="3"></button>
+    <div id="cueGuide"></div>
+  </div>
+  <section id="labhead" class="studying">
+    <button class="labTitle" id="labTitle" data-act="patterns"></button>
+    <div id="labBits"></div>
+    <div id="labGrip"></div>
+  </section>
+  <section id="labPanel" class="studying">
+    <div class="labNav">
+      <button class="tile" data-icon="prev" data-act="labBack" id="labBack"></button>
+      <button class="tile" data-act="labToggle" id="labToggle"></button>
+      <button class="tile" data-icon="next" data-act="labNext" id="labNext"></button>
+      <span id="labTime"></span>
+      <button class="dwell" id="dwell" data-act="dwell"></button>
+    </div>
+    <div class="scrub"><div id="track"></div><input id="seek" type="range" min="0" max="600" step="1"></div>
+    <div class="metrics" id="metrics"></div>
+  </section>
+  <div class="studying labFooter">
+    <button data-act="labInfo" id="explain"><span data-icon="help"></span><span data-en="Read the chart" data-fi="Kaavion ohje"></span></button>
+    <button data-act="home" class="return"><span data-icon="play"></span><span data-en="Back to game" data-fi="Takaisin peliin"></span></button>
+  </div>
+  <section id="session" aria-label="Music"></section>
+</main>
+<dialog id="modal" aria-labelledby="modalHeading"><div id="panel"></div></dialog>
+</body>
+</html>

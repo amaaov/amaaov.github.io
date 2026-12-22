@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track juggling props in a video and compare the observed holding states with a siteswap model.">
+  <title>Juggling Video Lab</title>
+  <link rel="canonical" href="https://amaaov.github.io/demo/juggling_video/index.html">
+  <link rel="stylesheet" href="video.css">
+  <script type="module" src="studio.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a href="../../demos.html">Demos</a>
+      <h1>Juggling Video Lab</h1>
+      <p>Follow throws frame by frame and see when objects are held, unheld, or in flight together.</p>
+    </header>
+    <div class="workspace">
+      <section class="card viewer" aria-labelledby="source-heading">
+        <div class="card-heading">
+          <h2 id="source-heading">Video</h2>
+          <span class="source-name" id="source-name">No source</span>
+        </div>
+        <div class="toolbar">
+          <label class="button file"><input id="file" type="file" accept="video/*,.mov,.mkv,.m4v"><span>Open video</span></label>
+          <button id="camera" type="button">Use camera</button>
+          <button id="stop-camera" type="button" hidden>Close camera</button>
+        </div>
+        <div class="screen" id="screen">
+          <div id="empty" class="empty">
+            <span aria-hidden="true" class="orbits"><i></i><i></i><i></i></span>
+            <strong>Open a video or turn on the camera.</strong>
+            <span>Your footage stays in this browser.</span>
+          </div>
+          <div id="picture" class="picture" hidden>
+            <video id="video" playsinline muted disablepictureinpicture aria-label="Juggling video"></video>
+            <canvas id="layer" aria-hidden="true" hidden></canvas>
+            <canvas id="overlay" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <fieldset id="playback" disabled>
+          <legend class="visually-hidden">Playback</legend>
+          <div class="transport">
+            <button id="play" type="button">Play</button>
+            <button id="back" type="button" aria-label="Step back 33 milliseconds">−0.03 s</button>
+            <button id="forward" type="button" aria-label="Step forward 33 milliseconds">+0.03 s</button>
+            <output id="play-time" aria-label="Current time">0.00 s</output>
+          </div>
+          <label class="visually-hidden" for="scrub">Video position</label>
+          <input id="scrub" type="range" min="0" max="0" value="0" step="0.001">
+        </fieldset>
+        <p class="status" id="status" role="status">Choose a source to begin.</p>
+        <progress id="progress" aria-label="Video analysed" value="0" max="1" hidden></progress>
+      </section>
+      <div class="sidebar">
+        <section class="card" aria-labelledby="tracking-heading">
+          <h2 id="tracking-heading">Tracking setup</h2>
+          <fieldset id="tracking" disabled>
+            <legend class="visually-hidden">Tracking settings</legend>
+            <label class="field" for="mode">Prop appearance
+              <select id="mode"><option value="vivid">Bright colours</option><option value="pale">White or pale</option><option value="motion">Any moving object</option></select>
+            </label>
+            <label class="field" for="shape">Prop shape
+              <select id="shape"><option value="any">Any shape</option><option value="compact">Compact (balls or poi heads)</option><option value="end">Rotating ends (clubs or poi)</option><option value="ring">Rings (hollow rims)</option></select>
+            </label>
+            <label class="field" for="levels">Exposure <output id="levels-value" for="levels">100%</output>
+              <input id="levels" type="range" min="50" max="250" step="5" value="100">
+            </label>
+            <label><input id="preview-layer" type="checkbox"> Preview colour layer</label>
+            <p class="muted">The preview dims rejected pixels before motion filtering. Pick colours for other hues. Rings default to yellow and green.</p>
+            <label class="field" for="sensitivity">Sensitivity <output id="sensitivity-value" for="sensitivity">55</output>
+              <input id="sensitivity" type="range" min="0" max="100" value="55">
+            </label>
+            <div class="toolbar">
+              <button id="crop" type="button" aria-pressed="false">Draw area</button>
+              <button id="reset-crop" type="button">Full frame</button>
+              <button id="sample" type="button" aria-pressed="false">Pick colour</button>
+            </div>
+            <div class="toolbar hand-tools">
+              <label class="button file" id="hand-file-label"><input id="hand-file" type="file" accept="application/json,.json"><span>Load hand positions</span></label>
+              <button id="clear-hands" type="button" hidden>Clear hand positions</button>
+            </div>
+            <p id="hand-status" class="muted" role="status" hidden></p>
+            <details>
+              <summary>Area, colour, and flight settings</summary>
+              <div class="four-fields" id="region-fields">
+                <label>Left % <input aria-label="Left edge percent" type="number" min="0" max="100" value="0"></label>
+                <label>Top % <input aria-label="Top edge percent" type="number" min="0" max="100" value="0"></label>
+                <label>Right % <input aria-label="Right edge percent" type="number" min="0" max="100" value="100"></label>
+                <label>Bottom % <input aria-label="Bottom edge percent" type="number" min="0" max="100" value="100"></label>
+              </div>
+              <div class="toolbar">
+                <label>Prop colour <input id="custom-color" type="color" value="#dce54a"></label>
+                <button id="add-color" type="button">Add colour</button>
+                <button id="clear-colors" type="button">Clear colours</button>
+              </div>
+              <ul class="colours" id="colours" aria-label="Selected colours"></ul>
+              <div class="two-fields">
+                <label>Minimum flight (s) <input id="minimum-flight" type="number" min="0.27" max="1.4" step="any" value="0.27"></label>
+                <label>Apex limit (% from top) <input id="apex-limit" type="number" min="1" max="100" step="any" value="100"></label>
+              </div>
+              <p class="muted">Count only flights whose highest point is above the apex line.</p>
+            </details>
+          </fieldset>
+        </section>
+        <section class="card" aria-labelledby="window-heading">
+          <h2 id="window-heading">Measurement window</h2>
+          <fieldset id="window" disabled>
+            <legend class="visually-hidden">Measurement settings</legend>
+            <div class="two-fields">
+              <label>Start (s) <input id="start" type="number" min="0" step="any" value="0"></label>
+              <label>End (s) <input id="end" type="number" min="0" step="any"></label>
+              <button id="mark-start" type="button">Set start here</button>
+              <button id="mark-end" type="button">Set end here</button>
+            </div>
+          </fieldset>
+          <div class="two-fields">
+            <label>Objects in play <input id="objects" type="number" min="1" max="100" step="1" placeholder="Unknown"></label>
+            <label>Overlay
+              <select id="effects"><option value="trails">Motion trails</option><option value="points">Track points</option><option value="off">Off</option></select>
+            </label>
+          </div>
+          <p class="muted">Enter the number of props and choose a span where that count stays fixed, such as the run before a drop.</p>
+          <div class="toolbar">
+            <button class="primary" id="analyse" type="button" disabled>Analyse window</button>
+            <button id="stop-analysis" type="button" hidden>Stop analysis</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    <section class="card results" aria-labelledby="results-heading">
+      <div class="card-heading">
+        <h2 id="results-heading">Video measurements</h2>
+        <div class="toolbar">
+          <label class="button file"><input id="analysis-file" type="file" accept="application/json,.json" disabled><span>Load analysis report</span></label>
+          <button id="export" type="button" disabled>Export measurements</button>
+        </div>
+      </div>
+      <label><input id="complete-list" type="checkbox"> Assume every flight in this window is listed</label>
+      <p class="muted">Only use this after review. It counts every prop outside a listed flight as held. By default, missing tracks leave contact open.</p>
+      <p id="result-status">Analyse a window or add flights manually to see measurements.</p>
+      <dl class="metrics" id="metrics"></dl>
+      <figure id="timeline" hidden>
+        <figcaption>Holding states over the selected window</figcaption>
+        <p id="state-bounds" class="muted" hidden></p>
+        <div id="state-strip" class="state-strip"></div>
+        <ul class="legend"><li data-state="k">κ all held</li><li data-state="ak">ακ some held</li><li data-state="a">α all unheld</li><li id="conflict-legend" data-state="conflict" hidden>Conflicting flights</li><li id="unobserved-legend" data-state="unobserved" hidden>Incomplete evidence</li></ul>
+        <details id="conflict-detail" hidden><summary>Review conflicting intervals</summary><ul id="conflicts"></ul></details>
+        <details><summary>Time by unheld count</summary><ul id="distribution"></ul></details>
+      </figure>
+      <details id="flight-editor">
+        <summary>Review throws and catches <span id="flight-count"></span></summary>
+        <p>Go to a release or catch to check it. Edit its time or object ID. Use the same ID for successive flights of the same prop to measure dwell.</p>
+        <div class="toolbar">
+          <button id="mark-release" type="button" disabled>Mark release here</button>
+          <button id="mark-catch" type="button" disabled>Mark catch here</button>
+          <button id="add-flight" type="button" disabled>Add flight</button>
+        </div>
+        <p class="muted" id="edit-status" role="status"></p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th scope="col">Object ID</th><th scope="col">Release (s)</th><th scope="col">Catch (s)</th><th scope="col">Source</th><th scope="col">Actions</th></tr></thead>
+            <tbody id="flights"></tbody>
+          </table>
+        </div>
+      </details>
+      <details>
+        <summary>Compare with known values</summary>
+        <label class="button file"><input id="reference-file" type="file" accept="application/json,.json"><span>Load reference file</span></label>
+        <p id="reference-status" role="status"></p>
+        <form id="reference-form" class="reference-form">
+          <label>Measurement <select id="reference-field"></select></label>
+          <label>Expected <input id="reference-value" type="number" step="any" min="0" required></label>
+          <label>Tolerance <input id="reference-tolerance" type="number" step="any" min="0" value="0" required></label>
+          <button type="submit">Add comparison</button>
+        </form>
+        <ul id="references"></ul>
+      </details>
+    </section>
+    <section class="card model" aria-labelledby="model-heading">
+      <h2 id="model-heading">Holding Calculator model</h2>
+      <p>Use a repeating siteswap to compare against the video. The calculator includes phase, dwell, flight heights, load, force limits, and fatigue observations.</p>
+      <form id="model-form" class="reference-form">
+        <label>Siteswap <input id="pattern" type="text" maxlength="160" autocomplete="off" spellcheck="false" required></label>
+        <button id="use-suggestion" type="button" hidden>Use suggested pattern</button>
+        <label><input id="hold-twos" type="checkbox" checked> Hold non-crossing 2s</label>
+        <label id="reference-timing-option" hidden><input id="reference-timing" type="checkbox"> Use known timing</label>
+        <button type="submit">Load calculator</button>
+        <a id="model-link" href="../holding_calculator/index.html" target="_blank" rel="noopener">Open full calculator</a>
+      </form>
+      <p id="pattern-status" role="status"></p>
+      <iframe id="model-frame" title="Holding Calculator model" hidden></iframe>
+    </section>
+  </main>
+</body>
+</html>

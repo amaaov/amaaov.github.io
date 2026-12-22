@@ -1,0 +1,65 @@
+* {box-sizing:border-box}
+:root {--ink:#172846;--link:#1846ad;--paper:#fffcf5;--rule:#9ba5b3;--rust:#973c22;scroll-padding-top:5rem}
+body {margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main,header,footer {width:min(100%,76rem);margin:auto}
+header,footer,nav {display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:1rem 4%}
+a {color:var(--link);text-underline-offset:.18em;text-decoration-thickness:.07em}
+a:hover {text-decoration-thickness:.14em}
+:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+.skip {position:absolute;left:-100vw;z-index:5}
+.skip:focus {left:1rem;top:1rem;background:white;padding:.5rem}
+header>a {font-size:1.35rem;font-weight:850;letter-spacing:-.06em;text-decoration:none;color:inherit}
+header div {display:flex;gap:.8rem;font-size:.95rem}
+[aria-current] {font-weight:750;color:inherit;text-decoration:none}
+.cover {background:#132d67;color:#fffaf0;overflow:hidden;padding:clamp(1.4rem,5vw,4rem) 6% 1.5rem}
+.cover div {font-size:.85rem;letter-spacing:.13em;text-transform:uppercase}
+h1,h2,h3,h4 {text-wrap:balance;line-height:1.06;hyphens:auto}
+h1 {font:500 clamp(2.5rem,7.6vw,6.65rem)/1.01 Charter,Georgia,serif;letter-spacing:-.045em;margin:.24em 0}
+.cover svg {display:block;width:min(100%,50rem);margin-left:auto;overflow:visible}
+nav {position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--ink);font-weight:650}
+summary {cursor:pointer;color:var(--link)}
+.index {position:absolute;top:100%;left:0;right:0;background:var(--paper);box-shadow:0 .6rem 1rem #12235024;display:grid;grid-template-columns:1fr 1.2fr;max-height:75vh;overflow:auto;overscroll-behavior:contain;padding:0 3%}
+.index>div {padding:1rem .25rem}
+.index ol {padding-left:2rem;margin:.5rem 0}
+noscript p {width:92%;margin:1rem auto}
+.index a {display:block;padding:.36rem .3rem;text-decoration:none;font-weight:500}
+.index a:hover {text-decoration:underline}
+.index li::marker {color:var(--rust)}
+section {margin:clamp(3rem,7vw,6rem) auto;width:92%}
+section+section,#workshop {border-top:2px solid;padding-top:3rem}
+h2 {max-width:22ch;margin:0 auto 1.5rem;font:500 clamp(2.1rem,5vw,4.2rem)/1.09 Charter,Georgia,serif;letter-spacing:-.035em}
+h2 span {display:block;color:var(--rust);font:700 1rem/2 system-ui;letter-spacing:.1em}
+section>p,h3,h4 {width:min(100%,39rem);margin:1.2rem auto;overflow-wrap:anywhere}
+section>p {font:clamp(1.14rem,1rem + .35vw,1.35rem)/1.62 Charter,Georgia,serif;hyphens:auto;text-wrap:pretty}
+section>p.lead {font-style:italic;font-size:clamp(1.36rem,2.4vw,1.7rem);line-height:1.42;color:var(--rust)}
+h3,h4 {font-size:clamp(1.42rem,2.8vw,2.05rem);font-weight:650;letter-spacing:-.025em;margin-top:3rem;line-height:1.16}
+h4 {font-size:1.33rem;color:var(--rust)}
+strong {color:var(--rust);font-variant-numeric:tabular-nums}
+.formula {color:var(--link);max-width:100%;overflow-x:auto;padding:.45rem 0}
+.formula math {margin:.3rem auto}
+figure {width:min(100%,54rem);margin:2.6rem auto 3rem;border-block:1px solid var(--rule)}
+figcaption {font-weight:650;padding:.9rem 0}
+figcaption a {color:inherit;text-decoration:none}
+iframe {width:100%;display:block;border:0}
+article iframe:not([height]) {height:29rem}
+.separate {display:block;width:fit-content;margin:.65rem 0 .65rem auto;font-size:.91rem}
+#workshop details {border-top:1px solid var(--rule);max-width:64rem;margin:auto;padding:.8rem .1rem}
+#workshop summary {font-weight:650;font-size:1.2rem}
+#workshop iframe {margin-top:.75rem;height:80vh;border:1px solid var(--rule)}
+footer {border-top:1px solid var(--rule);font-size:.95rem}
+@media (max-width:660px) {
+  header div,nav {font-size:.88rem}
+  header div {gap:.55rem}
+  .index {display:block}
+  .cover svg {margin-top:1rem}
+  .index a {padding-block:.56rem}
+  figure {width:104%;margin-inline:-2%}
+}
+article video {display:block; width:min(100%,30rem); height:auto; margin:1.5rem auto; background:#123345; border-radius:.5rem}
+@media print {
+  header,nav,iframe,.skip {display:none}
+  .cover {color:black;background:none}
+  h2,h3,h4 {break-after:avoid}
+  figure {break-inside:avoid}
+}
+@media (scripting:none) {article iframe {display:none}}

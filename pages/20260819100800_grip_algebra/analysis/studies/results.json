@@ -1,0 +1,399 @@
+{
+  "cases": {
+    "H": 525200,
+    "R": 147
+  },
+  "protocol_rows": 59,
+  "cuts": [
+    {
+      "dwell": 0,
+      "empty": [
+        60,
+        60
+      ],
+      "sign": 3600,
+      "occupancy": 3600,
+      "heldSet": 3600,
+      "grip": 3600,
+      "renamed": 12,
+      "events": 2,
+      "velocity": 0
+    },
+    {
+      "dwell": 1,
+      "empty": [
+        52,
+        52
+      ],
+      "sign": 2768,
+      "occupancy": 2744,
+      "heldSet": 2724,
+      "grip": 2715,
+      "renamed": 12,
+      "events": 2,
+      "velocity": 0
+    },
+    {
+      "dwell": 2,
+      "empty": [
+        44,
+        44
+      ],
+      "sign": 2192,
+      "occupancy": 2096,
+      "heldSet": 2016,
+      "grip": 1980,
+      "renamed": 12,
+      "events": 2,
+      "velocity": 0
+    },
+    {
+      "dwell": 3,
+      "empty": [
+        36,
+        38
+      ],
+      "sign": 1896,
+      "occupancy": 1668,
+      "heldSet": 1512,
+      "grip": 1449,
+      "renamed": 12,
+      "events": 2,
+      "velocity": 0
+    },
+    {
+      "dwell": 4,
+      "empty": [
+        28,
+        32
+      ],
+      "sign": 1792,
+      "occupancy": 1376,
+      "heldSet": 1120,
+      "grip": 1024,
+      "renamed": 12,
+      "events": 2,
+      "velocity": 0
+    },
+    {
+      "dwell": 5,
+      "empty": [
+        20,
+        26
+      ],
+      "sign": 1880,
+      "occupancy": 1220,
+      "heldSet": 840,
+      "grip": 705,
+      "renamed": 12,
+      "events": 2,
+      "velocity": 0
+    },
+    {
+      "dwell": 6,
+      "empty": [
+        16,
+        20
+      ],
+      "sign": 2080,
+      "occupancy": 1200,
+      "heldSet": 704,
+      "grip": 548,
+      "renamed": 12,
+      "events": 2,
+      "velocity": 0
+    }
+  ],
+  "routes": {
+    "vanilla_words_checked": 19607,
+    "valid_words": 1041,
+    "track_pairs": 184691,
+    "positive_clash_pairs": 109014
+  },
+  "five_hits": [
+    {
+      "length": 5,
+      "words": 1,
+      "rotation_classes": 1,
+      "matched_classes": 1,
+      "different_peak_pairs": 0
+    },
+    {
+      "length": 6,
+      "words": 6,
+      "rotation_classes": 1,
+      "matched_classes": 1,
+      "different_peak_pairs": 0
+    },
+    {
+      "length": 7,
+      "words": 21,
+      "rotation_classes": 3,
+      "matched_classes": 3,
+      "different_peak_pairs": 0
+    },
+    {
+      "length": 8,
+      "words": 56,
+      "rotation_classes": 7,
+      "matched_classes": 6,
+      "different_peak_pairs": 0
+    },
+    {
+      "length": 9,
+      "words": 126,
+      "rotation_classes": 14,
+      "matched_classes": 13,
+      "different_peak_pairs": 0
+    },
+    {
+      "length": 10,
+      "words": 252,
+      "rotation_classes": 26,
+      "matched_classes": 22,
+      "different_peak_pairs": 0
+    },
+    {
+      "length": 11,
+      "words": 462,
+      "rotation_classes": 42,
+      "matched_classes": 36,
+      "different_peak_pairs": 0
+    },
+    {
+      "length": 12,
+      "words": 792,
+      "rotation_classes": 66,
+      "matched_classes": 53,
+      "different_peak_pairs": 0
+    },
+    {
+      "length": 13,
+      "words": 1287,
+      "rotation_classes": 99,
+      "matched_classes": 78,
+      "different_peak_pairs": 0
+    },
+    {
+      "length": 14,
+      "words": 2002,
+      "rotation_classes": 143,
+      "matched_classes": 107,
+      "different_peak_pairs": 0
+    },
+    {
+      "length": 15,
+      "words": 3003,
+      "rotation_classes": 201,
+      "matched_classes": 147,
+      "different_peak_pairs": 0
+    },
+    {
+      "length": 16,
+      "words": 4368,
+      "rotation_classes": 273,
+      "matched_classes": 191,
+      "different_peak_pairs": 4
+    }
+  ],
+  "phrases": {
+    "1/4": {
+      "two_observation_failure": "37/200",
+      "conditional_eight": {
+        "masks": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "word": "5505055050550505505055040555005560055050",
+        "close_chance": "257/512"
+      }
+    },
+    "3/4": {
+      "two_observation_failure": "39/200",
+      "conditional_eight": {
+        "masks": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "word": "5505055040556005505055040556005504055600",
+        "close_chance": "257/512"
+      }
+    }
+  },
+  "topology": [
+    [
+      2,
+      0,
+      0,
+      "2",
+      "1",
+      1
+    ],
+    [
+      3,
+      0,
+      1,
+      "6 6",
+      "0 1",
+      1
+    ],
+    [
+      4,
+      0,
+      2,
+      "14 24 12",
+      "0 0 1",
+      1
+    ],
+    [
+      4,
+      1,
+      0,
+      "6",
+      "5",
+      5
+    ],
+    [
+      5,
+      0,
+      3,
+      "30 70 60 20",
+      "0 0 0 1",
+      1
+    ],
+    [
+      5,
+      1,
+      1,
+      "20 30",
+      "0 11",
+      11
+    ],
+    [
+      6,
+      0,
+      4,
+      "62 180 210 120 30",
+      "0 0 0 0 1",
+      1
+    ],
+    [
+      6,
+      1,
+      2,
+      "50 120 90",
+      "0 0 19",
+      19
+    ],
+    [
+      6,
+      2,
+      0,
+      "20",
+      "19",
+      19
+    ],
+    [
+      7,
+      0,
+      5,
+      "126 434 630 490 210 42",
+      "0 0 0 0 0 1",
+      1
+    ],
+    [
+      7,
+      1,
+      3,
+      "112 350 420 210",
+      "0 0 0 29",
+      29
+    ],
+    [
+      7,
+      2,
+      1,
+      "70 140",
+      "0 71",
+      71
+    ],
+    [
+      8,
+      0,
+      6,
+      "254 1008 1736 1680 980 336 56",
+      "0 0 0 0 0 0 1",
+      1
+    ],
+    [
+      8,
+      1,
+      4,
+      "238 896 1400 1120 420",
+      "0 0 0 0 41",
+      41
+    ],
+    [
+      8,
+      2,
+      2,
+      "182 560 560",
+      "0 0 181",
+      181
+    ],
+    [
+      8,
+      3,
+      0,
+      "70",
+      "69",
+      69
+    ],
+    [
+      9,
+      0,
+      7,
+      "510 2286 4536 5208 3780 1764 504 72",
+      "0 0 0 0 0 0 0 1",
+      1
+    ],
+    [
+      9,
+      1,
+      5,
+      "492 2142 4032 4200 2520 756",
+      "0 0 0 0 0 55",
+      55
+    ],
+    [
+      9,
+      2,
+      3,
+      "420 1638 2520 1680",
+      "0 0 0 379",
+      379
+    ],
+    [
+      9,
+      3,
+      1,
+      "252 630",
+      "0 379",
+      379
+    ]
+  ]
+}

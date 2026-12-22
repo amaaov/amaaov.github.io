@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 1 · A Mathematical Language for Juggling · The Mathematics of Juggling</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_mathematical_language_for_juggling/en.html">
+<link rel="alternate" hreflang="en" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_mathematical_language_for_juggling/en.html">
+<link rel="alternate" hreflang="ru" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_mathematical_language_for_juggling/ru.html">
+<link rel="alternate" hreflang="fi" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_mathematical_language_for_juggling/fi.html">
+<link rel="alternate" hreflang="x-default" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_mathematical_language_for_juggling/en.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="stylesheet" href="a_mathematical_language_for_juggling_article.css">
+<link rel="stylesheet" href="../../../shared/holding/experiment.css">
+<script type="module" src="a_mathematical_language_for_juggling_article.js"></script>
+</head>
+<body id="embed">
+<header class="lab-header">
+<nav>
+<a href="../../../20261221163750_the_mathematics_of_juggling.html#lab-6">The Mathematics of Juggling</a>
+<div><a lang="en" href="en.html" aria-current="page">English</a><a lang="ru" href="ru.html">Русский</a><a lang="fi" href="fi.html">Suomi</a></div>
+</nav>
+<h1>Experiment 1 · A Mathematical Language for Juggling</h1>
+</header>
+<main class="lab">
+<figure id="experiment" hidden><div class="controls"><label>Enter 1 to 10 digits <input id="word" inputmode="numeric" spellcheck="false" aria-describedby="problem" value="531"></label><button data-example="531">531</button><button data-example="3">3</button><button data-example="423">423</button><button data-example="13">13</button><button data-example="123">123</button><button data-example="0246">0246</button><button data-example="0642">0642</button><button data-example="23456">23456</button><button data-example="25364">25364</button><button data-example="0022">0022</button></div><div role="alert" id="problem"></div><div id="result"><div class="controls"><label>View <select id="view"><option value="map">Landing slots</option><option value="state">Landing states</option><option value="flight">Motion</option><option value="trace">Contact order</option><option value="lean">Lean</option></select></label><label>One <select id="mode"><option value="fixed">Half-beat flight</option><option value="early">Early release</option></select></label><label>Long dwell in beats <b id="duration"></b>
+ <input id="dwell" type="range" min="5" max="17" step="1" value="15"></label></div>
+  <dl id="facts"></dl>
+  <section data-panel="map"><div id="map"></div><div id="slots"></div></section>
+  <section data-panel="state"><p>Read each row from the beat and the initial state through the digit to the resulting state.</p><ol id="states"></ol></section>
+  <section data-panel="flight"><div id="stage"></div><div class="controls"><button id="play" data-play="Play" data-pause="Pause">Play</button>
+ <button id="step">Step 0.1 beat</button>
+ <label>Beat <b id="clock"></b><input type="range" min="0" value="0" data-local id="time"></label></div><label>View angle<input type="range" data-local min="-55" max="55" value="12" id="angle"></label></section>
+  <section data-panel="trace">
+  <div class="controls"><label>Held now <select id="contact" data-local></select></label>
+  <span>Next</span><div id="successors" class="controls" aria-live="polite"></div></div>
+  <p id="total"></p><ol id="history"></ol></section>
+  <section data-panel="lean"><pre id="proof"></pre></section></div><figcaption>Top digits point to numbered slots below. In motion, a ring marks contact. In the score, − releases and + catches. Lean shows a statement to check in the linked project.</figcaption></figure>
+<p id="fallback">Enable JavaScript to run this experiment.</p>
+</main>
+<footer class="lab-footer">
+<a href="../../../20261221163750_the_mathematics_of_juggling.html#part-1">Read the explanation</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">© amaaov · CC BY 4.0</a>
+</footer>
+</body>
+</html>

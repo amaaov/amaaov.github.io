@@ -1,0 +1,17 @@
+body {display:flow-root; margin:0}
+.lab-header,.lab-footer,main.lab {width:min(94%,64rem); margin-inline:auto; padding:0}
+.lab-header nav,.lab-header nav div,.lab-footer {display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1rem}
+.lab-header nav,.lab-footer {justify-content:space-between; padding-block:1.15rem; font:1rem/1.45 system-ui,sans-serif}
+.lab-header nav>a {font-weight:650}
+.lab-header h1 {max-width:36ch; font:600 clamp(1.55rem,4vw,2.4rem)/1.13 system-ui,sans-serif; text-align:left; color:inherit; letter-spacing:-.03em; margin:.35em 0 .65em; overflow-wrap:anywhere; text-wrap:balance}
+.lab-header h1::after {display:none}
+main.lab #experiment {margin:0 auto 1rem}
+#experiment:not([hidden]) + #fallback {display:none}
+#fallback {padding:1rem 0; font:1rem/1.5 system-ui,sans-serif}
+#embed:target :is(.lab-header,.lab-footer),.embedded :is(.lab-header,.lab-footer) {display:none}
+:is(#embed:target,.embedded) main.lab {width:100%}
+:is(#embed:target,.embedded) #experiment {width:100%; margin:0 auto; box-shadow:none}
+@media (max-width:600px) {
+  .lab-header nav {font-size:.92rem}
+  .lab-header nav div {gap:1rem}
+}

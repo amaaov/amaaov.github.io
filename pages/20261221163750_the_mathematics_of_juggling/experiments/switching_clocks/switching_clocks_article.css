@@ -1,0 +1,28 @@
+body {margin:0; color:#152e40; background:#fffaf0; font:1rem/1.45 system-ui,sans-serif}
+a {color:#075b65}
+* {box-sizing:border-box}
+#experiment {background:#fffaf0; padding:clamp(.65rem,3vw,1.4rem); border-block:1px solid #c9ab7f}
+.controls {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:1.2rem; align-items:center}
+canvas {display:block; width:100%; max-width:21rem; aspect-ratio:1; margin:auto; cursor:crosshair; border-radius:.4rem}
+figcaption {font-size:.93rem; margin:.6rem 0}
+label {display:block; font-weight:600; margin:.4rem 0}
+input,select {display:block; width:100%; accent-color:#007063}
+input {height:1.8rem; margin:0}
+select,button {border:1px solid #647c7d; border-radius:.5rem; font:inherit; color:inherit; background:#fffdf9; padding:.45rem; min-height:2.6rem}
+button {cursor:pointer; flex:1}
+button:hover {background:#f9e1aa}
+.presets,.result {display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.7rem; font-variant-numeric:tabular-nums}
+.result {justify-content:space-between; align-items:baseline; font-weight:700}
+output {float:right}
+#count {font-size:1.25rem}
+#match {color:#9e3a12}
+#match[data-match=true] {color:#006452}
+.free {display:flex; gap:.3rem; flex-wrap:wrap; justify-content:space-between; margin-top:.8rem; font-variant-numeric:tabular-nums}
+table {border-collapse:collapse; width:100%; margin-top:.8rem; font-size:.94rem}
+td,th {border-top:1px solid #d5c6ad; padding:.5rem .3rem; text-align:left}
+td {width:46%; font-variant-numeric:tabular-nums}
+@media (max-width:560px) {
+  .controls {grid-template-columns:1fr; gap:0}
+  canvas {max-width:14rem}
+  td,th {font-size:.88rem}
+}

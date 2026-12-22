@@ -134,3 +134,41 @@ run_cmd do
 #check HoldingTopology.Nine.optimum
 #check HoldingTopology.Reconstruction.identifies_iff
 #check HoldingTopology.Reconstruction.erase_iff
+#check HoldingTopology.Reconstruction.corrects
+#check HoldingTopology.Reconstruction.split_iff
+#check HoldingTopology.Reconstruction.window_bound
+
+#check solvedReturnTime
+#check Excursion.uniqueProfile
+#check MatchedRhythms.peaks
+#check Switching.fixedDwell
+#check Realization.recordedFlight
+#print axioms solvedReturnTime
+#print axioms Excursion.uniqueProfile
+#print axioms Switching.invariant
+#print axioms Realization.recordedFlight
+#print axioms MatchedRhythms.short
+#print axioms MatchedRhythms.pairs
+#print axioms MatchedRhythms.peaks
+#print axioms MatchedRhythms.costs
+#print axioms Switching.maximumGap
+#print axioms Siteswap.closedQueueCharacterization
+#print axioms Siteswap.uniqueClosedQueue
+#print axioms Siteswap.affineCriterion
+#print axioms Siteswap.uniqueMultiplier
+#print axioms Hybrid.noTriple
+#print axioms Hybrid.tradeCriterion
+#print axioms Hybrid.saturatedLinear
+
+#print axioms HoldingTopology.signWeight
+#print axioms HoldingTopology.signMixed
+#print axioms HoldingTopology.threePairs
+#print axioms HoldingTopology.mixedDuration
+#print axioms HoldingTopology.cyclicBalance
+#print axioms Realization.fivesSeparate
+#print axioms Realization.doublesSeparate
+#print axioms HoldingTopology.pairCount
+#print axioms HoldingTopology.pairRange
+#print axioms HoldingTopology.unseenOverlap
+#print axioms HoldingTopology.checkBudget
+#print axioms HoldingTopology.threePoi

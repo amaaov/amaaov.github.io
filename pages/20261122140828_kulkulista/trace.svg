@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 144">
+  <defs>
+    <pattern id="grid" width="32" height="32" x="696" y="8" patternUnits="userSpaceOnUse"><path d="M0 0h32M0 0v32" stroke="#90b4a7" stroke-width="2"/></pattern>
+    <pattern id="marks" width="10" height="4" patternUnits="userSpaceOnUse"><path stroke="#78aca4" d="M0 0v4" stroke-width="2"/></pattern>
+  </defs>
+  <rect x="134" y="4" width="542" height="136" fill="url(#marks)" opacity=".33"/>
+  <rect x="696" y="8" width="129" height="129" fill="url(#grid)"/>
+  <g fill="#f3efda"><circle cx="728" cy="40" r="13"/><circle cx="760" cy="72" r="13"/><circle cx="792" cy="72" r="13"/></g>
+  <g fill="#071919" stroke="#77a89c"><circle cx="760" cy="40" r="13"/><circle cx="792" cy="40" r="13"/><circle cx="728" cy="104" r="13"/></g>
+  <g fill="none" stroke="#ffb854">
+    <path d="M63 72a28 28 0 1 1-56 0a28 28 0 1 1 56 0h54v18h-10v-8H92v8h-8V72" stroke-width="7"/>
+    <path d="M116 72h612" opacity=".55"/>
+    <path d="M134 71v2M139 71v2M144 71v2M149 70v4M154 71v2M159 69v6M164 70v4M169 68v8M174 63v18M179 63v18M184 50v44M189 60v24M194 51v42M199 63v18M204 63v18M209 63v18M214 67v10M219 62v20M224 67v10M229 64v16M234 68v8M239 67v10M244 67v10M249 69v6M254 60v24M259 65v14M264 47v50M269 53v38M274 45v54M279 47v50M284 60v24M289 42v60M294 63v18M299 29v86M304 42v60M309 26v92M314 31v82M319 49v46M324 41v62M329 67v10M334 49v46M339 61v22M344 51v42M349 52v40M354 57v30M359 50v44M364 65v14M369 54v36M374 66v12M379 58v28M384 59v26M389 63v18M394 62v20M399 69v6M404 69v6M409 71v2M414 71v2M419 71v2M424 71v2M429 70v4M434 71v2M439 69v6M444 70v4M449 68v8M454 68v8M459 68v8M464 59v26M469 62v20M474 43v58M479 54v36M484 44v56M489 53v38M494 59v26M499 45v54M504 60v24M509 33v78M514 51v42M519 42v60M524 54v36M529 62v20M534 62v20M539 70v4M544 64v16M549 68v8M554 64v16M559 65v14M564 65v14M569 62v20M574 69v6M579 59v26M584 67v10M589 53v38M594 54v36M599 54v36M604 51v42M609 65v14M614 60v24M619 70v4M624 66v12M629 68v8M634 69v6M639 69v6M644 71v2M649 70v4M654 72v0M659 71v2M664 72v0M669 71v2M674 71v2" stroke-width="3"/>
+  </g>
+  <circle cx="728" cy="72" r="12" fill="#ffb854"/>
+</svg>

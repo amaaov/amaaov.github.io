@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koe 6 · Kun simulaattorit ovat eri mieltä · Jongleerauksen matematiikka</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/fi.html">
+<link rel="alternate" hreflang="en" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/en.html">
+<link rel="alternate" hreflang="ru" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/ru.html">
+<link rel="alternate" hreflang="fi" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/fi.html">
+<link rel="alternate" hreflang="x-default" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/en.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="stylesheet" href="when_simulators_disagree_article.css">
+<link rel="stylesheet" href="../../../shared/holding/experiment.css">
+<script type="module" src="when_simulators_disagree_article.js"></script>
+</head>
+<body id="embed">
+<header class="lab-header">
+<nav>
+<a href="../../../20261221163750_the_mathematics_of_juggling_fi.html#lab-5">Jongleerauksen matematiikka</a>
+<div><a lang="en" href="en.html">English</a><a lang="ru" href="ru.html">Русский</a><a lang="fi" href="fi.html" aria-current="page">Suomi</a></div>
+</nav>
+<h1>Koe 6 · Kun simulaattorit ovat eri mieltä</h1>
+</header>
+<main class="lab">
+<figure id="experiment" aria-label="Kun simulaattorit ovat eri mieltä" hidden>
+<p id="problem" role="status" data-failure="Tallennetta ei voitu ladata. Voit lukea vertailun artikkelista.">Ladataan tallennetta…</p>
+  <fieldset id="register" disabled>
+  <legend>Tallennetut jaksot</legend>
+  <div class="examples"><button data-word="13">13</button><button data-word="31">31</button><button data-word="2">2</button><button data-word="312">312</button><button data-word="123">123</button><button data-word="423">423</button><button data-word="441">441</button><button data-word="531">531</button></div>
+  <div class="controls">
+    <label>Syöte <select id="pattern"></select></label>
+    <button id="rotate">Siirrä alkua iskulla</button>
+    <label>Vertaa <select id="measure"><option value="throws">Heittokorkeuksia</option><option value="holds" selected>Korkeuksia ja pitoja</option><option value="held">Palloja käsissä</option></select></label>
+    <label>Vertailukohta <select id="reference"></select></label>
+  </div>
+  <div class="stats" role="status"><b id="coverage"></b><span id="duration"></span></div>
+  <table><thead><tr><th scope="col">Isku</th><th data-slot="0">0</th><th data-slot="1">1</th><th data-slot="2">2</th><th data-slot="3">3</th><th scope="col">Kädessä</th></tr></thead>
+  </table>
+  <label class="rail">Aika iskuina <b id="instant"></b><input type="range" min="0" max="15" value="0" id="quarter"></label>
+  <button id="difference">Ensimmäinen ero</button> <button id="advance">Seuraava näyte</button>
+  <div aria-live="polite">
+  <p data-finding="13">gswapissa iskulla 1 lähtee kaksi palloa. Isku 3 jää tyhjäksi.</p>
+  <p data-finding="31" hidden>Kaikki kuusi toistavat kuvion 31.</p>
+  <p data-finding="312" hidden>Katso ykkösen jälkeistä kakkosta. JMLib ja gswap heittävät pallon. Muissa neljässä se pysyy kädessä.</p>
+  <p data-finding="2" hidden>Tässä 2H tarkoittaa pitoa ja pelkkä 2 heittoa.</p></div></fieldset>
+  <figcaption>Kunkin rivin tulos koskee koko jaksoa suhteessa valittuun ohjelmaan. Sininen merkitsee nykyistä iskua ja alleviivaus eroa. Toisessa näkymässä 2H tarkoittaa pitoa. Viimeisessä näkymässä kukin sarake näyttää iskun saman vaiheen. Kirjaimista voit seurata yksittäisiä palloja. ∅ tarkoittaa tyhjiä käsiä.</figcaption>
+</figure>
+<p id="fallback">Koe tarvitsee JavaScriptin.</p>
+</main>
+<footer class="lab-footer">
+<a href="../../../20261221163750_the_mathematics_of_juggling_fi.html#text-5">Lue selitys</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">© amaaov · CC BY 4.0</a>
+</footer>
+</body>
+</html>

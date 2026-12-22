@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Опыт 16 · Десять долей, чтобы узнать рисунок · Математика жонглирования</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/ten_beats_to_name_a_pattern/ru.html">
+<link rel="alternate" hreflang="en" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/ten_beats_to_name_a_pattern/en.html">
+<link rel="alternate" hreflang="ru" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/ten_beats_to_name_a_pattern/ru.html">
+<link rel="alternate" hreflang="fi" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/ten_beats_to_name_a_pattern/fi.html">
+<link rel="alternate" hreflang="x-default" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/ten_beats_to_name_a_pattern/en.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="stylesheet" href="ten_beats_to_name_a_pattern_article.css">
+<link rel="stylesheet" href="../../../shared/holding/experiment.css">
+<script type="module" src="ten_beats_to_name_a_pattern_article.js"></script>
+</head>
+<body id="embed">
+<header class="lab-header">
+<nav>
+<a href="../../../20261221163750_the_mathematics_of_juggling_ru.html#lab-17">Математика жонглирования</a>
+<div><a lang="en" href="en.html">English</a><a lang="ru" href="ru.html" aria-current="page">Русский</a><a lang="fi" href="fi.html">Suomi</a></div>
+</nav>
+<h1>Опыт 16 · Десять долей, чтобы узнать рисунок</h1>
+</header>
+<main class="lab">
+<figure id="experiment" hidden>
+ <div class="controls">
+ <label>Записывать <select id="sensor">
+ <option value="both">Ловли и броски по мячам</option>
+ <option value="catch">Ловли по мячам</option>
+ <option value="times">Время ловель и бросков</option>
+ <option value="pulse">Время ловель</option>
+ </select></label></div>
+ <div class="controls">
+ <button id="sparse">Восемь долей</button>
+ <button id="damage">Две ошибки и пропуск</button>
+ <button id="tie">Три ошибки и ничья</button>
+ <button id="reset">Сначала</button></div>
+ <figcaption>Нажимайте на столбец, чтобы скрыть его, изменить показание и вернуть исходное. Сверху ловля, снизу бросок. Точка означает отсутствие события, плюс обозначает мяч без номера. Видны до четырёх вариантов.</figcaption>
+ <fieldset id="before"><legend>До падения</legend>
+ <label>Рисунок <select class="pattern"></select></label>
+ <label>Доли <b class="length"></b>
+ <input class="span" type="range" min="1" max="36" value="9"></label>
+ <div class="tape" data-gap="Пропуск" data-error="Изменено"></div>
+ <div class="result" aria-live="polite" aria-atomic="true">
+ Минимум различий <b class="cost"></b> · Лучшие совпадения <b class="count"></b>
+ <div class="examples"></div></div></fieldset>
+ <fieldset id="after"><legend>После возобновления</legend>
+ <label>Рисунок <select class="pattern"></select></label>
+ <label>Доли <b class="length"></b>
+ <input class="span" type="range" min="1" max="36" value="9"></label>
+ <div class="tape" data-gap="Пропуск" data-error="Изменено"></div>
+ <div class="result" aria-live="polite" aria-atomic="true">
+ Минимум различий <b class="cost"></b> · Лучшие совпадения <b class="count"></b>
+ <div class="examples"></div></div></fieldset>
+ </figure>
+<p id="fallback">Для этого опыта нужен JavaScript.</p>
+</main>
+<footer class="lab-footer">
+<a href="../../../20261221163750_the_mathematics_of_juggling_ru.html#text-17">Читать объяснение</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">© amaaov · CC BY 4.0</a>
+</footer>
+</body>
+</html>

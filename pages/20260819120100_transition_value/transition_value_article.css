@@ -1,0 +1,109 @@
+* { box-sizing: border-box }
+:root {
+  --ink: #211a43;
+  --sky: #ffddbc;
+  --lake: #181643;
+  --gold: #ffd06e;
+  --mint: #7ff6cf;
+  color: var(--ink);
+  background: #fff6e8;
+  font: 100%/1.45 "Avenir Next", "Trebuchet MS", Arial, sans-serif;
+  scroll-padding-top: 5rem;
+}
+body { margin: 0 }
+[hidden] { display: none }
+a { color: #853344; text-underline-offset: .17em; text-decoration-thickness: .075em }
+a:hover { text-decoration-thickness: .15em }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+.skip { position: absolute; top: -8rem; z-index: 3; background: white; padding: 1rem }
+.skip:focus { top: .5rem; left: .5rem }
+.site-top, footer, nav, .row, .actions, .moves {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+.site-top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--sky);
+  padding: .8rem 5%;
+  box-shadow: 0 1px #211a4330;
+}
+.site-top > a { font-size: 1.35rem; font-weight: 900; letter-spacing: -.05em; text-decoration: none }
+.site-top a, [aria-current] { color: inherit }
+[aria-current] { text-decoration: none; font-weight: bold }
+.cover { background: var(--sky); text-align: center; padding-top: clamp(2rem,4vw,4rem) }
+.cover div { font-size: .92rem; font-weight: 600; letter-spacing: .06em }
+h1, h2, h3 { margin: 0; line-height: 1.07; text-wrap: balance; letter-spacing: -.045em }
+h1 { font: 900 clamp(2rem,10vw,7.6rem)/1.08 Arial, sans-serif; letter-spacing: -.051em; word-spacing: .06em; margin: .15em 0 }
+:lang(ru) h1 { font-size: clamp(1.95rem,9vw,6.6rem) }
+canvas { display: block; width: 100%; height: auto; image-rendering: pixelated }
+.lake { max-width: 62rem; margin: auto }
+.cover { background: linear-gradient(var(--sky) calc(100% - min(10.625vw,6.5875rem)),#329ca6 0) }
+article {
+  margin: clamp(2rem,5vw,4rem) auto;
+  width: min(39rem, 90%);
+  font: clamp(1.16rem,1rem + .35vw,1.34rem)/1.61 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+article > p { text-wrap: pretty; hyphens: auto; text-align: justify; margin: 0 0 1.1em }
+article > p:first-child { font-size: 1.2em; line-height: 1.43; text-align: left; hyphens: manual }
+h2 { font: bold clamp(1.9rem,4.6vw,3rem)/1.08 "Trebuchet MS", Arial, sans-serif; margin: 1.9em 0 .6em }
+#film {
+  margin: 2rem min(0px, max(-3vw, 21rem - 50vw));
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--lake);
+  color: #fff4d7;
+  font: 1.03rem/1.45 "Trebuchet MS", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#film p { margin: .8rem 0 1rem }
+h3 { font-size: clamp(1.38rem,4vw,2rem); color: var(--gold) }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; text-align: center; margin-bottom: .85rem }
+video { display: block; width: 100%; max-height: 37vh; background: #302d2e; margin-bottom: .35rem }
+.pair video { max-height: 23vh }
+.pair b, output { color: var(--mint) }
+input, button { font: inherit; max-width: 100% }
+button, input::file-selector-button {
+  font: inherit;
+  font-weight: bold;
+  color: inherit;
+  border: 2px solid #8781ab;
+  cursor: pointer;
+  padding: .5rem;
+  min-height: 44px;
+  background: var(--lake);
+}
+input[type=range] {
+  display: block;
+  width: 100%;
+  margin: .35rem 0;
+  accent-color: var(--mint);
+  cursor: pointer;
+  height: 38px;
+  background: linear-gradient(90deg, transparent var(--start), #ffce8144 var(--start) var(--end), transparent var(--end));
+}
+input[type=file] { display: block; margin-top: .5rem; width: 100% }
+.actions { justify-content: center; gap: .5rem }
+[data-loop], [data-reveal] { color: var(--lake); background: var(--gold); border-color: var(--gold); flex-grow: 1 }
+[data-reveal] { width: 100% }
+[data-example] { margin-top: .6rem }
+button:enabled:hover, input::file-selector-button:hover { background: var(--mint); color: var(--lake) }
+button:disabled { opacity: .6; cursor: default }
+#film label { display: block; border-top: 1px solid #8781ab; margin-top: 1em; padding-top: 1em }
+#film :focus-visible { outline-color: white }
+footer { justify-content: center; padding: 2rem 5%; background: var(--sky); font-size: .95rem }
+@media (max-width: 38rem) {
+  article > p { text-align: left; hyphens: manual }
+  #film { margin-inline: -5.55%; font-size: 1rem }
+  .actions { gap: .4rem }
+  button { padding: .45rem .32rem }
+  .site-top { gap: .3rem }
+  .cover div { font-size: .85rem; letter-spacing: 0 }
+}
+@media print {
+  #film, .site-top, .lake, .skip { display: none }
+  h2 { break-after: avoid }
+}

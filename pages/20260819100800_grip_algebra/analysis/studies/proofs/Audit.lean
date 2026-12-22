@@ -1,0 +1,139 @@
+import Rejected
+/- Dependency audit for all deliverables. -/
+#print axioms Grip.H001
+#print axioms Grip.H002
+#print axioms Grip.H003
+#print axioms Grip.H004
+#print axioms Grip.H005
+#print axioms Grip.H006
+#print axioms Grip.H007
+#print axioms Grip.H008
+#print axioms Grip.H009
+#print axioms Grip.H010
+#print axioms Grip.H011
+#print axioms Grip.H012
+#print axioms Grip.H013
+#print axioms Grip.H014
+#print axioms Grip.H015
+#print axioms Grip.H016
+#print axioms Grip.H017
+#print axioms Grip.H018
+#print axioms Grip.H019
+#print axioms Grip.H020
+#print axioms Grip.H021
+#print axioms Grip.H022
+#print axioms Grip.H023
+#print axioms Grip.H024
+#print axioms Grip.H025
+#print axioms Grip.H026
+#print axioms Grip.H027
+#print axioms Grip.H028
+#print axioms Grip.H029
+#print axioms Grip.H030
+#print axioms Grip.H031
+#print axioms Grip.H032
+#print axioms Grip.H033
+#print axioms Grip.H034
+#print axioms Grip.H035
+#print axioms Grip.H036
+#print axioms Grip.H037
+#print axioms Grip.H038
+#print axioms Grip.H039
+#print axioms Grip.H040
+#print axioms Grip.H041
+#print axioms Grip.H042
+#print axioms Grip.H043
+#print axioms Grip.H044
+#print axioms Grip.H045
+#print axioms Grip.H046
+#print axioms Grip.H047
+#print axioms Grip.H048
+#print axioms Grip.H049
+#print axioms Grip.H050
+#print axioms Grip.H051
+#print axioms Grip.H052
+#print axioms Grip.H053
+#print axioms Grip.H054
+#print axioms Grip.H055
+#print axioms Grip.H056
+#print axioms Grip.H057
+#print axioms Grip.H058
+#print axioms Grip.H059
+#print axioms Grip.H060
+#print axioms Grip.H061
+#print axioms Grip.H062
+#print axioms Grip.H063
+#print axioms Grip.H064
+#print axioms Grip.H065
+#print axioms Grip.H066
+#print axioms Grip.H067
+#print axioms Grip.H068
+#print axioms Grip.H069
+#print axioms Grip.H070
+#print axioms Grip.H071
+#print axioms Grip.H072
+#print axioms Grip.H073
+#print axioms Grip.H074
+#print axioms Grip.H075
+#print axioms Grip.H076
+#print axioms Grip.H077
+#print axioms Grip.H078
+#print axioms Grip.H079
+#print axioms Grip.H080
+#print axioms Grip.H081
+#print axioms Grip.H082
+#print axioms Grip.H083
+#print axioms Grip.H084
+#print axioms Grip.H085
+#print axioms Grip.H086
+#print axioms Grip.H087
+#print axioms Grip.H088
+#print axioms Grip.H089
+#print axioms Grip.H090
+#print axioms Grip.H091
+#print axioms Grip.H092
+#print axioms Grip.H093
+#print axioms Grip.H094
+#print axioms Grip.H095
+#print axioms Grip.H096
+#print axioms Grip.H097
+#print axioms Grip.H098
+#print axioms Grip.H099
+#print axioms Grip.H100
+#print axioms Grip.R001
+#print axioms Grip.R002
+#print axioms Grip.R003
+#print axioms Grip.R004
+#print axioms Grip.R005
+#print axioms Grip.R006
+#print axioms Grip.R007
+#print axioms Grip.R008
+#print axioms Grip.R009
+#print axioms Grip.R010
+#print axioms Grip.R011
+#print axioms Grip.R012
+#print axioms Grip.R013
+#print axioms Grip.R014
+#print axioms Grip.R015
+#print axioms Grip.R016
+#print axioms Grip.R017
+#print axioms Grip.R018
+#print axioms Grip.R019
+#print axioms Grip.R020
+#print axioms Grip.R021
+#print axioms Grip.R022
+#print axioms Grip.R023
+#print axioms Grip.R024
+#print axioms Grip.R025
+
+example (p : ℝ) : Grip.mix 0 p = 0 := by simp [Grip.mix]
+example (p : ℝ) : Grip.mix 1 p - Grip.mix 0 p = 0 := by simp [Grip.mix]
+
+example : Questions.ReturnTime := Grip.H001
+
+example (m g b d : ℝ) :
+    Grip.launch m g b d 6 + Grip.launch m g b d 4 - 2*Grip.launch m g b d 5 = m*g^2*b^2/4 := by
+  linarith [Grip.H052 m g b d d]
+
+example (p : ℝ) : Grip.mix 3 p = 3*p - 3*p^2 := by
+  linarith [Grip.H005 p]

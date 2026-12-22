@@ -203,10 +203,11 @@ test("siteswap 2[22] with hold convention stays K on three objects", () => {
   assert.ok(samples.every((sample) => sample.held === 3));
 });
 
-test("siteswap 3 with r >= 1/2 stays AK almost everywhere", () => {
+test("siteswap 3 stays mixed exactly from half a hand cycle", () => {
   assert.equal(cascadeStaysMixed(0.75), true);
   assert.equal(cascadeStaysMixed(0.5), true);
   assert.equal(cascadeStaysMixed(0.4), false);
+  assert.equal(cascadeStaysMixed(0.49999), false);
 });
 
 test("cascade occupancy still runs at zero dwell and at full dwell", () => {

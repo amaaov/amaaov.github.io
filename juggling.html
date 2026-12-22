@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mathematics of juggling | Siteswap animator, physics and passing</title>
+  <meta name="description" content="Explore juggling mathematics with a siteswap animator, a throw height calculator and a 3D passing simulator. Check the models against data, source code and Lean proofs.">
+  <link rel="canonical" href="https://amaaov.github.io/juggling.html">
+  <link rel="icon" href="favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amaaov.github.io/juggling.html">
+  <meta property="og:title" content="Mathematics of juggling">
+  <meta property="og:description" content="Follow a three-ball cascade from siteswap notation to hand contact, flight time and throw height. Try the simulations and inspect the calculations.">
+  <meta property="og:image" content="https://amaaov.github.io/index.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mathematics of juggling">
+  <meta name="twitter:description" content="Try a siteswap animator, a juggling physics calculator and a 3D passing simulator. Explore the research behind them.">
+  <meta name="twitter:image" content="https://amaaov.github.io/index.jpeg">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Mathematics of juggling",
+      "url": "https://amaaov.github.io/juggling.html",
+      "inLanguage": "en",
+      "hasPart": [
+        {"@type":"Article","name":"Holding Topology","url":"https://amaaov.github.io/pages/20260819100800_grip_algebra_en.html"},
+        {"@type":"WebApplication","name":"Holding Topology Animator","url":"https://amaaov.github.io/demo/holding_topology_animator/index.html"},
+        {"@type":"WebApplication","name":"Holding Calculator","url":"https://amaaov.github.io/demo/holding_calculator/index.html"},
+        {"@type":"WebApplication","name":"3D juggling simulator for club passing","url":"https://amaaov.github.io/pages/20260824170700_holding_topology_passing/court.html"},
+        {"@type":"WebApplication","name":"Holding Topology FM-1","url":"https://amaaov.github.io/demo/holding_topology_fm1/index.html"}
+      ]
+    }
+  </script>
+  <style>
+    body { margin: auto; max-width: 66rem; padding: 0 5vw 3rem; background: #fcf8ee; color: #20232e; font: 1.15rem/1.53 Georgia, serif; }
+    a { color: #163e97; text-underline-offset: .17em; }
+    a:hover, a:focus-visible { color: #993311; }
+    nav, footer, figcaption, .tools { font: 1rem/1.55 system-ui, sans-serif; }
+    nav, footer { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; padding: 1.2rem 0; }
+    nav { border-bottom: 1px solid; }
+    nav a:first-child { margin-right: auto; font-weight: bold; }
+    h1, h2, h3 { font-weight: normal; line-height: 1.1; text-wrap: balance; }
+    h1 { margin: .55em 0; letter-spacing: -.045em; font-size: clamp(2.6rem, 7vw, 5.6rem); }
+    h2 { font-size: 2rem; margin: 0 0 .6em; }
+    h3 { font-size: 1.5rem; margin: 1.2em 0 .4em; }
+    p { margin: 0 0 1em; max-width: 65ch; }
+    section, footer { border-top: 1px solid; padding-top: 1.6rem; margin-top: 1.6rem; }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4vw; }
+    .tools p { margin: 0; padding: .8rem 0; border-top: 1px solid #bfb9aa; }
+    .tools a { display: block; font-weight: 650; }
+    figure { margin: 0; align-self: center; }
+    svg { display: block; width: 100%; font: 16px system-ui, sans-serif; }
+    figcaption { margin-top: .5rem; }
+    @media (max-width: 48rem) { .columns { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav aria-label="Site"><a href="./">amaaåv</a><a href="pages.html">Articles</a><a href="demos.html">Demos</a></nav>
+  <main>
+    <h1>Mathematics of juggling</h1>
+    <div class="columns">
+      <div>
+        <h2>Can both hands be empty during a three-ball cascade?</h2>
+        <p>Yes. Throw every 0.40 seconds and hold each ball for 0.20 seconds. In a steady alternating cascade, both hands are empty for half of every beat. Hold each ball for 0.40 seconds instead and the next catch coincides with the release.</p>
+        <p>Both patterns have the same siteswap, <strong>3</strong>. Each ball comes up for another throw three beats later. The dwell ratio tells you how much of a hand’s two-beat cycle it spends holding a ball.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 390 244" role="img" aria-labelledby="plot-title plot-desc">
+          <title id="plot-title">Height above release over time for two throws</title>
+          <desc id="plot-desc">At 25 percent dwell the ball flies for one second and rises 1.23 metres. At 50 percent dwell it flies for 0.80 seconds and rises 0.78 metres.</desc>
+          <path d="M25 42H205 M25 99.6H169" stroke="#969184" stroke-dasharray="3 4"/>
+          <path d="M25 20V202H372" fill="none" stroke="#20232e"/>
+          <path d="M25 202Q195 -118 365 202" fill="none" stroke="#163e97" stroke-width="3"/>
+          <path d="M25 202Q161 -2.8 297 202" fill="none" stroke="#ad3814" stroke-width="3" stroke-dasharray="7 4"/>
+          <g fill="#163e97"><circle cx="195" cy="42" r="6"/><text x="195" y="24" text-anchor="middle">25% dwell · 1.23 m</text></g>
+          <g fill="#98320e"><circle cx="161" cy="99.6" r="6"/><text x="161" y="158" text-anchor="middle">50% dwell · 0.78 m</text></g>
+          <g text-anchor="middle" fill="#20232e"><text x="26" y="227">0 s</text><text x="297" y="227">0.80 s</text><text x="365" y="227">1 s</text></g>
+        </svg>
+        <figcaption>Flight time equals three beats minus dwell time. These <a href="pages/20260819100800_grip_algebra/analysis/results/mechanics.csv">model results (CSV)</a> assume equal release and catch heights, gravity of 9.81 m/s² and negligible drag.</figcaption>
+      </figure>
+    </div>
+    <section>
+      <h2>Try a pattern</h2>
+      <div class="columns tools">
+        <p><a href="demo/holding_topology_animator/index.html">Siteswap animator, generator and validator</a>Enter 3 or 531 in Holding Topology Animator. Change dwell and watch which balls stay in contact.</p>
+        <p><a href="demo/holding_calculator/index.html">Juggling physics calculator</a>Set 150 catches per minute for the cascade above. Compare flight time and throw height at 25% and 50% dwell.</p>
+        <p><a href="pages/20260824170700_holding_topology_passing/court.html">3D club passing simulator</a>Rotate the court and step through a passing siteswap. Try the six-club ultimate with a pass on every beat.</p>
+        <p><a href="demo/holding_topology_fm1/index.html">Siteswap music and juggling sonification</a>Listen to the rhythm of a pattern and change the synthesizer settings in Holding Topology FM-1.</p>
+      </div>
+    </section>
+    <section>
+      <h2>What does siteswap leave open?</h2>
+      <p>In <a href="pages/20260819100800_grip_algebra_en.html">Holding Topology</a>, Boris Fontanov describes a juggling state space by asking which objects the performer holds at each instant. With three labelled balls, grip algebra distinguishes eight subsets, including the empty set. Counting balls alone gives four possible totals.</p>
+      <h3>Why do siteswap animators disagree?</h3>
+      <p>Try <strong>13</strong> with a long dwell. One animator can give the short throw a fixed flight time. Another can move the release earlier. Even the order of catches can change. Compare the <a href="pages/20260819100800_grip_algebra/analysis/lean/validation/clocks.md">two timing conventions</a>.</p>
+      <h3>Can identical siteswaps feel different?</h3>
+      <p>The higher throw in the diagram gives the hand more time empty. <a href="https://ccom.uprrp.edu/~humberto/shannons-juggling-theorem.html">Shannon’s juggling theorem</a> relates flight, dwell and vacant time in a uniform pattern. To find out which version feels harder, you would have to ask the juggler.</p>
+      <h3>How can a juggling game give hands and objects separate clocks?</h3>
+      <p>Schedule the next hand action on the beat and keep a return deadline for each airborne ball. Two empty hands can face different next catches. The <a href="pages/20260819100800_grip_algebra/analysis/lean/validation/coverings.md">deadline examples</a> explore how long each ball can wait.</p>
+      <h3>Can a missing catch be reconstructed?</h3>
+      <p>With a known gap and a fixed set of possible catch sequences, compare every visible position. If the remaining sequences agree on the missing ball, you can fill the gap. See the <a href="pages/20260819100800_grip_algebra/analysis/lean/validation/observations.md">reconstruction experiments</a>.</p>
+    </section>
+    <section>
+      <h2>Source code and experiments</h2>
+      <p>Start with the <a href="pages/20260819100800_grip_algebra/siteswap.js">JavaScript siteswap parser</a> or browse the <a href="https://github.com/amaaov/amaaov.github.io/tree/main/pages/20260819100800_grip_algebra">juggling simulation source code</a>. Run the <a href="pages/20260819100800_grip_algebra/analysis/README.md">Ruby and Julia calculations</a> on the <a href="pages/20260819100800_grip_algebra/analysis/scenarios.csv">scenario data</a> or check the <a href="pages/20260819100800_grip_algebra/analysis/lean/README.md">Lean 4 proofs</a>.</p>
+      <p>For flexible props, read about <a href="pages/20260802120000_poi_as_sport_juggling_prop.html">toss poi and poi juggling notation</a> or try the <a href="pages/20260802094500_poi_juggling_skill_quest.html">poi skill progression</a>.</p>
+    </section>
+  </main>
+  <footer><a href="https://inferentium.org/pages/catalogue.html#juggling">Movement and contact in the Inferentium catalogue</a></footer>
+</body>
+</html>

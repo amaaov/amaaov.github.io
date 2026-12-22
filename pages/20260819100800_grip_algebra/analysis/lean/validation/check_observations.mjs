@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
-import { observe } from "../../../../20261221161510_when_a_catch_goes_missing/observations.mjs";
-import { reference, unrestrictedUnique } from "../../../../20261221160101_how_many_balls_must_you_watch/reconstruction.mjs";
+import { observe } from "../../../../20261221163750_the_mathematics_of_juggling/experiments/when_a_catch_goes_missing/observations.mjs";
+import { catalogue, reference, unrestrictedUnique } from "../../../../20261221163750_the_mathematics_of_juggling/experiments/how_many_balls_must_you_watch/reconstruction.mjs";
 
 const word=reference(9);
 const slots=Array.from(word,(_,i)=>i);
@@ -95,3 +95,20 @@ for (const [n,k,route] of [[4,2,"12132434"],[4,3,"12314234"],
   assert.equal(wait,2*k-1);
   console.log("Even",n,"held",n-k,n-k+1,"period",path.length,"wait",wait);
 }
+
+// Slot queries about ball 1 may return a positive or a confirmed negative.
+const named=[...new Set(word)];
+const canonical=word.replace(/./g,c=>named.indexOf(c)+1);
+const options=catalogue(9).filter(row=>row!==canonical).flatMap(row=>named.map(label=>[row,label]));
+const masks=slots.map(i=>options.reduce((mask,[row,label])=>
+  (mask<<1n)|BigInt((word[i]==="1")!==(row[i]===label)),0n));
+const all=(1n<<BigInt(options.length))-1n;
+const triples=[0,0,0,0];
+for (let i=0;i<126;i++) for (let j=i+1;j<126;j++) {
+  const pair=masks[i]|masks[j];
+  assert.notEqual(pair,all);
+  for (let k=j+1;k<126;k++) if ((pair|masks[k])===all)
+    triples[[i,j,k].filter(pos=>word[pos]==="1").length]++;
+}
+assert.deepEqual(triples,[0,0,153,197]);
+console.log("Decisive triples by positive count",triples);

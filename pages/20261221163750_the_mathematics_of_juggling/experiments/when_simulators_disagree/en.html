@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment 6 · When Simulators Disagree · The Mathematics of Juggling</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/en.html">
+<link rel="alternate" hreflang="en" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/en.html">
+<link rel="alternate" hreflang="ru" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/ru.html">
+<link rel="alternate" hreflang="fi" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/fi.html">
+<link rel="alternate" hreflang="x-default" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/en.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="stylesheet" href="when_simulators_disagree_article.css">
+<link rel="stylesheet" href="../../../shared/holding/experiment.css">
+<script type="module" src="when_simulators_disagree_article.js"></script>
+</head>
+<body id="embed">
+<header class="lab-header">
+<nav>
+<a href="../../../20261221163750_the_mathematics_of_juggling.html#lab-5">The Mathematics of Juggling</a>
+<div><a lang="en" href="en.html" aria-current="page">English</a><a lang="ru" href="ru.html">Русский</a><a lang="fi" href="fi.html">Suomi</a></div>
+</nav>
+<h1>Experiment 6 · When Simulators Disagree</h1>
+</header>
+<main class="lab">
+<figure id="experiment" aria-label="When Simulators Disagree" hidden>
+<p id="problem" role="status" data-failure="Recording unavailable. Read the comparison in the article.">Loading the recording…</p>
+  <fieldset id="register" disabled>
+  <legend>Recorded cycles</legend>
+  <div class="examples"><button data-word="13">13</button><button data-word="31">31</button><button data-word="2">2</button><button data-word="312">312</button><button data-word="123">123</button><button data-word="423">423</button><button data-word="441">441</button><button data-word="531">531</button></div>
+  <div class="controls">
+    <label>Input <select id="pattern"></select></label>
+    <button id="rotate">Rotate one beat</button>
+    <label>Compare <select id="measure"><option value="throws">Heights</option><option value="holds" selected>Heights and holds</option><option value="held">Balls in hand</option></select></label>
+    <label>Reference <select id="reference"></select></label>
+  </div>
+  <div class="stats" role="status"><b id="coverage"></b><span id="duration"></span></div>
+  <table><thead><tr><th scope="col">Beat</th><th data-slot="0">0</th><th data-slot="1">1</th><th data-slot="2">2</th><th data-slot="3">3</th><th scope="col">Held</th></tr></thead>
+  </table>
+  <label class="rail">Time in beats <b id="instant"></b><input type="range" min="0" max="15" value="0" id="quarter"></label>
+  <button id="difference">First difference</button> <button id="advance">Next sample</button>
+  <div aria-live="polite">
+  <p data-finding="13">Two releases share beat 1 in gswap. Beat 3 is empty.</p>
+  <p data-finding="31" hidden>All six runs reproduce 31.</p>
+  <p data-finding="312" hidden>Watch the 2 after the 1. JMLib and gswap throw it. The other four keep it in hand.</p>
+  <p data-finding="2" hidden>2H records a hold. A plain 2 here means a throw.</p></div></fieldset>
+  <figcaption>Each row compares a full cycle with the selected reference. Blue marks the current beat. Underlining marks a difference. A held 2 appears as 2H in the second view. In the last view each column shows the same fraction of a beat. Letters follow individual balls. ∅ means empty hands.</figcaption>
+</figure>
+<p id="fallback">Enable JavaScript to run this experiment.</p>
+</main>
+<footer class="lab-footer">
+<a href="../../../20261221163750_the_mathematics_of_juggling.html#text-5">Read the explanation</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">© amaaov · CC BY 4.0</a>
+</footer>
+</body>
+</html>

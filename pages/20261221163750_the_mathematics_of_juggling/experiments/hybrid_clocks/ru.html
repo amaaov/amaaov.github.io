@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Опыт 18 · Три замены и третьи часы · Математика жонглирования</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/hybrid_clocks/ru.html">
+<link rel="alternate" hreflang="en" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/hybrid_clocks/en.html">
+<link rel="alternate" hreflang="ru" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/hybrid_clocks/ru.html">
+<link rel="alternate" hreflang="fi" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/hybrid_clocks/fi.html">
+<link rel="alternate" hreflang="x-default" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/hybrid_clocks/en.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="stylesheet" href="hybrid_clocks_article.css">
+<link rel="stylesheet" href="../../../shared/holding/experiment.css">
+<script type="module" src="hybrid_clocks_article.js"></script>
+</head>
+<body id="embed">
+<header class="lab-header">
+<nav>
+<a href="../../../20261221163750_the_mathematics_of_juggling_ru.html#lab-19">Математика жонглирования</a>
+<div><a lang="en" href="en.html">English</a><a lang="ru" href="ru.html" aria-current="page">Русский</a><a lang="fi" href="fi.html">Suomi</a></div>
+</nav>
+<h1>Опыт 18 · Три замены и третьи часы</h1>
+</header>
+<main class="lab">
+<figure id="experiment" hidden data-best="Лучший нелинейный ряд" data-compare="Каждый столбец соответствует одной доле. Новые высоты выделены жёлтым. Подчёркнутый ноль означает паузу." data-none="При таком множителе переставить три высоты нельзя." data-even="При чётном периоде нельзя использовать каждую высоту ровно один раз.">
+<h2>Два ряда в одном ритме</h2>
+<div class="controls"><label>Период<select id="period"></select></label><label>Множитель<select id="slope"></select></label></div>
+<div id="board"></div>
+<div id="note" role="status"></div>
+<label><output id="which" for="pick"></output>Вариант<input id="pick" type="range" min="1"></label>
+<div class="totals" aria-live="polite"><span>Вариантов <strong id="moves"></strong></span><span>Неоднозначных троек <strong id="ambiguous"></strong></span></div>
+<div class="totals"><span>Один бросок <strong id="solo"></strong></span><span>Два броска <strong id="double"></strong></span></div>
+<h2 id="clocks">Когда удерживаются все три мяча?</h2>
+<div class="controls"><label>Частоты<select id="speed"><option value="sum">1, √2, 1 + √2</option><option value="independent">1, √2, √3</option><option value="locked">1, √2, √8</option><option value="rational">1, 7/5, 12/5</option></select></label>
+<label>Фаза часов C<select id="phase"><option value="0">0</option><option value="2">1/3</option><option value="5">5/6</option></select></label>
+<label>Циклов часов A<select id="horizon"><option>10</option><option>100</option><option>1000</option><option selected>10000</option></select></label></div>
+<label><output id="held" for="duty"></output>Доля цикла в руке<input id="duty" type="range" min="0" max="60" value="20"></label>
+<canvas id="trace" width="950" height="196" aria-hidden="true"></canvas>
+<figcaption>Первые пять циклов часов A. На нижней полосе видны моменты общего удержания.</figcaption>
+<table aria-live="polite"><thead><tr><th>Знак</th><th>За период</th><th>Предел</th></tr></thead><tbody><tr><th scope="row">α</th><td id="free-measure"></td><td id="free-limit"></td></tr><tr><th scope="row">ακ</th><td id="mixed-measure"></td><td id="mixed-limit"></td></tr><tr><th scope="row">κ</th><td id="measure"></td><td id="limit"></td></tr></tbody></table>
+</figure>
+<p id="fallback">Для этого опыта нужен JavaScript.</p>
+</main>
+<footer class="lab-footer">
+<a href="../../../20261221163750_the_mathematics_of_juggling_ru.html#text-19">Читать объяснение</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">© amaaov · CC BY 4.0</a>
+</footer>
+</body>
+</html>

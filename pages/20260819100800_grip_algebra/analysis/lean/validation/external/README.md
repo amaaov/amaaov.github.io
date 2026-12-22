@@ -46,3 +46,26 @@ The runner exits with status 1 if it finds differences. The pinned versions prod
 ```sh
 cmp validation/external/observations.json "$work/result.json"
 ```
+
+## Four external programs and two local controls
+
+[When Simulators Disagree](../../../../../20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/en.html#experiment) replays a [separate comparison](../check_panel.mjs) on every valid string of one through four digits from 1 through 5. There are 112 such strings. The [112 entries in the classics catalogue](../README.md#preset-comparisons) are a different collection.
+
+The two pinned programs above are joined by [JMLib 2.0.1](https://www.npmjs.com/package/jmlib/v/2.0.1) and [Juggling Tools 1.1.0](https://www.npmjs.com/package/@juggling-tools/simulator/v/1.1.0). The site animator and FM-1 share project conventions. Their browser and C snapshots appear separately and do not enter the external agreement totals. FM-1 runs as host-compiled firmware code, without hardware. All six rows replay recordings. There is no live request to an external animator.
+
+The [adapters](animators.mjs) read movement and catch flags from JMLib and hand coordinates from Juggling Tools with thrown holds switched off. Samples use the midpoints of the four quarters of each beat. Five engines use half a beat of dwell. JMLib quantizes dwell, giving 6/12, 4/8, 5/10 or 4/9 of a beat. We use its frame containing each midpoint and also check every native frame against the corresponding Lean clock. None of these readings measures real contacts or certifies equality between samples.
+
+Lean checks route consistency, ball count, sampled contacts and whether the heights reproduce the input up to rotation. A changed input can still have internally consistent contacts. For a successful replay the first matching phase aligns the recorded sequence to the written word. Otherwise the original recorded start is retained. The [comparison](../../../../../20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/panel.mjs) sorts whole per-ball binary histories before assigning letters. It keeps multiplicity, permits one fixed renaming, and compares over a common period. Heights omit the hold flag. The second view keeps it. The last compares sampled sets of held balls, ignoring hand and geometry.
+
+Of 672 schedules, all passed the route and contact checks. All four external programs agreed on heights for 67 inputs and on the heights with holds for 39. The same 39 had equal sampled contact histories. Relative to Juggling Lab, JMLib differed on exactly the 15 strings containing a cyclic 12. Juggling Tools agreed on every input. For gswap the 45 changed sequences and the treatment of twos both matter.
+
+Removing repetitions and grouping rotations gives 30 families. All four programs agreed on sampled histories throughout four families, on some inputs in thirteen families, and on none in thirteen. These are exhaustive counts in a small input domain with fixed settings. The software sample is purposive and excludes passing, synchronous and multiplex trials in this comparison.
+
+After preparing `work` as above, use a C11 compiler and a fresh directory for the [pinned packages](packages.sh). Run from the Lean directory.
+
+```sh
+packages=$(mktemp -d)
+sh validation/external/packages.sh "$packages"
+node validation/check_panel.mjs "$work" "$packages" > "$work/panel.json"
+cmp "$work/panel.json" ../../../20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/recordings.json
+```

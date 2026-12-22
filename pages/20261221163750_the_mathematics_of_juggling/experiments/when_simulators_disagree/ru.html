@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Опыт 6 · Когда симуляторы расходятся · Математика жонглирования</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/ru.html">
+<link rel="alternate" hreflang="en" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/en.html">
+<link rel="alternate" hreflang="ru" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/ru.html">
+<link rel="alternate" hreflang="fi" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/fi.html">
+<link rel="alternate" hreflang="x-default" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/when_simulators_disagree/en.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="stylesheet" href="when_simulators_disagree_article.css">
+<link rel="stylesheet" href="../../../shared/holding/experiment.css">
+<script type="module" src="when_simulators_disagree_article.js"></script>
+</head>
+<body id="embed">
+<header class="lab-header">
+<nav>
+<a href="../../../20261221163750_the_mathematics_of_juggling_ru.html#lab-5">Математика жонглирования</a>
+<div><a lang="en" href="en.html">English</a><a lang="ru" href="ru.html" aria-current="page">Русский</a><a lang="fi" href="fi.html">Suomi</a></div>
+</nav>
+<h1>Опыт 6 · Когда симуляторы расходятся</h1>
+</header>
+<main class="lab">
+<figure id="experiment" aria-label="Когда симуляторы расходятся" hidden>
+<p id="problem" role="status" data-failure="Не удалось загрузить запись. Сравнение приведено в статье.">Загрузка записи…</p>
+  <fieldset id="register" disabled>
+  <legend>Записи циклов</legend>
+  <div class="examples"><button data-word="13">13</button><button data-word="31">31</button><button data-word="2">2</button><button data-word="312">312</button><button data-word="123">123</button><button data-word="423">423</button><button data-word="441">441</button><button data-word="531">531</button></div>
+  <div class="controls">
+    <label>Ввод <select id="pattern"></select></label>
+    <button id="rotate">Сдвинуть на долю</button>
+    <label>Сравнить <select id="measure"><option value="throws">Высоты</option><option value="holds" selected>Высоты и удержания</option><option value="held">Мячи в руках</option></select></label>
+    <label>Образец <select id="reference"></select></label>
+  </div>
+  <div class="stats" role="status"><b id="coverage"></b><span id="duration"></span></div>
+  <table><thead><tr><th scope="col">Доля</th><th data-slot="0">0</th><th data-slot="1">1</th><th data-slot="2">2</th><th data-slot="3">3</th><th scope="col">В руках</th></tr></thead>
+  </table>
+  <label class="rail">Время в долях <b id="instant"></b><input type="range" min="0" max="15" value="0" id="quarter"></label>
+  <button id="difference">Первое различие</button> <button id="advance">Дальше</button>
+  <div aria-live="polite">
+  <p data-finding="13">В gswap на долю 1 приходятся два броска. Доля 3 пустует.</p>
+  <p data-finding="31" hidden>Все шесть программ воспроизводят 31.</p>
+  <p data-finding="312" hidden>Посмотрите на двойку после единицы. В JMLib и gswap мяч летит, в остальных четырёх программах он остаётся в руке.</p>
+  <p data-finding="2" hidden>Здесь 2H означает удержание, а 2 без буквы означает бросок.</p></div></fieldset>
+  <figcaption>В каждой строке с образцом сравнивается весь цикл. Синим выделена текущая доля, подчёркиванием отмечены расхождения. Во втором режиме 2H означает удержание. В последнем столбцы показывают одну и ту же фазу каждой доли. По буквам можно следить за каждым мячом. ∅ означает пустые руки.</figcaption>
+</figure>
+<p id="fallback">Для этого опыта нужен JavaScript.</p>
+</main>
+<footer class="lab-footer">
+<a href="../../../20261221163750_the_mathematics_of_juggling_ru.html#text-5">Читать объяснение</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">© amaaov · CC BY 4.0</a>
+</footer>
+</body>
+</html>

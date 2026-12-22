@@ -39,6 +39,7 @@ Tempfile.create(["Protocols", ".lean"]) do |file|
     first = events.first
     count = number(first, "object_count")
     period = number(first, "protocol_cycle_beats")
+    permission = { "true" => true, "false" => false }.fetch(first.fetch("hold_twos"))
     ratio = Rational(first.fetch("dwell_ratio")) * 2
     beat = ratio.denominator
     duration = period * beat
@@ -50,7 +51,7 @@ Tempfile.create(["Protocols", ".lean"]) do |file|
     name = "protocol#{index}"
     file.puts <<~LEAN
       def #{name} : List (Action #{count} Nat) := [#{actions.join(", ")}]
-      example : Fits #{period} #{beat} #{name} := by decide
+      example : Recorded #{permission} #{period} #{beat} #{name} := by decide
       example :
           let trace := (List.range #{duration}).map fun t => weight (held #{period} #{beat} #{name} t)
           (List.range #{count+1}).map (fun q => trace.count q) = #{ticks.map(&:to_i)} := by decide

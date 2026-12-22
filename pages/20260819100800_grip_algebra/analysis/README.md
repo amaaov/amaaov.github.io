@@ -14,9 +14,11 @@ The browser court is not an input to this analysis. It is an illustration with n
 
 [The Lean companion](lean/README.md) formalizes schedule balance, retention paths and return deadlines. Its separate checks compare labelled occupancy distributions with the saved Ruby and Julia outputs.
 
+[The counting study](studies/signs.md) relates labelled sets, the three nonempty-domain signs, packet changes and time shares. [Grip Algebra studies](studies/README.md) connects the return-time proof, the rhythm game, the two-clock experiment and the catalogue of model theorems, counterexamples and open questions. The stricter `Recorded` check distinguishes permissible holds from ordinary flights.
+
 ## Run
 
-Ruby 2.6 or newer and Julia 1.12 or newer are sufficient; the workflow has no third-party packages.
+Install the Ruby test dependencies with `bundle install` at the repository root. The numerical checks also need Julia 1.12 or newer.
 
 ```sh
 cd pages/20260819100800_grip_algebra/analysis
@@ -26,7 +28,7 @@ ruby run_all.rb
 The launcher runs both test suites, generates all CSVs in a temporary directory, and replaces the result files only after all generators succeed. The individual entry points are:
 
 ```sh
-ruby ruby/test/run.rb
+(cd ../../.. && bundle exec polyrun --suite analysis parallel-minitest -- bundle exec ruby -I. -rminitest/autorun)
 ruby ruby/generate.rb
 julia --startup-file=no julia/test/runtests.jl
 julia --startup-file=no julia/run_analysis.jl

@@ -1540,6 +1540,7 @@ body {
 }
 
 .sources li {
+  overflow-wrap: anywhere;
   margin-bottom: 0.45rem;
   font-size: 0.95em;
 }
@@ -1557,6 +1558,10 @@ body {
 }
 
 @media (max-width: 640px) {
+  .inline-math {
+    white-space: normal;
+  }
+
   .clipboard {
     --article-gutter: 1rem;
     padding: 1.4rem var(--article-gutter) 2rem;

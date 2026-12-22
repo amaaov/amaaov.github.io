@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { enumerateEven } from "../../../../20261221161510_when_a_catch_goes_missing/even.mjs";
+import { enumerateEven } from "../../../../20261221163750_the_mathematics_of_juggling/experiments/when_a_catch_goes_missing/even.mjs";
 
 for (const [n,missing,expected,counts] of [
   [4,2,22,[3,1,1,1]], [4,3,6,[2,1,1,1]],

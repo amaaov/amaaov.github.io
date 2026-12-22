@@ -1,0 +1,72 @@
+{
+  "3": {
+    "protocol_cycle_beats": "6",
+    "occupancy_shares_exact": "1/2;1/2;0;0",
+    "alpha_entry_count": "6",
+    "max_capture_packet": "1",
+    "capture_packet_count": "6",
+    "alpha_bout_lengths_seconds_exact": "1/5;1/5;1/5;1/5;1/5;1/5",
+    "airborne_pair_exposure_exact": "2",
+    "release_concentration_exact": "0"
+  },
+  "55500": {
+    "protocol_cycle_beats": "10",
+    "occupancy_shares_exact": "7/10;3/10;0;0",
+    "alpha_entry_count": "6",
+    "max_capture_packet": "1",
+    "capture_packet_count": "6",
+    "alpha_bout_lengths_seconds_exact": "1/5;1/5;1/5;1/5;1;1",
+    "airborne_pair_exposure_exact": "12/5",
+    "release_concentration_exact": "0"
+  },
+  "441": {
+    "protocol_cycle_beats": "18",
+    "occupancy_shares_exact": "1/2;1/2;0;0",
+    "alpha_entry_count": "18",
+    "max_capture_packet": "1",
+    "capture_packet_count": "18",
+    "alpha_bout_lengths_seconds_exact": "1/5;1/5;1/5;1/5;1/5;1/5;1/5;1/5;1/5;1/5;1/5;1/5;1/5;1/5;1/5;1/5;1/5;1/5",
+    "airborne_pair_exposure_exact": "2",
+    "release_concentration_exact": "0"
+  },
+  "531": {
+    "protocol_cycle_beats": "6",
+    "occupancy_shares_exact": "1/2;1/2;0;0",
+    "alpha_entry_count": "6",
+    "max_capture_packet": "1",
+    "capture_packet_count": "6",
+    "alpha_bout_lengths_seconds_exact": "1/5;1/5;1/5;1/5;1/5;1/5",
+    "airborne_pair_exposure_exact": "2",
+    "release_concentration_exact": "0"
+  },
+  "2[22]": {
+    "protocol_cycle_beats": "2",
+    "occupancy_shares_exact": "0;0;0;1",
+    "alpha_entry_count": "0",
+    "max_capture_packet": "0",
+    "capture_packet_count": "0",
+    "alpha_bout_lengths_seconds_exact": "",
+    "airborne_pair_exposure_exact": "0",
+    "release_concentration_exact": "0"
+  },
+  "([44],4)(0,0)([22],2)": {
+    "protocol_cycle_beats": "6",
+    "occupancy_shares_exact": "7/12;0;0;5/12",
+    "alpha_entry_count": "1",
+    "max_capture_packet": "3",
+    "capture_packet_count": "1",
+    "alpha_bout_lengths_seconds_exact": "7/5",
+    "airborne_pair_exposure_exact": "7/4",
+    "release_concentration_exact": "2"
+  },
+  "5(2,4)1": {
+    "protocol_cycle_beats": "8",
+    "occupancy_shares_exact": "1/4;5/8;1/8;0",
+    "alpha_entry_count": "4",
+    "max_capture_packet": "2",
+    "capture_packet_count": "4",
+    "alpha_bout_lengths_seconds_exact": "1/5;1/5;1/5;1/5",
+    "airborne_pair_exposure_exact": "11/8",
+    "release_concentration_exact": "0"
+  }
+}

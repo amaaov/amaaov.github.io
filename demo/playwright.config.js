@@ -22,11 +22,18 @@ module.exports = defineConfig({
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      use: {
+        ...devices["Desktop Chrome"],
+        launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE },
+      },
     },
   ],
   webServer: {
-    command: `python3 -m http.server 8765 --directory "${repoRoot}"`,
+    cwd: repoRoot,
+    // Parallel browser contexts request a burst of independent ES modules.
+    command: `python3 -c "from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+ThreadingHTTPServer.request_queue_size = 128
+ThreadingHTTPServer(('127.0.0.1', 8765), SimpleHTTPRequestHandler).serve_forever()"`,
     url: "http://127.0.0.1:8765/demo/trainer/index.html",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

@@ -5,10 +5,18 @@
     <description>amaaov public page: explore my values and commitments, work-time topics, and after-work interests. Join me in problem-solving, engineering, and creative performances.</description>
     <link>https://amaaov.github.io/</link>
     <language>en</language>
-    <lastBuildDate>Sun, 22 Nov 2026 11:18:00 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 09:12:41 +0000</lastBuildDate>
     <atom:link href="https://amaaov.github.io/feed.xml" rel="self" type="application/rss/xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
 
+    <item>
+      <title>Mathematics of juggling</title>
+      <description>Can both hands be empty during a three-ball cascade? Compare two throws, try the siteswap animator and explore 3D club passing.</description>
+      <link>https://amaaov.github.io/juggling.html</link>
+      <guid>https://amaaov.github.io/juggling.html</guid>
+      <pubDate>Tue, 22 Dec 2026 09:12:41 +0000</pubDate>
+      <category>juggling</category>
+    </item>
     <item>
       <title>Holding Calculator</title>
       <description>Estimate catch counts, dwell, and time spent in each holding state.</description>

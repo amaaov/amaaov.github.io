@@ -1,0 +1,64 @@
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0; color:var(--ink); background:var(--paper); font:clamp(1.09rem,1rem + .35vw,1.3rem)/1.62 var(--body); overflow-wrap:anywhere}
+a {color:var(--accent); text-underline-offset:.18em; text-decoration-thickness:.07em}
+a:hover {text-decoration-thickness:.15em}
+:focus-visible {outline:3px solid currentColor; outline-offset:4px}
+.skip {position:absolute; left:-100vw; background:var(--paper); padding:1rem}
+.skip:focus {left:0; z-index:4}
+.site,footer,figure,.series,.jump,details {font:1rem/1.5 system-ui,sans-serif}
+.site,.series,footer {width:min(92%,66rem); margin:auto}
+.site,.site nav,.controls {display:flex; align-items:center; gap:.7rem; flex-wrap:wrap}
+.site {justify-content:space-between; padding:1.15rem 0}
+.site>a {font-size:1.32rem; font-weight:800; letter-spacing:-.05em; text-decoration:none}
+.site nav {font-size:.92rem}
+[aria-current] {color:inherit; font-weight:700; text-decoration:none}
+h1,h2 {line-height:1.05; text-wrap:balance; hyphens:auto}
+h1 {letter-spacing:-.038em; margin:.24em 0 .4em; font-size:clamp(2.4rem,6.6vw,5.6rem)}
+.opening {margin:2rem auto 3rem; width:min(92%,66rem); position:relative}
+.symbol {width:clamp(7rem,20vw,17rem); color:var(--accent)}
+.jump {display:block; width:fit-content; font-weight:650; padding:.45rem 0}
+article>p,article>h2,details {width:min(90%,var(--width,40rem)); margin:1.2em auto}
+article>p {text-align:justify; hyphens:auto; text-wrap:pretty; orphans:3; widows:3}
+article>p strong {color:var(--accent); font-variant-numeric:tabular-nums}
+.formula {font-size:1.22em; text-align:center; font-style:italic; color:var(--accent)}
+figure {width:min(94%,53rem); margin:2.6rem auto; padding:clamp(1rem,3vw,2rem); text-align:center; font-variant-numeric:tabular-nums; background:var(--paper); scroll-margin-top:1rem}
+figcaption {font-size:.93rem; margin:1.4rem auto 0; max-width:38rem}
+figure svg {display:block; width:100%; margin:auto}
+.controls {justify-content:center; margin-bottom:1rem}
+button,input,select {font:inherit; color:inherit; border:1px solid; border-radius:.35rem; padding:.55rem .68rem; min-height:2.7rem; max-width:100%; background:var(--paper); accent-color:var(--accent)}
+select,button,input[type=range],summary {cursor:pointer}
+button:hover,button:focus-visible,#turn,#play {background:var(--accent); color:var(--paper)}
+button:focus-visible {outline-color:var(--accent)}
+label {display:inline-flex; gap:.5rem; align-items:center; justify-content:center; flex-wrap:wrap; max-width:100%}
+#word {width:8.5rem; text-align:center; letter-spacing:.08em; font-weight:750}
+#problem {color:var(--accent); font-weight:700}
+.pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:1.4rem auto; gap:.8rem}
+dl {display:flex; flex-wrap:wrap; justify-content:space-around; gap:.8rem}
+dd {margin:0; font-size:1.35rem; font-weight:bold}
+.series {margin-top:4rem; border-top:1px solid; padding:1.4rem 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1rem}
+.series h2,.earlier {grid-column:1/-1}
+.series span {display:inline-block; min-width:2.2rem; font-weight:700}
+footer {padding:2rem 0; font-size:.9rem}
+@media(max-width:540px) {
+  .opening {margin:1rem auto 2rem}
+  .site nav {gap:.6rem; font-size:.85rem}
+  .symbol {width:6rem}
+  .controls {gap:.38rem}
+  figure {padding:.9rem}
+  .pair h2 {font-size:1.1rem}
+}
+@media(prefers-contrast:more) {a,article>p strong {color:inherit}}
+
+:root {--paper:#101521; --ink:#f4eee3; --accent:#ffc95d; --body:'Palatino Linotype',Palatino,serif; --width:37rem; color-scheme:dark}
+body {background:radial-gradient(ellipse at 50% 12rem,#343144,transparent 28rem),var(--paper)}
+.opening {text-align:center; padding-top:clamp(7rem,12vw,10rem)}
+.symbol {position:absolute; top:0; left:50%; transform:translateX(-50%); width:clamp(7rem,14vw,12rem)}
+h1 {font:700 clamp(2.25rem,6vw,5rem)/1.06 'Arial Narrow',sans-serif; color:var(--accent); text-transform:uppercase; letter-spacing:.015em}
+.jump {margin:auto}
+figure {width:min(96%,67rem); background:#080c14; border-radius:3rem 3rem 0 0}
+.pair {padding:.5rem 0 1.4rem; border-bottom:1px solid #807761}
+.pair section+section {border-left:1px dotted #807761; --accent:#8be4dd}
+.pair h2 {font:italic 1.5rem var(--body); margin:0}
+#find {color:var(--accent)}
+@media(max-width:550px){.pair {grid-template-columns:1fr}.pair section+section {border:0}.pair svg {max-width:16rem}}

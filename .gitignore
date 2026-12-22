@@ -45,3 +45,5 @@ scripts/archive_org.json
 
 # Ruby test tooling
 coverage/
+
+*-budget.json

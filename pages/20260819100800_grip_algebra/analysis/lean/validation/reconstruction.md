@@ -14,7 +14,7 @@ A different question asks whether a well-chosen observation can identify one spe
 
 ## Counting records with a fixed start
 
-[The experiment](../../../../20261221160101_how_many_balls_must_you_watch/reconstruction.mjs) takes [the classified tours](symmetry.md), includes both directions and all cyclic starts, then names balls by first appearance. This enumerates distinct partitions with a fixed clock origin. For each unordered pair of different partitions count the shared blocks.
+[The experiment](../../../../20261221163750_the_mathematics_of_juggling/experiments/how_many_balls_must_you_watch/reconstruction.mjs) takes [the classified tours](symmetry.md), includes both directions and all cyclic starts, then names balls by first appearance. This enumerates distinct partitions with a fixed clock origin. For each unordered pair of different partitions count the shared blocks.
 
 | Labels and family | Records | Overlap 0 | Overlap 1 | Overlap 2 | Overlap 3 | Any selection of this many suffices |
 |---|---:|---:|---:|---:|---:|---:|

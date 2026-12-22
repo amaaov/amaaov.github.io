@@ -1,0 +1,124 @@
+/* Reuse the lake and the arcade controls for a two-pass musical game. */
+#playMusic{order:1;color:#ffdd68;gap:.45em;margin-left:auto;margin-right:auto}
+#playMusic .icon{color:#ffdc5e}
+#session{display:none}
+#game[data-mode=jam]>.hud,#game[data-mode=jam]>.utility,#game[data-mode=jam]>.foot,
+#game[data-mode=jam]>.key,#game[data-mode=jam]>#scene,#game[data-mode=jam]>.tapAreas{display:none}
+#game[data-mode=jam] #session{
+  display:flex;flex-direction:column;position:absolute;inset:0;
+  background:linear-gradient(180deg,#030b2c94,#060e3225 47%,#04113459 74%,#010921ac);
+  padding:calc(clamp(14px,4.2vh,55px) + var(--insetT)) max(var(--outer),env(safe-area-inset-left),env(safe-area-inset-right)) calc(1.7vh + var(--insetB));
+  --v:#ffda54
+}
+.jamHead,.jamTools,.jamLogo,.jamStatus,.jamActions,.jamHarmony,.jamRead,.jamTabs,.jamSwitch,#jamLoop{display:flex;align-items:center}
+.jamHead{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;flex:none}
+.jamLogo{font-size:clamp(2rem,4.9vh,3.8rem);line-height:1;gap:.36em;white-space:nowrap;letter-spacing:.018em}
+.jamLogo .icon{color:#ffdd6b;font-size:.81em}
+.jamTools{justify-content:end;gap:10px}
+.jamTabs,.jamSwitch{background:#071831de;border:2px solid #506e9c;box-shadow:0 3px #011030;gap:2px;padding:3px}
+.jamTabs button,.jamSwitch button,#jamLoop button,#jamWins,#jamMix{font-size:clamp(1.28rem,3vh,2.1rem);padding:.3em .68em .37em;min-height:40px;line-height:1}
+.jamTabs button{min-width:5.7em;color:#cae7ff}
+.jamTabs button[aria-pressed=true],.jamSwitch button[aria-pressed=true]{background:var(--gold);color:#18203a;text-shadow:none;box-shadow:inset 0 3px #fff3a7,inset 0 -3px #ec992d}
+.jamBody{display:flex;flex:1;min-height:0;width:min(78vw,1100px,127vh);margin:auto;flex-direction:column;justify-content:center;gap:clamp(12px,2.5vh,30px)}
+.jamStatus,.jamActions{justify-content:space-between}
+.jamRead,.jamHarmony{gap:1em}
+.jamStatus{line-height:.98}
+#jamStatus{font-size:clamp(1.9rem,5.6vh,4.5rem);color:var(--cream)}
+#jamInfo{color:#bcecff;font-size:clamp(1.28rem,3vh,2.19rem)}
+#jamChord{font-size:clamp(1.6rem,4.6vh,3.5rem);color:var(--gold)}
+#jamMix,#jamLoop button{border:2px solid #6688ae;color:#e9ffff;background:#0a2148ed;gap:.4em;box-shadow:0 3px #021033}
+#jamMix .icon{width:.9em;color:#8ef3e1}
+.sheet{height:clamp(116px,25vh,320px);background:#031635c9;box-shadow:0 0 0 4px #041137,inset 0 3px #325a86,0 6px #041137;border:2px solid #7ba4ca;padding:6px 12px 9px 5px}
+#sheet{width:100%;height:100%;display:block}
+.jamSwitch button{color:var(--ice)}
+#jamLoop{gap:.65em}
+#jamLoop i{background:#fd8283;border-radius:100%;height:.52em;width:.52em}
+#jamLoop #jamRec[aria-pressed=true]{border-color:#ff8c91;background:#682244}
+#jamWins{color:var(--gold);background:#08183ceb}
+.jamPads{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.6vw,42px);padding-top:1.75vh}
+.playPad{width:100%;height:clamp(100px,23vh,320px);gap:.6vh;flex-direction:column;isolation:isolate;border:3px solid var(--v);box-shadow:0 0 0 4px #041334,0 7px 0 3px #00112b,0 8px 18px #020629b3;
+  background:linear-gradient(#0b2145db 6%,#0b2145e3 60%,#081637fa);touch-action:none}
+.playPad::before{content:'';position:absolute;inset:0;box-shadow:inset 0 4px var(--v),inset 0 -14px var(--v);opacity:.2;z-index:-1}
+.playPad svg{width:84%;height:63%;max-height:14vh;overflow:visible;filter:drop-shadow(0 5px #020a20cc)}
+.playPad span{color:var(--v);font-size:clamp(1.42rem,4.2vh,3rem);line-height:1}
+.playPad kbd{font-family:var(--pixel);font-size:clamp(1.06rem,2.5vh,1.8rem);position:absolute;top:.52em;right:.62em;background:#173355;box-shadow:0 2px #03142f;border:2px solid #7295bb;color:#ecf9ff;padding:.07em .29em .15em;min-width:1.55em}
+.playPad.lit,.playPad:active{transform:translateY(4px);border-color:#fffeed;background:#214566f5;box-shadow:0 0 20px -4px var(--v),0 0 0 4px #041334}
+.playPad.lit svg{filter:drop-shadow(0 0 6px var(--v))}
+.jamHint{font-size:clamp(1.2rem,2.9vh,2.3rem);color:#dcf4ff;text-align:center;line-height:1.05;min-height:1.1em}
+.mixLine input{width:55%;min-height:36px;accent-color:#70edd8}
+#panel .mixLine{font-size:1.42rem}
+#panel .mixTempo{gap:.31em;display:flex;align-items:center}
+#panel .mixTempo button{min-width:42px}
+#panel .mixTempo output{min-width:3.6em;text-align:center;color:#ffde72}
+@media (hover:hover){
+ .playPad:hover,.jamActions button:hover,#jamMix:hover{filter:brightness(1.2)}
+}
+@media(pointer:coarse),(max-width:740px){.playPad kbd{display:none}}
+@media(max-width:900px),(max-aspect-ratio:1.22){
+  .jamBody{width:96%}
+  .jamLogo{font-size:clamp(1.64rem,4.4vw,2.68rem)}
+  .jamHead{gap:10px}
+  .jamTabs button{min-width:4.7em;padding-inline:.37em}
+  .jamRead{flex-direction:column;align-items:start;gap:.35rem}
+  .jamHarmony{gap:.65rem}
+}
+@media(max-aspect-ratio:.88){
+  [data-mode=home] #playMusic{margin:0;gap:4px}
+  [data-mode=home] .foot{font-size:clamp(1rem,4.15vw,1.37rem);left:2.4vw;right:2.4vw}
+  #game[data-mode=jam] #session{padding-top:calc(var(--insetT) + 2.7vh);padding-inline:3.9vw}
+  .jamHead{grid-template-columns:1fr auto;row-gap:2.2vh}
+  .jamTools{gap:7px;grid-row:1;grid-column:2}
+  .jamLogo{font-size:clamp(1.75rem,7.3vw,3rem)}
+  .jamTabs{grid-row:2;grid-column:1/3;justify-self:center;width:min(100%,520px)}
+  .jamTabs button{flex:1;font-size:clamp(1.42rem,5.7vw,2.08rem)}
+  .jamBody{width:100%;gap:2.35vh}
+  .sheet{height:23.4vh;padding:3px 4px 6px 0}
+  .jamRead{gap:.22em}
+  #jamStatus{font-size:clamp(1.46rem,6.1vw,2.8rem)}
+  #jamInfo{font-size:clamp(1.07rem,4.6vw,1.72rem)}
+  #jamChord{font-size:clamp(1.4rem,5.7vw,2.13rem)}
+  .jamHarmony{flex-direction:column;align-items:end;gap:.26em}
+  .jamActions{flex-wrap:wrap;justify-content:center;gap:1.6vh}
+  .jamSwitch{width:100%;padding:2px}
+  .jamSwitch button{flex:1}
+  #jamLoop{gap:8px;width:100%}#jamLoop button{flex:1}
+  .jamSwitch button,#jamLoop button,#jamWins,#jamMix{font-size:clamp(1.22rem,5.2vw,1.7rem);padding:.23em .38em .3em;min-height:38px}
+  #jamMix{min-height:32px}
+  .jamPads{gap:3vw;padding-top:.45vh}
+  .playPad{height:clamp(100px,16vh,205px);border-width:2px}
+  .playPad span{font-size:clamp(1.16rem,5.55vw,2.4rem)}
+  .jamHint{font-size:clamp(1.13rem,4.87vw,1.6rem);padding:0 1vw;min-height:2.2em}
+}
+@media(max-height:730px) and (max-aspect-ratio:.88){
+  .jamBody{gap:1.6vh}
+  .sheet{height:20vh}
+  .jamTabs button,.jamSwitch button,#jamLoop button{min-height:33px;padding-block:.15em}
+  .jamActions{gap:1vh}
+  .jamHead{row-gap:1.3vh}
+  .playPad{height:14.5vh}
+  #game[data-mode=jam] #session{padding-top:calc(var(--insetT) + 1.4vh)}
+}
+@media(max-height:570px) and (min-aspect-ratio:.88){
+  #game[data-mode=jam] #session{padding-top:calc(1.7vh + var(--insetT));padding-bottom:calc(1vh + var(--insetB));--button:34px}
+  .jamBody{gap:2.45vh;width:min(95%,178vh)}
+  .jamHead{display:flex;justify-content:space-between}
+  .jamLogo{font-size:1.6rem}
+  .jamTabs button,.jamSwitch button,#jamLoop button,#jamWins,#jamMix{min-height:29px;font-size:1.15rem;padding:.18em .55em .23em}
+  .jamRead,.jamHarmony{flex-direction:row;gap:10px;align-items:center}
+  #jamStatus,#jamChord{font-size:1.38rem}#jamInfo{font-size:1.12rem}
+  .sheet{height:27vh;min-height:75px;padding:1px 5px 2px 0}
+  .jamPads{padding-top:0;gap:3vw}
+  .playPad{height:19vh;min-height:56px;gap:0;border-width:2px;flex-direction:row}
+  .playPad span{font-size:1.29rem}.playPad svg{height:83%;width:44%}
+  .jamHint{font-size:1rem}
+  .jamActions{gap:10px}
+}
+@media(max-width:550px) and (min-aspect-ratio:.88){.jamLogo{display:none}.jamHead{display:flex;justify-content:space-between}.jamRead #jamInfo{display:none}.jamSwitch button,#jamLoop button{padding-inline:.26em;font-size:1rem}}
+@media(max-height:620px) and (max-aspect-ratio:.88){.jamBody{gap:1.1vh}.sheet{height:17vh}.jamHint{font-size:1rem}.jamRead #jamInfo{display:none}}
+@media(max-width:355px){[data-mode=home] .foot{font-size:.928rem}}
+#jamSpeed{width:100%;margin:1px 0 7px;min-height:32px;accent-color:var(--gold)}
+.offsetLabel{font-size:1.34rem;color:var(--ice);margin:6px 0}
+#panel .offsets{width:100%;margin-bottom:8px;display:flex}
+#panel .offsets button{flex:1}
+#panel .mixLine input,#jamSpeed{touch-action:pan-y}
+@media(min-aspect-ratio:.88) and (max-width:760px){.jamRead #jamInfo{display:none}}

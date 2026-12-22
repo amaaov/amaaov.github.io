@@ -1,4 +1,4 @@
-import { MIXED_SIGN, occupancyState } from "./holding.js";
+import { occupancyState } from "./holding.js";
 import { scheduleEvents, siteswapHighest, siteswapPeriod } from "./siteswap.js";
 import { schedulePlayable } from "./siteswap_episode.js";
 
@@ -132,16 +132,8 @@ export function sampleOccupancy({
 }
 
 export function cascadeStaysMixed(dwellRatio) {
-  const samples = sampleOccupancy({
-    throws: [3],
-    dwellRatio,
-    holdTwos: true,
-    durationBeats: 8,
-    step: 0.02,
-  });
-  const interior = samples.slice(Math.floor(samples.length * 0.05), Math.floor(samples.length * 0.95));
-  const mixedShare = interior.filter((sample) => sample.state === MIXED_SIGN).length / interior.length;
-  return mixedShare > 0.98;
+  // In the uniform three, catches are one beat apart and each hold lasts 2r beats.
+  return dwellBeats(dwellRatio) >= 1;
 }
 
 export function cascadeHoldingFlags(timeBeat, dwellRatio) {

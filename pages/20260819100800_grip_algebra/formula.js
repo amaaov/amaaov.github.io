@@ -433,7 +433,7 @@ export function renderLatexElements(root) {
   nodes.forEach((node) => {
     const source = node.getAttribute("data-latex");
     const display = node.tagName === "DIV" || node.getAttribute("data-display") === "block";
-    node.innerHTML = latexToMathMl(source, display);
+    if (!node.querySelector("math")) node.innerHTML = latexToMathMl(source, display);
     if (!display) {
       glueFollowingPunctuation(node);
     }

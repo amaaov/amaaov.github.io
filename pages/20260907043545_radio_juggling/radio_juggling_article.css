@@ -1,0 +1,89 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f7f3;
+  --ink: #202b2b;
+  --muted: #4f605d;
+  --blue: #174e70;
+  --copper: #914622;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 2rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, serif;
+  font-size: clamp(1.125rem, 1.02rem + .4vw, 1.3rem);
+  line-height: 1.65;
+}
+a { color: var(--blue); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .12em; }
+a:focus-visible, .table-scroll:focus-visible { outline: 3px solid var(--copper); outline-offset: 5px; }
+.skip-link { position: absolute; top: -8rem; left: 1rem; padding: .5rem; background: white; }
+.skip-link:focus { top: 1rem; z-index: 2; }
+.site-top {
+  max-width: 78rem;
+  margin: auto;
+  padding: 1.3rem clamp(1rem, 4vw, 4rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem 2rem;
+  justify-content: space-between;
+  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  font-size: 1rem;
+}
+.site-top nav { display: flex; flex-wrap: wrap; gap: .6rem 1.5rem; }
+main { max-width: 78rem; margin: auto; padding: 0 clamp(1rem, 4vw, 4rem) 5rem; }
+.article-head {
+  padding: clamp(2rem, 6vw, 5rem) 0 3rem;
+  border-top: 2px solid var(--copper);
+  border-bottom: 1px solid #7c8d87;
+  margin-bottom: 3rem;
+}
+.article-head h1 {
+  max-width: 14ch;
+  margin: 0;
+  color: var(--blue);
+  font: 500 clamp(3rem, 7.2vw, 6.7rem)/1.02 "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.subtitle { max-width: 40ch; font-size: 1.4em; line-height: 1.35; margin: 1.4rem 0; }
+.article-meta { color: var(--muted); font: 1rem/1.6 "Avenir Next", Avenir, "Segoe UI", sans-serif; }
+.prose { max-width: 68ch; margin-left: auto; margin-right: 3%; }
+.prose p { margin: 0 0 1.3em; text-align: justify; hyphens: auto; text-wrap: pretty; orphans: 3; widows: 3; }
+.prose > p:first-child { font-size: 1.16em; line-height: 1.55; }
+h2 {
+  margin: 3.5rem 0 1.3rem;
+  color: var(--blue);
+  font: 600 clamp(1.6rem, 3vw, 2.2rem)/1.25 "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+figure { margin: 2.5rem auto; max-width: 25rem; }
+figure img { display: block; width: 100%; height: auto; }
+.table-scroll { overflow-x: auto; margin: 2rem 0; }
+table { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: 1em; text-align: left; }
+th, td { padding: .7em .5em; vertical-align: top; border-bottom: 1px solid #a7b2ac; }
+th { color: var(--blue); font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif; font-weight: 600; }
+thead { border-top: 2px solid var(--copper); }
+footer { max-width: 68ch; margin: 3rem 3% 0 auto; padding-top: 1.5rem; border-top: 1px solid #7c8d87; font-size: 1rem; }
+@media (max-width: 650px) {
+  .prose, footer { margin-right: 0; }
+  .prose p { text-align: left; }
+  .article-head { margin-bottom: 2rem; }
+  .table-scroll { margin-inline: -.25rem; }
+  th, td { padding: .65em .35em; overflow-wrap: anywhere; }
+}
+@media print {
+  body { background: white; color: black; font-size: 11pt; }
+  .site-top, .skip-link, footer { display: none; }
+  main { max-width: none; padding: 0; }
+  .article-head { padding-top: 1rem; }
+  .article-head h1 { font-size: 38pt; }
+  .prose { max-width: none; margin: 0; }
+  h2 { break-after: avoid; }
+  figure, tr { break-inside: avoid; }
+  .table-scroll { overflow: visible; }
+}

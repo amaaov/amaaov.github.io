@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Опыт 12 · Математика ожидания · Математика жонглирования</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/the_mathematics_of_waiting/ru.html">
+<link rel="alternate" hreflang="en" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/the_mathematics_of_waiting/en.html">
+<link rel="alternate" hreflang="ru" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/the_mathematics_of_waiting/ru.html">
+<link rel="alternate" hreflang="fi" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/the_mathematics_of_waiting/fi.html">
+<link rel="alternate" hreflang="x-default" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/the_mathematics_of_waiting/en.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="stylesheet" href="the_mathematics_of_waiting_article.css">
+<link rel="stylesheet" href="../../../shared/holding/experiment.css">
+<script type="module" src="the_mathematics_of_waiting_article.js"></script>
+</head>
+<body id="embed">
+<header class="lab-header">
+<nav>
+<a href="../../../20261221163750_the_mathematics_of_juggling_ru.html#lab-13">Математика жонглирования</a>
+<div><a lang="en" href="en.html">English</a><a lang="ru" href="ru.html" aria-current="page">Русский</a><a lang="fi" href="fi.html">Suomi</a></div>
+</nav>
+<h1>Опыт 12 · Математика ожидания</h1>
+</header>
+<main class="lab">
+<figure id="experiment" hidden>
+ <div class="controls">
+ <label>Мячи <select id="balls"><option selected>7</option><option>5</option><option>9</option></select></label>
+ <label>Предел ожидания в шагах <b id="deadline"></b>
+ <input id="limit" type="range" min="7" max="9" value="7"></label></div>
+ <dl aria-live="polite">
+ <div><dt>Кратчайший обход</dt><dd id="period"></dd></div>
+ <div><dt>Разных наборов</dt><dd id="states"></dd></div>
+ <div><dt>Дольше всего ждут</dt><dd id="maximum"></dd></div>
+ </dl>
+ <div class="controls">
+ <label>Следить за мячом <select id="track"></select></label>
+ <button id="longest">Найти самое долгое ожидание</button></div>
+ <div id="roll" aria-hidden="true"></div>
+ <div id="score" aria-live="polite" aria-atomic="true">
+ <div><span>В руках <b id="heldSet"></b></span>
+ <span>Кого ловить дальше <b id="future"></b></span></div>
+ <div><span>Осталось ждать шагов <b id="wait"></b></span></div>
+ <span>Мяч <b id="chosen"></b> в руках в столбцах <span id="heldAt"></span></span>
+ </div>
+ <label id="scrub">Шаг <b id="step"></b><input type="range" id="position" min="0" value="0"></label>
+ <div class="controls"><button id="previous">Назад</button>
+ <button id="start">К началу</button>
+ <button id="next">Вперёд</button></div>
+ <figcaption>Читайте слева направо. Ноль обозначает текущий шаг. Квадрат означает, что мяч в руке, пустой кружок показывает его отсутствие.</figcaption>
+ </figure>
+<p id="fallback">Для этого опыта нужен JavaScript.</p>
+</main>
+<footer class="lab-footer">
+<a href="../../../20261221163750_the_mathematics_of_juggling_ru.html#text-13">Читать объяснение</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">© amaaov · CC BY 4.0</a>
+</footer>
+</body>
+</html>

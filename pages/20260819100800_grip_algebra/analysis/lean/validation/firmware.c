@@ -1,8 +1,9 @@
+#include <string.h>
 #include <stdio.h>
 #include "ht_court.c"
 
 /* Read the same per-prop snapshot that the device renderer consumes. */
-static void snapshot(const char *source, int holds, int dwell, int tick) {
+static void snapshot(const char *source, int holds, int dwell, float tick) {
   HtCourtFrame frame = {.siteswap = source, .time_beat = tick / 4.0f,
                         .dwell_ratio = dwell / 8.0f, .hold_twos = holds};
   HtCourtSnap picture;
@@ -14,7 +15,8 @@ static void snapshot(const char *source, int holds, int dwell, int tick) {
   putchar(']');
 }
 
-int main(void) {
+int main(int argc, char **argv) {
+  const int midpoints = argc == 2 && strcmp(argv[1], "--midpoints") == 0;
   char source[HT_SITESWAP_MAX_STRING + 1];
   int holds, dwell;
   while (scanf("%96s%d%d", source, &holds, &dwell) == 3) {
@@ -37,9 +39,9 @@ int main(void) {
              e->beat, e->height, e->from_hand, e->to_hand, e->hold);
     }
     printf("],\"trace\":[");
-    for (int tick = 0; tick <= 4 * schedule.cycle_length; tick++) {
+    for (int tick = 0; tick < 4 * schedule.cycle_length + (midpoints ? 0 : 1); tick++) {
       if (tick) putchar(',');
-      snapshot(source, holds, dwell, tick);
+      snapshot(source, holds, dwell, tick + (midpoints ? 0.5f : 0.0f));
     }
     puts("]}");
   }

@@ -4,3 +4,11 @@ import Juggling.ContactOrder
 import Juggling.ExchangeBound
 import Juggling.ShortFlight
 import Juggling.Reconstruction
+import Juggling.Excursion
+import Juggling.MatchedRhythms
+import Juggling.Switching
+import Juggling.ClosedQueue
+import Juggling.Hybrid
+import Juggling.Signs
+import Juggling.ScheduledShares
+import Juggling.Pair

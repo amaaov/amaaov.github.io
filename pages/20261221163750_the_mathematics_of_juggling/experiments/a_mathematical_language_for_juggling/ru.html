@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Опыт 1 · Математический язык жонглирования · Математика жонглирования</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_mathematical_language_for_juggling/ru.html">
+<link rel="alternate" hreflang="en" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_mathematical_language_for_juggling/en.html">
+<link rel="alternate" hreflang="ru" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_mathematical_language_for_juggling/ru.html">
+<link rel="alternate" hreflang="fi" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_mathematical_language_for_juggling/fi.html">
+<link rel="alternate" hreflang="x-default" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_mathematical_language_for_juggling/en.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="stylesheet" href="a_mathematical_language_for_juggling_article.css">
+<link rel="stylesheet" href="../../../shared/holding/experiment.css">
+<script type="module" src="a_mathematical_language_for_juggling_article.js"></script>
+</head>
+<body id="embed">
+<header class="lab-header">
+<nav>
+<a href="../../../20261221163750_the_mathematics_of_juggling_ru.html#lab-6">Математика жонглирования</a>
+<div><a lang="en" href="en.html">English</a><a lang="ru" href="ru.html" aria-current="page">Русский</a><a lang="fi" href="fi.html">Suomi</a></div>
+</nav>
+<h1>Опыт 1 · Математический язык жонглирования</h1>
+</header>
+<main class="lab">
+<figure id="experiment" hidden><div class="controls"><label>Введите от 1 до 10 цифр <input id="word" inputmode="numeric" spellcheck="false" aria-describedby="problem" value="531"></label><button data-example="531">531</button><button data-example="3">3</button><button data-example="423">423</button><button data-example="13">13</button><button data-example="123">123</button><button data-example="0246">0246</button><button data-example="0642">0642</button><button data-example="23456">23456</button><button data-example="25364">25364</button><button data-example="0022">0022</button></div><div role="alert" id="problem"></div><div id="result"><div class="controls"><label>Вид <select id="view"><option value="map">Места приземления</option><option value="state">Состояния</option><option value="flight">Движение</option><option value="trace">Порядок контактов</option><option value="lean">Lean</option></select></label><label>Единица <select id="mode"><option value="fixed">Полёт в полдоли</option><option value="early">Ранний выпуск</option></select></label><label>Удержание после длинного броска в долях <b id="duration"></b>
+ <input id="dwell" type="range" min="5" max="17" step="1" value="15"></label></div>
+  <dl id="facts"></dl>
+  <section data-panel="map"><div id="map"></div><div id="slots"></div></section>
+  <section data-panel="state"><p>В каждой строке указаны доля, исходное состояние, цифра и новое состояние.</p><ol id="states"></ol></section>
+  <section data-panel="flight"><div id="stage"></div><div class="controls"><button id="play" data-play="Пуск" data-pause="Пауза">Пуск</button>
+ <button id="step">Шаг 0,1 доли</button>
+ <label>Доля <b id="clock"></b><input type="range" min="0" value="0" data-local id="time"></label></div><label>Угол обзора<input type="range" data-local min="-55" max="55" value="12" id="angle"></label></section>
+  <section data-panel="trace">
+  <div class="controls"><label>Сейчас в руках <select id="contact" data-local></select></label>
+  <span>Далее</span><div id="successors" class="controls" aria-live="polite"></div></div>
+  <p id="total"></p><ol id="history"></ol></section>
+  <section data-panel="lean"><pre id="proof"></pre></section></div><figcaption>Цифры вверху ведут к номерам клеток внизу. Кольцо означает контакт, − выпуск, + ловлю. Формулировку на Lean можно проверить в проекте по ссылке.</figcaption></figure>
+<p id="fallback">Для этого опыта нужен JavaScript.</p>
+</main>
+<footer class="lab-footer">
+<a href="../../../20261221163750_the_mathematics_of_juggling_ru.html#part-1">Читать объяснение</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">© amaaov · CC BY 4.0</a>
+</footer>
+</body>
+</html>

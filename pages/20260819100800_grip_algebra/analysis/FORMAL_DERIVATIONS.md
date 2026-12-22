@@ -4,6 +4,8 @@ This note states the assumptions and calculus behind the formal measurement batt
 
 Write \([x]_+=\max(x,0)\). Fractions are exact unless a section explicitly introduces a floating-point Gaussian calculation.
 
+The occupancy laws below assume a fixed nonempty domain. For each held count $q$ there are $\binom{n}{q}$ labelled sets. Summing the interior ranks gives $2^n-2$ sets with sign ακ. In the calculator `a`, `ak` and `k` denote durations under α, ακ and κ. Divide by the common observation duration to get time shares. For an empty domain the unique sign is ∅. See [the projection and marginal proofs](studies/signs.md) for precise hypotheses.
+
 ## Two-object circular phase law
 
 Normalize one period to length one. Each of two labelled objects is retained on one contiguous circular interval of length \(d\), where \(0<d<1\). Put the first interval at phase zero and the second at the shortest circular offset \(\phi\in[0,1/2]\). Event endpoints have zero duration and do not affect the shares.
@@ -17,13 +19,13 @@ P_\kappa=[d-\phi]_+ + [d+\phi-1]_+,
 \[
 P_\alpha=[1-d-\phi]_+ + [\phi-d]_+,
 \qquad
-P_{\mathrm{Amph}}=1-P_\alpha-P_\kappa.
+P_{\alpha\kappa}=1-P_\alpha-P_\kappa.
 \]
 
 For short retention duty, \(0<d\le 1/2\), this becomes
 
 \[
-(P_\alpha,P_{\mathrm{Amph}},P_\kappa)=
+(P_\alpha,P_{\alpha\kappa},P_\kappa)=
 \begin{cases}
 (1-d-\phi,\,2\phi,\,d-\phi), & 0\le\phi\le d,\\
 (1-2d,\,2d,\,0), & d\le\phi\le1/2.
@@ -33,7 +35,7 @@ For short retention duty, \(0<d\le 1/2\), this becomes
 For long retention duty, \(1/2\le d<1\), the dual law is
 
 \[
-(P_\alpha,P_{\mathrm{Amph}},P_\kappa)=
+(P_\alpha,P_{\alpha\kappa},P_\kappa)=
 \begin{cases}
 (1-d-\phi,\,2\phi,\,d-\phi), & 0\le\phi\le1-d,\\
 (0,\,2-2d,\,2d-1), & 1-d\le\phi\le1/2.
@@ -66,7 +68,7 @@ P_\kappa=\prod_{i=1}^n p_i,
 \]
 
 \[
-P_{\mathrm{Amph}}=1-\prod_{i=1}^n(1-p_i)-\prod_{i=1}^n p_i,
+P_{\alpha\kappa}=1-\prod_{i=1}^n(1-p_i)-\prod_{i=1}^n p_i,
 \qquad
 E[q]=\sum_{i=1}^n p_i.
 \]
@@ -74,29 +76,29 @@ E[q]=\sum_{i=1}^n p_i.
 For the identically distributed case \(p_i=p\),
 
 \[
-P_{\mathrm{Amph}}(p)=1-p^n-(1-p)^n.
+P_{\alpha\kappa}(p)=1-p^n-(1-p)^n.
 \]
 
 For \(n\ge2\),
 
 \[
-P_{\mathrm{Amph}}'(p)=n\left[(1-p)^{n-1}-p^{n-1}\right]
+P_{\alpha\kappa}'(p)=n\left[(1-p)^{n-1}-p^{n-1}\right]
 \]
 
 vanishes only at \(p=1/2\), while
 
 \[
-P_{\mathrm{Amph}}''(p)=-n(n-1)
+P_{\alpha\kappa}''(p)=-n(n-1)
 \left[(1-p)^{n-2}+p^{n-2}\right]<0
 \]
 
 through the interior. The unique maximum is therefore
 
 \[
-P_{\mathrm{Amph}}^{\max}=1-2^{1-n}.
+P_{\alpha\kappa}^{\max}=1-2^{1-n}.
 \]
 
-This is the exact condition under which the uniform combinatorial fraction of mixed bit vectors becomes a probability at a sampled time. The formula itself requires no independence across different times.
+In this common-parameter independent family with at least two objects the uniform combinatorial fraction is attained only at the maximizer. Other joint distributions can give the same mixed probability. The formula itself requires no independence across different times.
 
 Stationarity makes the snapshot probability independent of the sampling time and makes it the expected time share. Identifying it with an observed long-run time share requires an ergodic assumption or another justified law of large numbers. Entry rates, bout lengths, and first-passage times remain unidentified until a temporal transition law is supplied. The Bernoulli result must therefore be described as a stationary snapshot null, not as a complete process model.
 
@@ -155,7 +157,7 @@ is both the expected number of further flips to a boundary and the expected numb
 1+e_1=2^{n-1}
 \]
 
-flips. The smaller quantity must not be called the full boundary-return time.
+flips. The smaller quantity must not be called the full boundary-return time. [Excursion](lean/Juggling/Excursion.lean) proves the scaled identity and uniqueness. See the [finite-expectation argument](studies/README.md#a-return-to-either-boundary) for the probabilistic assumptions.
 
 For a microstate drawn uniformly from the mixed region, the probability that its next flip reaches a homogeneous boundary is
 

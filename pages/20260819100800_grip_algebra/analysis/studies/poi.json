@@ -1,0 +1,53 @@
+{
+  "single": 52,
+  "pairs": 1472,
+  "swaps": 48,
+  "variants": {
+    "päällekkäinen": 16,
+    "kopin kohdalla": 16,
+    "koppi ennen toista heittoa": 16,
+    "samanaikainen": 8
+  },
+  "windows": 81,
+  "assignments": 349524,
+  "totals": 384,
+  "decisions": 586,
+  "timings": [
+    {
+      "siteswap": "3",
+      "dwellPercent": 25,
+      "seconds": [
+        15,
+        15,
+        0
+      ]
+    },
+    {
+      "siteswap": "441",
+      "dwellPercent": 25,
+      "seconds": [
+        15,
+        15,
+        0
+      ]
+    },
+    {
+      "siteswap": "55500",
+      "dwellPercent": 25,
+      "seconds": [
+        21,
+        9,
+        0
+      ]
+    },
+    {
+      "siteswap": "3",
+      "dwellPercent": 75,
+      "seconds": [
+        0,
+        30,
+        0
+      ]
+    }
+  ]
+}

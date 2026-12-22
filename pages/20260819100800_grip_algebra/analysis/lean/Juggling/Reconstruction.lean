@@ -63,4 +63,86 @@ theorem erase_iff {α : Type} [DecidableEq α] (a b : Nat → α)
   · intro cost
     exact ⟨fun i => decide (a i ≠ b i), cost, fun i _ h => by simpa using h⟩
 
+
+variable {α : Type} [DecidableEq α]
+
+def distance (clock : List Nat) (a b : Nat → α) : Nat :=
+  (clock.filter fun i => decide (a i ≠ b i)).length
+
+def mistakes (clock : List Nat) (read : Nat → Option α) (a : Nat → α) : Nat :=
+  (clock.filter fun i => (read i).isSome && decide (read i ≠ some (a i))).length
+
+def gaps (clock : List Nat) (read : Nat → Option α) : Nat :=
+  (clock.filter fun i => (read i).isNone).length
+
+theorem distance_budget (clock : List Nat) (read : Nat → Option α) (a b : Nat → α) :
+    distance clock a b ≤ mistakes clock read a + mistakes clock read b + gaps clock read := by
+  induction clock with
+  | nil => simp [distance, mistakes, gaps]
+  | cons i rest ih =>
+    unfold distance mistakes gaps at *
+    cases h : read i with
+    | none =>
+      by_cases eq : a i = b i <;> simp [List.filter_cons, h, eq] at ih ⊢ <;> omega
+    | some x =>
+      by_cases ha : x = a i <;> by_cases hb : x = b i <;> by_cases eq : a i = b i <;>
+        simp [List.filter_cons, h, ha, hb, eq] at ih ⊢ <;> try omega
+      simp [Ne.symm eq]
+      omega
+
+theorem corrects {clock : List Nat} {read : Nat → Option α} {a b : Nat → α} {e s : Nat}
+    (separated : 2 * e + s < distance clock a b) (missing : gaps clock read ≤ s)
+    (fits : mistakes clock read a ≤ e) : e < mistakes clock read b := by
+  have := distance_budget clock read a b
+  omega
+
+-- Independent sides of a marked interruption, with a compatible reference on each.
+omit [DecidableEq α] in
+theorem split_iff {β : Type} (before : α → Prop) (after : β → Prop)
+    (a : α) (b : β) (ha : before a) (hb : after b) :
+    (∀ x y, before x → after y → x = a ∧ y = b) ↔
+      (∀ x, before x → x = a) ∧ (∀ y, after y → y = b) := by
+  constructor
+  · intro h
+    exact ⟨fun x hx => (h x b hx hb).1, fun y hy => (h a y ha hy).2⟩
+  · rintro ⟨left, right⟩ x y hx hy
+    exact ⟨left x hx, right y hy⟩
+
+
+private theorem window_add (a b : Nat → α) (start m n : Nat) :
+    distance (List.range' start (m + n)) a b =
+    distance (List.range' start m) a b + distance (List.range' (start + m) n) a b := by
+  rw [← List.range'_append_1]
+  simp only [distance, List.filter_append, List.length_append]
+
+-- The hypotheses must hold at every phase, with the same assignment of names.
+theorem window_bound (a b : Nat → α)
+    (ten : ∀ i, 1 ≤ distance (List.range' i 10) a b)
+    (twelve : ∀ i, 2 ≤ distance (List.range' i 12) a b)
+    (eighteen : ∀ i, 3 ≤ distance (List.range' i 18) a b)
+    (start length : Nat) (enough : 10 ≤ length) :
+    length / 6 ≤ distance (List.range' start length) a b := by
+  induction length using Nat.strongRecOn generalizing start with
+  | ind n ih =>
+    have extend : ∀ m ≤ n, distance (List.range' start m) a b ≤
+        distance (List.range' start n) a b := by
+      intro m hm
+      have add := window_add a b start m (n - m)
+      rw [Nat.add_sub_of_le hm] at add
+      omega
+    by_cases large : 22 ≤ n
+    · have tail := ih (n - 12) (by omega) (start + 12) (by omega)
+      have add := window_add a b start 12 (n - 12)
+      rw [Nat.add_sub_of_le (by omega : 12 ≤ n)] at add
+      have := twelve start
+      omega
+    by_cases medium : 18 ≤ n
+    · have := Nat.le_trans (eighteen start) (extend 18 medium)
+      omega
+    by_cases small : 12 ≤ n
+    · have := Nat.le_trans (twelve start) (extend 12 small)
+      omega
+    have := Nat.le_trans (ten start) (extend 10 enough)
+    omega
+
 end HoldingTopology.Reconstruction

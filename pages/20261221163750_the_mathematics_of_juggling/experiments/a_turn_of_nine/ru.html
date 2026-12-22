@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Опыт 13 · Круг из девяти мячей · Математика жонглирования</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_turn_of_nine/ru.html">
+<link rel="alternate" hreflang="en" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_turn_of_nine/en.html">
+<link rel="alternate" hreflang="ru" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_turn_of_nine/ru.html">
+<link rel="alternate" hreflang="fi" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_turn_of_nine/fi.html">
+<link rel="alternate" hreflang="x-default" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/a_turn_of_nine/en.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="stylesheet" href="a_turn_of_nine_article.css">
+<link rel="stylesheet" href="../../../shared/holding/experiment.css">
+<script type="module" src="a_turn_of_nine_article.js"></script>
+</head>
+<body id="embed">
+<header class="lab-header">
+<nav>
+<a href="../../../20261221163750_the_mathematics_of_juggling_ru.html#lab-14">Математика жонглирования</a>
+<div><a lang="en" href="en.html">English</a><a lang="ru" href="ru.html" aria-current="page">Русский</a><a lang="fi" href="fi.html">Suomi</a></div>
+</nav>
+<h1>Опыт 13 · Круг из девяти мячей</h1>
+</header>
+<main class="lab">
+<figure id="experiment" hidden>
+ <div class="controls"><label>Сдвиг на каждую строку
+ <select id="shift"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+ <button id="locate">Найти ошибку</button></div>
+ <div id="grid" aria-hidden="true"></div>
+ <label id="slide">Начало окна <b id="index"></b>
+ <input id="window" type="range" min="1" max="126" value="1"></label>
+ <div class="controls">
+ <button id="back">Назад</button>
+ <button id="advance">Вперёд</button></div>
+ <div aria-live="polite" aria-atomic="true">
+ <div id="readout"><span>Порядок ловли <b id="sequence"></b></span>
+ <span>До ловли нет <b id="large"></b></span>
+ <span>После ловли нет <b id="small"></b></span></div>
+ <div id="repeat" hidden>Та же пятёрка была на позиции <b id="earlier"></b>.</div>
+ <div id="clash" hidden>В окне дважды встречается один и тот же номер.</div>
+ <dl>
+ <div><dt>Разных четвёрок</dt><dd id="fours"></dd></div>
+ <div><dt>Разных пятёрок</dt><dd id="fives"></dd></div>
+ <div><dt>Ошибок в окнах длины пять</dt><dd id="invalid"></dd></div>
+ </dl></div>
+ <figcaption>Читайте по строкам слева направо, после последней вернитесь к первой. Кружками отмечены 8 и 9. В итог входят только наборы без повторяющихся номеров.</figcaption>
+ </figure>
+<p id="fallback">Для этого опыта нужен JavaScript.</p>
+</main>
+<footer class="lab-footer">
+<a href="../../../20261221163750_the_mathematics_of_juggling_ru.html#text-14">Читать объяснение</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">© amaaov · CC BY 4.0</a>
+</footer>
+</body>
+</html>

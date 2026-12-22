@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koe 16 · Kymmenen iskua kuvion tunnistamiseen · Jongleerauksen matematiikka</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/ten_beats_to_name_a_pattern/fi.html">
+<link rel="alternate" hreflang="en" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/ten_beats_to_name_a_pattern/en.html">
+<link rel="alternate" hreflang="ru" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/ten_beats_to_name_a_pattern/ru.html">
+<link rel="alternate" hreflang="fi" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/ten_beats_to_name_a_pattern/fi.html">
+<link rel="alternate" hreflang="x-default" href="https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling/experiments/ten_beats_to_name_a_pattern/en.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="stylesheet" href="ten_beats_to_name_a_pattern_article.css">
+<link rel="stylesheet" href="../../../shared/holding/experiment.css">
+<script type="module" src="ten_beats_to_name_a_pattern_article.js"></script>
+</head>
+<body id="embed">
+<header class="lab-header">
+<nav>
+<a href="../../../20261221163750_the_mathematics_of_juggling_fi.html#lab-17">Jongleerauksen matematiikka</a>
+<div><a lang="en" href="en.html">English</a><a lang="ru" href="ru.html">Русский</a><a lang="fi" href="fi.html" aria-current="page">Suomi</a></div>
+</nav>
+<h1>Koe 16 · Kymmenen iskua kuvion tunnistamiseen</h1>
+</header>
+<main class="lab">
+<figure id="experiment" hidden>
+ <div class="controls">
+ <label>Kirjaa <select id="sensor">
+ <option value="both">Kiinniotot ja heitot palloittain</option>
+ <option value="catch">Kiinniotot palloittain</option>
+ <option value="times">Kiinniottojen ja heittojen ajat</option>
+ <option value="pulse">Kiinniottojen ajat</option>
+ </select></label></div>
+ <div class="controls">
+ <button id="sparse">Kahdeksan iskua</button>
+ <button id="damage">Kaksi virhettä ja aukko</button>
+ <button id="tie">Kolme virhettä ja tasapeli</button>
+ <button id="reset">Alusta</button></div>
+ <figcaption>Paina saraketta, niin voit vuorotellen peittää, muuttaa ja palauttaa havainnon. Ylhäällä on kiinniotto ja alhaalla heitto. Piste tarkoittaa, ettei tapahtumaa ollut. Plusmerkki tarkoittaa tunnistamatonta palloa. Näet enintään neljä osumaa.</figcaption>
+ <fieldset id="before"><legend>Ennen pudotusta</legend>
+ <label>Kuvio <select class="pattern"></select></label>
+ <label>Iskuja <b class="length"></b>
+ <input class="span" type="range" min="1" max="36" value="9"></label>
+ <div class="tape" data-gap="Puuttuu" data-error="Muutettu"></div>
+ <div class="result" aria-live="polite" aria-atomic="true">
+ Vähiten eroja <b class="cost"></b> · Parhaita osumia <b class="count"></b>
+ <div class="examples"></div></div></fieldset>
+ <fieldset id="after"><legend>Uudelleenaloituksen jälkeen</legend>
+ <label>Kuvio <select class="pattern"></select></label>
+ <label>Iskuja <b class="length"></b>
+ <input class="span" type="range" min="1" max="36" value="9"></label>
+ <div class="tape" data-gap="Puuttuu" data-error="Muutettu"></div>
+ <div class="result" aria-live="polite" aria-atomic="true">
+ Vähiten eroja <b class="cost"></b> · Parhaita osumia <b class="count"></b>
+ <div class="examples"></div></div></fieldset>
+ </figure>
+<p id="fallback">Koe tarvitsee JavaScriptin.</p>
+</main>
+<footer class="lab-footer">
+<a href="../../../20261221163750_the_mathematics_of_juggling_fi.html#text-17">Lue selitys</a>
+<a href="https://creativecommons.org/licenses/by/4.0/">© amaaov · CC BY 4.0</a>
+</footer>
+</body>
+</html>

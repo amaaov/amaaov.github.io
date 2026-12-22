@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Juggling recording trial · amaaov</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="radio_juggling_article.css">
+<style>
+li { margin-block: .8em; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+h3 { color: var(--blue); break-after: avoid; }
+@media print { table { min-width: 0; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#manual">Skip to manual</a>
+<header class="site-top"><a href="../20260907043545_radio_juggling.html#the-second-clock">The Space Between Catches</a>
+<nav aria-label="On this page"><a href="#practice-manual">Practice</a><a href="#read-a-fault-trace">Fault trace</a><a href="field-trial.md">Markdown</a></nav></header>
+<main id="manual">
+<header class="article-head"><h1>Radio Juggling recording trial</h1>
+<p class="subtitle">A tabletop exercise for the performer and recorder operator</p></header>
+<article class="prose">
+<p>This is a simulated request for comments and a practice manual for an unbuilt instrument. The review uses constructed objections and synthetic traces. No participants tested the controls. The instructions below are for a tabletop rehearsal. Physical use awaits electrical, mechanical and radio review.</p>
+
+<h2 id="request-for-comments">Request for comments</h2>
+
+<p>Draft question. Can a recording of the musical outputs establish which props were held and when? The first proposal takes the HOLD lines at face value, timestamps changes as they arrive, and saves the totals. Try the following objections before accepting that proposal.</p>
+
+<ol>
+  <li>Performer. Keep holding A through a radio failure. Its musical gate reads high, low, high. Counting both changes invents a release and a catch. Keep the silencing behaviour for the instrument. Give analysis an unknown state and restart comparison only after a fresh baseline.</li>
+  <li>Recorder operator. Leave the receivers running and lose one block of samples. VALID can stay high throughout. A sequence discontinuity or overflow must break the affected history even when the next sample looks plausible. A change across that hole has no observed edge time.</li>
+  <li>Timing reviewer. Delay a catch by 9 ms and a release by 1 ms. The two paths meet the nominal 10 ms goal while reversing a 6 ms interval. Retain the original edges and bound each path in both directions. Common clock offsets cancel within that clock. Unequal path delays remain.</li>
+  <li>Movement researcher. Pass one handle from one person to another without ever letting go. A gate that stays high is consistent with both the pass and a stationary grip. Keep holder identity in a separate observation track. For a poi, record the point of support too.</li>
+  <li>Analyst. Drop one of three channels while one of the others is held and the other free. Discarding that whole interval loses a certain mixed state. Preserve each usable observation and bound the count.</li>
+</ol>
+
+<p>Disposition. Retain the analogue sound path and add a separate recorder at the receivers for a bench trial. A tally alone cannot replay any of these objections. Putting a motion logger in every prop would change the load and add clocks. Reopen that option if the question requires evidence of flight during a radio outage. The extra recorder, wiring, timing reference and annotation work need their own budget.</p>
+
+<h2 id="practice-manual">Practice manual</h2>
+
+<p>Assign one person to the props and one to the recorder, or play both parts on paper. Use tokens for A, B and C. Write down who can support each prop and how. For the first drill the only permitted support is a hand on the handle. Select continuous PLAY for power and RUN for sensing. Those settings answer different questions.</p>
+
+<h3 id="prepare-a-take">Prepare a take</h3>
+
+<ol>
+  <li>Give the take a new identifier. Match each token to its receiver, recording input and visible mark. Move A alone through free, held and free. Repeat for B and C. A response on another channel means stop, correct the map and start a fresh take. A strong carrier cannot confirm a label.</li>
+  <li>Rehearse calibration with the musical destinations disconnected. Put the receiver in CAL before selecting LOW and HIGH at the emitter. Mark calibration out of scope. Restore the emitter to RUN, then the receiver to RUN. The first valid state establishes the baseline. Require a deliberate release and catch before scoring either.</li>
+  <li>Check recording continuity and the frame timestamps. Put an identifiable sync mark in the recorder and in the picture at the start, between trials and at the end. Use a distinct pattern so a missing mark cannot silently shift the pairing by one. Keep the original frame times.</li>
+  <li>Practise a near pass, a brush, a sustained hold, a turn while held and a release. Set the thresholds on practice material. Freeze them for the scored takes. A hold away from the electrodes is a separate test.</li>
+</ol>
+
+<h3 id="read-a-fault-trace">Read a fault trace</h3>
+
+<p>Cover the last two columns. At each row say what you can report, then uncover the answer. The table concerns a single receiver. Each numbered row represents one expected sample. A gap means the recorder missed that sample.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Fault trace"><table>
+  <thead>
+    <tr>
+      <th scope="col">Sample</th>
+      <th scope="col">VALID</th>
+      <th scope="col">Musical HOLD</th>
+      <th scope="col">Decision for analysis</th>
+      <th scope="col">Derived pulse</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>high</td>
+      <td>high</td>
+      <td>held baseline</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>low</td>
+      <td>low</td>
+      <td>unknown</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>high</td>
+      <td>high</td>
+      <td>held baseline</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>high</td>
+      <td>low</td>
+      <td>free</td>
+      <td>release</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>gap</td>
+      <td>gap</td>
+      <td>unknown</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>high</td>
+      <td>high</td>
+      <td>held baseline</td>
+      <td>none</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>high</td>
+      <td>low</td>
+      <td>free</td>
+      <td>release</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>high</td>
+      <td>high</td>
+      <td>held</td>
+      <td>catch</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>The two releases separated by a gap are legitimate. Leave the intervening catch time blank. Keep any independently captured trigger as a separate observation with its own continuity record. A real trigger during invalid reception or on rearming would fail the receiver trial.</p>
+
+<h3 id="swap-the-paths">Swap the paths</h3>
+
+<p>Start with A free and B held. Catch A at 100 ms and release B at 106 ms. Put the slow path on A and the fast path on B, then exchange the paths on paper. With fixed delays of 9 and 1 ms the first replay shows 2 ms with neither held. The second shows 14 ms with both held. Subtract the correct delays and both give 6 ms with both held. In a physical trial measure each direction separately and repeat the movement with independent reference observations. Do not assume two performances are identical.</p>
+
+<h3 id="save-and-review">Save and review</h3>
+
+<p>End with a sync mark and a repeat of the channel check. Close the recording and reopen it. Verify the take identifier, sample range, missing blocks, marker sequence and settings before putting away the props. Keep originals unchanged. With permission to record, agree who may see the video and when to delete it. Use take codes in shared data.</p>
+
+<p>If a drop occurs, mark loss of control separately from a sensor release. Mark support by the floor, tether or a second person. Score the last complete pre-drop sequence and the first stable recovery separately. Leave the boundary open if it was hidden. Never join them to manufacture a cycle.</p>
+
+<h3 id="check-the-missing-half-beats">Check the missing half-beats</h3>
+
+<p>Give A, B and C to the first, second and third active releases in each word. Read the ten entries from left to right. Each entry names the balls held for the half-beat beginning there. A dash means all three are free.</p>
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Held balls by half-beat"><table>
+  <thead>
+    <tr>
+      <th scope="col">Pattern</th>
+      <th scope="col">1</th>
+      <th scope="col">2</th>
+      <th scope="col">3</th>
+      <th scope="col">4</th>
+      <th scope="col">5</th>
+      <th scope="col">6</th>
+      <th scope="col">7</th>
+      <th scope="col">8</th>
+      <th scope="col">9</th>
+      <th scope="col">10</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>55500</td>
+      <td>B</td>
+      <td>BC</td>
+      <td>C</td>
+      <td>C</td>
+      <td>-</td>
+      <td>-</td>
+      <td>-</td>
+      <td>A</td>
+      <td>A</td>
+      <td>AB</td>
+    </tr>
+    <tr>
+      <td>50505</td>
+      <td>-</td>
+      <td>B</td>
+      <td>B</td>
+      <td>B</td>
+      <td>-</td>
+      <td>C</td>
+      <td>C</td>
+      <td>AC</td>
+      <td>A</td>
+      <td>A</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p>Cover one ball’s status in one column of each row. Count a column as certainly mixed when every allowed completion is mixed. Count it as possibly mixed if any completion is mixed. The comparison survives when the first row’s possible total falls below the second row’s certain total. Use just the visible entries and the chosen capacity rule. Inferring the missing value from the intended choreography would test a different question.</p>
+
+<p>With independently placed holes the comparison survives in 462 of 900 cases, or 483 if at most two balls can be held. For matching holes the corresponding counts are 15 and 16 of 30. To check the first of those last two counts by hand, cross out nine holes in the first row’s empty columns and eight holes that conceal the odd ball in the second row’s mixed columns. Two holes were crossed out twice, both for C in columns 6 and 7. That leaves 30 - 9 - 8 + 2 = 15. With the limit, hiding B in column 8 becomes harmless.</p>
+
+<h2 id="proposed-recording-contract">Proposed recording contract</h2>
+
+<ul>
+  <li>Take. Save the prop map, mass and balance, support rule, calibration and scoring intervals, thresholds in both directions, gain, filter settings, power mode, sample rate, units and clock identity.</li>
+  <li>Samples. Keep take, channel, sequence, clock tick, recovered contact before musical smoothing or fallback, RF level, HOLD and VALID. Record overflow, reset and discontinuity flags. Keep the original trigger edges and sync edges in clock ticks. Capture both polarities if measuring pulse width.</li>
+  <li>Decisions. Retain the source interval, prop, status and reason. A missing decision covers invalid reception, a break in capture, calibration or uncertain support. Insert a break before the first sample following any gap. A disputed prop map invalidates the affected attribution until resolved. Separate receiver decisions from human judgements.</li>
+  <li>Timing. Store uncorrected times, calibration bounds by path and direction, clock fit, residuals at unused marks, corrected intervals and the reference method. Without an adequate bound, withhold the order. Refit after a clock reset using new marks.</li>
+  <li>Have two people mark the video independently without seeing receiver output. Keep both annotations and disagreements. Compare matching prop and direction one to one within a tolerance set on practice takes. Flag multiple plausible matches. Report missed and extra events, wrong identities, timing differences, unknown duration and the order, number and duration of certain state intervals. Mark intervals cut by gaps. Do not count their boundaries as transitions.</li>
+</ul>
+
+<h2 id="exit-criteria-and-open-questions">Exit criteria and open questions</h2>
+
+<p>Bench testing comes first. Feed a common known transition to the receiver paths, sweep the spacing of opposite edges, interrupt one input and force a capture overflow. A pulse on invalidation or return, a silent overflow or a lost reference mark accepted as good timing blocks the corresponding measurement. Measure the shortest reliably resolved pair before interpreting short holds. Electrical tests cannot establish the delay from physical support to a sensor decision.</p>
+
+<p>Next compare an uninterrupted hold against a single exchange, then the three-ball cascade and the two five-beat schedules. Repeat with the channels exchanged. A disagreement that follows one receiver calls for another calibration. A disagreement that follows one grip calls for checking electrode coverage and the definition of support. Both are leads to investigate.</p>
+
+<p>The <a href="Radio.lean">Lean model</a> checks guarded transitions, completion of partial observations, timing inequalities and the missing half-beat counts for two fixed traces. The <a href="rehearsal.test.mjs">numerical rehearsal</a> uses the site’s holding classifier and video interval calculation. From the repository root, run</p>
+
+<pre><code class="language-sh">lean pages/20260907043545_radio_juggling/Radio.lean
+node --test pages/20260907043545_radio_juggling/rehearsal.test.mjs
+</code></pre>
+
+<p>Checked with Lean 4.19.0 and Node 22.14.0. The tabletop exercise cannot establish hardware behaviour, learnability or the accuracy of a human observer.</p>
+</article>
+<footer><a href="../20260907043545_radio_juggling.html#the-second-clock">Return to The Space Between Catches</a></footer>
+</main>
+</body>
+</html>

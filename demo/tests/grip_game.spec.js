@@ -1,0 +1,121 @@
+const {test, expect} = require("@playwright/test");
+
+test.describe.configure({mode:"default"});
+
+for (const [locale, width] of [["fi-FI",390], ["en-US",1280]]) {
+  test("play, solve a grip tour, scrub and answer a phrase "+locale, async ({browser}, info) => {
+    const page = await browser.newPage({locale, viewport:{width,height:844}, hasTouch:width<500});
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto("/demo/grip_game/index.html");
+    const click = selector => page.locator(selector).click();
+    await expect(page.locator("#start")).toContainText(width===390?"Aloita peli":"Start game");
+    await page.screenshot({path:info.outputPath("lake.png")});
+    await click("#tourButton");
+    for (const digit of "213213") await page.keyboard.press(digit);
+    await expect(page.locator(".tip.win")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await click("#labButton");
+    await click("#labNext");
+    await expect(page.locator("#seek")).not.toHaveValue("0");
+    await click("#leaveLab");
+    await click("#playMusic");
+    await click("#arrH");
+    await expect(page.locator("#arrH")).toHaveAttribute("aria-pressed","true");
+    await click("#arrO");
+    await expect(page.locator("#arrO")).toHaveAttribute("aria-pressed","true");
+    await page.screenshot({path:info.outputPath("music.png")});
+    await click("#jamEcho");
+    await expect(page.locator("#jamEcho")).toHaveAttribute("aria-pressed","true");
+    if (width<500) await page.locator(".playPad").first().tap();
+    else await page.keyboard.press("a");
+    await click("#jamExit");
+    await click("#start");
+    await expect(page.locator("#game")).toHaveAttribute("data-mode","play");
+    await page.keyboard.press("p");
+    await expect(page.locator("dialog")).toBeVisible();
+    expect(errors).toEqual([]);
+    await page.close();
+  });
+}
+
+for(const [locale,width] of [["fi-FI",360],["en-US",1280]]){
+  test("generate and replay a seven-ball pattern "+locale,async ({browser},info)=>{
+    const page=await browser.newPage({locale,viewport:{width,height:800}})
+    const errors=[]
+    page.on("pageerror",error=>errors.push(error.message))
+    await page.goto("/demo/grip_game/index.html")
+    await page.locator("#generator").click({timeout:2000})
+    await page.locator('[data-act="balls-7"]').click()
+    await page.screenshot({path:info.outputPath("generator.png")})
+    await page.locator('[data-act="generate"]').click()
+    const word=await page.locator("#notation").innerText()
+    await expect(page.locator("#name")).toHaveText(width===360?"7 palloa":"7 balls")
+    await page.reload()
+    await expect(page.locator("#notation")).toHaveText(word)
+    await page.screenshot({path:info.outputPath("seven.png")})
+    await page.locator("#labButton").click()
+    await expect(page.locator("#labBits span")).toHaveCount(7)
+    await page.locator("#labNext").click()
+    const title=await page.locator("#labTitle").innerText()
+    await page.locator("#labTitle").click()
+    await page.locator('[data-act="generate"]').click()
+    await expect(page.locator("#labTitle")).not.toHaveText(title)
+    await expect(page.locator("#labBits span")).toHaveCount(7)
+    await page.locator("#leaveLab").click()
+    const next=await page.locator("#notation").innerText()
+    await page.locator("#start").click()
+    await expect(page.locator("#bits span")).toHaveCount(7)
+    await page.keyboard.press("p")
+    await page.locator('dialog [data-act="start"]').click()
+    await expect(page.locator("#current")).toContainText(next)
+    await page.keyboard.press("p")
+    await page.locator('dialog [data-act="home"]').click()
+    await page.locator("#pattern").click()
+    await page.locator('[data-act="pattern-0"]').click()
+    await expect(page.locator("#notation")).toHaveText("3")
+    expect(errors).toEqual([])
+    await page.close()
+  })
+}
+
+test('remix keeps the throws, changes the landscape and survives reload',async ({page},info)=>{
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('/demo/grip_game/index.html')
+  await page.keyboard.press('g')
+  const word=await page.locator('#notation').innerText()
+  const {width,height}=page.viewportSize()
+  const view=()=>page.screenshot({clip:{x:0,y:height*.32,width,height:height*.4}})
+  const first=await view()
+  await page.locator('#remix').click({timeout:2000})
+  const second=await view()
+  expect(second.equals(first)).toBe(false)
+  await expect(page.locator('#notation')).toHaveText(word)
+  await page.reload()
+  expect((await view()).equals(second)).toBe(true)
+  await page.keyboard.press('v')
+  expect((await view()).equals(second)).toBe(false)
+  await expect(page.locator('#notation')).toHaveText(word)
+  await page.screenshot({path:info.outputPath('variation.png')})
+})
+
+test('tuning follows the player from settings into sound play and back',async ({page},info)=>{
+  await page.setViewportSize({width:360,height:800})
+  await page.goto('/demo/grip_game/index.html')
+  const tuning=n=>page.locator('dialog [data-act="edo-'+n+'"]')
+  await page.click('#settings')
+  await tuning(24).click({timeout:2000})
+  await expect(tuning(24)).toHaveAttribute('aria-pressed','true')
+  await page.screenshot({path:info.outputPath('steps.png')})
+  await page.keyboard.press('Escape')
+  await page.click('#playMusic')
+  await page.click('#jamMix')
+  await expect(tuning(24)).toHaveAttribute('aria-pressed','true')
+  await tuning(31).click()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('#jamInfo')).toContainText('31 EDO')
+  await page.screenshot({path:info.outputPath('tuned.png')})
+  await page.reload()
+  await page.click('#settings')
+  await expect(tuning(31)).toHaveAttribute('aria-pressed','true')
+})

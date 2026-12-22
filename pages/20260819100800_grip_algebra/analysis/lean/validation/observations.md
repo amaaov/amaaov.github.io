@@ -1,6 +1,6 @@
 # How much of a tour survives a missing catch?
 
-The [experiment](../../../../20261221161510_when_a_catch_goes_missing.html) uses the [same records and fixed start](reconstruction.md). One position is a catch, two changes of contact apart. Names can change by a single global permutation. No shifts of the observation clock, time reversal of the observations, or insertions or deletions are allowed. The catalogue itself contains both directions and all starts, with duplicate partitions removed.
+The [experiment](../../../../20261221163750_the_mathematics_of_juggling/experiments/when_a_catch_goes_missing/en.html) uses the [same records and fixed start](reconstruction.md). One position is a catch, two changes of contact apart. Names can change by a single global permutation. No shifts of the observation clock, time reversal of the observations, or insertions or deletions are allowed. The catalogue itself contains both directions and all starts, with duplicate partitions removed.
 
 ## Distinguishing observations
 
@@ -53,7 +53,7 @@ Each word meets its lower bound. For eight balls the argument gives at least 144
 
 ### Complete searches at four and six balls
 
-[The enumerator](../../../../20261221161510_when_a_catch_goes_missing/even.mjs) fixes the clock origin, introduces labels in order of first appearance and retains both time directions. Each label occurs exactly as many times as its lower bound because the four examples attain it. Reject a repeat within a k-window. Append the first k-1 letters for closure. Each window size j has exactly m windows in a word of length m. A full cover uses precisely m-C(n,j) repeated visits. Reject a branch as soon as it has spent more than this allowance. These tests are necessary, and completing a word under both allowances forces coverage of both layers.
+[The enumerator](../../../../20261221163750_the_mathematics_of_juggling/experiments/when_a_catch_goes_missing/even.mjs) fixes the clock origin, introduces labels in order of first appearance and retains both time directions. Each label occurs exactly as many times as its lower bound because the four examples attain it. Reject a repeat within a k-window. Append the first k-1 letters for closure. Each window size j has exactly m windows in a word of length m. A full cover uses precisely m-C(n,j) repeated visits. Reject a branch as soon as it has spent more than this allowance. These tests are necessary, and completing a word under both allowances forces coverage of both layers.
 
 Each row starts with the word displayed above for that choice of layers. The columns count records with the same full schedules of the indicated names, up to renaming.
 
@@ -76,9 +76,17 @@ The ten inputs are `3`, `423`, `4`, `531`, `[33]`, `[43]23`, `(4,4)`, `(4x,4x)`,
 
 Synthetic drop control on `3`, zero-based beats. Remove the release of ball 0 at beat 3 from the repeating route. Lean rejects this broken cycle. Separately compare the normal arrival log with beat 3 masked to a log with that ball absent from beat 3 onward. They agree through beat 5 and differ at beat 6, assuming all other planned arrivals continue unchanged. A genuine drop needs an exit state and a later pickup or a restart. No observed drop is inferred from this control.
 
-[Benjamin Outram's recording page](https://www.benjaminoutram.com/writing/juggling-motion-tracking-data-free-download/) links the [JuggleMoves archive](https://drive.google.com/open?id=10-5kDrxRym_StZwU9QU7aJCRTq8MdDt4). The [measurement script](proximity.py) checks the archive digest, reads hand labels by header, and chooses the nearer hand for each ball, left on ties. A pair is active strictly below the threshold in file units. The first frame initializes the active pairs. Each subsequent frame contributes the unordered group of new pairs if nonempty. Compare ordered lists of groups, ignoring frame indices. Re-entry and hand changes can create multiple events. A larger radius can merge visits or make an entry precede the first frame.
+## What does the distance test measure?
 
-Across 68 CSV files and 7,847 frames, radii 0.11, 0.14 and 0.17 give 387, 547 and 398 individual entries respectively. In 64 files all three lists differ. In the other four exactly two agree. Files are clips, possibly mirrored, with no claim of independent trials. These are proximity estimates. The coordinate files contain no reference contact labels. A useful next test would compare against synchronized manual annotations, reporting timing errors and missed or extra events separately from physical drops.
+[Benjamin Outram](https://www.benjaminoutram.com/writing/juggling-motion-tracking-data-free-download/) reports tracking three balls and the hands with OptiTrack at Keio University. His examples show later uses of these data in VR animation and the game Neutrino. He describes the [JuggleMoves archive](https://drive.google.com/open?id=10-5kDrxRym_StZwU9QU7aJCRTq8MdDt4) as segments for assembling animations. He calls cL a left cascade segment spanning one sixth of a cycle. The page does not specify which processing steps produced each clip.
+
+The two 30-frame files `cL.csv` and `cR.csv` illustrate why the clips cannot be treated as independent performances. Match ball numbers, swap the hand labels and compare corresponding rows. All 150 matched points have equal y and z coordinates. The two x coordinates sum to 0.032 within 0.00000001 in file units. This reflection about x = 0.016 does not establish which file came first.
+
+The [measurement script](proximity.py) checks the archive digest, reads hand labels by header, and chooses the nearer hand for each ball, left on ties. A pair is active strictly below the threshold in file units. The first frame initializes the active pairs. Each subsequent frame contributes the unordered group of new pairs if nonempty. Compare ordered lists of groups, ignoring frame indices. Re-entry and hand changes can create multiple events. A larger radius can merge visits or make an entry precede the first frame.
+
+Numbering frames from 1, the initial distance from ball 1 to the left hand in `cL.csv` is about 0.14589. At radius 0.11 the only entry is 1L at frame 28. At 0.14 the entries are 3R at frame 13 and 1L at frame 14. At 0.17 the first frame already includes 1L and only 3R enters, at frame 9. These frame numbers describe threshold crossings in a clip. They cannot establish the timing of physical catches or a drop.
+
+Across 68 CSV files and 7,847 frames, radii 0.11, 0.14 and 0.17 give 387, 547 and 398 individual entries respectively. In 64 files all three lists differ. In the other four exactly two agree. These are proximity estimates. The coordinate files contain no reference contact labels. A useful next test would compare against synchronized manual annotations, reporting timing errors and missed or extra events separately from physical drops.
 
 ## Reproduce
 

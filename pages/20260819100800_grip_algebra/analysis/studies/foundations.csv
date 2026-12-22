@@ -1,0 +1,17 @@
+id,kind,title,refs
+A01,Logic,Lean kernel and axioms,Lean
+A02,Definitions,"Identity, quotient and observation",Hamming Info Kabel
+A03,Topology,A filled cube and an antipodal map,Tri Ranks BU
+A04,Combinatorics,"Balance, capacity and Hall’s theorem",Hall Drops Multi
+A05,Probability,Kolmogorov axioms,Kolmogorov LPW KM
+A06,Markov models,Kemeny–Snell lumpability criterion,Lump Kac
+A07,Survival,Chain rule and terminal events,KM LPW
+A08,Mechanics,Newtonian momentum balance,Mech Space
+A09,Constitutive models,"Hooke, Coulomb, Maxwell and Kelvin–Voigt",Visco Pinch
+A10,Material failure,Palmgren–Miner hypothesis,Miner Rain Review
+A11,Signal analysis,Linear superposition and circular correlation,Homo PSD
+A12,Relativity,Four-momentum and the system boundary,Modern Mass Box
+A13,Quantum physics,Planck–Einstein relation and distinguishability,Quantum Modern SI
+A14,Thermodynamics,First and second laws,Heat Finite Resource
+A15,Information,Landauer erasure bound,Erase Bit
+A16,Metrology,SI definition versus device,SI Allan

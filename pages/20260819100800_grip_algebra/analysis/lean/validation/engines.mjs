@@ -15,7 +15,7 @@ import { passingOccupancy } from "../../../../20260824170700_holding_topology_pa
 const cwd = fileURLToPath(new URL("../", import.meta.url));
 const options = { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 };
 
-export function firmware(cases) {
+export function firmware(cases, { midpoints = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "siteswap-"));
   const executable = join(dir, "court");
   const base = "../../../../demo/holding_topology_fm1/firmware";
@@ -25,7 +25,7 @@ export function firmware(cases) {
       ...["ht_siteswap", "ht_hand_style", "ht_mix"].map(name => base + "/src/" + name + ".c"),
       "-lm", "-o", executable], options);
     const input = cases.map(c => [c.source, Number(c.holds), c.dwell].join(" ")).join("\n") + "\n";
-    return execFileSync(executable, [], { ...options, input }).trim().split("\n").map(line => JSON.parse(line));
+    return execFileSync(executable, midpoints ? ["--midpoints"] : [], { ...options, input }).trim().split("\n").map(line => JSON.parse(line));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

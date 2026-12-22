@@ -1,0 +1,62 @@
+* { box-sizing:border-box }
+body { margin:0; color:#38291d; background:#fffaf0; font:clamp(1.13rem,1rem + .36vw,1.35rem)/1.64 Georgia,serif }
+a { color:#8d331b; text-underline-offset:.2em }
+:focus-visible { outline:3px solid #006478; outline-offset:3px }
+.skip:not(:focus) { position:absolute; left:-100vw }
+.site,footer,.series,figure,.opening>a { font:1rem/1.45 system-ui,sans-serif }
+.site { display:flex; justify-content:space-between; gap:.5rem; flex-wrap:wrap; margin:auto; width:min(93%,78rem); padding:1.2rem 0 }
+.site nav { display:flex; flex-wrap:wrap; gap:.95rem }
+.site>a { font-weight:800; letter-spacing:.06em; text-decoration:none }
+[aria-current] { color:#30231d; font-weight:700 }
+main { width:min(92%,73rem); margin:auto }
+.opening { padding:clamp(2rem,4vw,5rem) 0 1rem; text-align:center; font:1rem system-ui,sans-serif }
+h1 { margin:.2em auto; max-width:16ch; font:italic clamp(2.6rem,7.7vw,6.6rem)/1.01 Georgia,serif; text-wrap:balance; letter-spacing:-.05em; color:#863318 }
+.opening::before { content:""; display:block; margin:0 auto 1.65rem; width:.9rem; height:.9rem; border-radius:50%; background:#005c66; box-shadow:-1.6rem .45rem #ae371b,1.6rem .45rem #57459e }
+article>p { max-width:34em; margin:1.2em auto; hyphens:auto; text-align:justify; text-wrap:pretty }
+article>p:first-of-type::first-letter { float:left; font-size:3.3em; line-height:.9; margin-right:.06em; color:#8d331b }
+figure { margin:3rem auto; max-width:53rem; border-block:1px solid #bca892; padding:1.3rem 0 }
+.controls,.rail { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.7rem }
+select,button { border:1px solid #997a64; background:transparent; color:inherit; border-radius:1.8rem; font:inherit; padding:.62rem 1rem; max-width:100%; cursor:pointer }
+button:hover,select:hover { background:#eee2d5 }
+#play { background:#005c66; color:white; border-color:#005c66 }
+#play:hover { background:#003f46 }
+#pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:1.6rem auto; text-align:center }
+.court+.court { border-left:1px dotted #ac9781 }
+h2 { font:2rem Georgia,serif; margin:0 }
+svg { width:100%; display:block; text-anchor:middle; font:bold 13px system-ui,sans-serif }
+.here circle { fill:#005c66 }
+.here text { fill:white }
+#pair:not([data-mode="map"]) .graph, [data-mode="map"] .motion, [data-mode="plain"] .threads { display:none }
+.rail { width:95%; margin:auto }
+#clock { font-variant-numeric:tabular-nums; min-width:3em }
+input { flex:1; min-width:6rem; height:2.5rem; accent-color:#005c66 }
+figcaption { margin:.8rem auto 0; max-width:40rem; color:#685343 }
+.series,footer { display:flex; flex-wrap:wrap; justify-content:center; gap:1em; margin:3rem auto; padding:0 1rem; text-align:center }
+@media(max-width:600px) {
+  #pair:not([data-mode="plain"]) { grid-template-columns:100%; gap:2rem }
+  .court svg { max-width:20rem; margin:auto }
+  #pair:not([data-mode="plain"]) .court+.court { border:none }
+  .controls label { text-align:center; width:100% }
+  .controls select { display:block; margin:.4rem auto }
+}
+.pairs {display:flex; gap:.45rem; justify-content:center; flex-wrap:wrap; margin-bottom:1.2rem}
+.pairs button {padding:.37rem .72rem; font-size:.94rem}
+.court {min-width:0; padding:0 .4rem}
+.classic {display:block; width:min(100%,19rem); margin:0 auto .5rem; font-weight:650; text-overflow:ellipsis}
+.dwell {padding:.3rem .6rem}
+.summary {font-size:.92rem; color:#685343; margin:.45rem 0}
+#clock {min-width:5.7em}
+@media(max-width:600px) {
+  .court {padding:0 .2rem}
+  .summary {font-size:.84rem}
+  .classic {padding:.45rem .3rem}
+  .court label {display:block}
+  .pairs button {font-size:.85rem; padding:.3rem .48rem}
+  #pair[data-mode="plain"] .court label {display:grid; justify-items:center; gap:.2rem}
+}
+
+.joint {margin:.8rem auto; border:1px solid #bca892; text-align:center; min-width:0}
+.joint legend {padding:0 .45rem; font-weight:600; line-height:1.35}
+.joint label {display:inline-flex; gap:.3rem; padding:.45rem; align-items:center; cursor:pointer}
+.joint input {width:1.1rem; height:1.1rem; accent-color:#005c66; margin:0}
+.joint output {display:block; color:#005c66; overflow-wrap:anywhere}

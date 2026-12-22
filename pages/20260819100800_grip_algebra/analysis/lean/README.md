@@ -1,6 +1,6 @@
 # Siteswap and Holding Topology in Lean
 
-This library formalizes periodic schedules, labelled retention, and deadlines for returning to contact. It accompanies [Holding Topology](../../20260819100800_grip_algebra.md) and [the analytic derivations](../FORMAL_DERIVATIONS.md). Its scope is the finite model described below.
+This library formalizes periodic schedules, labelled retention, and deadlines for returning to contact. It accompanies [Holding Topology](../../../20260819100800_grip_algebra.md) and [the analytic derivations](../FORMAL_DERIVATIONS.md). Its scope is the finite model described below.
 
 ## Check the proofs
 
@@ -56,7 +56,7 @@ For a throw at beat i of height h, the destination beat is (i+h) mod p. Its cont
 
 ## 2. Retention and paths
 
-[Retention](Juggling/Retention.lean) models a fixed domain of n labelled objects as Fin n → Bool. Weight counts retained objects. The empty domain has neither sign. Mixedness requires both a held and an unheld object. Concatenating disjoint domains joins their two existence flags.
+[Retention](Juggling/Retention.lean) models a fixed domain of n labelled objects as Fin n → Bool. Weight counts retained objects. The empty domain has neither existence flag and takes the sign ∅. Mixedness requires both a held and an unheld object. Concatenating disjoint domains joins their two existence flags. [Signs](Juggling/Signs.lean) projects weight to those flags and proves that total pairwise disagreement is twice mixed duration for three labels on any integer-weighted trace. The [unrestricted parity proof](../studies/signs.md) uses the known not-all-equal expansion. `cyclicBalance` proves the signed packet identity for a closed trace of parity flags. The [order and error bounds](../studies/closed_observations.md) use additional written arguments. [ScheduledShares](Juggling/ScheduledShares.lean) checks two pairs of labelled schedules, timing, per-hand capacity and joint counts. The [general order and minimal period proofs](../studies/scheduled_shares.md) are written arguments.
 
 [Cube](Juggling/Cube.lean), [Paths](Juggling/Paths.lean) and [Events](Juggling/Events.lean) prove the following results for elementary one-object changes.
 
@@ -98,10 +98,17 @@ A release cannot add a label. A capture adds at most one. Choose a starting stat
 [Questions](Juggling/Questions.lean) keeps these statements separate from theorems.
 
 - Known results to formalize include the [central levels theorem](https://arxiv.org/abs/1912.01566) for odd cubes with the parity obstruction for even cubes, and the written-word counting formula in [Tou, slide 18](https://faculty.washington.edu/etou/documents/TouE-AdvancedJugglingTalk.pdf#page=27). The latter is `Siteswap.CountingLaw`. Rotations and repetitions count separately.
-- `ClosedQueueCharacterization` asks for the equivalence with a closed collision-free queue. `ReturnTime` asks for the general return-time identity from the scaled recurrence.
+- [ClosedQueue](Juggling/ClosedQueue.lean) proves `Questions.ClosedQueueCharacterization`. For a nonempty vanilla word a closed run alone suffices. Every prefix queue is collision-free, and `Siteswap.uniqueClosedQueue` identifies the starting multiset at a fixed phase.
+- [Excursion](Juggling/Excursion.lean) proves `Questions.ReturnTime` and uniqueness for the scaled recurrence. The [study notes](../studies/README.md) give the probabilistic argument and the separate Mathlib catalogue.
+- [Switching](Juggling/Switching.lean) proves that a common dwell preserves next-event agreement and bounds the empty-hand time difference for Hands and Objects. Its `Recorded` predicate restricts the more permissive `Fits` relation to the recorded flight and hold policy.
+- [Hybrid](Juggling/Hybrid.lean) checks both affine permutation conditions, the multiplier determined by two heights, the normalized three-position congruence, additivity from the full pair identity and phase exclusion at one third. The [counting and continuous-time arguments](../studies/hybrids.md) specify the extra steps outside Lean.
+- [MatchedRhythms](Juggling/MatchedRhythms.lean) checks two sixteen-slot rhythms that agree on pair counts and four-slot words but have different five-slot peaks.
 - [Reconstruction](validation/reconstruction.md) gives the Lean observation criterion, complete overlap counts for five and seven labels and two unrestricted completion searches on the nine-label reference.
 - [Missing catches](validation/observations.md) covers the Lean erasure bound, prefix and sparse observations, even-ball searches, simultaneous arrivals and measured proximity.
+- [Reconstructing a siteswap](validation/recovery.md) gives a sufficient prefix for bounded heights, sharp observation and error thresholds for 883 words, and examples with and without a marked cut.
 - [Covering walks](validation/coverings.md) settles `FiveDeadline`, `SevenExclusion` and `SevenOptimum 80` by a combination of proofs and exhaustive finite exclusions. Lean verifies the witnesses, the lower bound on wait and the odd-even deadline equivalence. The minimal-period exclusions remain to be formalized. The [symmetry search](validation/symmetry.md) also counts the seven-label optima. `HoldingTopology.Nine.optimum` proves a minimum period of 252 for every deadline at least nine. The general `TightTour` question remains open here.
 - `PacketRisk` is a proposed ordering test on matched observations. It can hold vacuously without comparable pairs. Testing it requires defining exposure, matching and failure and collecting data. It cannot establish causation.
 
-Further work includes the full enumeration of prime and multiplex cycles, general stochastic laws, continuous mechanics and the proposed homeomorphism of the unrestricted mixed cubical space to a sphere. The face dimension theorem alone does not prove that homeomorphism.
+Further work includes the full enumeration of prime and multiplex cycles, general stochastic laws, continuous mechanics and formalizing the [explicit homeomorphism](../studies/README.md#a-filled-square-changes-the-question) of the unrestricted mixed cubical space to a sphere.
+
+[Pair.lean](Juggling/Pair.lean) proves five results for two holders, including the adaptive inspection budget with one known list. See the [observation model and proof scope](../studies/poi.md).

@@ -2,6 +2,12 @@
 
 Run [the comparison](../check_simulators.mjs) from the [Lean project](../README.md#check-the-live-simulators). A failed assertion, rejected route or unexpected difference fails the command. The JSON summary counts cycles per implementation. The same pattern may occur in multiple implementations or with different hold settings.
 
+## Preset comparisons
+
+With the external Juggling Lab probe built, run `node validation/check_classics.mjs <probe-directory>` from the Lean project. The [comparison](check_classics.mjs) samples the midpoint of each quarter beat at half a beat of dwell. Lean evaluates the imported schedules for all 112 entries, checks their contacts against the probe and checks the written throws for the 88 decimal entries. The simulator supplies the parsing and routing for the other entries.
+
+The browser and Juggling Lab start at the same beat. Compare occupancy and then the multiset of complete per-ball binary histories over the least common multiple of the two periods. Sorting whole histories permits one consistent renaming. It preserves the timing and multiplicity of simultaneous contacts. The mixed pattern `41x(4x,3)` differs in occupancy. Three multiplex patterns agree in occupancy while differing in labelled periods and histories. The checker records each pair of periods in browser and Juggling Lab order. These are finite samples for one timing convention. They do not measure hand position or arm motion.
+
 ## From Lean to the engines
 
 [Simulator.lean](Simulator.lean) enumerates all 1,554 nonempty words of length up to four over heights 0 through 5. Lean computes validity and object count directly from each word. The browser and FM-1 parsers require a playable pattern, so the four valid all-zero words have a separate expected outcome. For accepted words the comparison checks heights, departures and hand changes. It also compares all 511 labelled holding states through eight objects with the browser signs, checks mixed counts and applies the connectivity threshold with zero reserve.

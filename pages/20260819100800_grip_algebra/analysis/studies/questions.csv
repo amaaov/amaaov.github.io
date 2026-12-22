@@ -1,0 +1,32 @@
+id,title,scope,project_status,refs
+Q01,Return to the pure set,H001–H003 · R001,Same statement as H001 and Excursion.returnTime. Existence of an expectation is separate.,Kac LPW Lump
+Q02,CentralLevels,H006 · tours,Known central levels theorem plus even parity obstruction. Lean formalization open.,Cube
+Q03,CountingLaw,H011–H013 · R004,Known marked-period count including repetitions. Lean formalization open.,Drops Cards
+Q04,ClosedQueueCharacterization,H011–H013 · H020,Equivalence and uniqueness up to permutation at a fixed cut proved in Juggling/ClosedQueue.lean. Independent finite check on 19607 words.,Drops JEP Primitive
+Q05,contactBoundary,H009 · H017 · R003,Written arc proof for Fits and two-track checks through period ten. General Lean proof open.,Shannon Pesp
+Q06,Topology of the mixed complex,H006 · H008,Explicit inverse maps for zero buffer. Homology compared with descent counts for n=2..9. General Lean proof open.,Tri Ranks CubeNorm BU
+Q07,FiveDeadline and SevenOptimum,H006 · tours,See validation/coverings.md. Witnesses checked. Minimality still uses finite exclusions outside Lean.,Cube Ucycle
+Q08,TightTour as a family,H006 · tours,Open family. Distinguish the period in catches from the period in single changes.,Cube Ucycle Euler Knuth
+Q09,Nine-label asymmetry,H006 · reconstruction,Open. Test the trivial stabilizer after removing cyclic starts and global renamings. See validation/symmetry.md.,Knuth Cube
+Q10,Prime passing asymptotics,H012 · H016 · H020,Literature lead. Fix hand count and a definition of prime before comparing growth rates.,Passing Prime Multi
+Q11,Pinwheel density 5/6,H022 · H028–H030,Literature lead. Slot capacity differs from simultaneous packets. Establish a reduction before transferring a density bound.,Chan Wheel Fix
+Q12,Real periods and complexity,H028–H030,Literature lead. Compare real deadlines with the integer clock only after specifying rounding.,RealWheel WheelCost
+Q13,Short repeating schedules,H022 · H028–H030,Literature lead. A finite state cycle gives existence but need not give a short period.,RealWheel
+Q14,Stronger pinwheel bound,H022 · H028,Literature lead. Reproduce the proposed counterexample in the same window convention.,Wheel RealWheel
+Q15,Fraenkel’s conjecture,H021 · H024 · H027,Literature lead. Check which disjoint floor sequences also satisfy hand capacity.,Fraenkel Sturm
+Q16,"Lonely Runner, common origin",H023 · H028 · H093,Literature lead. Keep a shared origin distinct from arbitrary phase offsets.,Runner Fifteen
+Q17,Lonely Runner with adversarial phase,H027–H029,Literature lead. Keep arbitrary phases distinct from a common start.,Runner
+Q18,Littlewood’s two-ratio question,H093,Literature lead. Finite near returns cannot decide an infinite limit.,Weyl TwoClock
+Q19,Identical local counts and spectrum,H025–H026 · H059–H060,Lean checks the 16-slot pair. Enumeration finds four qualifying pairs modulo cyclic shifts for five hits at length 16 and none shorter.,Kabel Homo PSD
+Q20,PacketRisk and anticipatory control,H009 · H017 · H031–H040,Empirical. Collect matched release counts and exposure durations before testing differences in failure rates.,Partner Cascade KM
+Q21,Material memory and nonlinear cost,H059 · H067–H074,Empirical. Drive the same sample with X and Y in random order and measure residual deflection before each strike.,PSD Review Fill Rain
+Q22,Finitely many elastic collisions,H075–H080,Literature lead. A sequence of impacts on a fixed floor has different assumptions from isolated elastic bodies.,Billiards Many Disks
+Q23,Photon pairs and an emitting box,H081–H090 · R020–R021,Model algebra H081-H090 checked. Separate radiation leaving the boundary from an internal transfer.,Mass Box Pair STAR Mirror Push
+Q24,Finite work from finite information,H094–H099 · R022,Model inequalities H094-H099 checked. They do not measure heat in a particular apparatus.,Quantum Erase Bit Finite Resource
+Q25,Unique step and distinct heights,H011–H013 · affine rows,Known slope count after shifting the landing multiplier. Lean checks the gcd conditions and uniqueness from two heights.,hybrids.md
+Q26,Three-position changes,H011–H013 · permutations,Written degree formula and characterization of equality. Lean checks the normalized arithmetic and additive reduction.,hybrids.md
+Q27,Nonlinear maxima and products,Q26 · hybrid schedules,Full degree distributions through length 13. Product constructions beat the affine maximum infinitely often. Exact maximum at 63 open.,hybrids.md
+Q28,Capacity two for three clocks,H093 · simultaneous contacts,Phase envelope proved in writing. Lean checks integer-grid exclusion. Area checks cover 7320 parameter pairs.,hybrids.md
+Q29,Rational bias and finite recognition,Q28 · window observations,Exact formula at zero phase. Recognition with uncertain starts and finite resolution remains open.,hybrids.md
+Q30,Three erased heights,Q26 · recovery,For a known distinct inventory two erasures are correctable. The Q26 and Q30 counts first separate at periods 9 and 15 in opposite directions.,hybrids.md
+Q31,Which joint shares determine mixed time?,Q28 · sign projection,Written sharp orders for capped walks and two-hand schedules with rests and common dwell. Lean checks the parity sum and two routed pairs. For four fixed labels the rest limit changes the order from four to two to zero. Bounded heights with crossing remain open.,signs.md closed_observations.md scheduled_shares.md
