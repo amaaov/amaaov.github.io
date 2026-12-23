@@ -1,0 +1,18 @@
+.cover h1 {max-width:19ch}
+#trials .settings {align-items:end;justify-content:start}
+#trials label {display:grid;gap:.2rem;max-width:100%}
+#trials select {min-width:0;width:100%;text-overflow:ellipsis}
+#trials output>span {display:block;margin:1.6rem 0 .4rem}
+#trials output>span>span:last-child {color:var(--ink);font-weight:400;font-size:1rem}
+.distribution {display:flex;height:1.15rem;margin:.5rem 0;background:#d9d5c9}
+.distribution i:first-child {background:var(--blue)}
+.distribution i:last-child {background:var(--rest)}
+@media(max-width:36rem){
+  table th:first-child {width:35%}
+  table th:last-child {width:21%}
+  #trials output>span>span:last-child {font-size:.92rem}
+}
+@media print {
+  #trials {display:none}
+  #two-delays, #a-quiet-input-still-has-energy, #a-weak-signal-in-numbers, #limits-and-the-next-take {break-before:page}
+}

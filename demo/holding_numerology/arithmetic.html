@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Scale a juggling pattern, combine layers and trace scheduled returns for each hand.">
+<link rel="canonical" href="https://amaaov.github.io/demo/holding_numerology/arithmetic.html">
+<title>Holding Numerology · Which multipliers keep a pattern?</title>
+<style>
+:root{--ink:#172e32;--muted:#506565;--teal:#086760;--tint:#d8eee4;--rust:#a43925;--sun:#ffde9a;--hair:#d1d9d4;--paper:#f5f4ed;--red:#ffe4d8;--white:#fffef9;--digits:system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}header{background:#0e3639;color:#fbfbf1}main,header>div,footer{max-width:1070px;margin:auto;padding:20px 30px}
+header a{color:inherit}code{font-family:inherit;font-weight:600}header>div{padding-top:27px;padding-bottom:29px}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.13;letter-spacing:-.03em}h1{font-size:clamp(34px,5vw,56px);margin:16px 0 10px}h2{font-size:clamp(25px,3vw,34px);margin:8px 0 14px}h3{font-size:17px;margin:18px 0 7px}
+header p{max-width:710px;color:#dfede6}header b{color:#ffdc9b}.tiny,label,.cap{font:650 12px/1.36 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.085em}.tiny{color:#a6dace}.split,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split{justify-content:space-between}
+input,select,button{appearance:none;min-height:42px;border-radius:7px;border:1px solid #aebeb8;padding:8px 13px;background:var(--white);color:var(--ink);font:inherit;max-width:100%;margin:0}
+input[type=text],input[type=number]{font:600 19px/1.3 var(--digits);letter-spacing:.04em;width:100%;margin-top:5px;text-transform:none}input[type=checkbox]{appearance:auto;min-height:16px;accent-color:var(--teal);width:17px;height:17px;vertical-align:middle}
+label{display:block;color:var(--muted)}label.check{font-weight:500;font-size:14px;line-height:1.45;letter-spacing:0;text-transform:none;display:flex;gap:8px;align-items:center;margin-bottom:10px}
+button{cursor:pointer;font-size:14px;font-weight:600;transition:background .1s}button:hover{border-color:var(--teal);background:#eff7ee}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #cc7e1a;outline-offset:3px}
+button.primary,[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}button.primary:hover{background:#074f4c}.entry{display:grid;grid-template-columns:1fr 112px auto;align-items:end;gap:12px}
+#brow{grid-template-columns:minmax(0,1fr) 112px auto;display:grid;align-items:end;gap:12px;margin:12px 0}
+#brow[hidden],[hidden]{display:none!important}.card,details{background:var(--white);border:1px solid var(--hair);border-radius:13px;margin:0 0 14px;padding:21px 24px;min-width:0;overflow-wrap:anywhere}
+.card p,.read p{margin:9px 0}.card p:last-child{margin-bottom:0}.strip{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0}.strip button{font:14px/1.35 var(--digits);padding:6px 10px;min-height:36px}.strip small{font:12px/1.25 -apple-system,sans-serif}
+.hint,small,footer,figcaption{font-size:14px;line-height:1.45;color:var(--muted)}code,.mono{font-family:var(--digits);overflow-wrap:anywhere}code{font-size:.94em}a{color:var(--teal);text-underline-offset:.18em}summary{cursor:pointer;color:var(--teal);font-weight:620}.intro details{padding:10px 0 0;margin:13px 0 0;border:none;border-top:1px solid var(--hair);border-radius:0;font-size:14px}details[open] summary{margin-bottom:12px}.intro p{max-width:820px}.ok{color:var(--teal)}.bad{color:var(--rust)}.tag{display:inline-block;font-size:13px;font-weight:650;padding:4px 11px;background:var(--tint);color:var(--teal);border-radius:20px}.tag.bad{background:var(--red);color:var(--rust)}
+.vals{display:grid;grid-template-columns:repeat(6,1fr);margin:14px 0;gap:1px;border-radius:8px;overflow:hidden;background:var(--hair);border:1px solid var(--hair)}
+.vals>div{background:#f4f6f0;padding:13px 12px;min-width:0}.vals b{display:block;font:normal clamp(22px,3vw,29px)/1.2 var(--digits);letter-spacing:-.05em;overflow-wrap:anywhere}.vals small{font-size:12px}.cap{color:var(--teal)}
+#error{color:var(--rust);background:#ffede3}#result{overflow-wrap:anywhere}
+.rail{position:relative;display:flex;gap:6px;padding:6px 3px 9px;overflow:auto;align-items:stretch}
+.rail button{min-width:62px;padding:7px 10px;white-space:nowrap;line-height:1.38;color:var(--teal);background:#e8f4ec;border-color:#c3dfd1;font:650 16px/1.4 var(--digits)}
+.rail button.bad{background:#ffebe1;color:var(--rust);border-color:#edc9b8}.rail button small{display:block;color:inherit;font:500 12px/1.5 -apple-system,sans-serif}
+.rail button.sel{outline:2px solid currentColor;outline-offset:1px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.scroll{overflow-x:auto;margin:12px 0;max-height:450px}
+table{width:100%;border-collapse:separate;border-spacing:0;text-align:left;font-size:14px;line-height:1.45}th,td{font-variant-numeric:tabular-nums;padding:9px 11px;white-space:nowrap;border-bottom:1px solid #dfe5df}th{position:sticky;top:0;background:#f0f3ec;color:#405957;font-size:13px;text-align:left}td{font-family:var(--digits)}
+.score td,.score th{text-align:center}.score td:first-child,.score th:first-child{text-align:left;position:sticky;left:0;background:#eef2ec;color:var(--ink);font-family:inherit;font-size:13px;font-weight:600}.score th:first-child{z-index:2}
+td.excess{background:#ffdfcd;color:#8f2f19;font-weight:700}td.short{background:#e0e8fa;color:#264578;font-weight:700}.shortkey{color:#264578}.yes{color:var(--teal);font-weight:650}
+p.note,.formula{background:#edf4ed;padding:12px 14px;border-left:3px solid var(--teal);border-radius:2px;line-height:1.52}.formula{font:15px/1.5 var(--digits);margin:12px 0}p.warn{background:#fff0df;border-color:#ae5d33}
+.lattice{margin:10px 0 12px;overflow:auto;max-height:350px}.lattice svg{display:block;width:100%;max-width:760px;margin:auto}.tablebtn{min-height:36px;font-family:var(--digits)}select{appearance:auto;width:min(100%,550px);font:15px var(--digits);margin:8px 0 14px}
+#buttons button{background:transparent;font-size:13px}#buttons{margin:15px 0 0}.read{font-size:15px}.read ol{padding-left:22px}.read li{margin:8px 0}
+footer{padding-top:2px;padding-bottom:40px}.muted{color:var(--muted)}.chip{background:var(--sun);color:#152f33;border-radius:5px;padding:1px 5px}
+@media(max-width:680px){main,header>div,footer{padding:14px}header>div{padding-top:20px;padding-bottom:20px}.card,details{padding:15px 13px}.entry,#brow{grid-template-columns:minmax(0,1fr) 88px;gap:8px}.entry button{grid-column:span 2}#brow label.check{grid-column:span 2;margin:5px 0}.vals{grid-template-columns:repeat(3,1fr)}.vals>div{padding:9px 8px}#tabs{display:grid;grid-template-columns:1fr 1fr}#tabs button{padding:7px}.tiny{font-size:10px}.strip button{font-size:13px}.rail button{min-width:54px}.hint,small{font-size:13px}td,th{padding:8px 9px}.card p{font-size:15px}label.check{font-size:14px}}
+@media print{header{background:white;color:var(--ink)}header p,.tiny{color:var(--ink)}.strip,#buttons{display:none}.scroll,.rail{overflow:visible;max-height:initial;flex-wrap:wrap}.card{break-inside:avoid}}
+</style></head>
+<body><header><div>
+<div class="split tiny"><a href="index.html">← Holding Numerology</a><span>Arithmetic lab</span></div>
+<h1>Which multipliers keep a pattern?</h1>
+<p>Try <b>5340 × 2</b> and <b>5340 × 8</b>. Both sums have digital root 6 and radical 6. Only one sends every prop to an available slot.</p>
+</div></header>
+<main>
+<section class="card intro">
+<form id="inputs"><div class="entry">
+<label>Pattern A<input id="a" spellcheck="false" autocapitalize="off" autocomplete="off" type="text" maxlength="6000" value="5340"></label>
+<label>Scale k<input id="k" type="number" inputmode="numeric" min="1" max="999" step="1" value="2"></label>
+<button type="button" id="toggle">+ Stack B</button></div>
+<div id="brow" hidden><label>Pattern B<input type="text" id="b" maxlength="6000" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="12"></label>
+<label>Offset<input id="offset" type="number" value="0" min="-99999" max="99999"></label><label class="check"><input type="checkbox" id="mirror"> Swap B hands</label></div>
+<button type="submit" hidden>Run</button></form>
+<p class="hint">Changes are live. Each height is multiplied by k. Beat positions and crossing marks stay put.</p>
+<div class="strip" id="presets"></div>
+<details><summary>Notation and scope</summary>
+<p>Enter one asynchronous action per tick starting on R. Use <code>0</code> for a rest, <code>[43]</code> for two actions in one hand, <code>(4,2)</code> for a simultaneous L,R pair spanning two ticks, and <code>!</code> after a pair to suppress its second tick. A trailing <code>*</code> adds a mirrored copy. Odd spans without a star switch hands on the next pass.</p>
+<p>Odd heights change hands. <code>x</code> toggles that rule. A noncrossing 2 can be a hold. <code>2T</code> forces a throw for the drop model. Write height 12 as <code>{12}</code> or <code>c</code>. Letters use base 36 except <code>x</code>, reserved for toggling. Use <code>{33}</code> for 33. A bare <code>12</code> means two beats. In brackets every entry must be positive.</p>
+<p>A layer can be offset by an integer number of ticks. Stacking merges action slots on a common period and permits multiplexing and exchange between layers. Two hands, 240 named ticks, 512 positive actions, input heights through 9999, k from 1 through 999. Passing, bouncing physics and modifiers outside this grammar are excluded.</p>
+</details></section>
+<div id="error" role="alert" class="card" hidden></div>
+<div id="result"><section class="card"><div id="summary" aria-live="polite"></div><div id="scales"></div></section>
+<div id="tabs" role="group" aria-label="View"><button data-tab="flow" aria-pressed="true">Landing slots</button><button data-tab="factors" aria-pressed="false">Factors &amp; roots</button><button data-tab="rule" aria-pressed="false">Multiplier proof</button><button data-tab="loss" aria-pressed="false">Drop &amp; repair</button></div>
+<section class="card" id="view"></section></div>
+<details class="read"><summary>Three patterns with the same sum</summary>
+<p>Each word lasts five beats and involves three props at k = 1. Its digit sum is 15 and its digital root is 6. Choose one to see which height multipliers work.</p>
+<div class="scroll"><table><thead><tr><th>Word</th><th>Type modulo 5</th><th>Legal k modulo 5</th></tr></thead><tbody>
+<tr><td><button class="tablebtn" data-demo="55500">55500</button></td><td>Constant</td><td>0, 1, 2, 3, 4</td></tr>
+<tr><td><button class="tablebtn" data-demo="34512">34512</button></td><td>Line of slope 1</td><td>0, 1, 2, 3</td></tr>
+<tr><td><button class="tablebtn" data-demo="53403">53403</button></td><td>Nonlinear</td><td>0, 1</td></tr>
+</tbody></table></div>
+<p>For prime length p, plot the points (i, hᵢ mod p). A nonzero k fails if a secant has slope −1/k in the field of residues. A line gives p or p − 1 legal classes. The <a href="https://doi.org/10.1007/s00013-024-01979-x">Rédei–Megyesi direction theorem</a> bounds a nonlinear graph by (p − 1)/2 legal classes. For p = 5, exactly three legal classes are impossible. Residue 0 includes every positive multiple of p.</p><p>Of the 3,839 nonempty words that close at five beats, 3,200 admit two multiplier classes, 480 admit four and 159 admit all five. Each rotation counts separately when it produces a different word.</p>
+</details>
+<details class="read"><summary>Exhaustive counts and assumptions</summary>
+<p>All decimal words of each length, including leading zeros and repeated shorter phrases. All-zero words are excluded. Rotations count separately. Independent Python and JavaScript calculations compared every residue class.</p>
+<div class="scroll"><table><thead><tr><th>Ticks</th><th>Words</th><th>Closed at 1</th><th>Closed for every k</th></tr></thead><tbody><tr><td>1</td><td>9</td><td>9</td><td>9</td></tr><tr><td>2</td><td>99</td><td>49</td><td>49</td></tr><tr><td>3</td><td>999</td><td>225</td><td>117</td></tr><tr><td>4</td><td>9,999</td><td>961</td><td>337</td></tr><tr><td>5</td><td>99,999</td><td>3,839</td><td>159</td></tr></tbody></table></div>
+<p>The score tests scheduled returns and outgoing multiplicity at each hand and phase. A closed score can still ask for impossible reach, flight, dwell or contact forces. An open score can describe a useful finite transition if its boundary inventories are supplied. Slots in this tool are scheduled actions, not measured physical catches.</p>
+<p>Sources include <a href="https://amaaov.github.io/pages/20260819100800_grip_algebra_en.html">Holding Topology</a>, <a href="https://jugglinglab.org/html/ssnotation.html">Juggling Lab notation</a> and the direction theorem linked above.</p>
+</details>
+<div id="buttons" class="row"><button id="json">Export analysis JSON</button><button id="csv">Export slots CSV</button></div>
+<noscript>Open in a browser with JavaScript enabled to analyze your own scores.</noscript>
+</main><footer>Integer clocks · slots numbered from 0 · no network requests during calculation</footer>
+<script>
+'use strict'
+// Grip arithmetic · пюn27. Integer schedules, without flight or contact modelling.
+// Indices start at 0. Lane 0 = R, 1 = L. All internal periods are named-hand periods.
+const limits = Object.freeze({period:240, edges:512, height:9999, scale:999, swapFields:32})
+const assert = (ok,why)=>{ if(!ok) throw new Error(why) }
+const range = n=>Array.from({length:n},(_,i)=>i)
+const sum = a=>a.reduce((s,x)=>s+x,0)
+const unique = a=>[...new Set(a)]
+const mod = (a,m)=>((a%m)+m)%m
+const gcd = (a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a}
+const lcm = (a,b)=>a/gcd(a,b)*b
+const divisors = n=>range(n).map(i=>i+1).filter(d=>n%d===0)
+const lane = h=>h?'L':'R'
+const slot = (t,h)=>2*t+h
+const slotName = v=>lane(v%2)+'@'+Math.floor(v/2)
+const strHeight = n=>n<10?String(n):'{'+n+'}'
+const dim = n=>n===0?'empty':'closed'
+const periodOf = xs=>divisors(xs.length).find(d=>xs.every((v,i)=>v===xs[i%d]))
+const validateScale = k=>assert(Number.isInteger(k)&&k>=1&&k<=limits.scale,'Choose an integer multiplier from 1 to 999.')
+const digitRoot = s=>s===0?0:1+mod(s-1,9)
+function numberFacts(n){
+ assert(Number.isSafeInteger(n)&&n>=0&&n<=5200000000,'Number outside this small score domain.')
+ const root=digitRoot(n)
+ if(n===0)return {n,root,factors:null,rad:null,squarePart:null,kernel:null,divisorCount:null,prime:false}
+ let r=n,rad=1,squarePart=1,kernel=1,divisorCount=1
+ const factors=[]
+ for(let p=2;p<=r/p;p+=(p===2?1:2)){
+  if(r%p)continue
+  let e=0
+  while(r%p===0){r/=p;e++}
+  factors.push([p,e]);rad*=p;squarePart*=p**Math.floor(e/2);if(e%2)kernel*=p;divisorCount*=e+1
+ }
+ if(r>1){factors.push([r,1]);rad*=r;kernel*=r;divisorCount*=2}
+ return {n,root,factors,rad,squarePart,kernel,divisorCount,prime:factors.length===1&&factors[0][1]===1}
+}
+function parse(input){
+ assert(typeof input==='string','Enter a score as text.')
+ const text=input.replace(/\s+/g,'')
+ assert(text.length>0&&text.length<=6000,'Use a nonempty score up to 6000 characters.')
+ let i=0,t=0,pairs=0,singles=0,multiplex=false,star=false
+ const fields=[],base=[],packets=[]
+ const at=()=>text[i]||''
+ const need=(c)=>{assert(at()===c,'Expected '+c+' at position '+(i+1)+'.');i++}
+ function field(hand,bracket){
+  const pos=i
+  let h
+  if(at()==='{'){
+    i++;let a=i
+    while(/\d/.test(at()))i++
+    assert(i>a&&i-a<=4,'Use {0} through {9999}.'); h=Number(text.slice(a,i));need('}')
+  }else if(/[0-9a-wyz]/.test(at())) h=parseInt(text[i++],36)
+  else throw Error('Expected a height at position '+(i+1)+'. Use {33} for height 33.')
+  const end=i, x=at()==='x'
+  if(x)i++
+  const forced=at()==='T'
+  if(forced)i++
+  assert(h>0||(!x&&!forced&&!bracket),'Use 0 alone, without a suffix or brackets.')
+  const f={pos,end,h,x,forced,t,hand,index:fields.length}
+  fields.push(f); if(h)base.push(f)
+  return f
+ }
+ function cell(hand){
+  if(at()!=='[')return [field(hand,false)]
+  multiplex=true;i++;let list=[]
+  while(at()!==']'&&at()!=='')list.push(field(hand,true))
+  need(']');assert(list.length>=2,'A bracket needs at least two positive entries.');return list
+ }
+ while(i<text.length&&at()!=='*'){
+  if(at()==='('){
+   i++;const left=cell(1);need(',');const right=cell(0);need(')')
+   const bang=at()==='!'; if(bang)i++
+   packets.push({t,left,right,bang});t+=bang?1:2;pairs++
+  }else{
+   const single=cell(t%2);packets.push({t,single}); t++;singles++
+  }
+  assert(t<=limits.period&&base.length<=limits.edges,'Score exceeds the period or action limit.')
+ }
+ if(at()==='*'){i++;star=true}
+ assert(i===text.length&&t>0,'A single optional * can follow a complete score.')
+ const repeat=star||t%2?2:1, P=t*repeat, T=star?P:t
+ assert(P<=limits.period&&base.length*repeat<=limits.edges,'Use at most 240 named ticks and 512 positive actions.')
+ const edges=[]
+ for(let j=0;j<repeat;j++)for(const f of base)edges.push({id:edges.length,t:f.t+t*j,hand:f.hand^j,h:f.h,x:f.x,forced:f.forced,field:f.index,layer:'A'})
+ const kind=(pairs&&singles?'hybrid':pairs?'sync':'async')+(multiplex?' · multiplex':'')
+ return {text,T,P,packetCount:packets.length*(star?2:1),kind,edges,fields,star,vanilla:/^[0-9]+$/.test(text),
+  writtenHeights:fields.map(f=>f.h),sum:sum(base.map(e=>e.h))*(star?2:1)}
+}
+function stack(A,B,offset=0,mirror=false){
+ assert(Number.isSafeInteger(offset)&&Math.abs(offset)<=99999,'Use an integer phase within ±99999.')
+ const P=lcm(A.P,B.P)
+ assert(P<=limits.period,'Combined named period exceeds 240 ticks.')
+ assert(P/A.P*A.edges.length+P/B.P*B.edges.length<=limits.edges,'Combined score exceeds 512 actions.')
+ const edges=[]
+ for(const [s,j] of [[A,0],[B,1]])for(let start=0;start<P;start+=s.P)for(const e of s.edges){
+  edges.push({...e,t:mod(e.t+start+(j?offset:0),P),hand:e.hand^(j&&mirror?1:0),layer:j?'B':'A'})
+ }
+ edges.sort((a,b)=>a.t-b.t||a.hand-b.hand)
+ edges.forEach((e,i)=>e.id=i)
+ return {text:A.text+' + '+B.text,T:P,P,kind:'stack',edges,fields:[],star:false,vanilla:false,
+  packetCount:null,writtenHeights:edges.map(e=>e.h),sum:sum(edges.map(e=>e.h)),offset,mirror}
+}
+// At k=1 this restores the original numeric heights. The x bit stays attached to its slot.
+function scaledText(s,k=1){
+ validateScale(k)
+ if(s.kind==='stack')return null
+ let out=s.text
+ for(const f of s.fields.slice().reverse())out=out.slice(0,f.pos)+strHeight(k*f.h)+out.slice(f.end)
+ return out
+}
+function destination(e,P,k){
+ const h=k*e.h
+ return slot((e.t+h)%P,e.hand^(h%2)^Number(e.x))
+}
+function delta(s,k){
+ const D=new Int32Array(2*s.P)
+ for(const e of s.edges){D[slot(e.t,e.hand)]--;D[destination(e,s.P,k)]++}
+ return D
+}
+const defect = D=>D.reduce((m,x)=>m+Math.max(0,x),0)
+function scaleChart(s){
+ const step=s.P/s.edges.reduce((g,e)=>gcd(g,e.h),s.P)
+ const error=range(step).map(i=>defect(delta(s,i+1)))
+ const period=periodOf(error.map(x=>!x))
+ const good=range(period).filter(k=>error[mod(k-1,step)]===0)
+ return {step,period,good,error}
+}
+// A compact exact certificate for the forbidden k classes of decimal vanilla words.
+function forbidden(s){
+ if(!s.vanilla)return null
+ const a=s.writtenHeights,n=a.length,classes=new Map()
+ for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+  const diff=a[i]-a[j],g=gcd(diff,n)
+  if((j-i)%g)continue
+  const m=n/g
+  let r=0
+  while(mod(r*diff-(j-i),n)!==0)r++
+  const key=r+'/'+m
+  if(!classes.has(key))classes.set(key,{r,m,pairs:0,witness:[i,j]})
+  classes.get(key).pairs++
+ }
+ return [...classes.values()].sort((a,b)=>a.m-b.m||a.r-b.r)
+}
+// Exact squared Fourier energy of the defects at each exact character order.
+// Group by divisors and subtract smaller orders. No trigonometry or tolerance.
+function frequency(D,P){
+ const out=[]
+ for(const d of divisors(P)){
+  const R=range(d).map(()=>0), L=R.slice()
+  for(let t=0;t<P;t++){R[t%d]+=D[2*t];L[t%d]+=D[2*t+1]}
+  let time=0,hand=0
+  for(let j=0;j<d;j++){time+=d*(R[j]+L[j])**2;hand+=d*(R[j]-L[j])**2}
+  for(const z of out)if(d%z.d===0){time-=z.time;hand-=z.hand}
+  out.push({d,time,hand})
+ }
+ return out
+}
+function components(s,k,from,to){
+ const touched=new Set(),parts=[]
+ for(let v=0;v<from.length;v++){
+  if(!from[v].length||touched.has(v))continue
+  const todo=[v],sites=[],events=[]
+  while(todo.length){
+   const a=todo.pop();if(touched.has(a))continue
+   touched.add(a);sites.push(a)
+   for(const id of from[a]){events.push(id);todo.push(destination(s.edges[id],s.P,k))}
+   for(const id of to[a])todo.push(slot(s.edges[id].t,s.edges[id].hand))
+  }
+  parts.push({sites:sites.map(slotName),events,props:sum(events.map(i=>k*s.edges[i].h))/s.P,
+   unique:sites.every(a=>from[a].length===1)})
+ }
+ return parts
+}
+function inspect(s,k=1){
+ if(typeof s==='string')s=parse(s)
+ validateScale(k)
+ const {P,T}=s, from=range(2*P).map(()=>[]),to=range(2*P).map(()=>[])
+ let wraps=0
+ for(const e of s.edges){
+  from[slot(e.t,e.hand)].push(e.id);to[destination(e,P,k)].push(e.id)
+  wraps+=Math.floor((e.t+k*e.h)/P)
+ }
+ const D=from.map((q,i)=>to[i].length-q.length)
+ const error=defect(D), balanced=error===0, S=k*s.sum, props=balanced?S/T:null
+ const timeError=sum(range(P).map(i=>Math.max(0,D[2*i]+D[2*i+1])))
+ const moment=sum(D.map((v,i)=>Math.floor(i/2)*v))
+ assert(wraps*P+moment===S*(P/T),'Period identity failed.')
+ const slots=range(2*P).map(v=>({v,at:slotName(v),t:Math.floor(v/2),hand:lane(v%2),
+   out:from[v],in:to[v],diff:D[v]}))
+ const graph=s.edges.map(e=>({id:e.id,layer:e.layer,source:slotName(slot(e.t,e.hand)),
+  h:e.h*k,x:e.x,forced:e.forced,target:slotName(destination(e,P,k)),due:e.t+k*e.h}))
+ const parts=balanced?components(s,k,from,to):[]
+ const status=balanced?dim(S):'invalid'
+ return {text:s.text,scaled:scaledText(s,k),kind:s.kind,packetCount:s.packetCount,T,P,k,S,root:digitRoot(S),
+  status,balanced,props,error,timeError,handError:error-timeError,peak:Math.max(...from.map(q=>q.length)),
+  wraps,moment,graph,slots,parts,energy:frequency(D,P)}
+}
+function measures(s,k=1){
+ validateScale(k)
+ const a=s.kind==='stack'?s.writtenHeights:s.writtenHeights.concat(s.star?s.writtenHeights:[])
+ const vals=a.map(h=>h*k),positive=vals.filter(Boolean)
+ const distinct=unique(vals).sort((a,b)=>a-b)
+ const heights=distinct.map(n=>({...numberFacts(n),count:vals.filter(x=>x===n).length}))
+ const owners={}
+ for(const row of heights)for(const [p] of row.factors||[])(owners[p]??=[]).push(row.n)
+ for(const row of heights)row.exclusive=(row.factors||[]).map(([p])=>p).filter(p=>owners[p].length===1)
+ const g=positive.reduce(gcd,0)
+ const S=s.sum*k, W=s.vanilla&&k===1&&s.text.length<=8?numberFacts(Number(s.text)):null
+ return {T:numberFacts(s.T),P:numberFacts(s.P),S:numberFacts(S),word:W,
+  gcd:g||null,primitive:g?positive.map(x=>x/g):[],heights,owners,
+  repeatRoots:range(9/gcd(S,9)).map(i=>digitRoot((i+1)*S))}
+}
+
+// An observed one-off loss is external to the periodic score.
+// The chosen continuation is one matching of incoming and outgoing action slots.
+// A one-time replacement at the first missed slot makes the original plan possible again.
+function misses(s,k=1,hold=true){
+ const a=inspect(s,k)
+ if(a.status!=='closed')return []
+ return a.graph.filter(e=>!(hold&&e.h===2&&!e.x&&!e.forced))
+}
+function traceLoss(s,id,k=1,hold=true){
+ const a=inspect(s,k)
+ assert(a.status==='closed','A loss trace needs a balanced nonempty score.')
+ const hit=a.graph[id]
+ assert(hit&&!(hold&&hit.h===2&&!hit.x&&!hit.forced),'Choose a scheduled release. Held twos have no airborne lease.')
+ const next=[]
+ for(const v of a.slots){
+  const incoming=v.in.slice().sort((i,j)=>a.graph[j].h-a.graph[i].h||i-j)
+  incoming.forEach((eid,j)=>next[eid]=v.out[j])
+ }
+ const rows=[];let cur=id,clock=s.edges[id].t
+ do{
+  const e=a.graph[cur]
+  clock+=e.h
+  const options=a.slots[destination(s.edges[cur],s.P,k)].out
+  rows.push({lostRoute:cur,missingAt:e.target,absoluteTick:clock,candidates:options.slice(),selected:next[cur]})
+  cur=next[cur]
+ }while(cur!==id)
+ return {id,before:a.props,after:a.props-1,replaceAt:rows[0].absoluteTick,lane:rows[0].missingAt[0],
+   cycleTicks:clock-s.edges[id].t,rows}
+}
+// Exchange the numeric heights of two typed fields. Hand, x, T and brackets stay put.
+function swaps(s,k=1){
+ if(s.kind==='stack'||s.fields.length>limits.swapFields)return null
+ validateScale(k)
+ const found=[]
+ for(let i=0;i<s.fields.length;i++)for(let j=i+1;j<s.fields.length;j++){
+  const a=s.fields[i],b=s.fields[j]
+  if(a.h===b.h)continue
+  const word=s.text.slice(0,a.pos)+strHeight(b.h)+s.text.slice(a.end,b.pos)+strHeight(a.h)+s.text.slice(b.end)
+  let r
+  try{r=parse(word)}catch{continue}
+  if(defect(delta(r,k))===0)found.push({i,j,word})
+ }
+ return found
+}
+function report({a,b='',offset=0,mirror=false,k=1,hold=true,loss=null}){
+ const x=parse(a),y=b.trim()?parse(b):null,s=y?stack(x,y,offset,mirror):x
+ const scored=inspect(s,k)
+ const eligible=scored.status==='closed'?scored.graph.filter(e=>!(hold&&e.h===2&&!e.x&&!e.forced)):[]
+ return {input:{a,b,offset,mirror,k,hold,loss},score:scored,
+  phaseSearch:y?phaseSearch(x,y,k):null,layerErrors:y?[defect(delta(x,k)),defect(delta(y,k))]:null,
+  measures:measures(s,k),multipliers:scaleChart(s),directions:directions(s),forbidden:forbidden(s),swaps:swaps(s,k),
+  releases:eligible.map(e=>e.id),loss:loss===null?null:traceLoss(s,loss,k,hold)}
+}
+
+
+// For prime written length the slopes of the height graph control all k residues.
+function directions(s){
+ if(!s.vanilla||!numberFacts(s.T).prime)return null
+ const p=s.T,a=s.writtenHeights,slopes=new Set()
+ const inv=range(p).map(q=>q?range(p).find(r=>q*r%p===1):0)
+ for(let i=0;i<p;i++)for(let j=i+1;j<p;j++)slopes.add(mod((a[j]-a[i])*inv[j-i],p))
+ const good=range(p).filter(k=>!k||!slopes.has(p-inv[k]))
+ const type=slopes.size===1?(slopes.has(0)?'constant residues':'nonconstant affine'):'nonlinear'
+ const bound=type==='nonlinear'?(p-1)/2:null
+ return {p,type,slopes:[...slopes].sort((a,b)=>a-b),good,bound}
+}
+
+
+// With exchange allowed the signed defects add. Scan B's distinct time shifts
+// and both lane assignments over the exact common frame.
+function phaseSearch(A,B,k=1){
+ validateScale(k)
+ const P=stack(A,B).P
+ const da=delta(A,k),db=delta(B,k)
+ const oa=new Int32Array(2*A.P),ob=new Int32Array(2*B.P)
+ A.edges.forEach(e=>oa[slot(e.t,e.hand)]++)
+ B.edges.forEach(e=>ob[slot(e.t,e.hand)]++)
+ const points=[]
+ for(const mirror of [false,true])for(let offset=0;offset<B.P;offset++){
+  let error=0,peak=0
+  for(let v=0;v<2*P;v++){
+   const j=v%da.length, u=mod(v-2*offset,db.length)^Number(mirror)
+   error+=Math.max(0,da[j]+db[u]);peak=Math.max(peak,oa[j]+ob[u])
+  }
+  points.push({offset,mirror,error,peak})
+ }
+ return {period:B.P,points}
+}
+// UI · self-contained browser bundle. Source inputs shown with textContent or escaped.
+const $=id=>document.getElementById(id)
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const list=a=>a.length?a.join(', '):'—'
+const mono=x=>'<code>'+esc(x)+'</code>'
+const fmt=x=>x.toLocaleString('en-US')
+function table(head,rows,cls=''){
+ const tr=(r,t)=>'<tr>'+r.map(v=>'<'+t+'>'+v+'</'+t+'>').join('')+'</tr>'
+ return '<div class="scroll"><table class="'+cls+'"><thead>'+tr(head,'th')+'</thead><tbody>'+rows.map(r=>tr(r,'td')).join('')+'</tbody></table></div>'
+}
+const note=(s,w=false)=>'<p class="note'+(w?' warn':'')+'">'+s+'</p>'
+const hint=s=>'<p class="hint">'+s+'</p>'
+const examples=[
+ ['5340 ×2','5340',2],['×8','5340',8],['531','531'],['513','513'],['55500','55500',1,'','rule'],['34512','34512',1,'','rule'],['53403','53403',1,'','rule'],
+ ['(4x,2)','(4x,2)'],['(4x,2x)','(4x,2x)'],['5(2,4)1','5(2,4)1'],['24[54]','24[54]'],['21 + 12','21',1,'12'],['Drop · [33]','[33]',1,'','loss']
+]
+$('presets').innerHTML=examples.map(([name],i)=>'<button data-ex="'+i+'">'+esc(name)+'</button>').join('')
+let current=null, tab='flow', choice=null, keep=true
+function showExample([name,a,k=1,b='',focus='flow']){
+ $('a').value=a;$('k').value=k;$('b').value=b;$('offset').value=0;$('mirror').checked=false;showLayer(!!b);tab=focus;refresh()
+}
+function showLayer(on){
+ $('brow').hidden=!on;$('toggle').textContent=on?'− Remove B':'+ Stack B'
+}
+function topLine(r){
+ const a=r.score, m=r.measures, S=a.S, ok=a.balanced
+ let warn=''
+ if(r.layerErrors){
+  const [x,y]=r.layerErrors
+  warn=note('Unmatched returns in each separate loop &nbsp; A '+x+' · B '+y+'. '+(x&&y&&ok?'Their excesses and shortages cancel in the combined loop. This allows exchange between layers.':'The combined check permits shared hand slots.'))
+ }
+ const status=(a.status==='empty'?'Empty':ok?'Closed':a.error+' unmatched '+(a.error===1?'return':'returns'))
+ let eq=ok?mono(S+' = '+a.T+' × '+a.props)+' · the planned inventory is integral.':mono(S+' / '+a.T+' = '+(Number.isInteger(S/a.T)?S/a.T:(S/gcd(S,a.T))+'/'+(a.T/gcd(S,a.T))))+(S%a.T?' · a fraction rules out closure.':' · an integer average can hide a collision.')
+ const title=a.scaled||(a.text+' · ×'+a.k)
+ const metrics=[['Base ticks T',a.T],['Sum S',S],['Digital root',a.root],['rad(S)',m.S.rad??'—'],['Props',a.props??'—'],['Slot errors',a.error]]
+ $('summary').innerHTML=`<div class="split"><span class="cap">${esc(a.kind)} · k = ${a.k}</span><span class="tag ${ok?'':'bad'}">${status}</span></div>
+ <h2 class="mono">${esc(title)}</h2><div class="vals">${metrics.map(([n,v])=>'<div><b>'+v+'</b><small>'+n+'</small></div>').join('')}</div>
+ <p>${eq}</p>${warn}${hint('The named-hand check spans '+a.P+' ticks. '+(a.P>a.T?'It includes a second, hand-swapped pass. ':'')+'Peak scheduled actions per hand and tick · '+a.peak+'.')}`
+ const c=r.multipliers
+ const count=Math.max(8,c.step)
+ let pick=range(count).map(i=>i+1)
+ if(a.k>count&&!pick.includes(a.k))pick=[a.k,...pick]
+ const buttons=pick.map(k=>{
+  const z=c.error[(k-1)%c.step]
+  return `<button data-k="${k}" class="${z?'bad':''} ${k===a.k?'sel':''}" aria-label="Multiplier ${k}, ${z} slot errors">×${k}<small>${z?z+' off':'closes'}</small></button>`
+ })
+ $('scales').innerHTML='<h3>Try another height multiplier</h3><div class="rail">'+buttons.join('')+'</div>'+hint(ruleText(c)+' The row can show repeated classes.')
+ const el=$('scales').querySelector('.sel')
+ if(el)el.parentNode.scrollLeft=Math.max(0,el.offsetLeft-el.parentNode.offsetLeft-el.parentNode.clientWidth/2+30)
+}
+function ruleText(c){
+ if(!c.good.length)return 'No positive integer k closes this score.'
+ if(c.period===1)return 'Every positive integer k closes this score.'
+ return 'Legal when k mod '+c.period+' belongs to {'+list(c.good)+'}. Residue 0 means positive multiples of the modulus.'
+}
+function slotGrid(a){
+ const header='<tr><th>Tick</th>'+range(a.P).map(t=>'<th>'+t+'</th>').join('')+'</tr>'
+ let body=''
+ for(const h of [0,1])for(const key of ['out','in']){
+  let row='<tr><td>'+lane(h)+(key==='out'?' actions':' returns')+'</td>'
+  for(let t=0;t<a.P;t++){
+   const v=a.slots[2*t+h], diff=v.diff
+   row+='<td class="'+(key==='in'&&diff?(diff>0?'excess':'short'):'')+'">'+(v[key].length||'·')+'</td>'
+  }
+  body+=row+'</tr>'
+ }
+ return '<div class="scroll"><table class="score"><thead>'+header+'</thead><tbody>'+body+'</tbody></table></div>'
+}
+function graphPic(a){
+ const vs=a.slots.filter(v=>v.in.length||v.out.length)
+ if(!vs.length||vs.length>20||a.graph.length>48)return ''
+ const H=Math.max(98,vs.length*29+42),W=542
+ const y=new Map(vs.map((v,i)=>[v.at,37+29*i]))
+ let nodes='',lines=''
+ for(const v of vs){
+  const j=y.get(v.at),color=v.diff>0?'#ab4229':v.diff<0?'#364f93':'#126a65'
+  nodes+=`<text x="78" y="${j+5}" text-anchor="end">${v.at} · ${v.out.length}</text><circle cx="92" cy="${j}" r="4" fill="#204b50"/>
+  <text x="442" y="${j+5}" fill="${color}">${v.at} · ${v.in.length}</text><circle cx="428" cy="${j}" r="4" fill="${color}"/>`
+ }
+ for(const e of a.graph){
+  const s=y.get(e.source),t=y.get(e.target)
+  const v=vs.find(v=>v.at===e.target),dup=v.in.filter(id=>a.graph[id].source===e.source)
+  const bend=dup.length>1?Math.max(-18,Math.min(18,9*(dup.indexOf(e.id)-(dup.length-1)/2))):0
+  lines+=`<path d="M92 ${s} C235 ${s+bend} 285 ${t+bend} 428 ${t}" stroke="${v.diff>0?'#be482a':e.layer==='B'?'#76547a':'#148077'}" fill="none" stroke-width="2.2" stroke-opacity=".8"><title>${e.layer} · #${e.id} · ${e.source} → ${e.target} · h = ${e.h}</title></path>`
+ }
+ return `<div class="lattice"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Each line runs from a scheduled action on the left to its return slot on the right. Counts appear beside each hand and tick." xmlns="http://www.w3.org/2000/svg"><g font-family="sans-serif" font-size="14" fill="#1e3d3f"><text x="10" y="14" font-size="12">ACTIONS</text><text x="442" y="14" font-size="12">RETURNS</text>${lines}${nodes}</g></svg></div>`
+}
+function flow(r){
+ const a=r.score,off=a.slots.filter(v=>v.diff)
+ const parts=a.parts.map((c,i)=>[i+1,c.props,c.unique?'forced':'local choices',list(c.sites)])
+ let msg=a.status==='empty'?'All slots are rests. No prop is scheduled.':a.balanced?'Every hand receives exactly as many scheduled returns as it needs at each tick.':a.timeError===0?'All times balance after pooling the hands. The failure is entirely in hand assignment.':a.timeError+' excess returns remain after pooling both hands at each tick. '+a.handError+' more appear when hands are distinguished.'
+ const labels=off.map(v=>[v.at,v.out.length,v.in.length,(v.diff>0?'+':'')+v.diff,list(v.in.map(id=>a.graph[id].source))])
+ return '<h2>Which slots disagree?</h2>'+note(msg,!a.balanced)+graphPic(a)+slotGrid(a)+hint('R@0 means right hand at tick 0. Dots are zero. Orange marks extra returns and blue marks shortages. Lines show routing, not spatial trajectories.')+
+ (off.length?table(['Slot','Actions','Returns','Net','From'],labels):'')+
+ shiftOptions(r)+(parts.length?'<h3>Connected groups of routes</h3>'+table(['Group','Props','Pairing','Hand slots'],parts)+hint('Each group carries its own integer inventory. A multiplex can admit several ways to match labelled incoming and outgoing actions.'):'')+
+ (a.graph.length?'<details><summary>All '+a.graph.length+' scheduled actions</summary>'+table(['ID','Layer','From','h','To','Due tick'],a.graph.map(e=>[e.id,e.layer,e.source,e.h+(e.x?'x':'')+(e.forced?'T':''),e.target,e.due]))+hint('Due tick is absolute for the first named frame. Targets wrap into the frame.')+'</details>':'')+
+ '<h3>One exchange of two heights</h3>'+exchange(r)+rotationStudy(r)
+}
+function rotationStudy(r){
+ if(r.forbidden===null||!r.score.S)return ''
+ const digits=r.score.text.replaceAll('0','')
+ const stackWord=digits.length===1?digits:'['+digits+']'
+ return '<h3>Stack all rotations</h3><p>Align each of the '+r.score.T+' cyclic shifts on the same initial hand. Every beat now has one copy of each original positive action. The combined score closes with <b>'+r.score.S+' props</b> at this k, even if a single layer failed.</p><button data-rotation="'+stackWord+'">Open '+stackWord+' at ×'+r.score.k+'</button>'+hint('The button uses one repeated multiplex, keeping k. The height multiset is identical at every beat. Routing across layers is allowed.')
+}
+function exchange(r){
+ if(r.swaps===null)return hint('Available for a single score with at most 32 written fields.')
+ if(!r.swaps.length)return hint('No swap of two different numeric heights closes this score at the selected k.')
+ return hint('The sum stays fixed. Each button loads the unscaled word, keeping k. Crossing marks and brackets stay at their slots.')+'<div class="strip">'+r.swaps.slice(0,32).map((w,i)=>'<button data-swap="'+i+'">'+esc(w.word)+'</button>').join('')+'</div>'+hint(r.swaps.length+' valid exchanges. Showing up to 32. JSON includes every result.')
+}
+function factors(f){
+ return f.factors===null?'—':f.factors.map(([p,e])=>p+(e>1?'<sup>'+e+'</sup>':'')).join(' · ')||'1'
+}
+function radical(f){
+ return f.n===0?'0':f.kernel===1?String(f.squarePart):(f.squarePart>1?f.squarePart:'')+'√'+f.kernel
+}
+function nums(r){
+ const a=r.score,m=r.measures
+ const rows=[['Sum',m.S],['Base ticks',m.T],['Named ticks',m.P],['Multiplier',numberFacts(a.k)]]
+ if(a.props!==null)rows.push(['Props',numberFacts(a.props)])
+ if(m.word)rows.push(['Written integer',m.word])
+ return '<h2>Factors, radicals and square roots</h2>'+table(['Quantity','Value','Prime powers','rad','√ simplified','Root 10','Divisors'],rows.map(([t,f])=>[t,f.n,factors(f),f.rad??'—',radical(f),f.root,f.divisorCount??'—']))+
+ hint('rad multiplies each distinct prime once. The square-free part under √ retains primes with odd exponents. Root 10 is the decimal digital root. At zero prime factors and rad are left unspecified.')+
+ '<h3>Which primes belong to only one height?</h3>'+table(['Height','Count','Prime powers','rad','√ simplified','Exclusive primes'],m.heights.map(z=>[z.n,z.count,factors(z),z.rad??'—',radical(z),list(z.exclusive)]))+
+ hint('Exclusive means absent from all other distinct positive heights. Repeated copies count together. Zero entries are ignored for divisibility. A stack counts positive actions across the whole common loop.')+
+ (m.gcd?note('GCD of positive heights &nbsp; <b>'+m.gcd+'</b>. Divide by it to get the reduced ratios &nbsp; '+mono(m.primitive.join(' · '))+'. A reduction can change the landing slots.'):'')+
+ '<h3>Rewrite the same phrase</h3>'+note('Digital roots for 1, 2, … copies &nbsp; <b>'+m.repeatRoots.join(' → ')+'</b> &nbsp; then repeat.')+
+ '<p>For a closed score, S = T × b. Summing decimal digits preserves the residue modulo 9. The root is fixed once T and the prop count b are fixed. Repeating the notation changes T even when the performance stays the same.</p>'+
+ hint('Written integer is shown for an unscaled decimal word of up to eight digits. For other scores the root uses the expanded height sum. Asterisks, braces and hand symbols carry no numeric value.')
+}
+
+function proof(r){
+ const a=r.score,c=r.multipliers,d=r.directions, f=r.forbidden
+ let p='<h2>All positive multipliers</h2>'+note(ruleText(c))+
+ '<p>Every labelled destination repeats after '+c.step+' steps of k. The open or closed result repeats every '+c.period+'. The second period can be shorter because several routings can be legal.</p>'+
+ '<div class="formula">Route period = P / gcd(P, h₁, …, hₘ) = '+c.step+'</div>'+
+ hint('P is the full named-hand period. An extra full period changes neither the target tick nor the hand. These tests use all positive integer k, even when the input box displays only 1–999.')
+ if(d){
+  p+='<h3>Prime-length test on the original word</h3>'+note('Modulo '+d.p+' the graph is <b>'+d.type+'</b>. Slopes &nbsp; '+list(d.slopes)+'. Legal multiplier residues &nbsp; '+list(d.good)+'.')+
+  '<p>Plot i against hᵢ in the field modulo '+d.p+'. Each nonzero slope m forbids exactly one k satisfying k·m = −1. Horizontal pairs never collide.</p>'+
+  (d.bound?hint('The Rédei–Megyesi theorem bounds this nonlinear graph by '+d.bound+' legal residues. See the five-beat study below.'):hint('All heights lie on one line modulo the prime. A horizontal line allows all residues. Another line excludes one residue.'))
+ }
+ if(f){
+  p+='<h3>Pairwise collision test</h3><div class="formula">k(hᵢ − hⱼ) ≡ j − i &nbsp; (mod '+a.T+')</div><p>For i &lt; j, a collision can occur exactly when gcd(hᵢ − hⱼ, '+a.T+') divides j − i. These conditions include virtual zero slots in the vanilla permutation test.</p>'
+  p+=f.length?table(['Forbidden k','First pair i, j','Pairs in class'],f.map(q=>[q.r+' mod '+q.m,list(q.witness),q.pairs])):note('No pair can collide under any positive height multiplier.')
+ }
+ const z=a.S*(a.P/a.T)
+ p+='<h3>Where did the average go?</h3><div class="formula">'+z+' = '+a.P+' × '+a.wraps+' + ('+a.moment+')</div>'+
+ '<p>The left side is the height sum over the full named loop. Count every wrap around that loop, then add each tick times its net excess of returns. A zero correction is necessary for closure. Opposite errors can cancel.</p>'+
+ '<h3>Exact periodic errors</h3>'+table(['Order d','Pooled hands','R − L'],a.energy.map(z=>[z.d,z.time,z.hand]))+
+ hint('Squared Fourier energy grouped by exact order d, computed with integer sums. Pooled hands measures timing. R − L compares the two hands. All entries vanish exactly for a balanced score. Order 1 measures a constant bias.')
+ return p
+}
+function lossPanel(r){
+ const a=r.score, label='<label class="check"><input type="checkbox" id="keep" '+(keep?'checked':'')+'> Read plain noncrossing 2 as a hold</label>'
+ let s='<h2>One scheduled return fails</h2>'+label+
+ '<p>A drop is an observed loss of a viable capture. Here you declare one missing return and follow the planned actions that depended on it. A rest or an arithmetic collision alone supplies no evidence of a drop.</p>'
+ if(!a.balanced)return s+note('Start with a closed score to isolate one loss. This score already has unmatched slots.',true)+'<h3>Possible repairs</h3>'+exchange(r)
+ if(!r.releases.length)return s+note('No scheduled release is available under this hold convention.')
+ const l=r.loss, g=a.graph[l.id]
+ s+='<label for="which">Remove one return after this action</label><select id="which">'+r.releases.map(id=>{
+  const e=a.graph[id]
+  return '<option value="'+id+'" '+(id===l.id?'selected':'')+'>#'+e.id+' · '+e.layer+' · '+e.source+' → '+e.target+' · h '+e.h+'</option>'
+ }).join('')+'</select>'
+ s+=note('Active inventory &nbsp; <b>'+l.before+' → '+l.after+'</b>. The first missing action is due at <b>'+l.lane+' on absolute tick '+l.replaceAt+'</b>. An external replacement there would restore the scheduled count.',true)
+ s+='<h3>If nobody replaces it</h3>'+table(['Tick','Slot','Missing action ID','Possible IDs'],l.rows.map(v=>[v.absoluteTick,v.missingAt,'#'+v.selected,list(v.candidates)]))+
+ '<p>This dependency path repeats after '+l.cycleTicks+' ticks. It tracks one absent prop, even when several later actions go missing. You can also change the score and continue with fewer props.</p>'+
+ hint('The first missed return is a deadline. The actual loss of control may happen earlier. At a multiplex the longest incoming duration is paired first, then action ID breaks ties. Outgoing actions use ID order. Other pairings can lead elsewhere. The model assumes no spare stock or retiming.')
+ return s
+}
+function displayTab(){
+ if(!current)return
+ document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.tab===tab)))
+ $('view').innerHTML=({flow,rule:proof,factors:nums,loss:lossPanel})[tab](current)
+}
+function refresh(preserve=false){
+ if(!preserve)choice=null
+ try{
+  const args={a:$('a').value,b:$('brow').hidden?'':$('b').value,offset:Number($('offset').value),mirror:$('mirror').checked,k:Number($('k').value),hold:keep}
+  const record=report(args)
+  if(record.releases.length){
+   if(!record.releases.includes(choice))choice=record.releases[0]
+   const x=parse(args.a),s=args.b.trim()?stack(x,parse(args.b),args.offset,args.mirror):x
+   record.loss=traceLoss(s,choice,args.k,keep)
+   record.input.loss=choice
+   record.loss.interpretation='Hypothetical removal of one return. No observation is inferred.'
+  }
+  current=record
+  $('result').hidden=false;$('buttons').hidden=false;$('error').hidden=true
+  topLine(record);displayTab()
+ }catch(err){
+  current=null;$('result').hidden=true;$('buttons').hidden=true;$('error').hidden=false;$('error').textContent=err.message
+ }
+}
+$('inputs').addEventListener('submit',e=>{e.preventDefault();refresh()})
+$('inputs').addEventListener('input',()=>refresh())
+$('toggle').addEventListener('click',()=>{showLayer($('brow').hidden);refresh();if(!$('brow').hidden)$('b').focus()})
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button')
+ if(!button)return
+ const d=button.dataset
+ if(d.ex!==undefined)showExample(examples[Number(d.ex)])
+ if(d.demo){showExample(['',d.demo,1,'','rule']);$('summary').scrollIntoView()}
+ if(d.shift!==undefined){$('offset').value=d.shift;$('mirror').checked=d.flip==='1';refresh();$('summary').scrollIntoView()}
+ if(d.rotation){$('a').value=d.rotation;tab='flow';refresh();$('summary').scrollIntoView()}
+ if(d.k){$('k').value=d.k;refresh()}
+ if(d.tab){tab=d.tab;displayTab()}
+ if(d.swap!==undefined&&current){$('a').value=current.swaps[Number(d.swap)].word;tab='flow';refresh();$('summary').scrollIntoView()}
+})
+document.addEventListener('change',e=>{
+ if(e.target.id==='keep'){keep=e.target.checked;refresh(true)}
+ if(e.target.id==='which'){choice=Number(e.target.value);refresh(true)}
+})
+function saveFile(filename,type,body){
+ const obj=URL.createObjectURL(new Blob([body],{type})),a=document.createElement('a')
+ a.href=obj;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(obj),15000)
+}
+$('json').addEventListener('click',()=>{if(current)saveFile('grip-report.json','application/json',JSON.stringify(current,null,2))})
+$('csv').addEventListener('click',()=>{
+ if(!current)return
+ const lines=['tick,hand,planned_actions,scheduled_returns,net,action_ids,return_ids',...current.score.slots.map(v=>[v.t,v.hand,v.out.length,v.in.length,v.diff,v.out.join('|'),v.in.join('|')].join(','))]
+ saveFile('grip-slots.csv','text/csv;charset=utf-8',lines.join('\r\n')+'\r\n')
+})
+const params=new URLSearchParams(globalThis.location?.hash.slice(1))
+if(/^\d{1,14}$/.test(params.get('s'))){
+ $('a').value=params.get('s')
+ $('k').value=/^[1-9]\d{0,2}$/.test(params.get('k'))?params.get('k'):1
+}
+refresh()
+
+// Interactive phase comparisons. Lowest mismatch comes first, then lowest peak.
+function shiftOptions(r){
+ if(!r.phaseSearch)return ''
+ const ps=r.phaseSearch,records=ps.points.slice().sort((a,b)=>a.error-b.error||a.peak-b.peak||a.offset-b.offset)
+ const fine=records.filter(z=>!z.error)
+ return '<h3>Which offsets can the layers share?</h3>'+
+ note((fine.length?fine.length+' of '+records.length+' offset and hand choices close.':'No offset and hand choice closes this pair.')+' Candidates with fewer mismatches and lower peak hand demand come first.')+
+ hint('Choose a row to apply the offset. Distinct settings can describe the same score. Export JSON for the complete scan.')+
+ table(['B offset','B hands','Slot errors','Peak per hand'],records.slice(0,24).map(v=>[
+  '<button class="tablebtn" data-shift="'+v.offset+'" data-flip="'+Number(v.mirror)+'">+'+v.offset+' ticks</button>',v.mirror?'swapped':'as written',v.error,v.peak]))
+}
+</script></body></html>

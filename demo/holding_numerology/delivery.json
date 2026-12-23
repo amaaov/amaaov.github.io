@@ -1,0 +1,5 @@
+{
+  "artifact": "holding-numerology-offline-pages",
+  "ceiling_bytes": 147456,
+  "paths": ["index.html", "arithmetic.html"]
+}

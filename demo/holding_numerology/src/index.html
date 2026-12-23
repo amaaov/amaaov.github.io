@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101015">
+<meta name="description" content="Generate and play decimal siteswaps. Search prime cycles, mirror patterns, digital roots and calendar dates. Measure held and airborne time under a two-hand dwell model.">
+<link rel="canonical" href="https://amaaov.github.io/demo/holding_numerology/index.html">
+<meta name="referrer" content="no-referrer">
+<title>Holding Numerology · Siteswap generator</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="frame bar">
+    <div class="brand"><svg id="logo" viewBox="-22 -22 44 44" aria-hidden="true"></svg><h1>Holding Numerology</h1><span>Siteswap generator</span></div>
+    <div class="nav">
+      <button id="saves" class="plain" aria-label="Saved patterns"><i data-icon="save"></i><span>Saved</span><b id="numSaved">0</b></button>
+      <button id="guide" class="plain" aria-label="Guide"><i data-icon="book"></i><span>Guide</span></button>
+    </div>
+  </div>
+</header>
+<main class="frame">
+  <div class="bench">
+    <div class="mobile-head">
+      <button class="btn" id="openFilters" aria-controls="generator" aria-expanded="false"><i data-icon="sliders"></i><span id="mobileMode">Filters</span></button>
+      <button class="btn primary" id="quick"><i data-icon="shuffle"></i><span>Generate</span></button>
+    </div>
+    <form class="card filters" id="generator" novalidate>
+      <div class="heading"><h2>Generator</h2><button class="plain faint" type="button" id="reset"><i data-icon="reset"></i>Reset</button></div>
+      <div class="switch" role="group" aria-label="Choose a source">
+        <button type="button" data-kind="numbers" aria-pressed="true">Numbers</button>
+        <button type="button" data-kind="calendar" aria-pressed="false">Calendar</button>
+        <button type="button" data-kind="inspect" aria-pressed="false">Inspect</button>
+      </div>
+      <div class="form-part" id="calendar" hidden>
+        <label>Search for<select id="scope"><option value="date">Dates</option><option value="year">Years</option><option value="clock">Times on one date</option></select></label>
+        <div class="two" id="yearRange"><label>From year<input type="number" inputmode="numeric" min="1" max="9999" id="from" value="2000"></label><label>Through year<input type="number" inputmode="numeric" min="1" max="9999" id="to" value="2099"></label></div>
+        <label id="singleDay" hidden>Date<input type="date" id="day" min="0001-01-01" max="9999-12-31" value="2026-11-25"></label>
+        <label id="format">Digit order<select id="order"><option value="ymd">YYYY MM DD</option><option value="dmy">DD MM YYYY</option><option value="mdy">MM DD YYYY</option></select></label>
+        <p class="hint" id="timeNote" hidden>Appends HH MM SS in 24-hour time, including zeros.</p>
+      </div>
+      <div class="form-part" id="inspectPane" hidden>
+        <label>Number, date or siteswap<input id="raw" autocomplete="off" spellcheck="false" maxlength="32" value="72227" placeholder="2026-12-22"></label>
+        <p class="hint">Each digit is one beat, including any leading zeros. Spaces, dots, dashes, colons and slashes are separators. Up to 14 beats.</p>
+        <div class="examples"><p>Try a pattern</p>
+          <button type="button" data-example="72227">72227 <span>Adjacent sevens</span></button>
+          <button type="button" data-example="27272">27272 <span>Separated sevens</span></button>
+          <button type="button" data-example="2424">2424 <span>Two heights</span></button>
+          <button type="button" data-example="53403">53403 <span>Two legal multipliers mod 5</span></button>
+          <button type="button" data-example="55500">55500 <span>Flash</span></button>
+          <button type="button" data-example="2028">2028 <span>Year</span></button>
+          <button type="button" data-example="2038-01-11">2038-01-11 <span>Prime date</span></button>
+          <button type="button" data-example="2026-12-22">2026-12-22 <span>Collision</span></button>
+        </div>
+      </div>
+      <div class="form-part" id="common">
+        <div class="two" id="sizeFields">
+          <label id="lengthField">Digits<select id="length"><option value="0">Any, 1–7</option></select></label>
+          <label>Props<select id="props"><option value="0">Any</option></select></label>
+        </div>
+        <label>Beauty<select id="beauty">
+          <option value="">Any pattern</option><option value="palindrome" selected>Palindrome</option><option value="dihedral">Cyclic mirror</option><option value="reverse">Reversible siteswap</option><option value="distinct">All digits distinct</option><option value="grip">Mirror grip</option>
+        </select></label>
+        <label>Primality<select id="primality">
+          <option value="">Any</option><option value="both" selected>Prime number &amp; cycle</option><option value="integer">Prime number</option><option value="cycle">Prime cycle</option><option value="props">Prime prop count</option><option value="length">Prime digit count</option>
+        </select></label>
+        <label>Numerology<select id="root"><option value="0">Any digital root</option></select></label>
+        <label>Digit rule<select id="rule">
+          <option value="">Any legal order</option>
+          <option value="binary">Exactly two different digits</option>
+          <option value="reorder">Every rearrangement works</option>
+          <option value="universal">Every multiplier works</option>
+          <option value="selective">Some multipliers fail</option>
+        </select></label>
+        <details id="more"><summary><i data-icon="sliders"></i>More filters<span id="extraCount"></span><i data-icon="chev"></i></summary>
+          <div class="form-part">
+            <div class="form-part" id="maskFields">
+              <label>Digit mask<input type="text" id="mask" placeholder="e.g. 2026??" maxlength="14" autocomplete="off" spellcheck="false"></label>
+              <label class="inline"><input type="checkbox" id="permute">Rearrange these digits</label>
+              <p class="hint" id="maskHint">Overrides length. Use ? for a free beat. Up to 8 free beats in 14 digits, or 14 for palindromes.</p>
+            </div>
+            <label>Highest throw<select id="high"></select></label>
+            <label>Grip over time<select id="regime">
+              <option value="">Any</option><option value="feasible">Feasible timing</option><option value="free">Visits all airborne · α</option><option value="mixed">Always mixed · ακ</option><option value="held">Visits all held · κ</option><option value="all">Visits all three signs</option><option value="change">Held count changes</option>
+            </select></label>
+          </div>
+        </details>
+      </div>
+      <p class="error" id="formError" role="alert" hidden></p>
+      <button type="submit" class="btn primary generate" id="generate"><i data-icon="shuffle"></i><span>Generate</span></button>
+    </form>
+    <section class="card output" aria-label="Pattern and grip score" id="output">
+      <div class="hero" id="hero">
+        <div class="info">
+          <div class="overline" id="overline">Siteswap</div>
+          <div class="word"><span id="word"></span><button class="plain icon-btn" id="copy" aria-label="Copy siteswap" title="Copy siteswap"><i data-icon="copy"></i></button></div>
+          <div id="traits" class="traits"></div>
+          <div class="metrics" id="metrics"></div>
+          <div class="actions">
+            <button type="button" class="btn play" id="play"><i data-icon="play"></i>Play</button>
+            <button type="button" class="btn icon-btn" id="sound" title="Toggle sound" aria-label="Sound" aria-pressed="false"><i data-icon="muted"></i></button>
+            <button type="button" class="btn icon-btn" id="save" title="Save pattern" aria-label="Save pattern" aria-pressed="false"><i data-icon="save"></i></button>
+            <button type="button" class="btn icon-btn" id="download" title="Download diagram as SVG" aria-label="Download diagram as SVG"><i data-icon="download"></i></button>
+          </div>
+        </div>
+        <div class="drawing" id="drawing"></div>
+      </div>
+      <div class="grip" id="grip">
+        <div class="heading grip-head">
+          <h2>Grip score</h2>
+          <div class="settings">
+            <label class="inline">Dwell <input type="range" min="0" max="100" step="1" value="40" id="dwell"><output for="dwell" id="ratio">0.40</output></label>
+            <label class="inline"><input id="hold" type="checkbox" checked class="toggle">Hold 2s</label>
+          </div>
+        </div>
+        <div id="timeScore">
+          <div class="track" id="track"><div id="lanes"></div><div id="cursor" hidden></div></div>
+          <div id="keys"></div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div id="timingNote" class="empty-note" hidden></div>
+      </div>
+      <div id="multipliers" class="scale"></div>
+      <div id="noMatches" hidden>
+        <h2 id="emptyTitle">No matching patterns</h2>
+        <p id="emptyReason"></p>
+        <div class="actions" id="fix"></div>
+      </div>
+    </section>
+  </div>
+  <section class="results" id="results" aria-labelledby="resultsTitle">
+    <div class="heading result-heading">
+      <h2 id="resultsTitle">Matches <span class="count" id="count"></span></h2>
+      <div class="result-tools">
+        <button class="plain faint" id="csv"><i data-icon="download"></i>CSV</button>
+        <div id="pager"><button class="plain" id="prev" aria-label="Previous results"><i data-icon="prev"></i></button><span id="page"></span><button class="plain" id="next" aria-label="Next results"><i data-icon="chev"></i></button></div>
+      </div>
+    </div>
+    <p id="cap" class="hint" hidden></p><div id="list"></div>
+  </section>
+  <div class="analysis" id="analysis">
+    <details id="reasoning" class="card more">
+      <summary><i data-icon="math"></i>How it works<span id="shortProof"></span><i data-icon="chev"></i></summary>
+      <div class="proof" id="proof"></div>
+    </details>
+    <details class="card more" id="readings" hidden>
+      <summary><i data-icon="math"></i>Reconstruct grip from two readings<i data-icon="chev"></i></summary>
+      <div class="proof" id="readout"></div>
+    </details>
+    <div class="card compare" id="compare"></div>
+  </div>
+  <p id="announce" class="sr" role="status"></p>
+</main>
+<footer class="frame">
+  <a href="https://amaaov.github.io/juggling.html">Juggling</a><a href="arithmetic.html">Arithmetic lab</a><a href="https://amaaov.github.io/pages/20260819100800_grip_algebra_en.html" target="_blank" rel="noopener noreferrer">Holding Topology</a>
+  <a href="https://amaaov.github.io/demo/holding_topology_animator/index.html" target="_blank" rel="noopener noreferrer">Animator</a>
+  <button id="offline" class="plain"><i data-icon="download"></i>Save generator HTML</button>
+  <a href="arithmetic.html" download="arithmetic.html">Save lab HTML</a>
+</footer>
+<dialog id="drawer" aria-labelledby="drawerTitle"><div class="heading"><h2 id="drawerTitle"></h2><button class="plain icon-btn" id="close" aria-label="Close dialog"><i data-icon="x"></i></button></div><div id="drawerBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<template id="manual">
+  <article>
+    <p>Each digit gives the number of beats until that prop’s next turn. Alternate hands. A zero leaves a beat empty. A two can stay in the same hand or take a short flight.</p>
+    <h3>Read the diagram</h3>
+    <p>Start at the top and count clockwise from zero. A ribbon joins each positive digit to its return slot. Higher throws spread the strands further. The colours and curves are decorative. Tap a digit on the score to hear or examine one beat. Play loops at 120 beats per minute. With sound enabled, higher throws sound higher and a hold gives a muted tap.</p>
+    <h3>Choose a kind of beauty</h3>
+    <p>A <b>palindrome</b> reads the same backwards. A <b>cyclic mirror</b> matches its reverse after some rotation, possibly zero. A <b>reversible siteswap</b> stays valid backwards. <b>Mirror grip</b> reflects the timed sequence of held counts about some axis on the loop, including each interval’s duration. Steady counts qualify.</p>
+    <h3>Two meanings of prime</h3>
+    <p>A <b>prime number</b> has exactly two positive divisors. Leading zeros still occupy beats. A <b>prime cycle</b> visits a different landing schedule before each written beat. Writing a cycle twice fails this test. Rotating a pattern preserves this property, while the decimal number can change primality.</p>
+    <h3>Numerology as a search rule</h3>
+    <p>Sum the digits repeatedly until one remains. Every legal word of length <i>n</i> for <i>b</i> props has sum <i>n × b</i>. Its digital root is already fixed. A master-number search keeps sums that reach 11, 22 or 33 after at least one summation. The score still shows the fully reduced root.</p>
+    <p>In Inspect, try a birthday or any sequence and select <b>Match root</b>. This keeps its root while allowing other digits. A matching root says nothing by itself about physical performance.</p>
+    <h3>Digit rules</h3>
+    <p>Every rearrangement works if all digits have the same remainder modulo the length. Otherwise put two unequal residues far enough apart to land together. The multiplier test keeps positions fixed and multiplies heights, including values above nine. With exactly two distinct digits, every legal word passes every multiplier. Try 2424, then 2244. Only the first closes as written.</p>
+    <h3>Reconstruct grip</h3>
+    <p>Choose a valid word without ones and enable Hold 2s. Two exact model readings then determine all held-count time shares across the dwell slider. Their order in time can still change. Rounded percentages or observations from a performance can lose information.</p>
+    <h3>Compare arrangements</h3>
+    <p>For up to nine digits, or fourteen with only two distinct digits, the comparison groups valid rearrangements by rotation. It selects a different cycle with the largest total absolute difference across all held-count time shares. The comparison keeps your dwell and your reading of 2. Other search filters apply to the matches list alone.</p>
+    <h3>Grip and time</h3>
+    <p>For dwell ratio <i>r</i>, the hand retains a caught prop for <i>2r</i> beats before its next scheduled throw. Flight lasts <i>h − 2r</i> beats. A held 2 spends both beats in hand. Negative flight makes timing infeasible. A zero-duration flight contributes no airborne time.</p>
+    <p>The colour bar measures exact time with all props airborne (α), mixed retention (ακ) or all held (κ). The bit pair records whether any prop is unheld, then whether any is held. The empty domain is 00. Select a beat to see the count just after that beat.</p>
+    <h3>Search boundaries</h3>
+    <p>These are periodic, asynchronous decimal siteswaps with alternating hands. Search keeps different rotations and written repeats, including leading zeros and holds. It excludes the empty domain. Digits run from 0 to 9. Calendar uses Gregorian dates, padded fields and inclusive years 0001–9999. The clock scans a full civil day. Palindromes and words with exactly two distinct digits allow up to 14 free beats. Other number searches allow up to 8. A mask such as 2026?? fixes a prefix and searches two more beats. Inspect reads digits literally.</p>
+    <p>Generate again to select another result. Large searches count all matches and keep the first 5,000 for viewing and CSV. Saved patterns and their timing settings stay in this browser. For offline use, save both HTML files in the same folder and open index.html.</p>
+    <h3>References</h3>
+    <p><a href="https://amaaov.github.io/pages/20260819100800_grip_algebra_en.html" target="_blank" rel="noopener noreferrer">Boris Fontanov, Holding Topology</a><br>
+    <a href="https://github.com/amaaov/amaaov.github.io/tree/main/pages/20260819100800_grip_algebra" target="_blank" rel="noopener noreferrer">Grip Algebra source and timing model</a><br>
+    <a href="https://github.com/jkboyce/jprime" target="_blank" rel="noopener noreferrer">Jack Boyce, prime siteswap generation</a></p>
+  </article>
+</template>
+<script id="mathEngine" type="text/plain">/*ENGINE*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 **Prepared:** 19 August 2026, Helsinki
 **Modified:** 22 December 2026
-**Status:** Draft
+**Published:** 23 December 2026
 **Author:** amaaov
 **Language:** English · [Русский](20260819120100_transition_value_ru.md)
 **HTML:** [English](20260819120100_transition_value.html) · [Русский](20260819120100_transition_value_ru.html)

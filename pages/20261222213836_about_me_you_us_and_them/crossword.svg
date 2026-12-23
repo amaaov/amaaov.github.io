@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="300" viewBox="0 0 360 300" fill="none">
+  <defs>
+    <pattern id="cells" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" stroke="#382734" stroke-width="2.4"/>
+    </pattern>
+  </defs>
+  <g transform="translate(30 30) rotate(-6 150 120)" stroke="#382734" stroke-width="1.2">
+    <path d="M0 60H60V0H180V30H270V90H300V180H240V240H120V210H30V150H0Z" fill="url(#cells)"/>
+    <path fill="#382734" d="M60 60h30v30H60zM120 0h30v30h-30zM180 60h30v30h-30zM90 90h30v30H90zM210 120h30v30h-30zM30 150h30v30H30zM120 150h30v30h-30zM180 180h30v30h-30zM270 90h30v30h-30z"/>
+    <path fill="#ffc5c8" d="M150 90h30v30h-30z"/>
+    <g fill="#382734" stroke="none" font-family="Georgia, serif" font-size="10">
+      <text x="63" y="11">1</text><text x="153" y="11">2</text>
+      <text x="183" y="41">3</text><text x="243" y="41">4</text>
+      <text x="3" y="71">5</text><text x="123" y="101">6</text>
+      <text x="3" y="131">7</text><text x="63" y="161">8</text>
+      <text x="213" y="191">9</text><text x="123" y="221">10</text>
+    </g>
+    <g stroke="#b22047" stroke-linecap="round">
+      <path d="M174 81C147 77 131 107 148 124S197 117 187 93C178 71 136 89 146 113" stroke-width="3"/>
+      <path d="M197 111Q243 92 299 55m-14-2 17 1-7 13" stroke-width="2.6"/>
+      <path d="M74 225 144 77M195 174l56-120" stroke-width="8"/>
+    </g>
+  </g>
+</svg>

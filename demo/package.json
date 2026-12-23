@@ -3,10 +3,11 @@
   "private": true,
   "description": "Playwright coverage for interactive demos under demo/",
   "scripts": {
-    "pretest": "npm run check:video-delivery && npm run test:grip && npm run test:holding && npm run test:video && npm run test:rings",
+    "pretest": "npm run check:video-delivery && npm run test:grip && npm run test:holding && npm run test:numerology && npm run test:video && npm run test:rings",
     "test": "playwright test",
     "test:grip": "node --test --experimental-test-coverage --test-coverage-include='grip_game/*.mjs' grip_game/tests/*.mjs",
     "test:holding": "node --test --experimental-test-coverage --test-coverage-include='holding_calculator/*.mjs' holding_calculator/tests/*.test.mjs",
+    "test:numerology": "node holding_numerology/build.mjs --check && node --test holding_numerology/tests/*.test.mjs && node holding_numerology/tests/compare-in-repo.mjs && node holding_numerology/tests/audit.mjs && node holding_numerology/tests/page.mjs && ruby ../usr/scripts/check_article_delivery.rb --budget holding_numerology/delivery.json --reports ../tmp/holding-numerology-delivery",
     "check:video-delivery": "node ../usr/scripts/juggling_video_delivery.mjs",
     "test:video": "node --test --experimental-test-coverage --test-coverage-include='juggling_video/*.mjs' juggling_video/tests/*.test.mjs",
     "test:rings": "python3 -B ../spec/usr/reports/juggling_rings_test.py",

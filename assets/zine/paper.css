@@ -9,6 +9,7 @@
   background: white;
 }
 .zine-leaf {
+  --zine-creep: 0mm;
   position: relative;
   padding: 14mm 15mm 15mm;
   width: 148.5mm;
@@ -55,9 +56,11 @@
 .zine-compact { font-size: 10pt; line-height: 1.26; }
 .zine-dense { font-size: 9.5pt; line-height: 1.22; }
 .zine-compact .zine-block + .zine-block { margin-top: 2.4mm; }
+.zine-sheet > :first-child > :not(.zine-folio) { transform: translateX(var(--zine-creep)); }
+.zine-sheet > :last-child > :not(.zine-folio) { transform: translateX(calc(-1 * var(--zine-creep))); }
 .zine-folio { position: absolute; bottom: 8mm; font-size: 9pt; line-height: 1; }
-.zine-sheet > :first-child .zine-folio { left: 12mm; }
-.zine-sheet > :last-child .zine-folio { right: 12mm; }
+.zine-sheet > :first-child .zine-folio { left: calc(12mm + var(--zine-creep)); }
+.zine-sheet > :last-child .zine-folio { right: calc(12mm + var(--zine-creep)); }
 
 .zine-cover .zine-flow {
   box-sizing: border-box;

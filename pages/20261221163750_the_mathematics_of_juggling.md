@@ -1,6 +1,6 @@
 # The Mathematics of Juggling
 
-Holding Topology · Draft · 2026-12-21 · amaaov · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Holding Topology · Published: 23 December 2026 · amaaov · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 [English](20261221163750_the_mathematics_of_juggling.md) · [Русский](20261221163750_the_mathematics_of_juggling_ru.md) · [Suomi](20261221163750_the_mathematics_of_juggling_fi.md) · [HTML](20261221163750_the_mathematics_of_juggling.html)
 
@@ -357,6 +357,12 @@ At the two, take two steps. You arrive at the six. Now try the six. Its first la
 Switch to `0642`. The mean is still three, and the same two numbers trade places on the landing diagram. Call out the number of balls in your hands after each beat with a dwell of one. In `0246` you pass through a moment with empty hands. In `0642` one ball is always there. Try drawing the little join between the last two and the first zero on your cards.
 
 Here is a shortcut for words without ones. Begin with one ball in hand on each beat. Add one if the current digit is two, then subtract one if the next digit is zero. A held two contributes now and again on the next beat, when it takes the place of an ordinary catch. That cancellation leaves just two neighbouring cards in the [count formula](20260819100800_grip_algebra/analysis/lean/validation/word-structure.md).
+
+Keep the two and the four and deal a second copy of each. Lay out [`2424`](../demo/holding_numerology/arithmetic.html#s=2424&k=1). Double every height, then triple the original heights. You can go on multiplying by any positive integer and the landings will still fit. Slide the two fours together to make `2244`. From the first two you land on a four that already claims that place.
+
+Put `2424` back and mark the fours in pencil. Let every card move two places, then give the marked cards their extra two steps. The only places left for them are the ones they would have occupied after the first move. So the extra shift must carry the set of marks onto itself. Once it does, repeat that shift as often as you like. For [any two heights](../demo/holding_numerology/README.md#two-heights), a row closes exactly when the length of its shortest repeating block divides their difference. Here the block `24` fits twice in the row.
+
+Bring a third height into play. The digits of [`531`](../demo/holding_numerology/arithmetic.html#s=531&k=2) add up to nine. Double them and the sum is eighteen. Both sums reduce to nine, yet all three doubled throws land in the same place. On a closed row the digit sum is the number of beats times the number of balls. The digital root tells you what remains of that product after repeated digit sums. To see the collision you still need the positions.
 
 Enter `23456` and go through the three orders. The counts stay put. Watch the return time instead. You can shorten a thirty-beat rehearsal to ten without changing a single digit in the pack. To find the shortest return in a larger hand, take the cards to [the sorting table](20261221163750_the_mathematics_of_juggling.html#text-12).
 

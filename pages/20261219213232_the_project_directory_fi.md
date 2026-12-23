@@ -1,6 +1,6 @@
 # Paikka kysymykselle
 
-Luonnos: 19.12.2026  
+Julkaistu: 23.12.2026  
 Kirjoittaja: amaaov  
 Kieli: suomi  
 HTML: [20261219213232_the_project_directory_fi.html](20261219213232_the_project_directory_fi.html)

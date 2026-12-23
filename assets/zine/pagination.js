@@ -121,7 +121,9 @@ export function paginate(article, measuring) {
   }
 }
 
-export function impose(pages, rightBound, { numberFirst = false, numberPages = true } = {}) {
+export const defaultPaperThicknessMm = 0.1;
+
+export function impose(pages, rightBound, { numberFirst = false, numberPages = true, paperThicknessMm = defaultPaperThicknessMm } = {}) {
   const result = document.createDocumentFragment();
   const total = pages.length;
   const sheetCount = total / 4;
@@ -135,6 +137,7 @@ export function impose(pages, rightBound, { numberFirst = false, numberPages = t
       for (const number of numbers) {
         const page = pages[number - 1];
         page.dataset.page = number;
+        page.style.setProperty("--zine-creep", `${index * paperThicknessMm}mm`);
         if (numberPages && (numberFirst || number > 1)) {
           page.append(element("span", "zine-folio", String(number)));
         }

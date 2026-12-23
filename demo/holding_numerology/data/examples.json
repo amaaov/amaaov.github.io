@@ -1,0 +1,8377 @@
+[
+  {
+    "input": {
+      "a": "531",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "531",
+      "scaled": "531",
+      "kind": "async",
+      "packetCount": 3,
+      "T": 3,
+      "P": 6,
+      "k": 1,
+      "S": 9,
+      "root": 9,
+      "status": "closed",
+      "balanced": true,
+      "props": 3,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 1,
+      "wraps": 3,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "L@5",
+          "due": 5
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "L@1",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "R@4",
+          "due": 4
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "R@2",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "L@3",
+          "due": 3
+        },
+        {
+          "id": 3,
+          "layer": "A",
+          "source": "L@3",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 8
+        },
+        {
+          "id": 4,
+          "layer": "A",
+          "source": "R@4",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 7
+        },
+        {
+          "id": 5,
+          "layer": "A",
+          "source": "L@5",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 6
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [
+            5
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [
+            4
+          ],
+          "diff": 0
+        },
+        {
+          "v": 4,
+          "at": "R@2",
+          "t": 2,
+          "hand": "R",
+          "out": [
+            2
+          ],
+          "in": [
+            3
+          ],
+          "diff": 0
+        },
+        {
+          "v": 5,
+          "at": "L@2",
+          "t": 2,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 6,
+          "at": "R@3",
+          "t": 3,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 7,
+          "at": "L@3",
+          "t": 3,
+          "hand": "L",
+          "out": [
+            3
+          ],
+          "in": [
+            2
+          ],
+          "diff": 0
+        },
+        {
+          "v": 8,
+          "at": "R@4",
+          "t": 4,
+          "hand": "R",
+          "out": [
+            4
+          ],
+          "in": [
+            1
+          ],
+          "diff": 0
+        },
+        {
+          "v": 9,
+          "at": "L@4",
+          "t": 4,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 10,
+          "at": "R@5",
+          "t": 5,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 11,
+          "at": "L@5",
+          "t": 5,
+          "hand": "L",
+          "out": [
+            5
+          ],
+          "in": [
+            0
+          ],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0",
+            "L@5"
+          ],
+          "events": [
+            0,
+            5
+          ],
+          "props": 1,
+          "unique": true
+        },
+        {
+          "sites": [
+            "L@1",
+            "R@4"
+          ],
+          "events": [
+            1,
+            4
+          ],
+          "props": 1,
+          "unique": true
+        },
+        {
+          "sites": [
+            "R@2",
+            "L@3"
+          ],
+          "events": [
+            2,
+            3
+          ],
+          "props": 1,
+          "unique": true
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 3,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 6,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 3,
+        "root": 3,
+        "factors": [
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 3,
+        "squarePart": 1,
+        "kernel": 3,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "P": {
+        "n": 6,
+        "root": 6,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 6,
+        "squarePart": 1,
+        "kernel": 6,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "S": {
+        "n": 9,
+        "root": 9,
+        "factors": [
+          [
+            3,
+            2
+          ]
+        ],
+        "rad": 3,
+        "squarePart": 3,
+        "kernel": 1,
+        "divisorCount": 3,
+        "prime": false
+      },
+      "word": {
+        "n": 531,
+        "root": 9,
+        "factors": [
+          [
+            3,
+            2
+          ],
+          [
+            59,
+            1
+          ]
+        ],
+        "rad": 177,
+        "squarePart": 3,
+        "kernel": 59,
+        "divisorCount": 6,
+        "prime": false
+      },
+      "gcd": 1,
+      "primitive": [
+        5,
+        3,
+        1
+      ],
+      "heights": [
+        {
+          "n": 1,
+          "root": 1,
+          "factors": [],
+          "rad": 1,
+          "squarePart": 1,
+          "kernel": 1,
+          "divisorCount": 1,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 3,
+          "root": 3,
+          "factors": [
+            [
+              3,
+              1
+            ]
+          ],
+          "rad": 3,
+          "squarePart": 1,
+          "kernel": 3,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": [
+            3
+          ]
+        },
+        {
+          "n": 5,
+          "root": 5,
+          "factors": [
+            [
+              5,
+              1
+            ]
+          ],
+          "rad": 5,
+          "squarePart": 1,
+          "kernel": 5,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": [
+            5
+          ]
+        }
+      ],
+      "owners": {
+        "3": [
+          3
+        ],
+        "5": [
+          5
+        ]
+      },
+      "repeatRoots": [
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 6,
+      "period": 3,
+      "good": [
+        0,
+        1
+      ],
+      "error": [
+        0,
+        4,
+        0,
+        0,
+        4,
+        0
+      ]
+    },
+    "directions": {
+      "p": 3,
+      "type": "nonconstant affine",
+      "slopes": [
+        1
+      ],
+      "good": [
+        0,
+        1
+      ],
+      "bound": null
+    },
+    "forbidden": [
+      {
+        "r": 2,
+        "m": 3,
+        "pairs": 3,
+        "witness": [
+          0,
+          1
+        ]
+      }
+    ],
+    "swaps": [],
+    "releases": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "513",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "513",
+      "scaled": "513",
+      "kind": "async",
+      "packetCount": 3,
+      "T": 3,
+      "P": 6,
+      "k": 1,
+      "S": 9,
+      "root": 9,
+      "status": "invalid",
+      "balanced": false,
+      "props": null,
+      "error": 4,
+      "timeError": 4,
+      "handError": 0,
+      "peak": 1,
+      "wraps": 2,
+      "moment": 6,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "L@5",
+          "due": 5
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "L@1",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 2
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "R@2",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "L@5",
+          "due": 5
+        },
+        {
+          "id": 3,
+          "layer": "A",
+          "source": "L@3",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 8
+        },
+        {
+          "id": 4,
+          "layer": "A",
+          "source": "R@4",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "L@5",
+          "due": 5
+        },
+        {
+          "id": 5,
+          "layer": "A",
+          "source": "L@5",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 8
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [],
+          "diff": -1
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [],
+          "diff": -1
+        },
+        {
+          "v": 4,
+          "at": "R@2",
+          "t": 2,
+          "hand": "R",
+          "out": [
+            2
+          ],
+          "in": [
+            1,
+            3,
+            5
+          ],
+          "diff": 2
+        },
+        {
+          "v": 5,
+          "at": "L@2",
+          "t": 2,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 6,
+          "at": "R@3",
+          "t": 3,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 7,
+          "at": "L@3",
+          "t": 3,
+          "hand": "L",
+          "out": [
+            3
+          ],
+          "in": [],
+          "diff": -1
+        },
+        {
+          "v": 8,
+          "at": "R@4",
+          "t": 4,
+          "hand": "R",
+          "out": [
+            4
+          ],
+          "in": [],
+          "diff": -1
+        },
+        {
+          "v": 9,
+          "at": "L@4",
+          "t": 4,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 10,
+          "at": "R@5",
+          "t": 5,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 11,
+          "at": "L@5",
+          "t": 5,
+          "hand": "L",
+          "out": [
+            5
+          ],
+          "in": [
+            0,
+            2,
+            4
+          ],
+          "diff": 2
+        }
+      ],
+      "parts": [],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 3,
+          "time": 72,
+          "hand": 0
+        },
+        {
+          "d": 6,
+          "time": 0,
+          "hand": 72
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 3,
+        "root": 3,
+        "factors": [
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 3,
+        "squarePart": 1,
+        "kernel": 3,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "P": {
+        "n": 6,
+        "root": 6,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 6,
+        "squarePart": 1,
+        "kernel": 6,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "S": {
+        "n": 9,
+        "root": 9,
+        "factors": [
+          [
+            3,
+            2
+          ]
+        ],
+        "rad": 3,
+        "squarePart": 3,
+        "kernel": 1,
+        "divisorCount": 3,
+        "prime": false
+      },
+      "word": {
+        "n": 513,
+        "root": 9,
+        "factors": [
+          [
+            3,
+            3
+          ],
+          [
+            19,
+            1
+          ]
+        ],
+        "rad": 57,
+        "squarePart": 3,
+        "kernel": 57,
+        "divisorCount": 8,
+        "prime": false
+      },
+      "gcd": 1,
+      "primitive": [
+        5,
+        1,
+        3
+      ],
+      "heights": [
+        {
+          "n": 1,
+          "root": 1,
+          "factors": [],
+          "rad": 1,
+          "squarePart": 1,
+          "kernel": 1,
+          "divisorCount": 1,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 3,
+          "root": 3,
+          "factors": [
+            [
+              3,
+              1
+            ]
+          ],
+          "rad": 3,
+          "squarePart": 1,
+          "kernel": 3,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": [
+            3
+          ]
+        },
+        {
+          "n": 5,
+          "root": 5,
+          "factors": [
+            [
+              5,
+              1
+            ]
+          ],
+          "rad": 5,
+          "squarePart": 1,
+          "kernel": 5,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": [
+            5
+          ]
+        }
+      ],
+      "owners": {
+        "3": [
+          3
+        ],
+        "5": [
+          5
+        ]
+      },
+      "repeatRoots": [
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 6,
+      "period": 3,
+      "good": [
+        0,
+        2
+      ],
+      "error": [
+        4,
+        0,
+        0,
+        4,
+        0,
+        0
+      ]
+    },
+    "directions": {
+      "p": 3,
+      "type": "nonconstant affine",
+      "slopes": [
+        2
+      ],
+      "good": [
+        0,
+        2
+      ],
+      "bound": null
+    },
+    "forbidden": [
+      {
+        "r": 1,
+        "m": 3,
+        "pairs": 3,
+        "witness": [
+          0,
+          1
+        ]
+      }
+    ],
+    "swaps": [
+      {
+        "i": 0,
+        "j": 1,
+        "word": "153"
+      },
+      {
+        "i": 0,
+        "j": 2,
+        "word": "315"
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "word": "531"
+      }
+    ],
+    "releases": [],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "441",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "441",
+      "scaled": "441",
+      "kind": "async",
+      "packetCount": 3,
+      "T": 3,
+      "P": 6,
+      "k": 1,
+      "S": 9,
+      "root": 9,
+      "status": "closed",
+      "balanced": true,
+      "props": 3,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 1,
+      "wraps": 3,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 4,
+          "x": false,
+          "forced": false,
+          "target": "R@4",
+          "due": 4
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "L@1",
+          "h": 4,
+          "x": false,
+          "forced": false,
+          "target": "L@5",
+          "due": 5
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "R@2",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "L@3",
+          "due": 3
+        },
+        {
+          "id": 3,
+          "layer": "A",
+          "source": "L@3",
+          "h": 4,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 7
+        },
+        {
+          "id": 4,
+          "layer": "A",
+          "source": "R@4",
+          "h": 4,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 8
+        },
+        {
+          "id": 5,
+          "layer": "A",
+          "source": "L@5",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 6
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [
+            5
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [
+            3
+          ],
+          "diff": 0
+        },
+        {
+          "v": 4,
+          "at": "R@2",
+          "t": 2,
+          "hand": "R",
+          "out": [
+            2
+          ],
+          "in": [
+            4
+          ],
+          "diff": 0
+        },
+        {
+          "v": 5,
+          "at": "L@2",
+          "t": 2,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 6,
+          "at": "R@3",
+          "t": 3,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 7,
+          "at": "L@3",
+          "t": 3,
+          "hand": "L",
+          "out": [
+            3
+          ],
+          "in": [
+            2
+          ],
+          "diff": 0
+        },
+        {
+          "v": 8,
+          "at": "R@4",
+          "t": 4,
+          "hand": "R",
+          "out": [
+            4
+          ],
+          "in": [
+            0
+          ],
+          "diff": 0
+        },
+        {
+          "v": 9,
+          "at": "L@4",
+          "t": 4,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 10,
+          "at": "R@5",
+          "t": 5,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 11,
+          "at": "L@5",
+          "t": 5,
+          "hand": "L",
+          "out": [
+            5
+          ],
+          "in": [
+            1
+          ],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0",
+            "L@5",
+            "L@1",
+            "L@3",
+            "R@2",
+            "R@4"
+          ],
+          "events": [
+            0,
+            5,
+            1,
+            3,
+            2,
+            4
+          ],
+          "props": 3,
+          "unique": true
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 3,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 6,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 3,
+        "root": 3,
+        "factors": [
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 3,
+        "squarePart": 1,
+        "kernel": 3,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "P": {
+        "n": 6,
+        "root": 6,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 6,
+        "squarePart": 1,
+        "kernel": 6,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "S": {
+        "n": 9,
+        "root": 9,
+        "factors": [
+          [
+            3,
+            2
+          ]
+        ],
+        "rad": 3,
+        "squarePart": 3,
+        "kernel": 1,
+        "divisorCount": 3,
+        "prime": false
+      },
+      "word": {
+        "n": 441,
+        "root": 9,
+        "factors": [
+          [
+            3,
+            2
+          ],
+          [
+            7,
+            2
+          ]
+        ],
+        "rad": 21,
+        "squarePart": 21,
+        "kernel": 1,
+        "divisorCount": 9,
+        "prime": false
+      },
+      "gcd": 1,
+      "primitive": [
+        4,
+        4,
+        1
+      ],
+      "heights": [
+        {
+          "n": 1,
+          "root": 1,
+          "factors": [],
+          "rad": 1,
+          "squarePart": 1,
+          "kernel": 1,
+          "divisorCount": 1,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 4,
+          "root": 4,
+          "factors": [
+            [
+              2,
+              2
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 2,
+          "kernel": 1,
+          "divisorCount": 3,
+          "prime": false,
+          "count": 2,
+          "exclusive": [
+            2
+          ]
+        }
+      ],
+      "owners": {
+        "2": [
+          4
+        ]
+      },
+      "repeatRoots": [
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 6,
+      "period": 1,
+      "good": [
+        0
+      ],
+      "error": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "directions": {
+      "p": 3,
+      "type": "constant residues",
+      "slopes": [
+        0
+      ],
+      "good": [
+        0,
+        1,
+        2
+      ],
+      "bound": null
+    },
+    "forbidden": [],
+    "swaps": [
+      {
+        "i": 0,
+        "j": 2,
+        "word": "144"
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "word": "414"
+      }
+    ],
+    "releases": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "5340",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 2,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "5340",
+      "scaled": "{10}680",
+      "kind": "async",
+      "packetCount": 4,
+      "T": 4,
+      "P": 4,
+      "k": 2,
+      "S": 24,
+      "root": 6,
+      "status": "invalid",
+      "balanced": false,
+      "props": null,
+      "error": 2,
+      "timeError": 2,
+      "handError": 0,
+      "peak": 1,
+      "wraps": 5,
+      "moment": 4,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 10,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 10
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "L@1",
+          "h": 6,
+          "x": false,
+          "forced": false,
+          "target": "L@3",
+          "due": 7
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "R@2",
+          "h": 8,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 10
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [],
+          "diff": -1
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [],
+          "diff": -1
+        },
+        {
+          "v": 4,
+          "at": "R@2",
+          "t": 2,
+          "hand": "R",
+          "out": [
+            2
+          ],
+          "in": [
+            0,
+            2
+          ],
+          "diff": 1
+        },
+        {
+          "v": 5,
+          "at": "L@2",
+          "t": 2,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 6,
+          "at": "R@3",
+          "t": 3,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 7,
+          "at": "L@3",
+          "t": 3,
+          "hand": "L",
+          "out": [],
+          "in": [
+            1
+          ],
+          "diff": 1
+        }
+      ],
+      "parts": [],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 4,
+          "time": 16,
+          "hand": 16
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 4,
+        "root": 4,
+        "factors": [
+          [
+            2,
+            2
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 2,
+        "kernel": 1,
+        "divisorCount": 3,
+        "prime": false
+      },
+      "P": {
+        "n": 4,
+        "root": 4,
+        "factors": [
+          [
+            2,
+            2
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 2,
+        "kernel": 1,
+        "divisorCount": 3,
+        "prime": false
+      },
+      "S": {
+        "n": 24,
+        "root": 6,
+        "factors": [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 6,
+        "squarePart": 2,
+        "kernel": 6,
+        "divisorCount": 8,
+        "prime": false
+      },
+      "word": null,
+      "gcd": 2,
+      "primitive": [
+        5,
+        3,
+        4
+      ],
+      "heights": [
+        {
+          "n": 0,
+          "root": 0,
+          "factors": null,
+          "rad": null,
+          "squarePart": null,
+          "kernel": null,
+          "divisorCount": null,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 6,
+          "root": 6,
+          "factors": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "rad": 6,
+          "squarePart": 1,
+          "kernel": 6,
+          "divisorCount": 4,
+          "prime": false,
+          "count": 1,
+          "exclusive": [
+            3
+          ]
+        },
+        {
+          "n": 8,
+          "root": 8,
+          "factors": [
+            [
+              2,
+              3
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 2,
+          "kernel": 2,
+          "divisorCount": 4,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 10,
+          "root": 1,
+          "factors": [
+            [
+              2,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "rad": 10,
+          "squarePart": 1,
+          "kernel": 10,
+          "divisorCount": 4,
+          "prime": false,
+          "count": 1,
+          "exclusive": [
+            5
+          ]
+        }
+      ],
+      "owners": {
+        "2": [
+          6,
+          8,
+          10
+        ],
+        "3": [
+          6
+        ],
+        "5": [
+          10
+        ]
+      },
+      "repeatRoots": [
+        6,
+        3,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 4,
+      "period": 4,
+      "good": [
+        0,
+        1
+      ],
+      "error": [
+        0,
+        2,
+        2,
+        0
+      ]
+    },
+    "directions": null,
+    "forbidden": [
+      {
+        "r": 2,
+        "m": 4,
+        "pairs": 2,
+        "witness": [
+          0,
+          2
+        ]
+      },
+      {
+        "r": 3,
+        "m": 4,
+        "pairs": 2,
+        "witness": [
+          0,
+          3
+        ]
+      }
+    ],
+    "swaps": [
+      {
+        "i": 0,
+        "j": 3,
+        "word": "0345"
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "word": "5430"
+      }
+    ],
+    "releases": [],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "5340",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 8,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "5340",
+      "scaled": "{40}{24}{32}0",
+      "kind": "async",
+      "packetCount": 4,
+      "T": 4,
+      "P": 4,
+      "k": 8,
+      "S": 96,
+      "root": 6,
+      "status": "closed",
+      "balanced": true,
+      "props": 24,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 1,
+      "wraps": 24,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 40,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 40
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "L@1",
+          "h": 24,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 25
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "R@2",
+          "h": 32,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 34
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [
+            0
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [
+            1
+          ],
+          "diff": 0
+        },
+        {
+          "v": 4,
+          "at": "R@2",
+          "t": 2,
+          "hand": "R",
+          "out": [
+            2
+          ],
+          "in": [
+            2
+          ],
+          "diff": 0
+        },
+        {
+          "v": 5,
+          "at": "L@2",
+          "t": 2,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 6,
+          "at": "R@3",
+          "t": 3,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 7,
+          "at": "L@3",
+          "t": 3,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0"
+          ],
+          "events": [
+            0
+          ],
+          "props": 10,
+          "unique": true
+        },
+        {
+          "sites": [
+            "L@1"
+          ],
+          "events": [
+            1
+          ],
+          "props": 6,
+          "unique": true
+        },
+        {
+          "sites": [
+            "R@2"
+          ],
+          "events": [
+            2
+          ],
+          "props": 8,
+          "unique": true
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 4,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 4,
+        "root": 4,
+        "factors": [
+          [
+            2,
+            2
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 2,
+        "kernel": 1,
+        "divisorCount": 3,
+        "prime": false
+      },
+      "P": {
+        "n": 4,
+        "root": 4,
+        "factors": [
+          [
+            2,
+            2
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 2,
+        "kernel": 1,
+        "divisorCount": 3,
+        "prime": false
+      },
+      "S": {
+        "n": 96,
+        "root": 6,
+        "factors": [
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 6,
+        "squarePart": 4,
+        "kernel": 6,
+        "divisorCount": 12,
+        "prime": false
+      },
+      "word": null,
+      "gcd": 8,
+      "primitive": [
+        5,
+        3,
+        4
+      ],
+      "heights": [
+        {
+          "n": 0,
+          "root": 0,
+          "factors": null,
+          "rad": null,
+          "squarePart": null,
+          "kernel": null,
+          "divisorCount": null,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 24,
+          "root": 6,
+          "factors": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "rad": 6,
+          "squarePart": 2,
+          "kernel": 6,
+          "divisorCount": 8,
+          "prime": false,
+          "count": 1,
+          "exclusive": [
+            3
+          ]
+        },
+        {
+          "n": 32,
+          "root": 5,
+          "factors": [
+            [
+              2,
+              5
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 4,
+          "kernel": 2,
+          "divisorCount": 6,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 40,
+          "root": 4,
+          "factors": [
+            [
+              2,
+              3
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "rad": 10,
+          "squarePart": 2,
+          "kernel": 10,
+          "divisorCount": 8,
+          "prime": false,
+          "count": 1,
+          "exclusive": [
+            5
+          ]
+        }
+      ],
+      "owners": {
+        "2": [
+          24,
+          32,
+          40
+        ],
+        "3": [
+          24
+        ],
+        "5": [
+          40
+        ]
+      },
+      "repeatRoots": [
+        6,
+        3,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 4,
+      "period": 4,
+      "good": [
+        0,
+        1
+      ],
+      "error": [
+        0,
+        2,
+        2,
+        0
+      ]
+    },
+    "directions": null,
+    "forbidden": [
+      {
+        "r": 2,
+        "m": 4,
+        "pairs": 2,
+        "witness": [
+          0,
+          2
+        ]
+      },
+      {
+        "r": 3,
+        "m": 4,
+        "pairs": 2,
+        "witness": [
+          0,
+          3
+        ]
+      }
+    ],
+    "swaps": [
+      {
+        "i": 0,
+        "j": 1,
+        "word": "3540"
+      },
+      {
+        "i": 0,
+        "j": 2,
+        "word": "4350"
+      },
+      {
+        "i": 0,
+        "j": 3,
+        "word": "0345"
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "word": "5430"
+      },
+      {
+        "i": 1,
+        "j": 3,
+        "word": "5043"
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "word": "5304"
+      }
+    ],
+    "releases": [
+      0,
+      1,
+      2
+    ],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "34512",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "34512",
+      "scaled": "34512",
+      "kind": "async",
+      "packetCount": 5,
+      "T": 5,
+      "P": 10,
+      "k": 1,
+      "S": 15,
+      "root": 6,
+      "status": "closed",
+      "balanced": true,
+      "props": 3,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 1,
+      "wraps": 3,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "L@3",
+          "due": 3
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "L@1",
+          "h": 4,
+          "x": false,
+          "forced": false,
+          "target": "L@5",
+          "due": 5
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "R@2",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "L@7",
+          "due": 7
+        },
+        {
+          "id": 3,
+          "layer": "A",
+          "source": "L@3",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "R@4",
+          "due": 4
+        },
+        {
+          "id": 4,
+          "layer": "A",
+          "source": "R@4",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@6",
+          "due": 6
+        },
+        {
+          "id": 5,
+          "layer": "A",
+          "source": "L@5",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "R@8",
+          "due": 8
+        },
+        {
+          "id": 6,
+          "layer": "A",
+          "source": "R@6",
+          "h": 4,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 10
+        },
+        {
+          "id": 7,
+          "layer": "A",
+          "source": "L@7",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 12
+        },
+        {
+          "id": 8,
+          "layer": "A",
+          "source": "R@8",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "L@9",
+          "due": 9
+        },
+        {
+          "id": 9,
+          "layer": "A",
+          "source": "L@9",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 11
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [
+            6
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [
+            9
+          ],
+          "diff": 0
+        },
+        {
+          "v": 4,
+          "at": "R@2",
+          "t": 2,
+          "hand": "R",
+          "out": [
+            2
+          ],
+          "in": [
+            7
+          ],
+          "diff": 0
+        },
+        {
+          "v": 5,
+          "at": "L@2",
+          "t": 2,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 6,
+          "at": "R@3",
+          "t": 3,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 7,
+          "at": "L@3",
+          "t": 3,
+          "hand": "L",
+          "out": [
+            3
+          ],
+          "in": [
+            0
+          ],
+          "diff": 0
+        },
+        {
+          "v": 8,
+          "at": "R@4",
+          "t": 4,
+          "hand": "R",
+          "out": [
+            4
+          ],
+          "in": [
+            3
+          ],
+          "diff": 0
+        },
+        {
+          "v": 9,
+          "at": "L@4",
+          "t": 4,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 10,
+          "at": "R@5",
+          "t": 5,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 11,
+          "at": "L@5",
+          "t": 5,
+          "hand": "L",
+          "out": [
+            5
+          ],
+          "in": [
+            1
+          ],
+          "diff": 0
+        },
+        {
+          "v": 12,
+          "at": "R@6",
+          "t": 6,
+          "hand": "R",
+          "out": [
+            6
+          ],
+          "in": [
+            4
+          ],
+          "diff": 0
+        },
+        {
+          "v": 13,
+          "at": "L@6",
+          "t": 6,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 14,
+          "at": "R@7",
+          "t": 7,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 15,
+          "at": "L@7",
+          "t": 7,
+          "hand": "L",
+          "out": [
+            7
+          ],
+          "in": [
+            2
+          ],
+          "diff": 0
+        },
+        {
+          "v": 16,
+          "at": "R@8",
+          "t": 8,
+          "hand": "R",
+          "out": [
+            8
+          ],
+          "in": [
+            5
+          ],
+          "diff": 0
+        },
+        {
+          "v": 17,
+          "at": "L@8",
+          "t": 8,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 18,
+          "at": "R@9",
+          "t": 9,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 19,
+          "at": "L@9",
+          "t": 9,
+          "hand": "L",
+          "out": [
+            9
+          ],
+          "in": [
+            8
+          ],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0",
+            "R@6",
+            "R@4",
+            "L@3"
+          ],
+          "events": [
+            0,
+            6,
+            4,
+            3
+          ],
+          "props": 1,
+          "unique": true
+        },
+        {
+          "sites": [
+            "L@1",
+            "L@9",
+            "R@8",
+            "L@5"
+          ],
+          "events": [
+            1,
+            9,
+            8,
+            5
+          ],
+          "props": 1,
+          "unique": true
+        },
+        {
+          "sites": [
+            "R@2",
+            "L@7"
+          ],
+          "events": [
+            2,
+            7
+          ],
+          "props": 1,
+          "unique": true
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 5,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 10,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 5,
+        "root": 5,
+        "factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 5,
+        "squarePart": 1,
+        "kernel": 5,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "P": {
+        "n": 10,
+        "root": 1,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 10,
+        "squarePart": 1,
+        "kernel": 10,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "S": {
+        "n": 15,
+        "root": 6,
+        "factors": [
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 15,
+        "squarePart": 1,
+        "kernel": 15,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "word": {
+        "n": 34512,
+        "root": 6,
+        "factors": [
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            719,
+            1
+          ]
+        ],
+        "rad": 4314,
+        "squarePart": 4,
+        "kernel": 2157,
+        "divisorCount": 20,
+        "prime": false
+      },
+      "gcd": 1,
+      "primitive": [
+        3,
+        4,
+        5,
+        1,
+        2
+      ],
+      "heights": [
+        {
+          "n": 1,
+          "root": 1,
+          "factors": [],
+          "rad": 1,
+          "squarePart": 1,
+          "kernel": 1,
+          "divisorCount": 1,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 2,
+          "root": 2,
+          "factors": [
+            [
+              2,
+              1
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 1,
+          "kernel": 2,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 3,
+          "root": 3,
+          "factors": [
+            [
+              3,
+              1
+            ]
+          ],
+          "rad": 3,
+          "squarePart": 1,
+          "kernel": 3,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "root": 4,
+          "factors": [
+            [
+              2,
+              2
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 2,
+          "kernel": 1,
+          "divisorCount": 3,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 5,
+          "root": 5,
+          "factors": [
+            [
+              5,
+              1
+            ]
+          ],
+          "rad": 5,
+          "squarePart": 1,
+          "kernel": 5,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": [
+            5
+          ]
+        }
+      ],
+      "owners": {
+        "2": [
+          2,
+          4
+        ],
+        "3": [
+          3
+        ],
+        "5": [
+          5
+        ]
+      },
+      "repeatRoots": [
+        6,
+        3,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 10,
+      "period": 5,
+      "good": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "error": [
+        0,
+        0,
+        0,
+        8,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0
+      ]
+    },
+    "directions": {
+      "p": 5,
+      "type": "nonconstant affine",
+      "slopes": [
+        1
+      ],
+      "good": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "bound": null
+    },
+    "forbidden": [
+      {
+        "r": 4,
+        "m": 5,
+        "pairs": 10,
+        "witness": [
+          0,
+          1
+        ]
+      }
+    ],
+    "swaps": [],
+    "releases": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8
+    ],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "55500",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "55500",
+      "scaled": "55500",
+      "kind": "async",
+      "packetCount": 5,
+      "T": 5,
+      "P": 10,
+      "k": 1,
+      "S": 15,
+      "root": 6,
+      "status": "closed",
+      "balanced": true,
+      "props": 3,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 1,
+      "wraps": 3,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "L@5",
+          "due": 5
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "L@1",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "R@6",
+          "due": 6
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "R@2",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "L@7",
+          "due": 7
+        },
+        {
+          "id": 3,
+          "layer": "A",
+          "source": "L@5",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 10
+        },
+        {
+          "id": 4,
+          "layer": "A",
+          "source": "R@6",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 11
+        },
+        {
+          "id": 5,
+          "layer": "A",
+          "source": "L@7",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 12
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [
+            3
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [
+            4
+          ],
+          "diff": 0
+        },
+        {
+          "v": 4,
+          "at": "R@2",
+          "t": 2,
+          "hand": "R",
+          "out": [
+            2
+          ],
+          "in": [
+            5
+          ],
+          "diff": 0
+        },
+        {
+          "v": 5,
+          "at": "L@2",
+          "t": 2,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 6,
+          "at": "R@3",
+          "t": 3,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 7,
+          "at": "L@3",
+          "t": 3,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 8,
+          "at": "R@4",
+          "t": 4,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 9,
+          "at": "L@4",
+          "t": 4,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 10,
+          "at": "R@5",
+          "t": 5,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 11,
+          "at": "L@5",
+          "t": 5,
+          "hand": "L",
+          "out": [
+            3
+          ],
+          "in": [
+            0
+          ],
+          "diff": 0
+        },
+        {
+          "v": 12,
+          "at": "R@6",
+          "t": 6,
+          "hand": "R",
+          "out": [
+            4
+          ],
+          "in": [
+            1
+          ],
+          "diff": 0
+        },
+        {
+          "v": 13,
+          "at": "L@6",
+          "t": 6,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 14,
+          "at": "R@7",
+          "t": 7,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 15,
+          "at": "L@7",
+          "t": 7,
+          "hand": "L",
+          "out": [
+            5
+          ],
+          "in": [
+            2
+          ],
+          "diff": 0
+        },
+        {
+          "v": 16,
+          "at": "R@8",
+          "t": 8,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 17,
+          "at": "L@8",
+          "t": 8,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 18,
+          "at": "R@9",
+          "t": 9,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 19,
+          "at": "L@9",
+          "t": 9,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0",
+            "L@5"
+          ],
+          "events": [
+            0,
+            3
+          ],
+          "props": 1,
+          "unique": true
+        },
+        {
+          "sites": [
+            "L@1",
+            "R@6"
+          ],
+          "events": [
+            1,
+            4
+          ],
+          "props": 1,
+          "unique": true
+        },
+        {
+          "sites": [
+            "R@2",
+            "L@7"
+          ],
+          "events": [
+            2,
+            5
+          ],
+          "props": 1,
+          "unique": true
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 5,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 10,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 5,
+        "root": 5,
+        "factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 5,
+        "squarePart": 1,
+        "kernel": 5,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "P": {
+        "n": 10,
+        "root": 1,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 10,
+        "squarePart": 1,
+        "kernel": 10,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "S": {
+        "n": 15,
+        "root": 6,
+        "factors": [
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 15,
+        "squarePart": 1,
+        "kernel": 15,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "word": {
+        "n": 55500,
+        "root": 6,
+        "factors": [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            37,
+            1
+          ]
+        ],
+        "rad": 1110,
+        "squarePart": 10,
+        "kernel": 555,
+        "divisorCount": 48,
+        "prime": false
+      },
+      "gcd": 5,
+      "primitive": [
+        1,
+        1,
+        1
+      ],
+      "heights": [
+        {
+          "n": 0,
+          "root": 0,
+          "factors": null,
+          "rad": null,
+          "squarePart": null,
+          "kernel": null,
+          "divisorCount": null,
+          "prime": false,
+          "count": 2,
+          "exclusive": []
+        },
+        {
+          "n": 5,
+          "root": 5,
+          "factors": [
+            [
+              5,
+              1
+            ]
+          ],
+          "rad": 5,
+          "squarePart": 1,
+          "kernel": 5,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 3,
+          "exclusive": [
+            5
+          ]
+        }
+      ],
+      "owners": {
+        "5": [
+          5
+        ]
+      },
+      "repeatRoots": [
+        6,
+        3,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 2,
+      "period": 1,
+      "good": [
+        0
+      ],
+      "error": [
+        0,
+        0
+      ]
+    },
+    "directions": {
+      "p": 5,
+      "type": "constant residues",
+      "slopes": [
+        0
+      ],
+      "good": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "bound": null
+    },
+    "forbidden": [],
+    "swaps": [
+      {
+        "i": 0,
+        "j": 3,
+        "word": "05550"
+      },
+      {
+        "i": 0,
+        "j": 4,
+        "word": "05505"
+      },
+      {
+        "i": 1,
+        "j": 3,
+        "word": "50550"
+      },
+      {
+        "i": 1,
+        "j": 4,
+        "word": "50505"
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "word": "55050"
+      },
+      {
+        "i": 2,
+        "j": 4,
+        "word": "55005"
+      }
+    ],
+    "releases": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "53403",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "53403",
+      "scaled": "53403",
+      "kind": "async",
+      "packetCount": 5,
+      "T": 5,
+      "P": 10,
+      "k": 1,
+      "S": 15,
+      "root": 6,
+      "status": "closed",
+      "balanced": true,
+      "props": 3,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 1,
+      "wraps": 3,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "L@5",
+          "due": 5
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "L@1",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "R@4",
+          "due": 4
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "R@2",
+          "h": 4,
+          "x": false,
+          "forced": false,
+          "target": "R@6",
+          "due": 6
+        },
+        {
+          "id": 3,
+          "layer": "A",
+          "source": "R@4",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "L@7",
+          "due": 7
+        },
+        {
+          "id": 4,
+          "layer": "A",
+          "source": "L@5",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 10
+        },
+        {
+          "id": 5,
+          "layer": "A",
+          "source": "R@6",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "L@9",
+          "due": 9
+        },
+        {
+          "id": 6,
+          "layer": "A",
+          "source": "L@7",
+          "h": 4,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 11
+        },
+        {
+          "id": 7,
+          "layer": "A",
+          "source": "L@9",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 12
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [
+            4
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [
+            6
+          ],
+          "diff": 0
+        },
+        {
+          "v": 4,
+          "at": "R@2",
+          "t": 2,
+          "hand": "R",
+          "out": [
+            2
+          ],
+          "in": [
+            7
+          ],
+          "diff": 0
+        },
+        {
+          "v": 5,
+          "at": "L@2",
+          "t": 2,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 6,
+          "at": "R@3",
+          "t": 3,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 7,
+          "at": "L@3",
+          "t": 3,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 8,
+          "at": "R@4",
+          "t": 4,
+          "hand": "R",
+          "out": [
+            3
+          ],
+          "in": [
+            1
+          ],
+          "diff": 0
+        },
+        {
+          "v": 9,
+          "at": "L@4",
+          "t": 4,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 10,
+          "at": "R@5",
+          "t": 5,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 11,
+          "at": "L@5",
+          "t": 5,
+          "hand": "L",
+          "out": [
+            4
+          ],
+          "in": [
+            0
+          ],
+          "diff": 0
+        },
+        {
+          "v": 12,
+          "at": "R@6",
+          "t": 6,
+          "hand": "R",
+          "out": [
+            5
+          ],
+          "in": [
+            2
+          ],
+          "diff": 0
+        },
+        {
+          "v": 13,
+          "at": "L@6",
+          "t": 6,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 14,
+          "at": "R@7",
+          "t": 7,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 15,
+          "at": "L@7",
+          "t": 7,
+          "hand": "L",
+          "out": [
+            6
+          ],
+          "in": [
+            3
+          ],
+          "diff": 0
+        },
+        {
+          "v": 16,
+          "at": "R@8",
+          "t": 8,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 17,
+          "at": "L@8",
+          "t": 8,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 18,
+          "at": "R@9",
+          "t": 9,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 19,
+          "at": "L@9",
+          "t": 9,
+          "hand": "L",
+          "out": [
+            7
+          ],
+          "in": [
+            5
+          ],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0",
+            "L@5"
+          ],
+          "events": [
+            0,
+            4
+          ],
+          "props": 1,
+          "unique": true
+        },
+        {
+          "sites": [
+            "L@1",
+            "L@7",
+            "R@4"
+          ],
+          "events": [
+            1,
+            6,
+            3
+          ],
+          "props": 1,
+          "unique": true
+        },
+        {
+          "sites": [
+            "R@2",
+            "L@9",
+            "R@6"
+          ],
+          "events": [
+            2,
+            7,
+            5
+          ],
+          "props": 1,
+          "unique": true
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 5,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 10,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 5,
+        "root": 5,
+        "factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 5,
+        "squarePart": 1,
+        "kernel": 5,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "P": {
+        "n": 10,
+        "root": 1,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 10,
+        "squarePart": 1,
+        "kernel": 10,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "S": {
+        "n": 15,
+        "root": 6,
+        "factors": [
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 15,
+        "squarePart": 1,
+        "kernel": 15,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "word": {
+        "n": 53403,
+        "root": 6,
+        "factors": [
+          [
+            3,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            2543,
+            1
+          ]
+        ],
+        "rad": 53403,
+        "squarePart": 1,
+        "kernel": 53403,
+        "divisorCount": 8,
+        "prime": false
+      },
+      "gcd": 1,
+      "primitive": [
+        5,
+        3,
+        4,
+        3
+      ],
+      "heights": [
+        {
+          "n": 0,
+          "root": 0,
+          "factors": null,
+          "rad": null,
+          "squarePart": null,
+          "kernel": null,
+          "divisorCount": null,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 3,
+          "root": 3,
+          "factors": [
+            [
+              3,
+              1
+            ]
+          ],
+          "rad": 3,
+          "squarePart": 1,
+          "kernel": 3,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 2,
+          "exclusive": [
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "root": 4,
+          "factors": [
+            [
+              2,
+              2
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 2,
+          "kernel": 1,
+          "divisorCount": 3,
+          "prime": false,
+          "count": 1,
+          "exclusive": [
+            2
+          ]
+        },
+        {
+          "n": 5,
+          "root": 5,
+          "factors": [
+            [
+              5,
+              1
+            ]
+          ],
+          "rad": 5,
+          "squarePart": 1,
+          "kernel": 5,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": [
+            5
+          ]
+        }
+      ],
+      "owners": {
+        "2": [
+          4
+        ],
+        "3": [
+          3
+        ],
+        "5": [
+          5
+        ]
+      },
+      "repeatRoots": [
+        6,
+        3,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 10,
+      "period": 5,
+      "good": [
+        0,
+        1
+      ],
+      "error": [
+        0,
+        4,
+        4,
+        4,
+        0,
+        0,
+        4,
+        4,
+        4,
+        0
+      ]
+    },
+    "directions": {
+      "p": 5,
+      "type": "nonlinear",
+      "slopes": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "good": [
+        0,
+        1
+      ],
+      "bound": 2
+    },
+    "forbidden": [
+      {
+        "r": 2,
+        "m": 5,
+        "pairs": 3,
+        "witness": [
+          0,
+          2
+        ]
+      },
+      {
+        "r": 3,
+        "m": 5,
+        "pairs": 2,
+        "witness": [
+          0,
+          1
+        ]
+      },
+      {
+        "r": 4,
+        "m": 5,
+        "pairs": 3,
+        "witness": [
+          1,
+          2
+        ]
+      }
+    ],
+    "swaps": [
+      {
+        "i": 0,
+        "j": 3,
+        "word": "03453"
+      }
+    ],
+    "releases": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "72227",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "72227",
+      "scaled": "72227",
+      "kind": "async",
+      "packetCount": 5,
+      "T": 5,
+      "P": 10,
+      "k": 1,
+      "S": 20,
+      "root": 2,
+      "status": "closed",
+      "balanced": true,
+      "props": 4,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 1,
+      "wraps": 4,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 7,
+          "x": false,
+          "forced": false,
+          "target": "L@7",
+          "due": 7
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "L@1",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@3",
+          "due": 3
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "R@2",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@4",
+          "due": 4
+        },
+        {
+          "id": 3,
+          "layer": "A",
+          "source": "L@3",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@5",
+          "due": 5
+        },
+        {
+          "id": 4,
+          "layer": "A",
+          "source": "R@4",
+          "h": 7,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 11
+        },
+        {
+          "id": 5,
+          "layer": "A",
+          "source": "L@5",
+          "h": 7,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 12
+        },
+        {
+          "id": 6,
+          "layer": "A",
+          "source": "R@6",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@8",
+          "due": 8
+        },
+        {
+          "id": 7,
+          "layer": "A",
+          "source": "L@7",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@9",
+          "due": 9
+        },
+        {
+          "id": 8,
+          "layer": "A",
+          "source": "R@8",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 10
+        },
+        {
+          "id": 9,
+          "layer": "A",
+          "source": "L@9",
+          "h": 7,
+          "x": false,
+          "forced": false,
+          "target": "R@6",
+          "due": 16
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [
+            8
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [
+            4
+          ],
+          "diff": 0
+        },
+        {
+          "v": 4,
+          "at": "R@2",
+          "t": 2,
+          "hand": "R",
+          "out": [
+            2
+          ],
+          "in": [
+            5
+          ],
+          "diff": 0
+        },
+        {
+          "v": 5,
+          "at": "L@2",
+          "t": 2,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 6,
+          "at": "R@3",
+          "t": 3,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 7,
+          "at": "L@3",
+          "t": 3,
+          "hand": "L",
+          "out": [
+            3
+          ],
+          "in": [
+            1
+          ],
+          "diff": 0
+        },
+        {
+          "v": 8,
+          "at": "R@4",
+          "t": 4,
+          "hand": "R",
+          "out": [
+            4
+          ],
+          "in": [
+            2
+          ],
+          "diff": 0
+        },
+        {
+          "v": 9,
+          "at": "L@4",
+          "t": 4,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 10,
+          "at": "R@5",
+          "t": 5,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 11,
+          "at": "L@5",
+          "t": 5,
+          "hand": "L",
+          "out": [
+            5
+          ],
+          "in": [
+            3
+          ],
+          "diff": 0
+        },
+        {
+          "v": 12,
+          "at": "R@6",
+          "t": 6,
+          "hand": "R",
+          "out": [
+            6
+          ],
+          "in": [
+            9
+          ],
+          "diff": 0
+        },
+        {
+          "v": 13,
+          "at": "L@6",
+          "t": 6,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 14,
+          "at": "R@7",
+          "t": 7,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 15,
+          "at": "L@7",
+          "t": 7,
+          "hand": "L",
+          "out": [
+            7
+          ],
+          "in": [
+            0
+          ],
+          "diff": 0
+        },
+        {
+          "v": 16,
+          "at": "R@8",
+          "t": 8,
+          "hand": "R",
+          "out": [
+            8
+          ],
+          "in": [
+            6
+          ],
+          "diff": 0
+        },
+        {
+          "v": 17,
+          "at": "L@8",
+          "t": 8,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 18,
+          "at": "R@9",
+          "t": 9,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 19,
+          "at": "L@9",
+          "t": 9,
+          "hand": "L",
+          "out": [
+            9
+          ],
+          "in": [
+            7
+          ],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0",
+            "R@8",
+            "R@6",
+            "L@9",
+            "L@7"
+          ],
+          "events": [
+            0,
+            8,
+            6,
+            9,
+            7
+          ],
+          "props": 2,
+          "unique": true
+        },
+        {
+          "sites": [
+            "L@1",
+            "R@4",
+            "R@2",
+            "L@5",
+            "L@3"
+          ],
+          "events": [
+            1,
+            4,
+            2,
+            5,
+            3
+          ],
+          "props": 2,
+          "unique": true
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 5,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 10,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 5,
+        "root": 5,
+        "factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 5,
+        "squarePart": 1,
+        "kernel": 5,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "P": {
+        "n": 10,
+        "root": 1,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 10,
+        "squarePart": 1,
+        "kernel": 10,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "S": {
+        "n": 20,
+        "root": 2,
+        "factors": [
+          [
+            2,
+            2
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 10,
+        "squarePart": 2,
+        "kernel": 5,
+        "divisorCount": 6,
+        "prime": false
+      },
+      "word": {
+        "n": 72227,
+        "root": 2,
+        "factors": [
+          [
+            72227,
+            1
+          ]
+        ],
+        "rad": 72227,
+        "squarePart": 1,
+        "kernel": 72227,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "gcd": 1,
+      "primitive": [
+        7,
+        2,
+        2,
+        2,
+        7
+      ],
+      "heights": [
+        {
+          "n": 2,
+          "root": 2,
+          "factors": [
+            [
+              2,
+              1
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 1,
+          "kernel": 2,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 3,
+          "exclusive": [
+            2
+          ]
+        },
+        {
+          "n": 7,
+          "root": 7,
+          "factors": [
+            [
+              7,
+              1
+            ]
+          ],
+          "rad": 7,
+          "squarePart": 1,
+          "kernel": 7,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 2,
+          "exclusive": [
+            7
+          ]
+        }
+      ],
+      "owners": {
+        "2": [
+          2
+        ],
+        "7": [
+          7
+        ]
+      },
+      "repeatRoots": [
+        2,
+        4,
+        6,
+        8,
+        1,
+        3,
+        5,
+        7,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 10,
+      "period": 1,
+      "good": [
+        0
+      ],
+      "error": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "directions": {
+      "p": 5,
+      "type": "constant residues",
+      "slopes": [
+        0
+      ],
+      "good": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "bound": null
+    },
+    "forbidden": [],
+    "swaps": [
+      {
+        "i": 0,
+        "j": 1,
+        "word": "27227"
+      },
+      {
+        "i": 0,
+        "j": 2,
+        "word": "22727"
+      },
+      {
+        "i": 0,
+        "j": 3,
+        "word": "22277"
+      },
+      {
+        "i": 1,
+        "j": 4,
+        "word": "77222"
+      },
+      {
+        "i": 2,
+        "j": 4,
+        "word": "72722"
+      },
+      {
+        "i": 3,
+        "j": 4,
+        "word": "72272"
+      }
+    ],
+    "releases": [
+      0,
+      4,
+      5,
+      9
+    ],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "27272",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "27272",
+      "scaled": "27272",
+      "kind": "async",
+      "packetCount": 5,
+      "T": 5,
+      "P": 10,
+      "k": 1,
+      "S": 20,
+      "root": 2,
+      "status": "closed",
+      "balanced": true,
+      "props": 4,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 1,
+      "wraps": 4,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 2
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "L@1",
+          "h": 7,
+          "x": false,
+          "forced": false,
+          "target": "R@8",
+          "due": 8
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "R@2",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@4",
+          "due": 4
+        },
+        {
+          "id": 3,
+          "layer": "A",
+          "source": "L@3",
+          "h": 7,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 10
+        },
+        {
+          "id": 4,
+          "layer": "A",
+          "source": "R@4",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@6",
+          "due": 6
+        },
+        {
+          "id": 5,
+          "layer": "A",
+          "source": "L@5",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@7",
+          "due": 7
+        },
+        {
+          "id": 6,
+          "layer": "A",
+          "source": "R@6",
+          "h": 7,
+          "x": false,
+          "forced": false,
+          "target": "L@3",
+          "due": 13
+        },
+        {
+          "id": 7,
+          "layer": "A",
+          "source": "L@7",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@9",
+          "due": 9
+        },
+        {
+          "id": 8,
+          "layer": "A",
+          "source": "R@8",
+          "h": 7,
+          "x": false,
+          "forced": false,
+          "target": "L@5",
+          "due": 15
+        },
+        {
+          "id": 9,
+          "layer": "A",
+          "source": "L@9",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 11
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [
+            3
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [
+            9
+          ],
+          "diff": 0
+        },
+        {
+          "v": 4,
+          "at": "R@2",
+          "t": 2,
+          "hand": "R",
+          "out": [
+            2
+          ],
+          "in": [
+            0
+          ],
+          "diff": 0
+        },
+        {
+          "v": 5,
+          "at": "L@2",
+          "t": 2,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 6,
+          "at": "R@3",
+          "t": 3,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 7,
+          "at": "L@3",
+          "t": 3,
+          "hand": "L",
+          "out": [
+            3
+          ],
+          "in": [
+            6
+          ],
+          "diff": 0
+        },
+        {
+          "v": 8,
+          "at": "R@4",
+          "t": 4,
+          "hand": "R",
+          "out": [
+            4
+          ],
+          "in": [
+            2
+          ],
+          "diff": 0
+        },
+        {
+          "v": 9,
+          "at": "L@4",
+          "t": 4,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 10,
+          "at": "R@5",
+          "t": 5,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 11,
+          "at": "L@5",
+          "t": 5,
+          "hand": "L",
+          "out": [
+            5
+          ],
+          "in": [
+            8
+          ],
+          "diff": 0
+        },
+        {
+          "v": 12,
+          "at": "R@6",
+          "t": 6,
+          "hand": "R",
+          "out": [
+            6
+          ],
+          "in": [
+            4
+          ],
+          "diff": 0
+        },
+        {
+          "v": 13,
+          "at": "L@6",
+          "t": 6,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 14,
+          "at": "R@7",
+          "t": 7,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 15,
+          "at": "L@7",
+          "t": 7,
+          "hand": "L",
+          "out": [
+            7
+          ],
+          "in": [
+            5
+          ],
+          "diff": 0
+        },
+        {
+          "v": 16,
+          "at": "R@8",
+          "t": 8,
+          "hand": "R",
+          "out": [
+            8
+          ],
+          "in": [
+            1
+          ],
+          "diff": 0
+        },
+        {
+          "v": 17,
+          "at": "L@8",
+          "t": 8,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 18,
+          "at": "R@9",
+          "t": 9,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 19,
+          "at": "L@9",
+          "t": 9,
+          "hand": "L",
+          "out": [
+            9
+          ],
+          "in": [
+            7
+          ],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0",
+            "L@3",
+            "R@6",
+            "R@4",
+            "R@2"
+          ],
+          "events": [
+            0,
+            3,
+            6,
+            4,
+            2
+          ],
+          "props": 2,
+          "unique": true
+        },
+        {
+          "sites": [
+            "L@1",
+            "L@9",
+            "L@7",
+            "L@5",
+            "R@8"
+          ],
+          "events": [
+            1,
+            9,
+            7,
+            5,
+            8
+          ],
+          "props": 2,
+          "unique": true
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 5,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 10,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 5,
+        "root": 5,
+        "factors": [
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 5,
+        "squarePart": 1,
+        "kernel": 5,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "P": {
+        "n": 10,
+        "root": 1,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 10,
+        "squarePart": 1,
+        "kernel": 10,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "S": {
+        "n": 20,
+        "root": 2,
+        "factors": [
+          [
+            2,
+            2
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 10,
+        "squarePart": 2,
+        "kernel": 5,
+        "divisorCount": 6,
+        "prime": false
+      },
+      "word": {
+        "n": 27272,
+        "root": 2,
+        "factors": [
+          [
+            2,
+            3
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            487,
+            1
+          ]
+        ],
+        "rad": 6818,
+        "squarePart": 2,
+        "kernel": 6818,
+        "divisorCount": 16,
+        "prime": false
+      },
+      "gcd": 1,
+      "primitive": [
+        2,
+        7,
+        2,
+        7,
+        2
+      ],
+      "heights": [
+        {
+          "n": 2,
+          "root": 2,
+          "factors": [
+            [
+              2,
+              1
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 1,
+          "kernel": 2,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 3,
+          "exclusive": [
+            2
+          ]
+        },
+        {
+          "n": 7,
+          "root": 7,
+          "factors": [
+            [
+              7,
+              1
+            ]
+          ],
+          "rad": 7,
+          "squarePart": 1,
+          "kernel": 7,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 2,
+          "exclusive": [
+            7
+          ]
+        }
+      ],
+      "owners": {
+        "2": [
+          2
+        ],
+        "7": [
+          7
+        ]
+      },
+      "repeatRoots": [
+        2,
+        4,
+        6,
+        8,
+        1,
+        3,
+        5,
+        7,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 10,
+      "period": 1,
+      "good": [
+        0
+      ],
+      "error": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "directions": {
+      "p": 5,
+      "type": "constant residues",
+      "slopes": [
+        0
+      ],
+      "good": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "bound": null
+    },
+    "forbidden": [],
+    "swaps": [
+      {
+        "i": 0,
+        "j": 1,
+        "word": "72272"
+      },
+      {
+        "i": 0,
+        "j": 3,
+        "word": "77222"
+      },
+      {
+        "i": 1,
+        "j": 2,
+        "word": "22772"
+      },
+      {
+        "i": 1,
+        "j": 4,
+        "word": "22277"
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "word": "27722"
+      },
+      {
+        "i": 3,
+        "j": 4,
+        "word": "27227"
+      }
+    ],
+    "releases": [
+      1,
+      3,
+      6,
+      8
+    ],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "5(2,4)1",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "5(2,4)1",
+      "scaled": "5(2,4)1",
+      "kind": "hybrid",
+      "packetCount": 3,
+      "T": 4,
+      "P": 4,
+      "k": 1,
+      "S": 12,
+      "root": 3,
+      "status": "closed",
+      "balanced": true,
+      "props": 3,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 1,
+      "wraps": 3,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 5
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "L@1",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@3",
+          "due": 3
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "R@1",
+          "h": 4,
+          "x": false,
+          "forced": false,
+          "target": "R@1",
+          "due": 5
+        },
+        {
+          "id": 3,
+          "layer": "A",
+          "source": "L@3",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 4
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [
+            3
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [
+            2
+          ],
+          "in": [
+            2
+          ],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [
+            0
+          ],
+          "diff": 0
+        },
+        {
+          "v": 4,
+          "at": "R@2",
+          "t": 2,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 5,
+          "at": "L@2",
+          "t": 2,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 6,
+          "at": "R@3",
+          "t": 3,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 7,
+          "at": "L@3",
+          "t": 3,
+          "hand": "L",
+          "out": [
+            3
+          ],
+          "in": [
+            1
+          ],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0",
+            "L@3",
+            "L@1"
+          ],
+          "events": [
+            0,
+            3,
+            1
+          ],
+          "props": 2,
+          "unique": true
+        },
+        {
+          "sites": [
+            "R@1"
+          ],
+          "events": [
+            2
+          ],
+          "props": 1,
+          "unique": true
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 4,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 4,
+        "root": 4,
+        "factors": [
+          [
+            2,
+            2
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 2,
+        "kernel": 1,
+        "divisorCount": 3,
+        "prime": false
+      },
+      "P": {
+        "n": 4,
+        "root": 4,
+        "factors": [
+          [
+            2,
+            2
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 2,
+        "kernel": 1,
+        "divisorCount": 3,
+        "prime": false
+      },
+      "S": {
+        "n": 12,
+        "root": 3,
+        "factors": [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 6,
+        "squarePart": 2,
+        "kernel": 3,
+        "divisorCount": 6,
+        "prime": false
+      },
+      "word": null,
+      "gcd": 1,
+      "primitive": [
+        5,
+        2,
+        4,
+        1
+      ],
+      "heights": [
+        {
+          "n": 1,
+          "root": 1,
+          "factors": [],
+          "rad": 1,
+          "squarePart": 1,
+          "kernel": 1,
+          "divisorCount": 1,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 2,
+          "root": 2,
+          "factors": [
+            [
+              2,
+              1
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 1,
+          "kernel": 2,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 4,
+          "root": 4,
+          "factors": [
+            [
+              2,
+              2
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 2,
+          "kernel": 1,
+          "divisorCount": 3,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 5,
+          "root": 5,
+          "factors": [
+            [
+              5,
+              1
+            ]
+          ],
+          "rad": 5,
+          "squarePart": 1,
+          "kernel": 5,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": [
+            5
+          ]
+        }
+      ],
+      "owners": {
+        "2": [
+          2,
+          4
+        ],
+        "5": [
+          5
+        ]
+      },
+      "repeatRoots": [
+        3,
+        6,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 4,
+      "period": 4,
+      "good": [
+        0,
+        1
+      ],
+      "error": [
+        0,
+        2,
+        2,
+        0
+      ]
+    },
+    "directions": null,
+    "forbidden": null,
+    "swaps": [
+      {
+        "i": 0,
+        "j": 3,
+        "word": "1(2,4)5"
+      }
+    ],
+    "releases": [
+      0,
+      2,
+      3
+    ],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "(4x,2)",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "(4x,2)",
+      "scaled": "(4x,2)",
+      "kind": "sync",
+      "packetCount": 1,
+      "T": 2,
+      "P": 2,
+      "k": 1,
+      "S": 6,
+      "root": 6,
+      "status": "invalid",
+      "balanced": false,
+      "props": null,
+      "error": 1,
+      "timeError": 0,
+      "handError": 1,
+      "peak": 1,
+      "wraps": 3,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "L@0",
+          "h": 4,
+          "x": true,
+          "forced": false,
+          "target": "R@0",
+          "due": 4
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "R@0",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 2
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            1
+          ],
+          "in": [
+            0,
+            1
+          ],
+          "diff": 1
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [
+            0
+          ],
+          "in": [],
+          "diff": -1
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        }
+      ],
+      "parts": [],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 4
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 4
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 2,
+        "root": 2,
+        "factors": [
+          [
+            2,
+            1
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 1,
+        "kernel": 2,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "P": {
+        "n": 2,
+        "root": 2,
+        "factors": [
+          [
+            2,
+            1
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 1,
+        "kernel": 2,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "S": {
+        "n": 6,
+        "root": 6,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 6,
+        "squarePart": 1,
+        "kernel": 6,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "word": null,
+      "gcd": 2,
+      "primitive": [
+        2,
+        1
+      ],
+      "heights": [
+        {
+          "n": 2,
+          "root": 2,
+          "factors": [
+            [
+              2,
+              1
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 1,
+          "kernel": 2,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 4,
+          "root": 4,
+          "factors": [
+            [
+              2,
+              2
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 2,
+          "kernel": 1,
+          "divisorCount": 3,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        }
+      ],
+      "owners": {
+        "2": [
+          2,
+          4
+        ]
+      },
+      "repeatRoots": [
+        6,
+        3,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 1,
+      "period": 1,
+      "good": [],
+      "error": [
+        1
+      ]
+    },
+    "directions": null,
+    "forbidden": null,
+    "swaps": [],
+    "releases": [],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "(4x,2x)",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "(4x,2x)",
+      "scaled": "(4x,2x)",
+      "kind": "sync",
+      "packetCount": 1,
+      "T": 2,
+      "P": 2,
+      "k": 1,
+      "S": 6,
+      "root": 6,
+      "status": "closed",
+      "balanced": true,
+      "props": 3,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 1,
+      "wraps": 3,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "L@0",
+          "h": 4,
+          "x": true,
+          "forced": false,
+          "target": "R@0",
+          "due": 4
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "R@0",
+          "h": 2,
+          "x": true,
+          "forced": false,
+          "target": "L@0",
+          "due": 2
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            1
+          ],
+          "in": [
+            0
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [
+            0
+          ],
+          "in": [
+            1
+          ],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0",
+            "L@0"
+          ],
+          "events": [
+            1,
+            0
+          ],
+          "props": 3,
+          "unique": true
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 2,
+        "root": 2,
+        "factors": [
+          [
+            2,
+            1
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 1,
+        "kernel": 2,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "P": {
+        "n": 2,
+        "root": 2,
+        "factors": [
+          [
+            2,
+            1
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 1,
+        "kernel": 2,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "S": {
+        "n": 6,
+        "root": 6,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 6,
+        "squarePart": 1,
+        "kernel": 6,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "word": null,
+      "gcd": 2,
+      "primitive": [
+        2,
+        1
+      ],
+      "heights": [
+        {
+          "n": 2,
+          "root": 2,
+          "factors": [
+            [
+              2,
+              1
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 1,
+          "kernel": 2,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 4,
+          "root": 4,
+          "factors": [
+            [
+              2,
+              2
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 2,
+          "kernel": 1,
+          "divisorCount": 3,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        }
+      ],
+      "owners": {
+        "2": [
+          2,
+          4
+        ]
+      },
+      "repeatRoots": [
+        6,
+        3,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 1,
+      "period": 1,
+      "good": [
+        0
+      ],
+      "error": [
+        0
+      ]
+    },
+    "directions": null,
+    "forbidden": null,
+    "swaps": [
+      {
+        "i": 0,
+        "j": 1,
+        "word": "(2x,4x)"
+      }
+    ],
+    "releases": [
+      0,
+      1
+    ],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "24[54]",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "24[54]",
+      "scaled": "24[54]",
+      "kind": "async · multiplex",
+      "packetCount": 3,
+      "T": 3,
+      "P": 6,
+      "k": 1,
+      "S": 15,
+      "root": 6,
+      "status": "closed",
+      "balanced": true,
+      "props": 5,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 2,
+      "wraps": 5,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 2
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "L@1",
+          "h": 4,
+          "x": false,
+          "forced": false,
+          "target": "L@5",
+          "due": 5
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "R@2",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 7
+        },
+        {
+          "id": 3,
+          "layer": "A",
+          "source": "R@2",
+          "h": 4,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 6
+        },
+        {
+          "id": 4,
+          "layer": "A",
+          "source": "L@3",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@5",
+          "due": 5
+        },
+        {
+          "id": 5,
+          "layer": "A",
+          "source": "R@4",
+          "h": 4,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 8
+        },
+        {
+          "id": 6,
+          "layer": "A",
+          "source": "L@5",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "R@4",
+          "due": 10
+        },
+        {
+          "id": 7,
+          "layer": "A",
+          "source": "L@5",
+          "h": 4,
+          "x": false,
+          "forced": false,
+          "target": "L@3",
+          "due": 9
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [
+            3
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [
+            2
+          ],
+          "diff": 0
+        },
+        {
+          "v": 4,
+          "at": "R@2",
+          "t": 2,
+          "hand": "R",
+          "out": [
+            2,
+            3
+          ],
+          "in": [
+            0,
+            5
+          ],
+          "diff": 0
+        },
+        {
+          "v": 5,
+          "at": "L@2",
+          "t": 2,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 6,
+          "at": "R@3",
+          "t": 3,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 7,
+          "at": "L@3",
+          "t": 3,
+          "hand": "L",
+          "out": [
+            4
+          ],
+          "in": [
+            7
+          ],
+          "diff": 0
+        },
+        {
+          "v": 8,
+          "at": "R@4",
+          "t": 4,
+          "hand": "R",
+          "out": [
+            5
+          ],
+          "in": [
+            6
+          ],
+          "diff": 0
+        },
+        {
+          "v": 9,
+          "at": "L@4",
+          "t": 4,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 10,
+          "at": "R@5",
+          "t": 5,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 11,
+          "at": "L@5",
+          "t": 5,
+          "hand": "L",
+          "out": [
+            6,
+            7
+          ],
+          "in": [
+            1,
+            4
+          ],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0",
+            "R@2",
+            "R@4",
+            "L@5",
+            "L@3",
+            "L@1"
+          ],
+          "events": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            7,
+            4,
+            1
+          ],
+          "props": 5,
+          "unique": false
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 3,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 6,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 3,
+        "root": 3,
+        "factors": [
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 3,
+        "squarePart": 1,
+        "kernel": 3,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "P": {
+        "n": 6,
+        "root": 6,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 6,
+        "squarePart": 1,
+        "kernel": 6,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "S": {
+        "n": 15,
+        "root": 6,
+        "factors": [
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rad": 15,
+        "squarePart": 1,
+        "kernel": 15,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "word": null,
+      "gcd": 1,
+      "primitive": [
+        2,
+        4,
+        5,
+        4
+      ],
+      "heights": [
+        {
+          "n": 2,
+          "root": 2,
+          "factors": [
+            [
+              2,
+              1
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 1,
+          "kernel": 2,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 4,
+          "root": 4,
+          "factors": [
+            [
+              2,
+              2
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 2,
+          "kernel": 1,
+          "divisorCount": 3,
+          "prime": false,
+          "count": 2,
+          "exclusive": []
+        },
+        {
+          "n": 5,
+          "root": 5,
+          "factors": [
+            [
+              5,
+              1
+            ]
+          ],
+          "rad": 5,
+          "squarePart": 1,
+          "kernel": 5,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": [
+            5
+          ]
+        }
+      ],
+      "owners": {
+        "2": [
+          2,
+          4
+        ],
+        "5": [
+          5
+        ]
+      },
+      "repeatRoots": [
+        6,
+        3,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 6,
+      "period": 3,
+      "good": [
+        0,
+        1
+      ],
+      "error": [
+        0,
+        4,
+        0,
+        0,
+        4,
+        0
+      ]
+    },
+    "directions": null,
+    "forbidden": null,
+    "swaps": [
+      {
+        "i": 0,
+        "j": 2,
+        "word": "54[24]"
+      },
+      {
+        "i": 2,
+        "j": 3,
+        "word": "24[45]"
+      }
+    ],
+    "releases": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "21",
+      "b": "12",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "21 + 12",
+      "scaled": null,
+      "kind": "stack",
+      "packetCount": null,
+      "T": 2,
+      "P": 2,
+      "k": 1,
+      "S": 6,
+      "root": 6,
+      "status": "closed",
+      "balanced": true,
+      "props": 3,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 2,
+      "wraps": 3,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 2
+        },
+        {
+          "id": 1,
+          "layer": "B",
+          "source": "R@0",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 1
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "L@1",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 2
+        },
+        {
+          "id": 3,
+          "layer": "B",
+          "source": "L@1",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 3
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0,
+            1
+          ],
+          "in": [
+            0,
+            2
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            2,
+            3
+          ],
+          "in": [
+            1,
+            3
+          ],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0",
+            "L@1"
+          ],
+          "events": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "props": 3,
+          "unique": false
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": {
+      "period": 2,
+      "points": [
+        {
+          "offset": 0,
+          "mirror": false,
+          "error": 0,
+          "peak": 2
+        },
+        {
+          "offset": 1,
+          "mirror": false,
+          "error": 2,
+          "peak": 1
+        },
+        {
+          "offset": 0,
+          "mirror": true,
+          "error": 2,
+          "peak": 1
+        },
+        {
+          "offset": 1,
+          "mirror": true,
+          "error": 2,
+          "peak": 2
+        }
+      ]
+    },
+    "layerErrors": [
+      1,
+      1
+    ],
+    "measures": {
+      "T": {
+        "n": 2,
+        "root": 2,
+        "factors": [
+          [
+            2,
+            1
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 1,
+        "kernel": 2,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "P": {
+        "n": 2,
+        "root": 2,
+        "factors": [
+          [
+            2,
+            1
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 1,
+        "kernel": 2,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "S": {
+        "n": 6,
+        "root": 6,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 6,
+        "squarePart": 1,
+        "kernel": 6,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "word": null,
+      "gcd": 1,
+      "primitive": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "heights": [
+        {
+          "n": 1,
+          "root": 1,
+          "factors": [],
+          "rad": 1,
+          "squarePart": 1,
+          "kernel": 1,
+          "divisorCount": 1,
+          "prime": false,
+          "count": 2,
+          "exclusive": []
+        },
+        {
+          "n": 2,
+          "root": 2,
+          "factors": [
+            [
+              2,
+              1
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 1,
+          "kernel": 2,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 2,
+          "exclusive": [
+            2
+          ]
+        }
+      ],
+      "owners": {
+        "2": [
+          2
+        ]
+      },
+      "repeatRoots": [
+        6,
+        3,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 2,
+      "period": 1,
+      "good": [
+        0
+      ],
+      "error": [
+        0,
+        0
+      ]
+    },
+    "directions": null,
+    "forbidden": null,
+    "swaps": null,
+    "releases": [
+      1,
+      2
+    ],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "21",
+      "b": "12",
+      "offset": 1,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "21 + 12",
+      "scaled": null,
+      "kind": "stack",
+      "packetCount": null,
+      "T": 2,
+      "P": 2,
+      "k": 1,
+      "S": 6,
+      "root": 6,
+      "status": "invalid",
+      "balanced": false,
+      "props": null,
+      "error": 2,
+      "timeError": 2,
+      "handError": 0,
+      "peak": 1,
+      "wraps": 4,
+      "moment": -2,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 2
+        },
+        {
+          "id": 1,
+          "layer": "B",
+          "source": "L@0",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@0",
+          "due": 2
+        },
+        {
+          "id": 2,
+          "layer": "B",
+          "source": "R@1",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "L@0",
+          "due": 2
+        },
+        {
+          "id": 3,
+          "layer": "A",
+          "source": "L@1",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 2
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [
+            0,
+            3
+          ],
+          "diff": 1
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [
+            1,
+            2
+          ],
+          "diff": 1
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [
+            2
+          ],
+          "in": [],
+          "diff": -1
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            3
+          ],
+          "in": [],
+          "diff": -1
+        }
+      ],
+      "parts": [],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 16,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": {
+      "period": 2,
+      "points": [
+        {
+          "offset": 0,
+          "mirror": false,
+          "error": 0,
+          "peak": 2
+        },
+        {
+          "offset": 1,
+          "mirror": false,
+          "error": 2,
+          "peak": 1
+        },
+        {
+          "offset": 0,
+          "mirror": true,
+          "error": 2,
+          "peak": 1
+        },
+        {
+          "offset": 1,
+          "mirror": true,
+          "error": 2,
+          "peak": 2
+        }
+      ]
+    },
+    "layerErrors": [
+      1,
+      1
+    ],
+    "measures": {
+      "T": {
+        "n": 2,
+        "root": 2,
+        "factors": [
+          [
+            2,
+            1
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 1,
+        "kernel": 2,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "P": {
+        "n": 2,
+        "root": 2,
+        "factors": [
+          [
+            2,
+            1
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 1,
+        "kernel": 2,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "S": {
+        "n": 6,
+        "root": 6,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 6,
+        "squarePart": 1,
+        "kernel": 6,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "word": null,
+      "gcd": 1,
+      "primitive": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "heights": [
+        {
+          "n": 1,
+          "root": 1,
+          "factors": [],
+          "rad": 1,
+          "squarePart": 1,
+          "kernel": 1,
+          "divisorCount": 1,
+          "prime": false,
+          "count": 2,
+          "exclusive": []
+        },
+        {
+          "n": 2,
+          "root": 2,
+          "factors": [
+            [
+              2,
+              1
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 1,
+          "kernel": 2,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 2,
+          "exclusive": [
+            2
+          ]
+        }
+      ],
+      "owners": {
+        "2": [
+          2
+        ]
+      },
+      "repeatRoots": [
+        6,
+        3,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 2,
+      "period": 2,
+      "good": [
+        0
+      ],
+      "error": [
+        2,
+        0
+      ]
+    },
+    "directions": null,
+    "forbidden": null,
+    "swaps": null,
+    "releases": [],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "[33]",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "[33]",
+      "scaled": "[33]",
+      "kind": "async · multiplex",
+      "packetCount": 1,
+      "T": 1,
+      "P": 2,
+      "k": 1,
+      "S": 6,
+      "root": 6,
+      "status": "closed",
+      "balanced": true,
+      "props": 6,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 2,
+      "wraps": 6,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 3
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "R@0",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 3
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "L@1",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 4
+        },
+        {
+          "id": 3,
+          "layer": "A",
+          "source": "L@1",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 4
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0,
+            1
+          ],
+          "in": [
+            2,
+            3
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            2,
+            3
+          ],
+          "in": [
+            0,
+            1
+          ],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0",
+            "L@1"
+          ],
+          "events": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "props": 6,
+          "unique": false
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 1,
+        "root": 1,
+        "factors": [],
+        "rad": 1,
+        "squarePart": 1,
+        "kernel": 1,
+        "divisorCount": 1,
+        "prime": false
+      },
+      "P": {
+        "n": 2,
+        "root": 2,
+        "factors": [
+          [
+            2,
+            1
+          ]
+        ],
+        "rad": 2,
+        "squarePart": 1,
+        "kernel": 2,
+        "divisorCount": 2,
+        "prime": true
+      },
+      "S": {
+        "n": 6,
+        "root": 6,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "rad": 6,
+        "squarePart": 1,
+        "kernel": 6,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "word": null,
+      "gcd": 3,
+      "primitive": [
+        1,
+        1
+      ],
+      "heights": [
+        {
+          "n": 3,
+          "root": 3,
+          "factors": [
+            [
+              3,
+              1
+            ]
+          ],
+          "rad": 3,
+          "squarePart": 1,
+          "kernel": 3,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 2,
+          "exclusive": [
+            3
+          ]
+        }
+      ],
+      "owners": {
+        "3": [
+          3
+        ]
+      },
+      "repeatRoots": [
+        6,
+        3,
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 2,
+      "period": 1,
+      "good": [
+        0
+      ],
+      "error": [
+        0,
+        0
+      ]
+    },
+    "directions": null,
+    "forbidden": null,
+    "swaps": [],
+    "releases": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "loss": null
+  },
+  {
+    "input": {
+      "a": "555001[22]2[23]",
+      "b": "",
+      "offset": 0,
+      "mirror": false,
+      "k": 1,
+      "hold": true,
+      "loss": null
+    },
+    "score": {
+      "text": "555001[22]2[23]",
+      "scaled": "555001[22]2[23]",
+      "kind": "async · multiplex",
+      "packetCount": 9,
+      "T": 9,
+      "P": 18,
+      "k": 1,
+      "S": 27,
+      "root": 9,
+      "status": "closed",
+      "balanced": true,
+      "props": 3,
+      "error": 0,
+      "timeError": 0,
+      "handError": 0,
+      "peak": 2,
+      "wraps": 3,
+      "moment": 0,
+      "graph": [
+        {
+          "id": 0,
+          "layer": "A",
+          "source": "R@0",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "L@5",
+          "due": 5
+        },
+        {
+          "id": 1,
+          "layer": "A",
+          "source": "L@1",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "R@6",
+          "due": 6
+        },
+        {
+          "id": 2,
+          "layer": "A",
+          "source": "R@2",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "L@7",
+          "due": 7
+        },
+        {
+          "id": 3,
+          "layer": "A",
+          "source": "L@5",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "R@6",
+          "due": 6
+        },
+        {
+          "id": 4,
+          "layer": "A",
+          "source": "R@6",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@8",
+          "due": 8
+        },
+        {
+          "id": 5,
+          "layer": "A",
+          "source": "R@6",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@8",
+          "due": 8
+        },
+        {
+          "id": 6,
+          "layer": "A",
+          "source": "L@7",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@9",
+          "due": 9
+        },
+        {
+          "id": 7,
+          "layer": "A",
+          "source": "R@8",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@10",
+          "due": 10
+        },
+        {
+          "id": 8,
+          "layer": "A",
+          "source": "R@8",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "L@11",
+          "due": 11
+        },
+        {
+          "id": 9,
+          "layer": "A",
+          "source": "L@9",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "R@14",
+          "due": 14
+        },
+        {
+          "id": 10,
+          "layer": "A",
+          "source": "R@10",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "L@15",
+          "due": 15
+        },
+        {
+          "id": 11,
+          "layer": "A",
+          "source": "L@11",
+          "h": 5,
+          "x": false,
+          "forced": false,
+          "target": "R@16",
+          "due": 16
+        },
+        {
+          "id": 12,
+          "layer": "A",
+          "source": "R@14",
+          "h": 1,
+          "x": false,
+          "forced": false,
+          "target": "L@15",
+          "due": 15
+        },
+        {
+          "id": 13,
+          "layer": "A",
+          "source": "L@15",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@17",
+          "due": 17
+        },
+        {
+          "id": 14,
+          "layer": "A",
+          "source": "L@15",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@17",
+          "due": 17
+        },
+        {
+          "id": 15,
+          "layer": "A",
+          "source": "R@16",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "R@0",
+          "due": 18
+        },
+        {
+          "id": 16,
+          "layer": "A",
+          "source": "L@17",
+          "h": 2,
+          "x": false,
+          "forced": false,
+          "target": "L@1",
+          "due": 19
+        },
+        {
+          "id": 17,
+          "layer": "A",
+          "source": "L@17",
+          "h": 3,
+          "x": false,
+          "forced": false,
+          "target": "R@2",
+          "due": 20
+        }
+      ],
+      "slots": [
+        {
+          "v": 0,
+          "at": "R@0",
+          "t": 0,
+          "hand": "R",
+          "out": [
+            0
+          ],
+          "in": [
+            15
+          ],
+          "diff": 0
+        },
+        {
+          "v": 1,
+          "at": "L@0",
+          "t": 0,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 2,
+          "at": "R@1",
+          "t": 1,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 3,
+          "at": "L@1",
+          "t": 1,
+          "hand": "L",
+          "out": [
+            1
+          ],
+          "in": [
+            16
+          ],
+          "diff": 0
+        },
+        {
+          "v": 4,
+          "at": "R@2",
+          "t": 2,
+          "hand": "R",
+          "out": [
+            2
+          ],
+          "in": [
+            17
+          ],
+          "diff": 0
+        },
+        {
+          "v": 5,
+          "at": "L@2",
+          "t": 2,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 6,
+          "at": "R@3",
+          "t": 3,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 7,
+          "at": "L@3",
+          "t": 3,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 8,
+          "at": "R@4",
+          "t": 4,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 9,
+          "at": "L@4",
+          "t": 4,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 10,
+          "at": "R@5",
+          "t": 5,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 11,
+          "at": "L@5",
+          "t": 5,
+          "hand": "L",
+          "out": [
+            3
+          ],
+          "in": [
+            0
+          ],
+          "diff": 0
+        },
+        {
+          "v": 12,
+          "at": "R@6",
+          "t": 6,
+          "hand": "R",
+          "out": [
+            4,
+            5
+          ],
+          "in": [
+            1,
+            3
+          ],
+          "diff": 0
+        },
+        {
+          "v": 13,
+          "at": "L@6",
+          "t": 6,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 14,
+          "at": "R@7",
+          "t": 7,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 15,
+          "at": "L@7",
+          "t": 7,
+          "hand": "L",
+          "out": [
+            6
+          ],
+          "in": [
+            2
+          ],
+          "diff": 0
+        },
+        {
+          "v": 16,
+          "at": "R@8",
+          "t": 8,
+          "hand": "R",
+          "out": [
+            7,
+            8
+          ],
+          "in": [
+            4,
+            5
+          ],
+          "diff": 0
+        },
+        {
+          "v": 17,
+          "at": "L@8",
+          "t": 8,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 18,
+          "at": "R@9",
+          "t": 9,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 19,
+          "at": "L@9",
+          "t": 9,
+          "hand": "L",
+          "out": [
+            9
+          ],
+          "in": [
+            6
+          ],
+          "diff": 0
+        },
+        {
+          "v": 20,
+          "at": "R@10",
+          "t": 10,
+          "hand": "R",
+          "out": [
+            10
+          ],
+          "in": [
+            7
+          ],
+          "diff": 0
+        },
+        {
+          "v": 21,
+          "at": "L@10",
+          "t": 10,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 22,
+          "at": "R@11",
+          "t": 11,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 23,
+          "at": "L@11",
+          "t": 11,
+          "hand": "L",
+          "out": [
+            11
+          ],
+          "in": [
+            8
+          ],
+          "diff": 0
+        },
+        {
+          "v": 24,
+          "at": "R@12",
+          "t": 12,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 25,
+          "at": "L@12",
+          "t": 12,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 26,
+          "at": "R@13",
+          "t": 13,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 27,
+          "at": "L@13",
+          "t": 13,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 28,
+          "at": "R@14",
+          "t": 14,
+          "hand": "R",
+          "out": [
+            12
+          ],
+          "in": [
+            9
+          ],
+          "diff": 0
+        },
+        {
+          "v": 29,
+          "at": "L@14",
+          "t": 14,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 30,
+          "at": "R@15",
+          "t": 15,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 31,
+          "at": "L@15",
+          "t": 15,
+          "hand": "L",
+          "out": [
+            13,
+            14
+          ],
+          "in": [
+            10,
+            12
+          ],
+          "diff": 0
+        },
+        {
+          "v": 32,
+          "at": "R@16",
+          "t": 16,
+          "hand": "R",
+          "out": [
+            15
+          ],
+          "in": [
+            11
+          ],
+          "diff": 0
+        },
+        {
+          "v": 33,
+          "at": "L@16",
+          "t": 16,
+          "hand": "L",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 34,
+          "at": "R@17",
+          "t": 17,
+          "hand": "R",
+          "out": [],
+          "in": [],
+          "diff": 0
+        },
+        {
+          "v": 35,
+          "at": "L@17",
+          "t": 17,
+          "hand": "L",
+          "out": [
+            16,
+            17
+          ],
+          "in": [
+            13,
+            14
+          ],
+          "diff": 0
+        }
+      ],
+      "parts": [
+        {
+          "sites": [
+            "R@0",
+            "R@16",
+            "L@11",
+            "R@8",
+            "R@6",
+            "L@5",
+            "L@1",
+            "L@17",
+            "L@15",
+            "R@14",
+            "L@9",
+            "L@7",
+            "R@2",
+            "R@10"
+          ],
+          "events": [
+            0,
+            15,
+            11,
+            7,
+            8,
+            4,
+            5,
+            3,
+            1,
+            16,
+            17,
+            13,
+            14,
+            12,
+            9,
+            6,
+            2,
+            10
+          ],
+          "props": 3,
+          "unique": false
+        }
+      ],
+      "energy": [
+        {
+          "d": 1,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 2,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 3,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 6,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 9,
+          "time": 0,
+          "hand": 0
+        },
+        {
+          "d": 18,
+          "time": 0,
+          "hand": 0
+        }
+      ]
+    },
+    "phaseSearch": null,
+    "layerErrors": null,
+    "measures": {
+      "T": {
+        "n": 9,
+        "root": 9,
+        "factors": [
+          [
+            3,
+            2
+          ]
+        ],
+        "rad": 3,
+        "squarePart": 3,
+        "kernel": 1,
+        "divisorCount": 3,
+        "prime": false
+      },
+      "P": {
+        "n": 18,
+        "root": 9,
+        "factors": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "rad": 6,
+        "squarePart": 3,
+        "kernel": 2,
+        "divisorCount": 6,
+        "prime": false
+      },
+      "S": {
+        "n": 27,
+        "root": 9,
+        "factors": [
+          [
+            3,
+            3
+          ]
+        ],
+        "rad": 3,
+        "squarePart": 3,
+        "kernel": 3,
+        "divisorCount": 4,
+        "prime": false
+      },
+      "word": null,
+      "gcd": 1,
+      "primitive": [
+        5,
+        5,
+        5,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "heights": [
+        {
+          "n": 0,
+          "root": 0,
+          "factors": null,
+          "rad": null,
+          "squarePart": null,
+          "kernel": null,
+          "divisorCount": null,
+          "prime": false,
+          "count": 2,
+          "exclusive": []
+        },
+        {
+          "n": 1,
+          "root": 1,
+          "factors": [],
+          "rad": 1,
+          "squarePart": 1,
+          "kernel": 1,
+          "divisorCount": 1,
+          "prime": false,
+          "count": 1,
+          "exclusive": []
+        },
+        {
+          "n": 2,
+          "root": 2,
+          "factors": [
+            [
+              2,
+              1
+            ]
+          ],
+          "rad": 2,
+          "squarePart": 1,
+          "kernel": 2,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 4,
+          "exclusive": [
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "root": 3,
+          "factors": [
+            [
+              3,
+              1
+            ]
+          ],
+          "rad": 3,
+          "squarePart": 1,
+          "kernel": 3,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 1,
+          "exclusive": [
+            3
+          ]
+        },
+        {
+          "n": 5,
+          "root": 5,
+          "factors": [
+            [
+              5,
+              1
+            ]
+          ],
+          "rad": 5,
+          "squarePart": 1,
+          "kernel": 5,
+          "divisorCount": 2,
+          "prime": true,
+          "count": 3,
+          "exclusive": [
+            5
+          ]
+        }
+      ],
+      "owners": {
+        "2": [
+          2
+        ],
+        "3": [
+          3
+        ],
+        "5": [
+          5
+        ]
+      },
+      "repeatRoots": [
+        9
+      ]
+    },
+    "multipliers": {
+      "step": 18,
+      "period": 9,
+      "good": [
+        0,
+        1
+      ],
+      "error": [
+        0,
+        10,
+        8,
+        8,
+        6,
+        8,
+        10,
+        12,
+        0,
+        0,
+        10,
+        8,
+        8,
+        6,
+        8,
+        10,
+        12,
+        0
+      ]
+    },
+    "directions": null,
+    "forbidden": null,
+    "swaps": [
+      {
+        "i": 9,
+        "j": 10,
+        "word": "555001[22]2[32]"
+      }
+    ],
+    "releases": [
+      0,
+      1,
+      2,
+      3,
+      8,
+      9,
+      10,
+      11,
+      12,
+      17
+    ],
+    "loss": null
+  }
+]

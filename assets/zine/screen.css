@@ -27,6 +27,9 @@ body { margin: 0; }
     margin-bottom: .4rem;
   }
   .zine-actions:has(> div[hidden]) { grid-template-columns: auto; }
+  .zine-paper { max-width: 28rem; margin: .85rem 0 .6rem; }
+  .zine-controls .zine-paper input { width: 8rem; }
+  .zine-paper p { margin: .35rem 0 0; color: #554f59; font-size: .9rem; }
   .zine-controls label { display: block; margin-bottom: .3rem; font-weight: 650; }
   .zine-controls button, .zine-controls select, .zine-controls input, .zine-controls textarea {
     box-sizing: border-box;

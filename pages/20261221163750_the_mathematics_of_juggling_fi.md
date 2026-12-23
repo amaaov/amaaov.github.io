@@ -1,6 +1,6 @@
 # Jongleerauksen matematiikka
 
-Holding Topology · Luonnos · 2026-12-21 · amaaov · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Holding Topology · Julkaistu: 23.12.2026 · amaaov · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 [English](20261221163750_the_mathematics_of_juggling.md) · [Русский](20261221163750_the_mathematics_of_juggling_ru.md) · [Suomi](20261221163750_the_mathematics_of_juggling_fi.md) · [HTML](20261221163750_the_mathematics_of_juggling_fi.html)
 
@@ -357,6 +357,12 @@ Ota kakkoselta kaksi askelta. Päädyt kuutoseen. Kokeile nyt kuutosta. Täysi k
 Vaihda järjestykseksi `0642`. Keskiarvo on yhä kolme, ja laskeutumiskaaviossa samat kaksi paikkaa vaihtuvat keskenään. Pidä lentänyttä palloa kädessä yksi isku ennen sen vuoroa ja laske käsissä olevat pallot jokaisen iskun jälkeen. Kuviossa `0246` molemmat kädet tyhjenevät hetkeksi. Kuviossa `0642` käsissä on koko ajan yksi pallo. Vedä viiva viimeisestä kakkosesta ensimmäiseen nollaan.
 
 Ilman ykkösiä voit laskea lyhyemmin. Aloita jokaisella iskulla yhdestä pallosta. Lisää yksi, jos kohdalla on kakkonen, ja vähennä yksi, jos seuraavana on nolla. Kakkosen pallo pysyy kädessä myös seuraavalla iskulla, jolloin se korvaa tavallisen kiinnioton. Kun nämä kumoavat toisensa, [laskukaavaan](20260819100800_grip_algebra/analysis/lean/validation/word-structure.md) jää vain kaksi vierekkäistä korttia.
+
+Jätä pöydälle kakkonen ja nelonen ja ota pakasta toinen kumpaakin. Aseta ne järjestykseen [`2424`](../demo/holding_numerology/arithmetic.html#s=2424&k=1). Kaksinkertaista kaikki korkeudet ja kokeile sitten alkuperäisiä korkeuksia kolminkertaisina. Voit kertoa ne millä tahansa positiivisella kokonaisluvulla ja jokaiselle pallolle löytyy yhä oma paikka. Siirrä neloset vierekkäin järjestykseen `2244`. Ensimmäiseltä kakkoselta päädyt nyt neloselle, joka varaa saman paikan itselleen.
+
+Palauta järjestys `2424` ja merkitse neloset lyijykynällä. Siirrä jokaista korttia kaksi paikkaa eteenpäin ja merkittyjä kortteja vielä kaksi lisää. Niille jäävät vapaiksi juuri ne paikat, joissa ne olivat ensimmäisen siirron jälkeen. Lisäsiirron jälkeen samojen paikkojen on siis oltava merkittyjä. Kun tämä onnistuu kerran, siirron voi toistaa miten monta kertaa tahansa. [Kahden eri korkeuden](../demo/holding_numerology/README.md#two-heights) kuvio toimii täsmälleen silloin, kun korkeuksien erotus on lyhimmän jakson pituuden monikerta. Tässä jakso `24` mahtuu riviin kahdesti.
+
+Ota mukaan kolmas korkeus. Kuvion [`531`](../demo/holding_numerology/arithmetic.html#s=531&k=2) numeroiden summa on yhdeksän. Kun kaksinkertaistat korkeudet, saat summaksi kahdeksantoista. Senkin numerot summautuvat yhdeksäksi, vaikka nyt kaikki kolme palloa palaavat samaan paikkaan. Toimivassa kuviossa numeroiden summa on iskujen määrän ja pallojen määrän tulo. Kun lasket tulon numeroita yhteen, kunnes jäljelle jää yksi numero, saat sen digitaalisen juuren. Päällekkäisyyden huomaat vasta katsomalla korttien paikkoja.
 
 Syötä `23456` ja kokeile kolmea järjestystä. Käsissä olevien pallojen määrät pysyvät samoina. Seuraa nyt paluuaikaa. Voit lyhentää kolmenkymmenen iskun harjoituksen kymmeneen vaihtamatta yhtäkään korttia. Vie suurempi pakka [lajittelupöydälle](20261221163750_the_mathematics_of_juggling_fi.html#text-12).
 

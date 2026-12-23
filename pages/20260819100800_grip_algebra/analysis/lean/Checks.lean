@@ -172,3 +172,13 @@ run_cmd do
 #print axioms HoldingTopology.unseenOverlap
 #print axioms HoldingTopology.checkBudget
 #print axioms HoldingTopology.threePoi
+
+#check Siteswap.twoHeightCriterion
+#print axioms Siteswap.twoHeightScale
+#print axioms HoldingTopology.decodeReadings
+#print axioms HoldingTopology.neighboursFromReadings
+#print axioms HoldingTopology.shortSeparation
+#print axioms HoldingTopology.longSeparation
+#print axioms HoldingTopology.thirdSeparation
+#print axioms HoldingTopology.Separation.upper12
+#print axioms HoldingTopology.Separation.upper26

@@ -2,7 +2,7 @@
 
 **Prepared:** 19 августа 2026, Хельсинки
 **Modified:** 22 декабря 2026
-**Status:** Черновик
+**Published:** 23 декабря 2026
 **Author:** amaaov
 **Language:** Русский · [English](20260819120100_transition_value.md)
 **HTML:** [Русский](20260819120100_transition_value_ru.html) · [English](20260819120100_transition_value.html)

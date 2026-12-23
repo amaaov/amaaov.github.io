@@ -1,6 +1,6 @@
 # A Place for the Question
 
-Draft: 19 December 2026  
+Published: 23 December 2026  
 Author: amaaov  
 Language: English  
 HTML: [20261219213232_the_project_directory.html](20261219213232_the_project_directory.html)

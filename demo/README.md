@@ -26,6 +26,7 @@ Covers:
 - `holding_topology_fm1`
 - `holding_topology_animator`
 - `holding_calculator`
+- [Holding Numerology](holding_numerology/README.md) and its arithmetic lab. Run `npm run test:numerology` from `demo/` for the mathematical checks and offline page budget.
 - [Grip Algebra](grip_game/README.md)
 - `juggling_video`
 

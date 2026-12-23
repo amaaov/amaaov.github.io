@@ -12,3 +12,6 @@ import Juggling.Hybrid
 import Juggling.Signs
 import Juggling.ScheduledShares
 import Juggling.Pair
+import Juggling.TwoHeights
+import Juggling.Readings
+import Juggling.Separation

@@ -67,6 +67,8 @@ Cover one ball's status in one column of each row. Count a column as certainly m
 
 With independently placed holes the comparison survives in 462 of 900 cases, or 483 if at most two balls can be held. For matching holes the corresponding counts are 15 and 16 of 30. To check the first of those last two counts by hand, cross out nine holes in the first row's empty columns and eight holes that conceal the odd ball in the second row's mixed columns. Two holes were crossed out twice, both for C in columns 6 and 7. That leaves 30 - 9 - 8 + 2 = 15. With the limit, hiding B in column 8 becomes harmless.
 
+Move the two gaps in [The Observability of Juggling](../20261223095701_the_observability_of_juggling.html#experiment) to compare the totals with the rhythm that survives. The draft also considers a receiver missing for a whole cycle.
+
 ## Proposed recording contract
 
 - Take. Save the prop map, mass and balance, support rule, calibration and scoring intervals, thresholds in both directions, gain, filter settings, power mode, sample rate, units and clock identity.

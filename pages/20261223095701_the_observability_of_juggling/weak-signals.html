@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singing Under the Noise — amaaov</title>
+<meta name="author" content="amaaov">
+<meta name="description" content="A weak contact signal can reveal a juggling rhythm. Compare three methods with clock errors, noise and repeating interference.">
+<meta name="keywords" content="juggling, radio juggling, holding topology, observability, dwell, siteswap, sonification">
+<meta name="robots" content="noindex">
+<meta property="article:modified_time" content="2026-12-23T10:34:24+02:00">
+<link rel="canonical" href="https://amaaov.github.io/pages/20261223095701_the_observability_of_juggling/weak-signals.html">
+<link rel="alternate" hreflang="en" href="https://amaaov.github.io/pages/20261223095701_the_observability_of_juggling/weak-signals.html">
+<link rel="alternate" hreflang="x-default" href="https://amaaov.github.io/pages/20261223095701_the_observability_of_juggling/weak-signals.html">
+<link rel="icon" href="../../favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://amaaov.github.io/pages/20261223095701_the_observability_of_juggling/weak-signals.html">
+<meta property="og:title" content="Singing Under the Noise">
+<meta property="og:description" content="A weak contact signal can reveal a juggling rhythm. Compare three methods with clock errors, noise and repeating interference.">
+<meta property="og:image" content="https://amaaov.github.io/index.jpeg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Singing Under the Noise">
+<meta name="twitter:description" content="A weak contact signal can reveal a juggling rhythm. Compare three methods with clock errors, noise and repeating interference.">
+<link rel="stylesheet" href="observability_article.css">
+<link rel="stylesheet" href="weak-display.css">
+<script defer src="weak-display.js"></script>
+</head>
+<body>
+<a class="skip" href="#paper">Skip to the paper</a>
+<header class="site-top"><a href="../20261223095701_the_observability_of_juggling.html">The Observability of Juggling</a>
+<nav aria-label="Article navigation"><a href="weak-signals.html" aria-current="page">English</a><a href="weak-signals.md">Markdown</a><a href="#reproducing-the-study">Reproduce</a></nav></header>
+<main id="paper">
+<header class="cover">
+<div class="byline"><strong>Research supplement · Draft</strong><span>amaaov · 23 December 2026</span></div>
+<h1>Singing Under the Noise</h1>
+<p class="subtitle">How to hear a weak rhythm and test whether the player made it</p>
+</header>
+<article aria-label="Research supplement">
+<p>Keep the receivers on for a take with nobody juggling. If the instrument can play a convincing five-beat phrase on its own, making it more sensitive could turn a small nuisance into the loudest voice in the room.</p>
+<h2 id="abstract">Abstract</h2>
+<p>A shared pulse on three balls can leave a recognisable pattern in their summed contact readings. For 55500 and 50505, comparing the signal with copies delayed by one and two beats separates the two ideal scores without knowing the precise pulse shape or the start of the cycle. When the start is known, comparison with a calibrated waveform gives more correct calls in short runs. An error in the starting time can reverse its answer. We test a search over possible starts and a way of changing the start deliberately to expose interference.</p>
+<h2 id="what-reaches-the-recorder">What reaches the recorder</h2>
+<p>The <a href="../20261223095701_the_observability_of_juggling.html">main paper</a> leaves holes open. Here every input is present. We use the analogue response to contact after reception, before a threshold turns it into a hold decision. A trace with a lost channel, invalid samples or a missing block falls outside this test. Increasing the gain on the entire recording scales its noise too.</p>
+<p>Imagine each ball giving the same small pulse as it sits in the hand. Add the three lines without clipping. A pair of overlapping holds contributes twice where the pulses agree. In each five-beat round, the release positions are 0, 1, 2 for 55500 and 0, 2, 4 for 50505. Either score gives the same total area. The shape of the pulse can be rounded, narrow or uneven, provided it repeats unchanged on each ball. The numerical model places each pulse at the release slot. A shared shift moves it back into the hand interval without changing the delay measurements. A fixed reference must follow that shift too.</p>
+<h2 id="two-delays">Two delays</h2>
+<p>Call the sum x. Slide a copy of it one beat round the circle. Subtract the copy, square the difference at every instant, integrate over the five beats and divide by two. Call the result V₁. Make the same measurement with a two-beat delay to get V₂. The quantity to read is</p>
+<p class="formula"><strong>Q = 3V₂ − 5V₁.</strong></p>
+<p>In the model below a positive value identifies 55500 and a negative one identifies 50505. Moving the origin of the entire trace leaves both integrals unchanged. A steady offset or any background that repeats every beat disappears in both subtractions. An arbitrary five-beat disturbance can pass straight through.</p>
+<p>Let f be the common nonnegative pulse with positive energy, supported inside a window at most two beats long. Work on the five-beat circle. Write R for the integral of f squared and S for the integral of f times its one-beat translate. The two-beat overlap vanishes, ignoring single endpoints. Split the support into two successive one-beat pieces. Pair corresponding values u and v. Since 2uv ≤ u² + v², integration gives 0 ≤ 2S ≤ R.</p>
+<p>Write Cₖ for the integral of x times a copy delayed by k beats. Expanding the square gives Vₖ = C₀ − Cₖ. To compute Cₖ, count ordered pairs of release positions at each circular difference from zero to four. Their counts are (3, 2, 1, 1, 2) and (3, 1, 2, 2, 1). The count at k multiplies R, and the two neighbouring counts multiply S. All other terms vanish.</p>
+<table aria-label="Circular correlations"><thead><tr><th scope="col">Score</th><th scope="col">C₀</th><th scope="col">C₁</th><th scope="col">C₂</th></tr></thead>
+<tbody><tr><td>55500</td><td>3R + 4S</td><td>2R + 4S</td><td>R + 3S</td></tr>
+<tr><td>50505</td><td>3R + 2S</td><td>R + 5S</td><td>2R + 3S</td></tr></tbody></table>
+<p>Substitution gives <strong>Q = R + 3S ≥ R</strong> for 55500 and <strong>Q = −7R + 12S ≤ −R</strong> for 50505. We can also account for the five in the formula. Keep the coefficient of V₂ at three and write k for the coefficient subtracted on V₁. A pulse one beat wide gives a signed margin of 6 − k in units of R for 55500. A flat two-beat pulse gives k − 3 for 50505 after reversing the sign. Their minimum cannot exceed one. The two margins reach one together at k = 5. The inequalities above show that this choice guarantees at least one for every permitted shape. This is a worst-case bound for clean pulses under the chosen normalisation. A noisy trace introduces an additional term.</p>
+<h2 id="a-quiet-input-still-has-energy">A quiet input still has energy</h2>
+<p>Squaring a noisy difference includes the noise itself. With independent noise of variance one per sample, a five-beat integral gives an expected noise contribution of five to each V. The direct calculation of Q on a blank would average −10. It would favour the second score even in an empty room.</p>
+<p>Divide the repeated takes into two independent groups of equal size. Align and average each group separately. For each delay, multiply the difference from the first average by the corresponding difference from the second. Integrate and halve as before. If each group contains the same signal plus zero-mean noise independent across groups, the expected product at every instant is the square of the signal difference. This removes the bias. An individual estimate can still have either sign.</p>
+<p><a href="https://arxiv.org/abs/1003.0113">Rubiola and Vernotte</a> describe a related use of two instruments in cross-spectrum measurements. <a href="https://www.nist.gov/publications/collapse-cross-spectral-function">Nelson, Hati and Howe</a> show how another process can spoil such measurements under particular phase and amplitude conditions. Our calculation uses products in time across repeated takes. Anything that repeats in both groups deserves its own control.</p>
+<h2 id="when-the-shape-is-known">When the shape is known</h2>
+<p>For the second method, record or calculate a reference for each score. Remove from each trace the average across the five beats at every position within a beat. Scale each reference to unit Euclidean length. Subtract the second reference from the first and scale the result to unit length. Take its dot product with the similarly background-corrected average recording, leaving the recording at its original amplitude. This <strong>fixed template</strong> assumes the correct starting time and polarity.</p>
+<p>A third method lets each reference slide. For each unit reference separately, find the largest dot product over all twenty circular shifts of the corrected recording. Subtract the second maximum from the first. This <strong>phase search</strong> tolerates a common shift on the sample grid. Searching gives noise more opportunities to resemble a phrase, so the blank recordings go through the full search too.</p>
+<h2 id="a-weak-signal-in-numbers">A weak signal in numbers</h2>
+<p>Use four samples per beat, a rectangular hold of 1.5 beats and an amplitude of 0.25 per ball. A single contact therefore rises by one quarter of the standard deviation of the added noise on the sum. Noise samples are independent standard Gaussians. For m cycles in each group the simulation draws the mean noise directly, with standard deviation 1/√m. The full take therefore contains 2m cycles. Both methods that use a reference take the mean of the two groups. Each trial uses the same underlying noise for the three methods and for the alternative conditions.</p>
+<p>For each method take the 990th smallest absolute statistic from 999 separate white-noise blanks. A value strictly above the positive cutoff selects 55500. A value below its negative selects 50505. Leave the rest open. Under exchangeable continuous blank scores, the rank of one fresh blank among a thousand is uniform. Ten ranks trigger a call. This gives a nominal 1% false call rate per method averaged over calibrations. It does not cover choosing whichever method speaks first. Calibrate once at m = 1. Divide the cutoff by m for the product and by √m for the linear and maximum scores, which scale with amplitude under positive rescaling.</p>
+<figure id="trials" hidden aria-labelledby="trials-caption">
+<figcaption id="trials-caption">Which word did the recorder hear?</figcaption>
+<div class="settings">
+<label>Recording<select id="condition">
+<option value="55500">55500 on time</option>
+<option value="50505" selected>50505 on time</option>
+<option value="50505_late">50505 one beat late</option>
+<option value="blank">Noise alone</option>
+<option value="blank_fixed">Blank + interference</option>
+<option value="blank_rotated">Blank + interference, five starts</option>
+<option value="55500_fixed">55500 + interference</option>
+<option value="55500_rotated">55500 + interference, five starts</option>
+</select></label>
+<label>Total cycles<select id="cycles"><option>10</option><option>40</option><option selected>160</option><option>640</option><option>2560</option></select></label>
+</div>
+Each bar shows 2,000 simulated takes. Blue means the method chose 55500, grey means it left the take open and rust means it chose 50505.
+<output aria-live="polite"></output>
+<script type="application/json" id="trials-data">{"seed":5550050505,"trialsPerCondition":2000,"samplesPerBeat":4,"dwell":1.5,"pulseHeight":0.25,"noiseSD":1,"calibrationBlanks":999,"rank":990,"methods":["lags","template","search"],"noiseFree":{"blank":[0.0,0.0,0.0],"55500":[0.1875,0.5,0.457106781],"50505":[-0.28125,-0.353553391,-0.323223305],"blank_fixed":[-0.28125,-0.353553391,-0.323223305],"blank_rotated":[0.0,0.0,0.0],"55500_fixed":[-0.34375,0.146446609,0.207106781],"55500_rotated":[0.1875,0.5,0.457106781],"50505_late":[-0.28125,0.301776695,-0.323223305]},"order":["55500","open","50505"],"results":[{"cycles":10,"method":"lags","threshold":2.853651126,"decisions":{"blank":[13,1978,9],"55500":[18,1972,10],"50505":[6,1957,37],"blank_fixed":[6,1957,37],"blank_rotated":[13,1978,9],"55500_fixed":[8,1941,51],"55500_rotated":[18,1972,10],"50505_late":[9,1959,32]}},{"cycles":10,"method":"template","threshold":0.819997518,"decisions":{"blank":[7,1986,7],"55500":[311,1689,0],"50505":[0,1852,148],"blank_fixed":[0,1852,148],"blank_rotated":[7,1986,7],"55500_fixed":[25,1973,2],"55500_rotated":[311,1689,0],"50505_late":[88,1912,0]}},{"cycles":10,"method":"search","threshold":0.541806173,"decisions":{"blank":[1,1977,22],"55500":[125,1863,12],"50505":[4,1900,96],"blank_fixed":[4,1900,96],"blank_rotated":[1,1977,22],"55500_fixed":[104,1850,46],"55500_rotated":[125,1863,12],"50505_late":[1,1922,77]}},{"cycles":40,"method":"lags","threshold":0.713412782,"decisions":{"blank":[9,1982,9],"55500":[62,1934,4],"50505":[2,1775,223],"blank_fixed":[2,1775,223],"blank_rotated":[9,1982,9],"55500_fixed":[7,1625,368],"55500_rotated":[62,1934,4],"50505_late":[0,1802,198]}},{"cycles":40,"method":"template","threshold":0.409998759,"decisions":{"blank":[7,1984,9],"55500":[1421,579,0],"50505":[0,1276,724],"blank_fixed":[0,1276,724],"blank_rotated":[7,1984,9],"55500_fixed":[96,1904,0],"55500_rotated":[1421,579,0],"50505_late":[467,1533,0]}},{"cycles":40,"method":"search","threshold":0.270903086,"decisions":{"blank":[4,1976,20],"55500":[1103,897,0],"50505":[0,1395,605],"blank_fixed":[0,1395,605],"blank_rotated":[4,1976,20],"55500_fixed":[531,1452,17],"55500_rotated":[1103,897,0],"50505_late":[2,1441,557]}},{"cycles":160,"method":"lags","threshold":0.178353195,"decisions":{"blank":[9,1978,13],"55500":[1084,916,0],"50505":[0,433,1567],"blank_fixed":[0,433,1567],"blank_rotated":[9,1978,13],"55500_fixed":[0,326,1674],"55500_rotated":[1084,916,0],"50505_late":[0,470,1530]}},{"cycles":160,"method":"template","threshold":0.204999379,"decisions":{"blank":[2,1991,7],"55500":[1999,1,0],"50505":[0,43,1957],"blank_fixed":[0,43,1957],"blank_rotated":[2,1991,7],"55500_fixed":[443,1557,0],"55500_rotated":[1999,1,0],"50505_late":[1767,233,0]}},{"cycles":160,"method":"search","threshold":0.135451543,"decisions":{"blank":[5,1972,23],"55500":[1997,3,0],"50505":[0,87,1913],"blank_fixed":[0,87,1913],"blank_rotated":[5,1972,23],"55500_fixed":[1490,508,2],"55500_rotated":[1997,3,0],"50505_late":[0,125,1875]}},{"cycles":640,"method":"lags","threshold":0.044588299,"decisions":{"blank":[8,1981,11],"55500":[2000,0,0],"50505":[0,0,2000],"blank_fixed":[0,0,2000],"blank_rotated":[8,1981,11],"55500_fixed":[0,0,2000],"55500_rotated":[2000,0,0],"50505_late":[0,0,2000]}},{"cycles":640,"method":"template","threshold":0.10249969,"decisions":{"blank":[16,1972,12],"55500":[2000,0,0],"50505":[0,0,2000],"blank_fixed":[0,0,2000],"blank_rotated":[16,1972,12],"55500_fixed":[1730,270,0],"55500_rotated":[2000,0,0],"50505_late":[2000,0,0]}},{"cycles":640,"method":"search","threshold":0.067725772,"decisions":{"blank":[4,1972,24],"55500":[2000,0,0],"50505":[0,0,2000],"blank_fixed":[0,0,2000],"blank_rotated":[4,1972,24],"55500_fixed":[1987,13,0],"55500_rotated":[2000,0,0],"50505_late":[0,0,2000]}},{"cycles":2560,"method":"lags","threshold":0.011147075,"decisions":{"blank":[12,1979,9],"55500":[2000,0,0],"50505":[0,0,2000],"blank_fixed":[0,0,2000],"blank_rotated":[12,1979,9],"55500_fixed":[0,0,2000],"55500_rotated":[2000,0,0],"50505_late":[0,0,2000]}},{"cycles":2560,"method":"template","threshold":0.051249845,"decisions":{"blank":[6,1981,13],"55500":[2000,0,0],"50505":[0,0,2000],"blank_fixed":[0,0,2000],"blank_rotated":[6,1981,13],"55500_fixed":[2000,0,0],"55500_rotated":[2000,0,0],"50505_late":[2000,0,0]}},{"cycles":2560,"method":"search","threshold":0.033862886,"decisions":{"blank":[4,1981,15],"55500":[2000,0,0],"50505":[0,0,2000],"blank_fixed":[0,0,2000],"blank_rotated":[4,1981,15],"55500_fixed":[2000,0,0],"55500_rotated":[2000,0,0],"50505_late":[0,0,2000]}}]}</script>
+</figure>
+
+<p>Each row below uses 160 cycles in all. Counts give the answer in 2,000 trials of <strong>50505</strong>, first on time and then a beat late against the reference clock. The same timing error affects every cycle of a late take.</p>
+<table aria-label="Decisions out of 2,000 simulated takes of 50505"><thead><tr><th scope="col">Method</th><th scope="col">Correct</th><th scope="col">Open</th><th scope="col">Wrong</th></tr></thead>
+<tbody><tr><td>Two delays</td><td>1,567</td><td>433</td><td>0</td></tr>
+<tr><td>Fixed template</td><td>1,957</td><td>43</td><td>0</td></tr>
+<tr><td>Phase search</td><td>1,913</td><td>87</td><td>0</td></tr>
+<tr><td>Two delays, late</td><td>1,530</td><td>470</td><td>0</td></tr>
+<tr><td>Fixed template, late</td><td>0</td><td>233</td><td>1,767</td></tr>
+<tr><td>Phase search, late</td><td>1,875</td><td>125</td><td>0</td></tr></tbody></table>
+<p>With a correct clock the fixed template earns its keep. With a late start it can become more persuasive as it goes further astray. At 640 cycles it gave the wrong word in all 2,000 late takes. The two-delay rule is invariant to shifting an entire trace. Shifting the signal under a fixed noise realisation changes the particular errors, which explains why its two rows need not coincide.</p>
+<h2 id="move-the-player-against-the-clock">Move the player against the clock</h2>
+<p>As a deliberately severe test, give the equipment an additive disturbance shaped exactly like 50505 at the same amplitude. With no player present this is indistinguishable from that score on the fixed clock. At 640 cycles the two-delay comparison called the blank 50505 in all 2,000 trials. Add a real 55500 to that background and the same method still called 50505 in all 2,000.</p>
+<p>Start five separate takes at offsets of zero through four beats against a continuing equipment clock. After shifting the recordings back to the player&#39;s start, the five copies of the music coincide. At time t the average contribution from a stable, five-beat periodic disturbance b is</p>
+<p class="formula"><strong>[b(t) + b(t+1) + b(t+2) + b(t+3) + b(t+4)] / 5.</strong></p>
+<p>Advancing t by a beat permutes the terms. Both delays remove that average exactly. Both template methods remove it in their initial subtraction. Use equal numbers of each offset inside each group. Simply rotating five copies of one file would move the music and the disturbance together.</p>
+<p>The two-delay comparison at 640 cycles shows why the empty take matters. Each row includes the same five-beat disturbance and independent sample noise. For a blank, either word is a false call.</p>
+<table aria-label="Interference test at 640 cycles"><thead><tr><th scope="col">Input and starts</th><th scope="col">55500</th><th scope="col">Open</th><th scope="col">50505</th></tr></thead>
+<tbody><tr><td>Blank, fixed</td><td>0</td><td>0</td><td>2,000</td></tr>
+<tr><td>Blank, five starts</td><td>8</td><td>1,981</td><td>11</td></tr>
+<tr><td>55500, fixed</td><td>0</td><td>0</td><td>2,000</td></tr>
+<tr><td>55500, five starts</td><td>2,000</td><td>0</td><td>0</td></tr></tbody></table>
+<p>With five starts the method recognised all 2,000 simulated takes of 55500 and made 19 false calls on the corresponding blanks. The cancellation applies to the repeating background. The independent noise remains. A sound made by the hand itself, or a disturbance that changes with each start, can defeat the test.</p>
+<h2 id="limits-and-the-next-take">Limits and the next take</h2>
+<p>A missing middle pulse in 55500 can leave pulses at zero and two. For a one-beat rectangular pulse that gives a negative Q. An extra beat of delay on a single channel can also change the sign. Even a strong output cannot certify the identity of a ball or tell a live grip from a hand brushing an electrode. The formulas assume the same pulse on every ball, stable timing, independent noise between groups and a choice between just two scores.</p>
+<p>For a bench trial, play a known contact waveform through each path in turn and check its sign, gain and timing. Record independent blanks with the reference clock running. Reserve some for testing after choosing one method. Alternate the order of the five starts across blocks and undo the recorded offsets. Keep an untouched recording of the individual channels. A five-beat word exchanges hands on repetition, so compare the two hand assignments separately before pooling. Measure whether the background follows the equipment, the score or the hand. That last distinction is still open.</p>
+<h2 id="reproducing-the-study">Reproducing the study</h2>
+<p><a href="weak-results.json">The numerical record</a> gives the seed, thresholds and every outcome in the order 55500, open, 50505. Rows marked fixed or rotated use the added disturbance. The late condition has a one-beat offset and no extra disturbance. The <a href="weak_trials.py">simulation</a> uses the <a href="weak_signal.py">signal calculations</a> from the Python standard-library implementation. The <a href="test_weak_signal.py">tests</a> include unequal channels, interference tied to the score and all 728 nonzero six-sample pulses with levels 0, 1 and 2 at three samples per beat. The <a href="WeakSignal.lean">formal check</a> covers the algebra of the bounds in common integer units and the cyclic sum. The integral derivation, pulse assumptions and statistical argument are separate.</p>
+<p>Run these commands in the directory containing the supplement. The reference run used Python 3.9 and Lean 4.19.</p>
+<pre><code>python3 -B -m unittest test_weak_signal
+python3 -B weak_trials.py | cmp - weak-results.json
+lean WeakSignal.lean
+</code></pre>
+</article>
+<footer><span>Simulated contact signals · No hardware trial</span><a href="#paper">Back to the supplement</a></footer>
+</main>
+</body>
+</html>

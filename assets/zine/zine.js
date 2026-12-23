@@ -1,5 +1,5 @@
 import { articlePath, parseHtml, readArticle } from "./source.js";
-import { impose, InsufficientMaterial, OversizedBlock, paginate } from "./pagination.js";
+import { defaultPaperThicknessMm, impose, InsufficientMaterial, OversizedBlock, paginate } from "./pagination.js";
 import { prepareContent } from "./media.js";
 import { loadArticleFonts, sampleArticle } from "./article-document.js";
 import { mazePageCounts } from "./maze.js";
@@ -37,6 +37,7 @@ const flipChoice = document.querySelector("#flip-choice");
 const flipHelp = document.querySelector("#flip-help");
 const preview = document.querySelector("#preview");
 const measuring = document.querySelector("#measuring");
+const paperThickness = document.querySelector("#paper-thickness");
 let articleValue;
 let selectedPath = "";
 let pending;
@@ -48,6 +49,15 @@ const fonts = fontPicker(fontControls, dirtyLetterPreview);
 function showStatus(message, error = false) {
   status.textContent = message;
   status.toggleAttribute("data-error", error);
+}
+
+function paperThicknessMm() {
+  const value = Number(paperThickness.value);
+  return Number.isFinite(value) && value >= 0 ? value : defaultPaperThicknessMm;
+}
+
+function bookletOptions(extra = {}) {
+  return { paperThicknessMm: paperThicknessMm(), ...extra };
 }
 
 async function fetchHtml(path, signal) {
@@ -116,7 +126,7 @@ async function loadArticle(value) {
     const [missing] = await Promise.all([prepareContent(article, request.signal), loadArticleFonts(article)]);
     request.signal.throwIfAborted();
     const pages = paginate(article, measuring);
-    preview.append(impose(pages, article.dir === "rtl"));
+    preview.append(impose(pages, article.dir === "rtl", bookletOptions()));
     document.title = article.title;
     const sheets = pages.length / 4;
     showStatus(`${sheets} A4 ${sheets === 1 ? "sheet" : "sheets"} · ${pages.length} A5 pages` +
@@ -154,7 +164,7 @@ function showLabyrinths() {
       const shapes = sampleCharacters(pool, different);
       glyphLayout = emojis ? emojiMazeLayout(shapes) : glyphMazeLayout(shapes);
     }
-    preview.append(impose(mazePages(count, measuring, { intersections, glyphLayout }), false, { numberPages: false }));
+    preview.append(impose(mazePages(count, measuring, { intersections, glyphLayout }), false, bookletOptions({ numberPages: false })));
     showStatus(`${count / 4} A4 ${count === 4 ? "sheet" : "sheets"} · ${count} A5 ${puzzles}`);
     instructions.hidden = false;
     print.disabled = false;
@@ -199,7 +209,7 @@ async function showLetterPages() {
       request.signal.throwIfAborted();
     }
     const pages = mixed ? mazePages(count, measuring, { selection }) : letterPages(selection);
-    preview.append(impose(pages, false, { numberFirst: true, numberPages: !mixed }));
+    preview.append(impose(pages, false, bookletOptions({ numberFirst: true, numberPages: !mixed })));
     showStatus(`${count / 4} A4 ${count === 4 ? "sheet" : "sheets"} · ${count} A5 ${mixed ? "letter labyrinths" : "pages"}`);
     instructions.hidden = false;
     print.disabled = false;
@@ -229,6 +239,10 @@ function updateFlipEdge() {
   flipInstruction.textContent = `Flip on ${edge} edge`;
 }
 flipEdge.addEventListener("change", updateFlipEdge);
+paperThickness.addEventListener("change", () => {
+  if (!paperThickness.reportValidity() || instructions.hidden) return;
+  updateType();
+});
 print.addEventListener("click", () => window.print());
 
 function updateType() {
