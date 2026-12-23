@@ -80,9 +80,24 @@ button .icon{pointer-events:none}
 .variations .icon{color:var(--gold);width:.85em}
 .variations button:hover{color:var(--gold)}
 #panel .generator{margin-bottom:16px}
-.generator .line{border:0;padding-top:0}
 .generator .gold{width:100%}
 .generator .seg button{min-width:36px}
+.generator .drills{display:flex;gap:8px;margin-top:12px}
+.generator .drills button{flex:1}
+#panel .generator .line{padding:0 0 8px;border:0;row-gap:4px}
+#panel .generator .seg{flex-wrap:wrap}
+#panel .generator .tiny{margin:2px 0 12px}
+.packetWord :is(#notation,#current,#labTitle){white-space:normal;overflow-wrap:anywhere;max-width:min(53vw,38ch);text-align:center}
+.packetWord #notation.long{font-size:clamp(.8rem,1.58vw,1.18rem);font-family:var(--pixel);letter-spacing:.04em}
+.packetWord :is(.playtitle,#labTitle){font-size:clamp(1.05rem,3.8vw,1.75rem);gap:.32em}
+@media(max-width:495px){
+  #panel .generator .line:has([data-act="timing-any"]){display:block}
+  #panel .generator .line:has([data-act="timing-any"]) .seg{margin-top:5px;display:grid;grid-template-columns:repeat(4,1fr)}
+  #panel .generator .seg:has([data-act="timing-any"]) button{padding-inline:1px}
+  #panel .generator .seg button{font-size:1.15rem;flex:1;padding-inline:.35em}
+  #panel .generator .drills button{font-size:1.18rem;padding-inline:.4em}
+  .packetWord #notation.long{font-size:1.05rem;max-width:62vw}
+}
 .key{position:absolute;top:calc(var(--deck) + var(--padSize)*.48);display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.3vh,17px);pointer-events:none;transform:translateX(-50%);transition:filter .08s}
 .left{left:var(--pos)}.right{left:calc(100% - var(--pos))}
 .keycap{width:clamp(52px,7.8vh,94px);aspect-ratio:1.03;font-size:clamp(2rem,5.3vh,4rem);line-height:1;padding-bottom:3px;--light:#d9ecff;--side:#8ba8d5;--face:#12274b;--shadow:#051330;--tint:#2b4a75;--cut:5px}

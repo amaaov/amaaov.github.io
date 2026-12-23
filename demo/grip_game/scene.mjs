@@ -226,16 +226,17 @@ export class Scene {
     // one-beat zip slightly on the display so it is legible above the pads.
     const ratio=a.flight/highest
     const rise=Math.max(.155,ratio**2)*h
-    const w=a.multi>1?(a.slot-.5)*bsize*1.2:0
+    const spread=(slot,count)=>(slot-(count-1)/2)*Math.min(bsize*1.12,pw/count)
+    const w=spread(a.slot,a.multi)*(1-u)+spread(a.toSlot,a.targetMulti)*u
     const from = pads[a.from],to = pads[a.to]
     const side = a.from===0?1:-1
     let x
     if(a.from===a.to) {
       // The same hand throws inside and receives outside. Separate sockets.
       const offset=a.multi>1?.095:.29
-      x=from+w+side*pw*offset*(1-2*u)-side*k*pw*(a.multi>1?(a.slot?.02:.33):.2)
+      x=from+w+side*pw*offset*(1-2*u)-side*k*pw*(a.multi>1?.12:.2)
     } else {
-      x=from+(to-from)*u+side*pw*(a.h===1?.06:.285)
+      x=from+w+(to-from)*u+side*pw*(a.h===1?.06:a.multi>1?.1:.285)
     }
     return {x,y:padY-bsize/2+this.unit*.65-rise*k}
   }
@@ -246,7 +247,7 @@ export class Scene {
       this.guidesKey=key
       const seen=new Set(),dots=this.dots=[]
       for(const a of p.launches) {
-        const id=[a.from,a.to,a.h,a.slot].join('/')
+        const id=[a.from,a.to,a.h,a.slot,a.multi,a.toSlot,a.targetMulti].join('/')
         if(seen.has(id)) continue
         seen.add(id)
         if(home && p.index===3 && a.h===1) continue

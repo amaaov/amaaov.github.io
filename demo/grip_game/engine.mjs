@@ -8,6 +8,16 @@ export const clamp = (x, min=0, max=1) => Math.min(max, Math.max(min, x))
 const inputEps = 1e-8
 const times = n => Array.from({length:n}, (_,i)=>i)
 
+function catchPacket(due,t,arrivals){
+  const lanes=[[],[]]
+  let mask=0
+  for(const a of arrivals){
+    mask|=1<<a.hand
+    lanes[a.hand].push(a.id)
+  }
+  return {due,t,mask,lanes,ids:arrivals.map(a=>a.id),arrivals}
+}
+
 // Times are in beats. Absolute route periods are longer than written words.
 // Captures at the same instant are judged as one packet, with a mask of lanes.
 export function compile(index, ratio = 0.25) {
@@ -30,18 +40,16 @@ export function compile(index, ratio = 0.25) {
     a.multi = actions.filter(b=>b.beat===a.beat && b.from===a.from).length
     a.targetMulti = actions.filter(b=>b.beat===next.beat && b.from===next.from).length
   })
-  const events = []
+  const packets = new Map()
   for (const a of launches) {
     // Compare the integer destination slots before subtracting the shared
     // dwell. This also keeps packets together across the periodic seam.
     const due=mod(a.beat+a.h,cycle)
     const slot=due<dwell?due+cycle:due
-    let e = events.find(x=>x.due===due)
-    if(!e) events.push(e={due,t:slot-dwell,mask:0,ids:[],lanes:[[],[]],firstLoop:(a.beat+a.h-slot)/cycle})
-    e.mask |= (1<<a.to)
-    e.ids.push(a.id)
-    e.lanes[a.to].push(a.id)
+    if(!packets.has(slot))packets.set(slot,[])
+    packets.get(slot).push({id:a.id,hand:a.to,firstLoop:(a.beat+a.h-slot)/cycle})
   }
+  const events=Array.from(packets,([slot,arrivals])=>catchPacket(slot%cycle,slot-dwell,arrivals))
   events.sort((a,b)=>a.t-b.t)
   const highest=Math.max(1,...launches.map(a=>a.flight))
   const p={index,generated,count,highest,word,period,cycle,actions,routes,events,launches,ratio,dwell,hold}
@@ -103,17 +111,20 @@ function analyse(p) {
 
 const roundLoops = [4,4,1,4,4,4,3]
 export function chart(p) {
+  if(p.hold) return times(8).map(i=>({t:i+1, mask:3, ids:times(p.count), sustain:true}))
   if(p.generated){
     const notes=[]
     for(let loop=0;notes.length<24;loop++){
       for(const event of p.events){
-        if(loop>=event.firstLoop)notes.push({...event,t:loop*p.cycle+event.t})
+        // Different heights can enter the same packet from different loops.
+        const active=event.arrivals.filter(a=>loop>=a.firstLoop)
+        if(!active.length)continue
+        notes.push(catchPacket(event.due,loop*p.cycle+event.t,active))
       }
     }
     return notes.slice(0,24)
   }
   const loops=roundLoops[p.index]
-  if(p.hold) return times(loops*p.cycle).map(i=>({t:i+1, mask:3, ids:times(p.count), sustain:true}))
   const first = Math.min(...p.launches.map(a=>a.beat+a.h))
   const seq=[]
   for(let i=0;i<loops;i++) for(const e of p.events) {

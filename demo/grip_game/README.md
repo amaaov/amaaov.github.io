@@ -2,7 +2,17 @@
 
 [Play](index.html) over HTTP or run `ruby usr/scripts/juggling_preview.rb` from the repository root and open `tmp/20261221163750_the_mathematics_of_juggling/grip_game/index.html`. The settings menu switches between English and Finnish. Scores and settings stay in this browser.
 
-Choose Generate pattern, select 3 to 7 balls and generate a siteswap. Press G on the home screen to change the throws, music and scenery together. Each round has 24 catch opportunities. Replay keeps the same throws. Next pattern keeps the ball count and generates a new rhythm. You can also pick any of the seven original patterns.
+Choose Generate pattern, select 3 to 7 balls and set the timing, holds and multiplex throws independently. Leave any choice on Any to let the game choose. Press G on the home screen to change the throws, music and scenery together. Replay keeps the same throws. Next pattern uses the same ball count and generator settings. You can also pick any of the seven original patterns.
+
+## Reading a generated pattern
+
+Async alternates hands. Sync pairs the hands in parentheses. Hybrid combines single beats and pairs. A pair normally takes two beats. A trailing `!` advances straight to the next beat. Heights `a`, `b` and `c` mean 10, 11 and 12. A zero is an empty slot. An `x` reverses the usual destination, so `2x` changes hands while `2` keeps a ball in hand.
+
+Brackets group actions on one hand. In `[25]` the hand keeps one ball and throws one. Selecting Multiplex requires at least two actual throws from one hand at once. Holds can share that beat. A hold needs no new tap. One tap catches all arrivals on the same side. At the start of a round, only balls that have already left a pad can score a catch.
+
+Generated throwing rounds have 24 catch opportunities. Two separate exercises use the chosen ball count. Hold all keeps every ball on the pads for eight beats. Flash & hold releases every ball together, then keeps them all in hand before the next flash. In the lab these exercises visit the all-held state and, for the flash, the all-free state.
+
+The generator searches short solo patterns on two pads. It matches each action to a landing slot and requires the sum of heights to equal the ball count times the written period. Random patterns use four beats or, for alternating holds, five. A paired rhythm includes a catch on both sides, a hybrid also uses single-hand beats, and every ball must eventually fly. These constraints cover the 60 combinations of ball count, timing, holds and multiplex throws. Longer periods, passing and changing the number of balls during a round are outside this search. See the [holding model](../../pages/20260819100800_grip_algebra.html) for the distinction between a landing schedule and the grip at a given moment.
 
 Choose Remix or press V to keep the throws and change the objects, platforms, landscape and music. With sound and accompaniment on, you hear the first two beats. The browser remembers the variation so you can replay it or study it in the lab.
 

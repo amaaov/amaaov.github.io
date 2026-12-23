@@ -2,6 +2,57 @@ const {test, expect} = require("@playwright/test");
 
 test.describe.configure({mode:"default"});
 
+for(const [locale,width] of [["fi-FI",320],["en-US",1280]]){
+  test("combine timing, holds and multiplex throws "+locale,async ({browser},info)=>{
+    const page=await browser.newPage({locale,viewport:{width,height:800}})
+    const errors=[]
+    page.on("pageerror",error=>errors.push(error.message))
+    const control=key=>page.locator('[data-act="'+key+'"]')
+    const word=page.locator("#notation")
+    await page.goto("/demo/grip_game/index.html")
+    await page.locator("#generator").click()
+    for(const option of ["balls-7","timing-hybrid","holds-on","multiplex-on"])await control(option).click()
+    expect(await page.locator("#panel").evaluate(p=>p.scrollWidth<=p.clientWidth)).toBe(true)
+    await page.locator("#modalHeading").scrollIntoViewIfNeeded()
+    await page.screenshot({path:info.outputPath("filters.png")})
+    await control("generate").click()
+    const first=await word.textContent()
+    expect(first).toContain("(")
+    expect(first).toContain("[")
+    expect(first).toMatch(/2(?!x)/)
+    await page.reload()
+    await expect(word).toHaveText(first)
+    await page.keyboard.press("g")
+    await expect(word).not.toHaveText(first)
+    await expect(word).toHaveText(/\(/)
+    await page.locator("#pattern").click()
+    for(const option of ["timing-hybrid","holds-on","multiplex-on"])await expect(control(option)).toHaveAttribute("aria-pressed","true")
+    await control("timing-sync").click()
+    await control("holds-off").click()
+    await control("multiplex-off").click()
+    await control("generate").click()
+    await expect(word).toHaveText(/^\([^()]+\)\([^()]+\)$/)
+    await expect(word).not.toHaveText(/\[|2(?!x)/)
+    await page.locator("#pattern").click()
+    await control("hold-all").click()
+    await expect(word).toHaveText("([2222],[222])")
+    await page.locator("#labButton").click()
+    await expect(page.locator("#labBits .lit")).toHaveCount(7)
+    await page.locator("#labTitle").click()
+    await control("flash-hold").click()
+    await expect(page.locator("#labTitle")).toContainText("([4444],[444])")
+    await page.screenshot({path:info.outputPath("flash-lab.png")})
+    await page.locator("#leaveLab").click()
+    await expect(page.locator("#hint")).toBeInViewport({ratio:1})
+    await page.screenshot({path:info.outputPath("flash-home.png")})
+    await page.locator("#start").click()
+    await expect(page.locator("#bits span")).toHaveCount(7)
+    await page.screenshot({path:info.outputPath("flash-play.png")})
+    expect(errors).toEqual([])
+    await page.close()
+  })
+}
+
 for (const [locale, width] of [["fi-FI",390], ["en-US",1280]]) {
   test("play, solve a grip tour, scrub and answer a phrase "+locale, async ({browser}, info) => {
     const page = await browser.newPage({locale, viewport:{width,height:844}, hasTouch:width<500});

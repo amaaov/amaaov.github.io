@@ -1,6 +1,6 @@
 import {source,schedules,dwellSweep} from './data.mjs'
 import {Round,compile,clamp,mod,macro} from './engine.mjs'
-import {ballCounts,generatePattern} from './generator.mjs'
+import {ballCounts,generatePattern,holdPattern,isPatternText,timings,switches} from './generator.mjs'
 import {icon,logo,heart} from './icons.mjs'
 import {nextSeed,tunings} from './variation.mjs'
 import {Scene} from './scene.mjs'
@@ -18,10 +18,14 @@ const opts={
   lang: saved.lang==='fi'||(!saved.lang && navigator.language.startsWith('fi'))?'fi':'en',
   bpm: allowedBpm.includes(saved.bpm)?saved.bpm:75,
   sound:saved.sound!==false, practice:!!saved.practice, paths:saved.paths!==false,
+  timing:timings.includes(saved.timing)?saved.timing:'any',
+  holds:switches.includes(saved.holds)?saved.holds:'any',
+  multiplex:switches.includes(saved.multiplex)?saved.multiplex:'any',
   scores:{}, tours:[0,1,2].map(i=>!!saved.tours?.[i]), pattern:Number.isInteger(saved.pattern)&&schedules[saved.pattern]?saved.pattern:0
 }
 for(const [key,value] of Object.entries(saved.scores||{})){
-  if(/^\d+_\d+$/.test(key) && Number.isSafeInteger(value?.best) && value.best>=0){
+  const [word,bpm,...extra]=key.split('_')
+  if(!extra.length&&isPatternText(word)&&allowedBpm.includes(Number(bpm))&&Number.isSafeInteger(value?.best)&&value.best>=0){
     opts.scores[key]={best:value.best,clear:!!value.clear}
   }
 }
@@ -106,11 +110,13 @@ function present(){
   setText('name',name)
   setText('notation',p.word)
   $('notation').classList.toggle('long',p.word.length>7)
+  root.classList.toggle('packetWord',p.word.length>10)
   setText('bpm',opts.bpm+' BPM')
   $('tempo').disabled=mode!=='home'
   setText('current',patternTitle())
   $('hint').innerHTML=p.hold?(isSmall()?tr('Hold both pads for eight beats','Pidä molemmat pohjassa 8 iskua'):tr('Hold <strong>A</strong> and <strong>L</strong> for eight beats','Pidä <strong>A</strong> ja <strong>L</strong> pohjassa 8 iskua')):
     p.index===5?tr('Catch all three balls together','Ota kaikki kolme kiinni yhtä aikaa'):
+    p.events.some(e=>e.mask===3)?(isSmall()?tr('Tap the center for both sides','Saat molemmat kiinni keskeltä'):tr('Press Space to catch both sides','Ota molemmat kiinni välilyönnillä')):
     isSmall()?tr('Tap each side as the ball lands','Napauta puolta, jolle pallo laskeutuu'):
     tr('Press <strong>A</strong> or <strong>L</strong> as each ball lands','Paina <strong>A</strong> tai <strong>L</strong>, kun pallo laskeutuu')
   $('pad0').tabIndex=$('pad1').tabIndex=mode==='play'?0:-1
@@ -168,7 +174,7 @@ function choose(index){
   present()
 }
 function nextPattern(){
-  return p.generated?generatePattern(p.count,p.word):p.index+1
+  return p.generated?generatePattern(p.count,p.word,Math.random,opts):p.index+1
 }
 function home(){
   hide()
@@ -386,7 +392,7 @@ $('seek').addEventListener('input',()=>{
 // Menu controls are native buttons. The dialog owns focus and freezes time.
 const button=(act,txt,cls='blue')=>`<button data-act="${act}" class="${cls}">${txt}</button>`
 const toggle=(key,val)=>`<button class="toggle" aria-pressed="${val}" data-act="${key}">${val?tr('On','Päällä'):tr('Off','Pois')}</button>`
-const group=(key,values,selected,label)=>'<div class="seg"'+(label?' role="group" aria-label="'+label+'"':'')+'>'+values.map(x=>`<button data-act="${key}-${x}" class="${selected===x?'selected':''}" aria-pressed="${selected===x}">${String(x).toUpperCase()}</button>`).join('')+'</div>'
+const group=(key,values,selected,label,labels)=>'<div class="seg"'+(label?' role="group" aria-label="'+label+'"':'')+'>'+values.map((x,i)=>`<button data-act="${key}-${x}" class="${selected===x?'selected':''}" aria-pressed="${selected===x}">${labels?.[i]??String(x).toUpperCase()}</button>`).join('')+'</div>'
 const line=(label,control,help='')=>`<div class="line"><span>${label}${help?'<small>'+help+'</small>':''}</span>${control}</div>`
 function tuning(){
   const label=tr('Equal steps per octave','Sävelaskelia oktaavissa')
@@ -436,8 +442,17 @@ function show(next,via=''){
     body=puzzle.render(tr)
   }else if(screen==='patterns'){
     head=tr('Patterns','Kuviot')
-    body='<div class="generator">'+line(tr('Balls','Palloja'),group('balls',ballCounts,selectedCount))
-      +button('generate',icon('dice')+tr('Generate pattern','Luo kuvio'),'gold')+'</div>'
+    const filter=(key,label,values,labels)=>line(label,group(key,values,opts[key],label,labels))
+    const toggleLabels=tr(['Any','Yes','No'],['Arvo','Kyllä','Ei'])
+    const balls=tr('Balls','Palloja')
+    body='<div class="generator">'+line(balls,group('balls',ballCounts,selectedCount,balls))
+      +filter('timing',tr('Timing','Rytmi'),timings,tr(['Any','Async','Sync','Hybrid'],['Arvo','Vuoroin','Yhdessä','Hybridi']))
+      +filter('holds',tr('Holds','Pidot'),switches,toggleLabels)
+      +filter('multiplex',tr('Multiplex','Moniheitto'),switches,toggleLabels)
+      +'<p class="tiny">'+tr('A 2 stays in hand. A multiplex throws several balls from one hand.','Kakkonen jää käteen. Moniheitossa samasta kädestä lähtee useita palloja.')+'</p>'
+      +button('generate',icon('dice')+tr('Generate pattern','Luo kuvio'),'gold')
+      +'<div class="drills">'+button('hold-all',tr('Hold all ','Pidä kaikki ')+selectedCount)
+      +button('flash-hold',tr('Flash & hold','Heitä ja pidä'))+'</div></div>'
     body+='<div class="choices">'+schedules.map(({word},i)=>{
       const rec=opts.scores[i+'_'+opts.bpm]
       return `<button class="row ${word.length>7?'wideWord':''} ${p.index===i?'active':''}" aria-pressed="${p.index===i}" data-act="pattern-${i}"><span>${names()[i]}${rec?.clear?icon('check'):''}</span><span>${word}</span></button>`
@@ -452,14 +467,14 @@ function show(next,via=''){
     body=tr(`<ol><li>Tap the <strong>left or right half</strong> when a ball lands. On a keyboard use <strong>A</strong> or <strong>L</strong>. The pad turns gold when you can catch.</li>
       <li>The pad throws automatically. Each miss costs a heart. Fill the strip before losing all three.</li>
       <li>One tap catches every ball arriving on that side. For <strong>both sides</strong>, tap both pads, use the center button or press Space.</li></ol>
-      <p>Choose <strong>Generate pattern</strong> for 3 to 7 balls. Press G for a new pattern or V to change the music and scenery while keeping the throws. Each generated round gives you 24 chances to catch.</p>
+      <p>Choose 3 to 7 balls. Async alternates hands, Sync pairs them and Hybrid mixes both. Combine holds and multiplex throws with any timing. Press G for another pattern or V to keep the throws and remix the music and scenery. Generated throwing rounds give you 24 chances to catch.</p>
       <p>In <strong>Full hold</strong>, keep both pads down for eight beats. Timing and consecutive catches earn extra points.</p>
       <h3>Grip states</h3><p>Each digit follows one ball by color. <strong>1</strong> means held, <strong>0</strong> means free. The digits show the scheduled pattern, even after a miss.</p>
       <p class="tiny">P or Esc pauses. Press M for sound. Adjust tempo or turn on unlimited lives in Settings.</p>`,
     `<ol><li>Napauta <strong>vasenta tai oikeaa puolta</strong>, kun pallo laskeutuu. Näppäimet ovat <strong>A</strong> ja <strong>L</strong>. Alusta hohtaa kultaisena, kun voit ottaa kopin.</li>
       <li>Alusta heittää automaattisesti. Huti vie sydämen. Täytä palkki ennen kuin menetät kaikki kolme.</li>
       <li>Samalle puolelle tulevat pallot saa kiinni yhdellä painalluksella. Kun palloja tulee <strong>molemmille puolille</strong>, käytä kahta sormea, keskipainiketta tai välilyöntiä.</li></ol>
-      <p>Avaa <strong>Luo kuvio</strong> ja valitse 3–7 palloa. G luo uuden kuvion. V vaihtaa musiikin ja maiseman, mutta säilyttää heitot. Kierroksella on 24 koppia.</p>
+      <p>Valitse 3–7 palloa. Kädet heittävät vuorotellen, yhtä aikaa tai hybridissä molemmilla tavoilla. Voit yhdistää pitoja ja moniheittoja kaikkiin rytmeihin. G luo uuden kuvion. V vaihtaa musiikin ja maiseman, mutta säilyttää heitot. Generaattorin heittokuvioissa on 24 koppia kierroksella.</p>
       <p>Kuviossa <strong>Täysi ote</strong> pidä molemmat pohjassa kahdeksan iskua. Tarkkuus ja peräkkäiset kopit tuovat lisäpisteitä.</p>
       <h3>Otetilat</h3><p>Jokaisella pallolla on oma värinsä. <strong>1</strong> merkitsee otetta, <strong>0</strong> vapaata palloa. Luvut seuraavat kuviota myös hudin jälkeen.</p>
       <p class="tiny">P tai Esc pysäyttää pelin. M vaihtaa ääniasetusta. Voit valita tempon ja rajattomat elämät asetuksista.</p>`)
@@ -491,14 +506,16 @@ function show(next,via=''){
       <p class="tiny">Step by event or drag the marker. In Cascade, change dwell to adjust how long each ball stays held.</p>
       <h3>All free</h3>
       <p>${s.spans.length===0?'At least one ball stays held throughout the cycle.':'Gaps per cycle · '+s.spans.length+'. The longest lasts '+timeString(max*60/opts.bpm)+' s at '+opts.bpm+' BPM.'}</p>
-      <p class="tiny">The reference beat is 0.40 s (150 BPM). Flight lasts the throw height minus twice the dwell ratio, in beats. A 2 keeps the ball on its pad. Vertical distances are scaled for play.</p>`,
+      <p class="tiny">A 2 stays on its pad. A 2x crosses. Brackets group one hand’s actions, parentheses pair the hands and ! skips the spacer beat. Heights a, b and c mean 10, 11 and 12.</p>
+      <p class="tiny">The reference beat is 0.40 s (150 BPM). Flight lasts the throw height minus twice the dwell ratio, in beats. Vertical distances are scaled for play.</p>`,
       `<p>Kuvio <strong>${p.word}</strong> toistuu ${p.period} iskun välein. Kun seuraat jokaista palloa ja alustaa, jakso on <strong>${p.cycle} iskua</strong>.</p>
       <h3>Aikajana</h3>
       <p>Kukin värillinen numero vastaa yhtä palloa. <strong>1</strong> tarkoittaa otetta. Sinisellä kaikki ovat irti, keltaisella osa on otteessa ja vihreällä kaikki ovat otteessa. Prosentit kertovat osuuden jakson kestosta.</p>
       <p class="tiny">Etene tapahtuma kerrallaan tai vedä osoitinta. Kaskadissa voit myös muuttaa pitoaikaa.</p>
       <h3>Kaikki irti</h3>
       <p>${s.spans.length===0?'Ainakin yksi pallo pysyy otteessa koko jakson ajan.':'Jakson aikana kaikki pallot ovat irti '+s.spans.length+' '+(s.spans.length===1?'kerran':'kertaa')+'. Pisin väli on '+timeString(max*60/opts.bpm)+' s tempolla '+opts.bpm+' BPM.'}</p>
-      <p class="tiny">Viiteisku on 0,40 s (150 BPM). Lentoaika iskuina on heiton korkeus vähennettynä kaksinkertaisella pitosuhteella. Kakkonen pysyy otteessa. Korkeudet on sovitettu ruudulle.</p>`)
+      <p class="tiny">2 pysyy otteessa, 2x vaihtaa puolta. Hakasulkeet kokoavat yhden käden toiminnot ja kaarisulkeet molempien käsien toiminnot. Huutomerkki jättää väli-iskun pois. Kirjaimet a, b ja c tarkoittavat korkeuksia 10, 11 ja 12.</p>
+      <p class="tiny">Viiteisku on 0,40 s (150 BPM). Lentoaika iskuina on heiton korkeus vähennettynä kaksinkertaisella pitosuhteella. Korkeudet on sovitettu ruudulle.</p>`)
     body+=footer(ok)+`<p class="credits">пюn27 · <a target="_blank" rel="noopener noreferrer" href="${source}">Grip Algebra</a></p>`
   }
   modal.classList.toggle('tourModal',screen==='tour')
@@ -590,13 +607,16 @@ function action(cmd){
   else if(cmd==='prev')choose(p.generated?schedules.length-1:p.index-1)
   else if(cmd==='next')choose(nextPattern())
   else if(cmd==='patterns')show('patterns')
-  else if(cmd.startsWith('balls-')){
-    selectedCount=Number(cmd.slice(6))
+  else if(/^(balls|timing|holds|multiplex)-/.test(cmd)){
+    const [key,value]=cmd.split('-')
+    if(key==='balls')selectedCount=Number(value)
+    else {opts[key]=value;save()}
     show('patterns')
     panel.querySelector('[data-act="'+cmd+'"]').focus({preventScroll:true})
   }
-  else if(cmd==='generate'||cmd.startsWith('pattern-')){
-    const selection=cmd==='generate'?generatePattern(selectedCount,p.word):Number(cmd.split('-')[1])
+  else if(['generate','hold-all','flash-hold'].includes(cmd)||cmd.startsWith('pattern-')){
+    const selection=cmd==='generate'?generatePattern(selectedCount,p.word,Math.random,opts):
+      cmd.startsWith('pattern-')?Number(cmd.split('-')[1]):holdPattern(selectedCount,cmd==='flash-hold')
     hide();choose(selection)
     if(studyPlay&&mode==='lab')snd.start(opts.bpm,{scene:'lab'})
   }

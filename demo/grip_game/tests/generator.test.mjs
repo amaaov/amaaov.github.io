@@ -5,7 +5,13 @@ import {generatePattern} from '../generator.mjs'
 import {compile,Round,sample,macro} from '../engine.mjs'
 import {Sounds} from '../audio.mjs'
 
-const rhythm=word=>Array.from({length:20},(_,i)=>'02'.includes(word[i%word.length]))
+const rhythm=word=>{
+  const p=compile(word)
+  return Array.from({length:20},(_,i)=>{
+    const packet=p.events.find(e=>e.due===i%p.cycle)
+    return packet?packet.lanes.map(lane=>lane.length):[0,0]
+  })
+}
 
 test('regenerating changes the catch rhythm and gives time to see the first throw',()=>{
   const random=seededRandom(852)
@@ -30,10 +36,16 @@ for(const count of [3,4,5,6,7]){
       assert.notEqual(word,previous)
       previous=word
       words.add(word)
-      const heights=Array.from(word,Number)
-      assert.equal(heights.reduce((s,h)=>s+h,0),word.length*count)
-      assert.equal(new Set(heights.map((h,i)=>(h+i)%word.length)).size,word.length)
+      if(/^\d+$/.test(word)){
+        const heights=Array.from(word,Number)
+        assert.equal(heights.reduce((s,h)=>s+h,0),word.length*count)
+        assert.equal(new Set(heights.map((h,i)=>(h+i)%word.length)).size,word.length)
+      }
       const pattern=compile(word)
+      assert.equal(pattern.actions.reduce((s,a)=>s+a.h,0),pattern.cycle*count)
+      const slots=pattern.actions.map(a=>[a.beat,a.from,a.slot])
+      const landings=pattern.actions.map(a=>[(a.beat+a.h)%pattern.cycle,a.to,a.toSlot])
+      assert.deepEqual(landings.sort(),slots.sort())
       assert.equal(pattern.routes.length,count)
       assert.equal(pattern.stats.occ.length,count+1)
       assert.equal(new Set(pattern.launches.map(a=>a.id)).size,count)
@@ -53,10 +65,13 @@ for(const count of [3,4,5,6,7]){
       for(const note of round.notes){
         const before=sample(pattern,note.t-.01,true)
         const caught=sample(pattern,note.t,true)
-        const id=note.ids[0]
-        assert.equal(before[id].held,false)
-        assert.equal(caught[id].held,true)
-        assert.equal(1<<caught[id].side,note.mask)
+        let mask=0
+        for(const id of note.ids){
+          assert.equal(before[id].held,false)
+          assert.equal(caught[id].held,true)
+          mask|=1<<caught[id].side
+        }
+        assert.equal(mask,note.mask)
         round.input(note.t,note.mask)
       }
       assert.equal(round.perfect,24)
