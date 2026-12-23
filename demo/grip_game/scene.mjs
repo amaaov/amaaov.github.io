@@ -83,6 +83,9 @@ const plates=[0,1,2,3].map(pad)
 const PI=Math.PI
 const rand=(i)=>{const a=Math.sin(i*173.47+11.64)*47251.789;return a-Math.floor(a)}
 const positions=[.25,2.52,2.25,2.25,.25,1.35,3.25]
+// A frame timestamp can precede performance.now() from the latest input.
+const effectAge=(now,effect)=>Math.max(0,now-effect.now)/1000
+
 export class Scene {
   constructor(canvas,el){
     this.canvas=canvas
@@ -271,7 +274,7 @@ export class Scene {
   }
   deck(i,t,due,pressed,now) {
     const g=this.g,u=this.unit,x=this.pads[i],pw=this.pw,y=this.padY
-    const wave=this.ripples[i],age=wave?(now-wave.now)/1000:10
+    const wave=this.ripples[i],age=wave?effectAge(now,wave):10
     const type=age<.26?(wave.good?2:3):pressed?2:due>0?1:0
     const color=this.lights[type]
     const press=wave&&age<.23?Math.sin(PI*age/.23)*1.6:0
@@ -381,9 +384,9 @@ export class Scene {
         this.star(x+size*.5,y-size*.38,u*(1.17+.3*sparkle),sparkle, '#fffce7')
       }
     }
-    this.sparks=this.sparks.filter(a=>now-a.now<a.ttl*1000)
+    this.sparks=this.sparks.filter(a=>effectAge(now,a)<a.ttl)
     if(!reduced) for(const a of this.sparks){
-      const f=(now-a.now)/1000/a.ttl
+      const f=effectAge(now,a)/a.ttl
       this.dot(a.x+a.dx*this.pw*f,a.y+(a.dy*f+.56*f*f)*this.pw,a.ink,a.size*u*(1-.45*f),1-f*f)
     }
     return props

@@ -2,6 +2,27 @@ const {test, expect} = require("@playwright/test");
 
 test.describe.configure({mode:"default"});
 
+test("a frame timestamp just before a pad hit draws the first frame of the effect",async ({page})=>{
+  await page.goto("/demo/grip_game/index.html")
+  const result=await page.evaluate(async ()=>{
+    const {Scene}=await import("./scene.mjs")
+    const {compile}=await import("./engine.mjs")
+    const canvas=document.createElement("canvas")
+    const host=document.body.appendChild(document.createElement("div"))
+    host.style.cssText="width:1008px;height:732px"
+    const scene=new Scene(canvas,host)
+    const p=compile(0)
+    const draw=now=>{
+      scene.draw({p,mode:"home",t:0,clock:0,now,due:[0,0],down:0})
+      return canvas.toDataURL()
+    }
+    scene.flash(1,true,1000)
+    const early=draw(999.9),start=draw(1000)
+    return {startsAtZero:early===start,animates:draw(1050)!==start}
+  })
+  expect(result).toEqual({startsAtZero:true,animates:true})
+})
+
 for(const [locale,width] of [["fi-FI",320],["en-US",1280]]){
   test("combine timing, holds and multiplex throws "+locale,async ({browser},info)=>{
     const page=await browser.newPage({locale,viewport:{width,height:800}})
