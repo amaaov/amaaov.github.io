@@ -4,6 +4,8 @@ Try [the rhythm game](../../../../demo/grip_game/index.html). Two people can pla
 
 ## What has been checked
 
+The [physical limits supplement](limits/README.md) studies releases with passive floor support, guided objects, hand and prop constraints, and simulation error. Its [L001–L120 catalogue](limits/catalogue.md) has a separate Lean audit and [measurement plan](limits/experiments.md).
+
 The [catalogue](catalogue.csv) points to a Lean declaration, its hypotheses, the number of numerical checks and the axiom audit for each entry. H001 through H100 consist of 95 parameterized statements and five finite certificates. R001 through R025 identify rejected assertions. Read an R title as the conjecture being challenged and the adjacent claim as the witness. The formal statement in the linked source controls the scope. Some witnesses check an example used in an argument. Physical interpretations require the additional model assumptions.
 
 | Range | Subject | Formal source |
