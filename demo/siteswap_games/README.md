@@ -5,6 +5,8 @@ Open [Crossword](index.html#crossword), [Sudoku](index.html#sudoku) or
 `python3 -m http.server 8765` from the repository root and visit
 `http://localhost:8765/demos.html`.
 
+[Research results for all nine games](research/README.md) · [Eight games to try next](research/games.md)
+
 ## Play
 
 A throw of height 5 lands five beats later. Count around the pattern,

@@ -105,6 +105,7 @@ From the repository root with Node 22, run the following in a shell with pipelin
 ~~~sh
 set -o pipefail
 cd demo/siteswap_games/research
+node --test examples.test.mjs
 node measure.mjs | cmp - results.json
 ~~~
 
