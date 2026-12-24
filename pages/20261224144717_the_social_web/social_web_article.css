@@ -1,0 +1,96 @@
+:root {
+  --ink: #271935;
+  --berry: #9c1646;
+  --page: #faf8ff;
+  --line: #c5b7d9;
+  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  font: 100%/1.5 var(--sans);
+  scroll-padding-top: 1.5rem;
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+body { overflow-wrap: anywhere }
+a { color: var(--berry); text-underline-offset: .18em; text-decoration-thickness: .075em }
+a:hover { color: var(--ink); text-decoration-thickness: .15em }
+:focus-visible { outline: .18rem solid #4236bd; outline-offset: .25rem }
+.skip { position: absolute; top: -10rem; left: 1rem; padding: 1rem; background: white; z-index: 1 }
+.skip:focus { top: 1rem }
+header { background: #eae3f9 }
+.byline, .title, main, footer { width: min(91%, 72rem); margin: auto }
+.byline, footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6em 1.5em; padding: 1.25rem 0 }
+.byline { border-bottom: 1px solid var(--line) }
+.byline > a:first-child { margin-right: auto; font-weight: 700 }
+.languages { display: flex; flex-wrap: wrap; gap: .5em 1.25em }
+.languages a[aria-current] { color: var(--ink); font-weight: bold; text-decoration: none }
+.title { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; padding: clamp(2rem, 5vw, 4rem) 0 }
+h1 { font-size: clamp(3rem, 8vw, 6.5rem); letter-spacing: -.035em; line-height: .96; text-wrap: balance }
+h1:lang(ru) { font-size: clamp(2.5rem, 6.9vw, 5.5rem) }
+h1 span { display: block; color: var(--berry) }
+.title p { font: italic clamp(1.3rem, 2.2vw, 1.8rem)/1.25 'Iowan Old Style', Palatino, serif;
+  max-width: 32ch; text-wrap: balance; margin-top: 1.35rem }
+svg { display: block; width: 100%; color: var(--berry) }
+main { display: grid; grid-template-columns: 15rem minmax(0, 40rem); gap: 7%; padding-block: clamp(2rem, 5vw, 4rem) }
+main nav { align-self: start; position: sticky; top: 2rem; font-size: 1rem }
+main nav ol { margin: 0; padding: 0; list-style: none }
+main nav a { display: flex; gap: .85em; align-items: baseline; padding-block: .7em; color: var(--ink);
+  border-top: 1px solid var(--line); text-decoration: none }
+main nav a::before { content: ''; flex: none; width: .56em; height: .56em; border: 1px solid var(--berry);
+  border-radius: 50%; box-shadow: .24em 0 var(--page), .24em 0 0 1px var(--berry) }
+main nav li:first-child a { color: var(--berry); font-weight: bold }
+main nav a:hover, main nav a:focus-visible { color: var(--berry); text-decoration: underline }
+article { font: clamp(1.2rem, 1rem + .4vw, 1.35rem)/1.6 'Iowan Old Style', Palatino, 'Palatino Linotype', serif }
+article p { margin-bottom: 1.1em; text-align: justify; hyphens: auto; text-wrap: pretty; orphans: 3; widows: 3 }
+article pre {
+  margin: 0 0 1.5em;
+  padding: 1em;
+  border-left: .18em solid var(--berry);
+  background: #eae3f9;
+  font: .85em/1.5 var(--sans);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+article code { font-family: var(--sans); hyphens: none }
+article ul { padding-left: 1.15em; margin: 0 0 1.1em }
+article li + li { margin-top: .75em }
+article li::marker { color: var(--berry) }
+article > p:first-child, article > p:last-child { font-size: 1.32em; line-height: 1.35; text-align: left; text-wrap: balance }
+article > p:last-child { margin: 1.6em 0 0; color: var(--berry); font-style: italic }
+h2 { font: bold clamp(1.9rem, 3.8vw, 3rem)/1.05 var(--sans); letter-spacing: -.045em; text-wrap: balance;
+  margin: 1.6em 0 .65em; break-after: avoid }
+h2:target { color: var(--berry) }
+blockquote { margin: 1.4em 0 1.4em 7%; color: #492479; font: 0.91em/1.55 var(--sans) }
+blockquote p { text-align: left }
+footer { border-top: 1px solid var(--line); justify-content: space-between; padding-bottom: 3rem }
+@media (min-width: 55rem) and (min-height: 45rem) {
+  main nav { max-height: calc(100vh - 3rem); overflow: auto; padding: .5rem; margin: -.5rem }
+}
+@media (max-width: 55rem), (max-height: 45rem) {
+  main { display: block; max-width: 40rem }
+  main nav { position: static; margin-bottom: 2rem }
+  main nav ol { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.25rem }
+}
+@media (max-width: 42rem) {
+  .byline, .title, main, footer { width: 89% }
+  .byline { font-size: .9rem; gap: .5em 1em }
+  .languages { order: 1; width: 100%; justify-content: center; font-size: 1rem }
+  .languages a { padding-block: .25rem }
+  .title { grid-template-columns: 1fr 25%; gap: .4rem }
+  .title div { display: contents }
+  .title p { grid-column: 1 / -1; margin-top: .75rem; text-wrap: pretty }
+  h1 { font-size: clamp(2rem, 10.6vw, 4.4rem) }
+  h1:lang(ru) { font-size: clamp(1.65rem, 9.1vw, 3.8rem) }
+  svg { grid-area: 1 / 2 }
+  article p { text-align: left; hyphens: manual }
+  main nav a { font-size: .95rem }
+}
+@media (max-width: 22rem) { main nav ol { display: block } }
+@media print {
+  :root { background: white; color: black }
+  header { background: none }
+  nav, .skip, svg { display: none }
+  .title, main { display: block; padding: 1rem 0 }
+  h1 { font-size: 42pt }
+  article { font-size: 12pt }
+}

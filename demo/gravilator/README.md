@@ -1,0 +1,616 @@
+# Gravilator
+
+Serve the repository root with `python3 -m http.server 8765` and open
+[the studio](http://localhost:8765/demo/gravilator/index.html). The static
+page runs locally with no build step. It uses the site's
+[Holding Topology sign function](../../pages/20260819100800_grip_algebra/holding.js).
+
+## Generate a score
+
+Generate adds a separate draft. Choose another score to return to earlier
+edits. Save a draft as Ruby, Elixir or JSON before closing the page.
+The arrow beside Generate opens the count, seed and shuffle controls.
+On narrow screens it also reveals Numerology and Cosmology.
+
+Leave Seed empty to draw from the browser's random source throughout
+generation. Enter an integer from 1 to 2147483646 to repeat a draw with
+the same generator version, mode and prop count. Shuffle current mix
+takes the preview's ordered list of 1 to 20 types, applies a Fisher-Yates
+shuffle, then redraws the other settings in Free mode. A shuffle can
+return the original order. To replay a seeded shuffle, start from the
+same input order.
+
+Numerology uses the [number engine](../holding_numerology/src/engine.mjs)
+when creating the score.
+
+- Free draws from all ten types with replacement, with equal probability
+  per type. Auto chooses a count from 1 to 20.
+- Digit root adds digits repeatedly until one remains. It uses the seed
+  or a fresh positive number. Prime draws a prime up to 19. Both set
+  the Auto count, scene duration and throw offsets. A fixed count
+  overrides only the count.
+- Mirror reflects the type sequence. Each prop has its own settings.
+
+The generator samples four hand layouts, fixed routes or moving grips,
+poi drives, paired sticks, up to two animated meshes, three lamps and
+three sources. It varies materials, gravity, lighting, trails and camera,
+fitting the camera to the motion before adding framing offsets. Each
+throw route returns to its starting hand. Poi keep their finite playback.
+Props can cross or overlap. Use Closest approach to inspect a draw.
+
+Cosmology changes the preview during playback. Solar, Lunar, Storm and
+Drift use an accelerated [court sky](../../pages/20260819100800_grip_algebra/court_weather.js)
+with a random or seeded start. They vary the background, key and ambient
+light and playback speed. Pause freezes this clock. Off restores the
+score lighting and selected rate. Saved programs, GLB files and the grip
+analysis use the unmodulated scene.
+
+### What the counts mean
+
+Open the totals under the generation settings. Counts describe the
+selected size and numerology before fixing a seed. In Free mode, for
+`n` props and `k` types, the number of unordered selections with
+repetition is `C(n+k-1,k-1)`. The number of ordered type sequences is
+`k^n`. Auto sums over the allowed sizes. For Mirror, count pairs with
+the multiset formula and multiply by `k` for an odd centre. The first
+`ceil(n/2)` slots determine the mirrored sequence. A draft caption
+counts all distinct orders of its original mix, including orders
+outside Mirror, as `n! / product(m_i!)` for type multiplicities `m_i`.
+
+The exact Free recipe total uses integer arithmetic on the
+[draw domains](generate/catalog.mjs). Alternatives add, independent
+choices multiply and ordered lists sum the powers for allowed lengths.
+Let `S` count scene, mesh, lamp and source settings, and `P` count the
+alternatives for one prop with its motion. The contribution for size
+`n` is `4 * S * P^n * 2^(n-1)`. Four layouts are available and only
+the first prop is always visible. This finite grid counts choices.
+Some recipes produce the same score or image, for example when no
+throw uses the chosen layout. Branches with more parameters have more
+recipes. The draw samples types equally, so recipes are not equiprobable.
+A fixed numeric seed selects just one result for a given configuration.
+
+## Work in 3D
+
+Select Depth pass and open Scene. Follow one ball from the near hand to
+the far hand, then toggle Perspective to Orthographic. Drag to orbit,
+Shift-drag or enable Pan to translate, and use the wheel, pinch or zoom
+buttons to change distance. The arrow keys rotate the focused viewport.
+Shift and the arrows pan. Use 1, 3 and 7 for front, side and top, 5 to
+toggle projection and Home to fit. The same camera works in Patch bay.
+On touch screens, scroll outside the viewport.
+
+Click a surface to select it or use Scene collection. Choose Move, Rotate
+or Scale, then drag a coloured axis. The axes control individual position,
+Euler angle or scale components. A ball's translation changes its grip
+offset for all flights. Moving a hand with the handles also moves its
+release point. Move a poi by its pivot. Use the fields and Apply changes
+to set exact values or edit flight times and physical parameters. Undo
+and Redo operate on scene edits within the current draft. Deleting a
+ball removes its throws and deleting a mesh removes its keys.
+
+New scene opens a separate draft. The included cube is scenery. Add a
+prop to the hand or select the cube and set a keyframe on the timeline.
+Change time, set another keyframe and edit its transform. The diamond
+buttons jump to keys. A mesh with no key at zero starts with its base
+transform. Each keyed transform defaults omitted components to the base.
+Interpolation is linear in position, Euler degrees and scale, including
+the final interval back to zero. Spin adds degrees per second and may
+leave a discontinuity at the seam. The timeline samples every 0.01 s.
+
+```ruby
+Gravilator.scene(duration: 4, lens: 32, yaw: 20, pitch: 12) do
+  mesh :Gate, shape: :ring, position: [0, 1, 0], radius: 0.5
+  key :Gate, at: 2, position: [0, 1, -1], rotation: [0, 60, 0]
+end
+```
+
+A scene accepts up to 32 meshes, each with a distinct name. Shapes are
+sphere, box, ring, cylinder and club. Radius is the unit mesh multiplier
+in metres, before scale. The unit box and cylinder are two units tall
+and the club is four. Surface controls also apply to balls and poi.
+Use six hexadecimal digits for color or background, for example
+`color: "ff875a"`. Set visible to 0 or 1. Visibility and materials do
+not change the simulation. Meshes have no grip identity. With no props
+the sign is ∅ and the sampling comparison is hidden.
+
+Select Scene in the collection to edit world and camera settings. Set
+`trail` in seconds from 0 to 3. Trails stop at the beginning of a poi
+experiment and repeat across the seam for cyclic scores. Axes hides or
+shows the compass. With poi, Forces shows weight in orange and tension
+in mint. The arrows are projections onto the camera plane. The largest
+force magnitude in the frame sets the scale before projection. A slack
+cord contributes no tension. These arrows omit drag and impact impulses.
+
+Use `near` and `far` in metres to clip the camera view. Near defaults to
+0.01 m. Far adjusts to the camera unless specified. The same planes
+apply to picking and export.
+Save view to score records target, distance, yaw, pitch, lens and projection
+in the Ruby or Elixir source. Otherwise the view is temporary. The camera
+looks down local negative Z. For viewport height H, lens f in mm and a
+24 mm vertical sensor, the perspective scale at camera depth D in metres
+is Hf/(24D) pixels per metre. Orthographic mode substitutes the target
+distance for D. The [camera](space/camera.mjs) and [renderer](space/render.mjs)
+use the same axes and clipping planes. The WebGL 2 renderer uses
+indexed surfaces, a depth buffer, per-pixel lighting and projected key shadows.
+Without WebGL the [software fallback](space/software.mjs) uses the same
+geometry and projection with flat shading and triangle sorting. Intersecting
+surfaces and near-plane clipping can be less accurate in that mode.
+
+### Lighting
+
+Choose Depth pass and open Scene. Choose Rose or Ice to edit a light.
+Select Lighting for the built-in key and ambient fill. Change a field
+to preview it. Apply changes writes to the score. Discard preview or
+switch selections to return to the saved settings. Drag a light marker
+by its axes to commit a move. Undo restores the previous score.
+
+```ruby
+Gravilator.scene(duration: 2, power: 0.3, ambient: 0.1, shadows: 0) do
+  mesh :Pearl, radius: 0.35, color: "ffffff"
+  light :Rose, type: :point, color: "ff7257", intensity: 1, position: [-1, 0, 1]
+  light :Ice, type: :spot, color: "69cbff", intensity: 2, position: [1, 1, 1], direction: [-1, -1, -1], cone: 30
+end
+```
+
+Add up to eight named lights. Each takes a six-digit sRGB color, intensity
+from 0 to 10000 and `visible` set to 1 or 0. Ambient adds uniform fill.
+Directional uses parallel rays. Point and spot lights use inverse square
+falloff with a minimum distance of 0.1 m in the preview. A spot fades
+over the outer fifth of its half-angle (`cone`, 1 to 90 degrees).
+The selected spotlight shows its cone. Light markers are editing guides.
+
+A named light's `direction` follows its rays. The scene's existing
+`light` vector points toward the key source. Set `key_color`, `power`
+and `shadows` for the key and `ambient_color` and `ambient` for the fill.
+Set both powers to zero to use only named lights. Only the built-in key
+projects floor shadows in WebGL.
+
+### Continue in Blender
+
+Export 3D downloads a [binary glTF 2.0](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html)
+scene. In Blender use File → Import → glTF 2.0. The export includes
+visible meshes, materials, the current camera, active directional, point
+and spot lights and
+sampled transforms at 100 Hz. Set the frame rate to 100 before importing
+to place each sample at an integer frame. Frame zero starts the score.
+For a loop, exclude the closing endpoint from the playback range.
+
+The export bakes trajectories. It does not carry the patch graph,
+physics constraints, viewport guides or an editable score. World colour,
+gravity and combined ambient RGB are scene metadata. Shading can differ in
+other renderers. Keep the score or patch to edit the simulation. Use
+Blender for mesh editing, rigging, additional lights and rendering.
+The browser does not import Blender projects.
+
+## Patch a loop
+
+Choose Patch bay. Drag between sockets, or tap an output and an input in
+either order. Enter and Space also select sockets. Escape cancels. Drag
+a title or use its arrow keys to position a node on a wide screen. Narrow
+screens stack the same nodes with the source beside each connected input
+and a compact transport above them. Change gain or disconnect under Cables
+and gain. Replacing an input leaves the other destinations intact.
+
+- Try 531 and change one cell. Set Window to the number of juggler beats
+  to sample before the controls repeat. Patched 441 reads cells 1, 4 and 3
+  of 4014. Ping-pong plays the interior cells in reverse on its way back.
+- Connect the divided clock to Steps, or use Random for a seeded walk.
+  Breathe uses a triangle wave to change dwell and tempo in opposite
+  directions. Add a Scope and connect it to the same source to see the
+  sampled values. A Mixer adds its inputs and bias, clipping at ±12 V.
+- Switch between Sign, Held and a named gate. Each beat button seeks to
+  the corresponding release or rest. Orange marks a changed request.
+  Swing lab and Early catch are worked examples in the
+  [Toss Ornament study](../../pages/20260819100800_grip_algebra/analysis/studies/ornament.md).
+- Save patch downloads a versioned JSON graph. Load patch restores that
+  graph. Undo and Redo include presets, edits and wiring. Edit as score
+  adds a separate Ruby draft for the current loop, including repeated
+  throws needed to bring the named balls back to the same hands. A score
+  export contains the resulting motion and carries no editable cables.
+
+The [graph](patch/graph.mjs) adapts the two Toss Ornament prototypes. A
+clock drives a fixed inventory of one to six balls on alternating hands.
+Choose a ceiling up to 12. Each trigger takes one sample from the
+modulators. A disconnected clocked source reads zero. Height rounds to
+the nearest beat per volt. Dwell modulation adds five percentage points
+per volt to a two-beat hand cycle, bounded to 5–90 percent. Tempo adds
+10 beats per minute per volt, bounded to 60–300. With a divided juggler
+clock the base interval spans two or three clock beats. Swing cancels
+in a pair. A three-beat interval retains one swing offset.
+
+The [queue](patch/engine.mjs) rests when the current slot is empty.
+Otherwise it chooses a free landing using the bend policy. Nearest breaks
+ties down. Lower and Higher use the nearest boundary if no candidate
+satisfies the requested direction. A held two skips the release. The
+generator drops the transient and repeats the recurrent block until
+labels and hand phase return. Timing uses actual scheduled gaps, with
+dwell capped at 90 percent of the horizon. The clock rounds to 0.01 s.
+Loops longer than 60 seconds cannot become scores. The previous loop
+remains available while correcting an invalid edit.
+
+The patch bay uses up to 16 nodes and 48 cables. Signals are virtual,
+feed-forward and sampled at juggler beats, with grip and release
+observations available to scopes every tick. There is no hardware or
+audio output, dynamic addition or removal of balls during a loop, or
+feedback from the juggler to the generators. Poi remain in Scores.
+
+## Edit a score
+
+Choose View in the editor toolbar to switch between Ruby, Elixir and a
+read-only JSON preview. The check mark identifies the current view.
+Switching leaves the playhead and camera in place. Switching back without
+editing restores the original formatting. After an edit, switching
+languages converts the latest draft. JSON shows the data that Save
+writes to a JSON file. Return to Ruby or Elixir to edit.
+
+Each example keeps its own draft and last valid preview until reload.
+Restore example discards that example's edits. If a draft is incomplete,
+fix the highlighted error or restore the original to use View and Save.
+
+```ruby
+Gravilator.scene(duration: 4, gravity: 9.81) do
+  hand :right, at: [0.3, 1, 0]
+  poi :p, hand: :right, length: 0.6, angle: 65
+end
+```
+
+```elixir
+scene(duration: 4, gravity: 9.81)
+|> hand(:right, at: [0.3, 1, 0])
+|> poi(:p, hand: :right, length: 0.6, angle: 65)
+```
+
+After `scene/1`, each pipeline stage takes a scene as its first argument
+and returns a new scene. A single throw uses `|> toss(:a, ...)`. The converter collects
+consecutive throws into a list of tuples. The 3D editor still lets you
+select and edit each throw individually.
+
+```elixir
+scene(duration: 2)
+|> hand(:left, at: [-0.3, 1, 0])
+|> hand(:right, at: [0.3, 1, 0])
+|> ball(:a, hand: :left)
+|> tosses([
+  {:a, from: :left, to: :right, at: 0, flight: 0.8},
+  {:a, from: :right, to: :left, at: 1, flight: 0.8}
+])
+```
+
+The [downloaded program](native.mjs) imports the functions once inside
+`Score`. Its `tosses/2` folds the list with `Enum.reduce/3`, matching each
+tuple against `{id, options}`. Each stage prepends one row at a time.
+The final `rows/1` restores declaration order before JSON encoding.
+
+The browser parses the declarative subset without evaluating host code.
+Write one call or throw tuple per line. Use double-quoted names made of
+letters, digits and underscores, or use Ruby symbols and Elixir atoms
+such as `:right`. Quote the names true, false and nil. Use decimal
+numbers, three-element coordinate arrays and # comments. Conversion preserves
+the calls and comment text. It can change spacing and parentheses.
+
+### Open and save scores
+
+Choose Open or Save, then Ruby (.rb), Elixir (.exs) or JSON (.json).
+Use the arrow keys to select a format, Enter to confirm and Escape to
+close the menu. Save downloads a copy in the chosen format without
+changing the editor language or draft. Fix any score errors before saving.
+
+Open creates a separate draft and keeps the previous one in the library.
+The file limit is 500 kB. Ruby and Elixir accept the editor's literal
+score or the complete standalone program saved here. They preserve
+comments. JSON contains the ordered score rows without comments and
+opens as editable Ruby. Patch graphs and 3D exports have their own controls.
+
+The browser reads scores without running uploaded code. To use loops
+or functions beyond the editor syntax, save a Ruby or Elixir program,
+edit it locally and run your own code. Choose Open and then JSON to load
+the expanded result.
+
+```sh
+ruby gravilator.rb > score.json
+elixir gravilator.exs > converted.json
+```
+
+For example, replace the scene in a saved Ruby file with this block, keeping
+the builder and the final JSON output.
+
+```ruby
+score = Gravilator.scene(duration: 3) do
+  hand :left, at: [-0.3, 1, 0]
+  ball :a, hand: :left
+  3.times do |beat|
+    toss :a, from: :left, to: :left, at: beat, flight: 0.7
+  end
+end
+```
+
+In the saved Elixir file, replace the body of `Score.build/0` with
+the following to generate the same three throws. The comprehension can
+also filter beats or compute flight times. Import the resulting JSON for
+an editable expansion.
+
+```elixir
+throws =
+  for beat <- 0..2 do
+    {:a, from: :left, to: :left, at: beat, flight: 0.7}
+  end
+
+scene(duration: 3)
+|> hand(:left, at: [-0.3, 1, 0])
+|> ball(:a, hand: :left)
+|> tosses(throws)
+|> rows()
+```
+
+## Explore the library
+
+The 273 scores include [nine equipment scenes](equipment-examples.mjs),
+[five material studies](material-examples.mjs),
+seven starting examples, [24 poi experiments](poi-examples.mjs),
+[216 passing studies](studies.mjs) and [12 extreme ensembles](extremes.mjs).
+Use Extreme to open Orbital foundry with 48 projectiles and 16 poi.
+Try Pendulum wave for a row of 24 independent tethers, Tidal floor for
+a ripple of 49 vertical throws or Cable loom for 10 shuttles weaving
+across a curtain of 10 poi. The ensembles have 20 to 64 moving props.
+
+Mixed selects 42 scores combining poi and throws. Passes cycles through
+the [24 formations](formations.mjs) with Next score. Search within the
+collection by title, formation, note or [release phrase](motifs.mjs).
+All clears the filters. Each letter names a thrown prop, brackets group
+simultaneous launches and a dot means a rest. The numbered route for A
+refers to stations H0, H1 and so on. Each score opens as editable Ruby.
+
+Large ensembles open with the prop list collapsed. Show props reveals
+individual grips, speeds and tension. Names toggles the labels in the
+viewport. The free and held totals count a poi by its handle, including
+when its head is moving. Use Expand for a wider view.
+
+The [distinctness tests](tests/library.test.mjs) compare the 216 compiled
+passing studies in three ways.
+
+- Compare the binary matrix of launches after removing rests, repeated
+  periods, changes of origin, reversal and prop names.
+- Compare the weighted, undirected graph of transfers between stations.
+  Each station contributes a sorted profile of edge frequencies and
+  neighbouring profiles. Divide frequencies by their common divisor.
+  Different profiles rule out a relabelling or a repeated cycle.
+- Project all transfers onto the floor and compare the sets of undirected
+  segments, ignoring timing, height and repeated trips.
+
+Each test distinguishes all 216 studies. At least 75% of each study's
+throws travel more than 30 cm horizontally. At least two props are in
+flight for at least half the study, measured on the 0.01 s grid. These
+checks do not establish perceptual novelty, clearance or human feasibility.
+The seven starting examples retain their simple experimental controls.
+
+- Compare Cascade with Fixed hands using Closest approach. Their grip
+  histories agree even though only one pair of paths intersects.
+- Set Cascade to a 0.40 s interval and shift First snapshot by 0.20 s.
+  Repeat with a 0.20 s interval.
+- In Exchange change the first flight from 0.80 s to 0.79 s or 0.81 s.
+  Check which extreme sign gains a tick.
+- Compare Over the top, Interrupted turn and Inverted drop. Follow the
+  tension through a swing, a slack fall and the next taut interval.
+- Rotate Orbit and swing to see the plane of the second orbit.
+
+## Coordinates and timing
+
+Use metres with positive y upwards and z for depth. Give the scene
+duration, release times and flight durations in seconds to two decimal
+places. A scene has up to 64 hands, 64 props and 60 seconds. A ball's
+`hand:` names its first throwing hand. The next receiver must match the next
+release, including across the seam. A flight is [release, catch). A fixed
+hand allows multiplexes and immediate rethrows. A ball's optional
+`offset:` displaces both endpoints from the hand, keeping a grip slot
+visible in a multiplex. A hand with a distinct `release:` point alternates
+catches and releases, travelling between them with cubic smoothstep.
+
+For a ball, pipe, club or ring with flight fraction u and duration T, the centre
+interpolates linearly
+between endpoints plus gT²u(1−u)/2 in the vertical direction. The browser
+assumes catches succeed. Closest approach compares centres in 3D on a
+0.01 s grid, before projection. Paths can intersect or exceed human reach.
+
+## Dimensions, assemblies and collisions
+
+Open Studio and choose Thread the bore. In Scene select Pipe Bore. The
+outside diameter and wall thickness determine the clear opening. Select
+Ring Inner to see its attachment to Ring Outer.
+
+- Give either `diameter` or `radius` in metres. The editor links these
+  fields. Use `height` for the local Y dimension before scale. A pipe
+  opens along Y and a ring faces Z. A ring's `thickness` is the diameter
+  of its circular rim. A pipe's is the radial wall thickness. Both must
+  be smaller than the outside radius. On poi it sets the cord diameter.
+- Give either `mass` in kilograms or `weight` in newtons. The compiler
+  divides a specified weight by scene gravity. Keeping that weight fixed
+  while changing gravity changes the mass. A fixed mass has a different
+  weight under different gravity.
+- `restitution` sets bounce from 0 to 1. `flexibility` ranges from 0 to
+  1 and `viscosity` from 0 to 10. These two are simulation controls.
+  They reduce rebound, control fabric compliance and damping, and affect
+  cord bending and losses. They have no calibrated material units.
+
+In Orbital assembly, one hand supports three connected parts. Attach to
+sets `parent` to an earlier ball, pipe or ring on the same initial hand.
+Throw the root. Children rotate their local offsets with the parent,
+inherit its grip state and may spin locally. The grip histogram counts
+each declared part. The [assembly study](../../pages/20260819100800_grip_algebra/analysis/studies/assemblies.md)
+distinguishes inherited support from direct contact and counts
+instantaneous rethrows hidden by the grip trace.
+Internal contacts are excluded and the assembly's
+mass is the sum of its parts.
+
+```ruby
+Gravilator.scene(duration: 2, contacts: 1) do
+  hand :H, at: [0,1,0]
+  pipe :Guide, hand: :H, diameter: 0.6, thickness: 0.03, height: 0.4
+  ring :Rim, hand: :H, parent: :Guide, diameter: 0.68, rotation: [90,0,0]
+  ball :Bead, hand: :H, parent: :Rim, offset: [0.24,0,0], mass: 0.04
+end
+```
+
+Collisions (`contacts: 1`) enable [contact response](contacts.mjs).
+Use `collide: 0` for a prop that should pass through others. Hidden
+objects are excluded. The solver samples four times per 0.01 s tick.
+It checks moving ring rims and open pipe walls in local coordinates.
+Try Turning gate and use Next impact to seek to the nearest displayed
+tick. Change the ring's Y spin from 250 to 180 degrees per second
+to clear the ball.
+
+At least one object must be in free flight. Grips, poi, supported diabolos
+and meshes are prescribed boundaries. Inverse mass splits the separation
+and rebound between free bodies. The velocity correction decays towards
+the scheduled catch. The score prescribes spin throughout. This model
+does not predict missed catches, angular impulses or frictional rolling.
+Hollow pairs and long shapes use sampled contact points. Other solids
+use bounding spheres. Thin or fast surfaces can cross between samples,
+and nonuniform scaling and soft surfaces give approximate contacts.
+
+## Equipment and sources
+
+Choose Studio in the library. In Scene select a prop or Source from the
+object menu and choose + Add. For a source, choose its type and apply
+changes. For a throw, select a prop first and then add Toss. Adding a new
+prop creates fixed grips when the existing hands are moving.
+
+```ruby
+Gravilator.scene(duration: 2) do
+  hand :L, at: [-0.5, 1, 0]
+  hand :R, at: [0.5, 1, 0]
+  diabolo :Spool, hand: :L, other: :R, length: 1.4, travel: 0.6
+  scarf :Silk, hand: :L, drag: 4, flutter: 0.09
+  source :Fan, type: :wind, position: [-1, 1.6, 0], direction: [1, 0, 0]
+  toss :Silk, from: :L, to: :L, at: 0, flight: 1.4
+end
+```
+
+- A diabolo has two fixed stick tips. Its axle follows a prescribed
+  oscillation on an ellipse with those tips as foci. The sum of string
+  lengths equals `length` in metres. The fraction `travel` sets the
+  excursion along the major axis from 0 to 0.98. The grip analysis counts
+  the supported diabolo once. The model omits releases, wrapping and
+  friction between string and axle.
+- Use `club` and `ring` for throws with signed whole `turns` per flight.
+  The club turns end over end and the ring flips about its local Y axis.
+  Independent `spin` continues during holds.
+- Use `scarf`, `cotton`, `paper` and `bubble` with `drag` in inverse seconds
+  and `flutter` in metres. The [path calculation](motion.mjs) solves a
+  linear drag trajectory between prescribed endpoints. Bubbles use 15%
+  of scene gravity. Flutter and local drift taper to zero at both ends.
+  The [fabric solver](space/fabric.mjs) advances an 11 by 11 scarf grid
+  with a centre pin and a closed cotton shell with 14 points on each of
+  11 latitude rows. Neighbour, diagonal and second-neighbour constraints
+  model stretching, shear and bending. Local wind, drag, motion and
+  gravity displace points. Cotton also has a stronger restoring force.
+  Try Wind tunnel. Set flexibility to zero to compare a rigid surface.
+  GLB stores up to 32 interpolated shape targets per soft object.
+  The model omits tearing, cloth self-contact and bubble merging.
+
+Use up to eight sources with at most 256 particles or segments in total.
+Set `position` in metres and give directed sources a nonzero `direction`.
+Use `visible: 0` to disable a source. The [defaults](equipment.mjs) list
+the settings for each type. Source hardware, streams, rays and particles
+do not enter the grip or closest-approach calculations.
+
+- Wind, gas and steam produce directional currents. A radiator adds a
+  warm point light and an updraft. These currents affect the four light
+  materials during flight. Adjust speed in m/s, lifetime in seconds
+  (`life`), spread and count. The particle phase resets with the score.
+- Water samples a continuous ballistic jet. Rain distributes drops
+  across a disc. A shower emits a diverging spray. Drops do not pool
+  or collide with surfaces.
+- Light creates a visible point source. Laser draws a parallel bundle
+  along its direction with a separate spotlight for illumination.
+  Each ray passes through the first lens aperture it intersects.
+  The thin-lens approximation uses `focus` in metres. Only the displayed
+  rays bend. The spotlight and camera do not refract.
+- Radiation draws expanding circular wavefronts. The radiator, laser
+  and radiation displays do not predict heat transfer, dose or exposure.
+
+The [emitter renderer](space/sources.mjs) exports moving geometry to GLB.
+The bubble film and soft edges of steam use browser shading. Other
+renderers receive transparent materials. Ruby, Elixir and JSON preserve
+the editable commands.
+
+## Poi dynamics
+
+A poi has an ideal massless inextensible cord and a point head. Supply
+`length:` in metres. Defaults are 0.12 kg for `mass:` and zero for the
+remaining options. Initial `angle:` starts at the downward vertical and
+`azimuth:` sets the plane about the vertical, both in degrees. Use
+`omega:` in rad/s and `sideways:` in m/s perpendicular to that plane.
+The initial velocity is relative to the grip. Linear `drag:` in inverse
+seconds damps relative velocity. Drive a dedicated grip by adding
+`sway:` and `orbit:` vectors multiplying sine and cosine at a given
+`cycle:` in seconds. A driven hand requires at least the sine vector.
+
+The [solver](pendulum.mjs) uses fourth-order Runge–Kutta steps of at most
+2.5 ms, shortening them for fast angular motion. It projects taut states
+back to the sphere, locates changes of constraint by bisection and stores
+samples every 0.01 s for seeking. A slack head can fall inside the sphere.
+The next outward crossing loses radial velocity relative to the grip.
+The [derivation and Lean checks](../../pages/20260819100800_grip_algebra/analysis/studies/sampling.md)
+describe the force and impulse. The displayed force excludes the instantaneous
+impulse.
+
+The [cord](space/tether.mjs) follows the grip and head. A cord that goes
+slack uses 24 equal links throughout the animation. At the start of each
+slack interval, an arc gives the interior points their initial positions.
+Each subsequent sample advances them with damped inertia and gravity,
+softens tight folds and restores the link lengths with both ends fixed.
+Tension straightens the cord. Seeking and GLB export use the same samples.
+Try Inverted drop at 0.25 s or Moving drop at 3.70 s.
+
+The independent shape model does not feed forces back into the head.
+
+Turn on Cord contact (`tangles: 1`) for at least two visible solid poi.
+The [coupled solver](cords.mjs) starts from the independent trajectories
+and advances the grips, links and weighted heads together. Each 0.01 s
+tick contains eight substeps. Each substep projects lengths, limits tight
+bends and separates nearby segments of different cords. Contact adds
+damping. The force arrow follows the last link. A wrapped cord can pull
+without straightening. Try Braid and release at 2 s and again at 4.5 s.
+
+The independent pendulum derivation above applies only to independent
+poi. The coupled model approximates tension and contact. It can miss
+very fast crossings, omits same-cord knots and head-to-head response,
+and offers no guarantee that a tangle will persist or release. Computing
+all pairs on long scores with many poi can slow editing.
+
+The handle stays held even when tension vanishes. Ball schedules cycle.
+Poi playback stops at the last sample because the final physical state
+may differ from the initial one. Play then restarts the experiment. The
+contact signs alone can still repeat over that observation window.
+
+## Verification
+
+Run from `demo/` with Node 22 or later, Ruby with JSON, Elixir with the
+built-in JSON module and Playwright. The native tests run the library with
+both interpreters and compare every emitted row with the browser parser.
+
+```sh
+npm run test:gravilator
+GRAVILATOR_PREVIEWS=../tmp/gravilator npx playwright test gravilator
+```
+
+The optional integration check imports twelve generated files in a fresh
+background Blender process. It verifies materials, mesh geometry, camera,
+light, motion, coordinate conversion and the connections along a cord
+as it tightens, then saves editable copies.
+Tested with Blender 5.0.1. From the repository root run
+
+```sh
+node demo/gravilator/tests/export-scenes.mjs tmp/gravilator
+blender -b -t 2 --factory-startup --python-exit-code 1 --python demo/gravilator/tests/check_blender.py -- tmp/gravilator
+```
+
+The [study](../../pages/20260819100800_grip_algebra/analysis/studies/sampling.md)
+also gives the exact sampling criterion and the real-time separation
+proof. The delivery gate stages the complete runtime including the shared
+holding, number and sky modules against a 288 KiB file budget.
+
+The studio adapts the sibling Gravilator project's live coding concept,
+ball and poi examples and uniform-acceleration calculation. The original
+React workspaces, older scene grammars, radial gravity and general rigid-body
+engine are separate from this static edition.

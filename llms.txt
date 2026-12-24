@@ -78,6 +78,7 @@ Thematic pairs with essays on this site — probabilistic media, inner formation
 - [Running Entropy demo](https://amaaov.github.io/demo/running_entropy/index.html): WebGL demoscene experience
 - [Kompone demo](https://amaaov.github.io/demo/scenes/kompone/kompone/index.html): Snake game variant
 - [Holding Topology Animator](https://amaaov.github.io/demo/holding_topology_animator/index.html): Generate, validate and animate siteswaps ([Русский](https://amaaov.github.io/demo/holding_topology_animator/ru.html))
+- [Gravilator](https://amaaov.github.io/demo/gravilator/index.html) — Edit juggling scenes in 3D, export animations to Blender, connect nodes and convert scores between Ruby and Elixir.
 - [Holding Calculator](https://amaaov.github.io/demo/holding_calculator/index.html): Estimate throw height, flight time, dwell ratio and catch counts
 - [3D juggling simulator for club passing](https://amaaov.github.io/pages/20260824170700_holding_topology_passing/court.html) with passing siteswap presets and step controls
 - [Holding Topology FM-1](https://amaaov.github.io/demo/holding_topology_fm1/index.html): Juggling sonification and siteswap music with a feedback synthesizer

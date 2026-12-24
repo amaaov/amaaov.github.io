@@ -27,6 +27,7 @@ Covers:
 - `holding_topology_animator`
 - `holding_calculator`
 - [Holding Numerology](holding_numerology/README.md) and its arithmetic lab. Run `npm run test:numerology` from `demo/` for the mathematical checks and offline page budget.
+- [Gravilator](gravilator/README.md) with a perspective 3D scene editor, animated GLB export, a touch-friendly node editor, Ruby and Elixir scores, poi dynamics and a grip comparison. Run `npm run test:gravilator` for the language, library, motion and delivery checks. The demo pretest now needs Ruby and Elixir with their JSON modules.
 - [Grip Algebra](grip_game/README.md)
 - `juggling_video`
 

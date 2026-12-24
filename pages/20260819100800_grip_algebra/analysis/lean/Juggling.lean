@@ -15,3 +15,6 @@ import Juggling.Pair
 import Juggling.TwoHeights
 import Juggling.Readings
 import Juggling.Separation
+import Juggling.Sampling
+import Juggling.Assemblies
+import Juggling.Opportunities

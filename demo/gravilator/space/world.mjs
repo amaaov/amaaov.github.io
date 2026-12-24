@@ -1,0 +1,110 @@
+import {fabric} from './fabric.mjs'
+import {flightPoint,handAt,pose} from '../model.mjs'
+import {add} from './camera.mjs'
+import {tether,link} from './tether.mjs'
+import {colors,defaults} from './properties.mjs'
+import {sources} from './sources.mjs'
+import {quaternion,rotate,geometry} from './geometry.mjs'
+import {solid} from './body.mjs'
+export {geometry} from './geometry.mjs'
+export {transform} from './body.mjs'
+
+function extent(o,scale=o.scale??defaults.scale){
+  const k={box:Math.sqrt(3),cylinder:Math.SQRT2,club:2.05,diabolo:1.42,scarf:1.3,paper:1.25,cotton:1.15}[o.shape]??1
+  return Math.max(o.radius??defaults.radius,(o.height??0)/2)*Math.max(...scale)*k
+}
+
+export function world(scene){
+  const surfaces=new Map(),fabrics=new Map()
+  const paths=new Map(), cords=new Map(), hands=[...scene.hands.keys()]
+  const pivots=new Set(scene.props.filter(p=>p.tether).map(p=>p.hand))
+  for(const p of scene.props) if(p.other){pivots.add(p.hand);pivots.add(p.other)}
+  const lo=[Infinity,Infinity,Infinity],hi=lo.map(v=>-v)
+  // A single box around a wide circular formation has empty corners. Retain
+  // the sampled centres and radii for a tighter camera fit in large scenes.
+  const samples=scene.props.length>8?[]:null
+  function include(point,pad=0.07){
+    if(samples) samples.push([point,pad])
+    point.forEach((v,i)=>{
+      lo[i]=Math.min(lo[i],v-pad)
+      hi[i]=Math.max(hi[i],v+pad)
+    })
+  }
+  const emissions=sources(scene,include)
+  for(const id of hands){
+    include(scene.hands.get(id))
+    if(scene.releases.has(id)) include(scene.releases.get(id))
+    if(scene.drives.has(id)) for(let j=0;j<scene.period;j++) include(handAt(scene,id,j))
+  }
+  for(const p of scene.props){
+    if(p.options.visible===0) continue
+    const pad=extent(p.options)
+    include(add(scene.hands.get(p.hand),p.offset??[0,0,0]),pad)
+    if(['scarf','cotton'].includes(p.kind)) fabrics.set(p,fabric(scene,p))
+    if(['ring','pipe'].includes(p.options.shape)){
+      const width=p.options.thickness? p.options.thickness/p.options.radius:undefined
+      surfaces.set(p,geometry(p.options.shape,width))
+    }
+    if(p.other){
+      const path=Array.from({length:101},(_,i)=>pose(scene,p,i*scene.period/100).position)
+      for(const point of path) include(point,pad)
+      paths.set(p.id,path)
+    }
+    if(p.frames){
+      cords.set(p,tether(scene,p,include))
+      for(const f of p.frames) include(f.position,pad)
+      const stride=Math.max(1,Math.floor(p.frames.length/1200))
+      paths.set(p.id,p.frames.filter((_,i)=>!(i%stride)).map(f=>f.position))
+    }
+    if(p.parent||p.track){
+      const path=Array.from({length:scene.period+1},(_,t)=>pose(scene,p,t).position)
+      paths.set(p.id,path)
+      for(const point of path) include(point,pad)
+      continue
+    }
+    for(const f of p.flights){
+      const key=JSON.stringify([f.from,f.to,f.duration,f.offset,f.kind,f.drag,f.flutter])
+      if(!paths.has(key)) paths.set(key,Array.from({length:65},(_,i)=>flightPoint(scene,f,i/64)))
+      for(const point of paths.get(key)) include(point,pad)
+    }
+  }
+  for(const m of scene.meshes){
+    if(m.options.visible===0) continue
+    for(const k of [{},...m.keys]){
+      const scale=k.scale??m.options.scale??defaults.scale
+      include(k.position??m.options.position??defaults.position,extent(m.options,scale))
+    }
+  }
+  if(!Number.isFinite(lo[0])) include([0,0,0],1)
+  const center=lo.map((v,i)=>(v+hi[i])/2)
+  const bounds=Array.from({length:8},(_,k)=>lo.map((v,i)=>k&(1<<i)?hi[i]:v))
+  function frame(t,objects=scene.props.map(p=>pose(scene,p,t))){
+    const items=hands.map(id=>{
+      const grip=handAt(scene,id,t)
+      const marker=pivots.has(id)
+        ?{shape:'cylinder',position:grip,rotation:quaternion([0,0,90]),scale:[0.022,0.09,0.022]}
+        :{shape:'ring',position:add(grip,[0,-0.078,0]),rotation:quaternion([90,0,0]),scale:[0.092,0.092,0.092]}
+      return {id,type:'hand',color:'bed9e5',visible:1,metallic:0.3,roughness:0.4,...marker}
+    })
+    for(const [i,p] of scene.props.entries()){
+      const obj=solid(p,p.kind,t,scene.period,colors[i],objects[i].position,objects[i].u,objects[i].parentRotation)
+      if(fabrics.has(p)) obj.surface=fabrics.get(p)(t)
+      if(surfaces.has(p)) obj.surface=surfaces.get(p)
+      items.push(obj)
+      if(p.other){
+        const a=scene.hands.get(p.hand),b=scene.hands.get(p.other)
+        items.push(link(p.id,'f5e1bb',obj.visible,0,a,obj.position),link(p.id,'f5e1bb',obj.visible,1,obj.position,b))
+        const size=obj.scale[0]*0.1
+        items.push({...obj,type:'stripe',shape:'sphere',effect:true,color:'fff5d8',scale:[size,size,size],
+          position:add(obj.position,rotate(obj.rotation,[obj.scale[0]*0.94,obj.scale[1],0]))})
+      }
+      if(cords.has(p)){
+        const points=cords.get(p)(t,handAt(scene,p.hand,t),obj.position)
+        for(let j=1;j<points.length;j++) items.push(link(p.id,obj.color,obj.visible,j-1,points[j-1],points[j],(p.options.thickness??0.01)/2))
+      }
+    }
+    for(const m of scene.meshes) items.push(solid(m,'mesh',t,scene.period,'84baff'))
+    return items.concat(emissions(t))
+  }
+  return {scene,center,bounds,samples,paths:[...paths.values()],floor:lo[1]-0.08,frame}
+}

@@ -1,0 +1,107 @@
+{
+  "checks": {
+    "blocks": 3120,
+    "transients": 807,
+    "labelExtensions": 1003,
+    "handExtensions": 223
+  },
+  "variable": {
+    "windows": 3276,
+    "overestimates": 2530,
+    "witness": {
+      "free": 24,
+      "local": 108,
+      "period": 240
+    }
+  },
+  "examples": [
+    {
+      "word": "3",
+      "windings": [
+        3
+      ],
+      "named": 3,
+      "full": 6
+    },
+    {
+      "word": "531",
+      "windings": [
+        2,
+        1
+      ],
+      "named": 6,
+      "full": 6
+    },
+    {
+      "word": "441",
+      "windings": [
+        3
+      ],
+      "named": 9,
+      "full": 18
+    },
+    {
+      "word": "55500",
+      "windings": [
+        1,
+        1,
+        1
+      ],
+      "named": 5,
+      "full": 10
+    }
+  ],
+  "grid": 2346,
+  "cascades": [
+    {
+      "swing": 0,
+      "dwell": 30,
+      "ticks": [
+        96,
+        144,
+        0,
+        0
+      ]
+    },
+    {
+      "swing": 40,
+      "dwell": 30,
+      "ticks": [
+        96,
+        144,
+        0,
+        0
+      ]
+    },
+    {
+      "swing": 50,
+      "dwell": 30,
+      "ticks": [
+        108,
+        120,
+        12,
+        0
+      ]
+    },
+    {
+      "swing": 0,
+      "dwell": 50,
+      "ticks": [
+        0,
+        240,
+        0,
+        0
+      ]
+    },
+    {
+      "swing": 50,
+      "dwell": 50,
+      "ticks": [
+        60,
+        120,
+        60,
+        0
+      ]
+    }
+  ]
+}

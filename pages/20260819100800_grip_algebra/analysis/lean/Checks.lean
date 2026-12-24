@@ -182,3 +182,14 @@ run_cmd do
 #print axioms HoldingTopology.thirdSeparation
 #print axioms HoldingTopology.Separation.upper12
 #print axioms HoldingTopology.Separation.upper26
+
+#print axioms HoldingTopology.Sampling.exactIffBalanced
+
+#print axioms HoldingTopology.Assemblies.preservesIffCovers
+#print axioms HoldingTopology.Assemblies.quarter
+#print axioms HoldingTopology.Assemblies.sharp
+#print axioms HoldingTopology.Opportunities.decode
+#print axioms HoldingTopology.Opportunities.sameEvent
+#print axioms HoldingTopology.Opportunities.advantage
+#print axioms HoldingTopology.Opportunities.rescue
+#print axioms HoldingTopology.Opportunities.rotatingWitness

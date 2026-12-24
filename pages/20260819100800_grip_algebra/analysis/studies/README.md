@@ -2,6 +2,8 @@
 
 Try [the rhythm game](../../../../demo/grip_game/index.html). Two people can play the same release counts with very different waits for the next ball. The question here is which information about one performance is enough to continue it as another.
 
+[What is still possible at the next catch?](continuation.md) follows the same ball through a change of hands, computes the length of an opening and tests whether two rescues fit. [Twelve transition hypotheses](interventions.md) separate counterexamples, measurements and open questions Q32–Q38.
+
 ## What has been checked
 
 The [physical limits supplement](limits/README.md) studies releases with passive floor support, guided objects, hand and prop constraints, and simulation error. Its [L001–L120 catalogue](limits/catalogue.md) has a separate Lean audit and [measurement plan](limits/experiments.md).
@@ -18,6 +20,14 @@ The [catalogue](catalogue.csv) points to a Lean declaration, its hypotheses, the
 | R001-R025 | Counterexamples | [Rejected](proofs/Rejected.lean) |
 
 The [31 questions](questions.csv) distinguish local results, unfinished Lean goals, experimental questions and literature leads. The [34 families](families.csv) and [16 foundations](foundations.csv) connect the identifiers to model assumptions. The [bibliography](bibliography.csv) preserves 91 discovery records from the supplied literature collection. Their presence does not establish priority, applicability or the current status of an open problem. The [finite results](results.json) are reproducible separately from Lean. Only the numerical checks for H057 and H067 use floating-point comparisons in the H/R catalogue.
+
+## Same grips, different paths
+
+[Toss Ornament and the patch bay](ornament.md) separate queue return, labelled return and hand phase. The swing study distinguishes a late forecast from a change in free time and recovers double holds from the free share and the mean count when at most two are held.
+
+[Gravilator](../../../../demo/gravilator/index.html) compares two cascades with the same labelled hand contacts. In one, successive throws collide. [The study](sampling.md) gives the real-time encounter criterion and an independent discrete result. Periodic sampling recovers the full sign shares at every offset exactly when entries and exits balance in each offset class. Both statements have Lean proofs. The [poi comparison](sampling.md#a-held-handle-with-zero-tension) shows how the same continuous grip can accompany a loaded cord or a slack fall. It includes the tension and radial impulse identities.
+
+[Parts, persistent holds and invisible rethrows](assemblies.md) compares a ball fixed to a ring with one kept in a separate grip. The two additions change the mixed complex differently. With three varying grips and a fourth always held, identical pair statistics can hide exactly a quarter of the observation time. The same study counts the schedules behind a complete labelled trace.
 
 ## Which results overlap?
 

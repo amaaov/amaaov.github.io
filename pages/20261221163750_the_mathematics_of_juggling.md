@@ -476,6 +476,10 @@ $$
 
 Eight tours give ten different strings apiece. On six others you can move eight catches along, change the names and read exactly the same tour. Your ten cuts give only two different strings on each of those circles. That makes fourteen tours up to renaming and choice of start. Read each backwards and you can lay them out in seven pairs.
 
+Draw four circles on your side of the table, one for each hand of two jugglers. Stop just after the first catch and put 1, 5, 6 and 7 in the circles from left to right. Each time you push a scrap away, put the next one you take in the circle you just emptied. Read across after eighty moves. You have 5, 7, 6 and 1. Put a finger on the 6. It’s home. The other three need two more trips round the score to get back to their own hands.
+
+Try a fifth circle. Leave it empty at the start. Counting the next catch as one, put catches 36 through 39 in the circle that was already empty before the release. On every other catch follow the old rule. After eighty moves even the empty circle is back where it started. [All fourteen tours](20260819100800_grip_algebra/analysis/studies/continuation.md#which-hand-gets-the-ball) close in one round with a spare hand, though the places to use it vary.
+
 #### Two more scraps
 
 Cut two more scraps and write 8 and 9. Choose nine balls above and move the wait limit from nine to eleven. The tour stays at 252 steps. There are 126 choices of four and just as many of five, and this time you visit each exactly once. [See how eighteen catches generate the whole tour](20261221163750_the_mathematics_of_juggling.html#text-14).

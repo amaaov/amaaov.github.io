@@ -116,6 +116,8 @@ Start with two recorded copies of the same signal. Exchange the receiver paths a
 
 For the two ideal scores, mark every interval made uncertain by timing or reception. If their combined length in the two takes is strictly less than S, they cannot cover all the disagreement at any shift. This gives a conservative test when the surviving decisions are correct. Drift, a different tempo on the second take or a grip missed by a live sensor can violate the assumptions. The comparison can establish that two records differ without identifying either performance.
 
+There is another way to lose the order, even with a perfect receiver. Keep a tally of every four-tick phrase and erase the strip. [Two three-ball scores](20260819100800_grip_algebra/analysis/studies/continuation.md#time-enough-to-act) give the same tally and the same number of pairs of releases at every separation. Start listening at tick ten. In one score B is due five ticks later, in the other C is due in four. For a rehearsal that needs a long pause, mark where each silence begins and ends before you put the strip away.
+
 How much of that margin will a real pair of hands leave? Try the one-beat dwell first. Record the moment when one ball comes in as the other leaves, with an independent view of both hands. The player can sustain the note across that exchange. Listen for a little intake of breath from the instrument.
 
 ## Reproducing the study

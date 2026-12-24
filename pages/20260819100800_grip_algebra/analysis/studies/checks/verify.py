@@ -12,6 +12,7 @@ import sys
 import tempfile
 
 import catalogue
+import interventions
 import observation_order
 import packet_phases
 import trade_overlap
@@ -118,6 +119,13 @@ def verify():
     ]
     packets = subprocess.check_output(['node', study/'checks/scheduled_shares.mjs'], cwd=root)
     assert packets==(study/'scheduled_shares.csv').read_bytes()
+    interventions.check()
+    for filename, command in [('openings', [sys.executable, '-B', 'openings.py']),
+                              ('continuations', [sys.executable, '-B', 'continuations.py']),
+                              ('phase_offsets', [sys.executable, '-B', 'phase_offsets.py']),
+                              ('holder-return', ['node', 'holder-return.mjs'])]:
+        result = subprocess.check_output(command, cwd=study/'checks')
+        assert result == (study/(filename+'.json')).read_bytes(), filename
     rhythm = compare.audit()
     audio = rows(study/'onsets.csv')
     for name,pair in zip('XY',rhythm['pair']):

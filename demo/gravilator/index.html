@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Animate throws and poi in 3D, export scenes to Blender, edit Ruby or Elixir scores and compare exact grip times with snapshots.">
+  <link rel="canonical" href="https://amaaov.github.io/demo/gravilator/index.html">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="patch/board.css">
+  <link rel="stylesheet" href="space/scene.css">
+  <title>Gravilator · Juggling studio</title>
+</head>
+<body>
+<header>
+  <a href="../../demos.html">← Demos</a>
+  <div class="draw">
+    <button id="generate" title="Create a new random score">Generate</button>
+    <button id="drawSettings" aria-expanded="false" aria-controls="drawPanel" aria-label="Generation settings and counts" title="Generation settings and counts">⌄</button>
+  </div>
+  <div id="drawPanel">
+    <div class="selectors">
+      <label>Numerology<select id="numerology" title="Shape the next score">
+        <option value="free">Free</option><option value="root">Digit root</option>
+        <option value="prime">Prime</option><option value="mirror">Mirror</option>
+      </select></label>
+      <label>Cosmology<select id="cosmology" title="Modulate lighting and speed during playback">
+        <option value="off">Off</option><option value="solar">Solar</option><option value="lunar">Lunar</option>
+        <option value="storm">Storm</option><option value="drift">Drift</option>
+      </select></label>
+    </div>
+    <div class="drawOptions">
+      <div class="drawInputs">
+        <label>Props<select id="size"><option value="0">Auto</option></select></label>
+        <label>Seed <input id="seed" inputmode="numeric" placeholder="Random" autocomplete="off"></label>
+        <button id="shuffle" title="Keep prop types from the preview and redraw everything else in Free mode">Shuffle current mix</button>
+        <span id="drawError" role="alert"></span>
+      </div>
+      <p id="drawHint"></p>
+      <p>Cosmology varies light and speed during playback. It leaves saved scenes unchanged.</p>
+      <details id="totals">
+        <summary></summary>
+        <p>Combinations ignore order. Sequences count each order of prop types, including repeats.
+          Totals cover the selected numerology and prop count before applying a seed.</p>
+        <strong><span id="magnitude"></span><sup id="exponent"></sup> recipes</strong>
+        <p>Recipes count discrete choices of layout, props, motion, materials, lights, sources and camera. Different recipes can look alike.</p>
+        <output id="recipeCount" aria-label="Exact number of recipes"></output>
+      </details>
+    </div>
+  </div>
+  <a href="../../pages/20260819100800_grip_algebra_en.html"><span>Holding </span>Topology ↗</a>
+</header>
+<main>
+  <div class="title">
+    <h1>Gravilator<span>.</span></h1>
+    <div class="modes" role="group" aria-label="Workspace">
+      <button id="scoreMode" aria-pressed="true">Scores</button>
+      <button id="sceneMode" aria-pressed="false">Scene</button>
+      <button id="patchMode" aria-pressed="false">Patch bay</button>
+    </div>
+    <div class="library">
+      <input id="find" type="search" aria-label="Search library" placeholder="Find score">
+      <select id="example" aria-label="Example"></select>
+      <button id="nextScore" aria-label="Next score" title="Next score"><span>Next score </span>→</button>
+    </div>
+  </div>
+  <div id="collections" role="group" aria-label="Score collections">
+    <button data-family="All" aria-pressed="true">All</button>
+    <button data-family="Studio" aria-pressed="false" title="Props and sources">Studio</button>
+    <button data-family="Extreme" aria-pressed="false">Extreme</button>
+    <button data-family="Mixed" aria-pressed="false" title="Throws with poi">Mixed</button>
+    <button data-family="Studies" aria-pressed="false">Passes</button>
+  </div>
+  <p class="caption"><span id="matches" role="status"></span> <span id="note"></span></p>
+  <div class="patch bar">
+    <label>Preset <select id="preset"></select></label>
+    <div><select id="nodeType" aria-label="Node type"></select>
+      <button id="addNode">+ Add node</button></div>
+    <div><button id="undo">Undo</button> <button id="redo">Redo</button></div>
+    <button id="arrange">Arrange</button>
+    <button id="savePatch">Save patch</button>
+    <label class="upload">Load patch<input type="file" id="loadPatch" accept=".json,application/json"></label>
+    <button id="toScore">Edit as score ↗</button>
+  </div>
+  <div class="studio">
+    <section class="stage" aria-label="Simulation">
+      <div class="view">
+        <div class="viewbar">
+          <button id="projection" title="Toggle projection (5)">Perspective</button>
+          <button id="fit" title="Frame the scene (Home)">Fit</button>
+          <button id="zoomOut" aria-label="Zoom out">−</button>
+          <button id="zoomIn" aria-label="Zoom in">+</button>
+          <button id="expand" aria-pressed="false">Expand</button>
+        </div>
+        <div class="surface">
+        <canvas id="world" tabindex="0" aria-label="3D viewport. Drag to orbit, shift-drag to pan, scroll or pinch to zoom. Use arrow keys or Home to frame."></canvas>
+        <canvas id="annotations" aria-hidden="true"></canvas>
+        <div class="overlay">
+          <strong id="sign"></strong>
+          <span id="gravity"></span>
+          <span id="viewName"></span>
+        </div>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="play">Play</button>
+        <button id="back" aria-label="Previous tick">−</button>
+        <button id="next" aria-label="Next tick">+</button>
+        <output id="stamp" for="time"></output>
+        <select id="rate" aria-label="Playback speed">
+          <option value=".25">¼×</option><option value=".5">½×</option>
+          <option value="1" selected>1×</option><option value="2">2×</option>
+        </select>
+      </div>
+      <input id="time" type="range" min="0" aria-label="Loop time">
+      <div class="guides">
+        <div class="orbit">
+          <button aria-label="Rotate left" id="left">↶</button>
+          <button id="front">Front</button>
+          <button id="sideView">Side</button>
+          <button id="topView">Top</button>
+          <button aria-label="Rotate right" id="right">↷</button>
+        </div>
+        <div class="layers">
+          <label><input id="pan3d" type="checkbox">Pan</label>
+          <label><input id="grid3d" type="checkbox" checked>Grid</label>
+          <label><input id="axes3d" type="checkbox" checked>Axes</label>
+          <label><input id="paths3d" type="checkbox" checked>Paths</label>
+          <label><input id="trails3d" type="checkbox" checked>Trails</label>
+          <label id="forceControl" hidden><input id="forces3d" type="checkbox">Forces</label>
+          <label><input id="labels3d" type="checkbox" checked>Names</label>
+        </div>
+      </div>
+      <div id="forceLegend" hidden></div>
+      <div class="editbar">
+        <select id="transformMode" aria-label="Transform tool">
+          <option value="move">Move</option><option value="rotation">Rotate</option><option value="scale">Scale</option>
+        </select>
+        <span id="toolHint">Pick an object to edit it</span>
+      </div>
+      <div id="ensemble" hidden>
+        <span id="ensembleStatus"></span>
+        <button id="toggleObjects" aria-controls="objects" aria-expanded="false">Show props</button>
+      </div>
+      <div id="objects"></div>
+      <div id="keys" aria-label="Motion keys"></div>
+      <div class="stageTools">
+      <div id="separation">
+        <button id="closest">Closest approach</button>
+        <span id="distance"></span>
+      </div>
+      <button id="impact" hidden>Next impact</button>
+      <button id="export3d" title="Animated scene for Blender">Export 3D · GLB</button>
+      </div>
+      <div class="patch sequence">
+        <div class="row"><strong id="pattern"></strong><button id="nextBeat">Next beat</button></div>
+        <p id="periods"></p>
+        <div id="beats" aria-label="Beat positions"></div>
+        <p id="currentBeat"></p>
+      </div>
+    </section>
+    <section class="patch bay" aria-label="Patch bay">
+      <div class="feedback">
+        <div class="row"><span id="mini"></span>
+          <button id="quickPlay">Play</button><button id="quickBeat">Next beat</button>
+        </div>
+        <p role="status" id="patchMessage" tabindex="-1"></p>
+      </div>
+      <p role="alert" hidden id="patchError"></p>
+      <div id="viewport" tabindex="0" role="region" aria-label="Nodes">
+        <div id="board"><svg id="cords" aria-hidden="true"></svg></div>
+      </div>
+      <details open>
+        <summary>Cables and gain</summary>
+        <div id="wires"></div>
+      </details>
+      <details>
+        <summary>Patch guide</summary>
+        <p>Drag between sockets or choose two by tap or keyboard. Each input takes one cable. Connect another to replace it. Escape cancels. Drag node titles or focus one and use arrow keys on a wide screen.</p>
+        <p>Clock sets beats per minute and alternating long and short gaps. The window repeats a block of juggler inputs. Clock ÷2 and ÷3 advance more slowly. Steps reads up to eight heights, with a, b and c for 10, 11 and 12. Change a single cell with its numbered menu. Route lists cell numbers starting at 1. Random repeats from its seed. Mixer sums two signals and adds a bias.</p>
+        <p>Height takes one beat per volt. Dwell adds five percentage points per volt to the share of a two-beat hand cycle. Tempo adds 10 beats per minute per volt. Adjust gain below the nodes to scale or invert a signal.</p>
+        <p>The juggler reserves one landing per beat and adjusts unavailable heights. Zero rests. A held two keeps the ball in hand. Orange marks adjusted beats. Playback starts at a recurring queue and repeats until the labels and hand phase return.</p>
+        <p>Connect actual height or grip to a scope. Sign reads 0, 5 or 10 V for free, mixed or held. Held measures the fraction held on a 0 to 10 V scale. Gates show individual contacts. Catch, release and loop pulses last one tick.</p>
+        <p>Try Early catch. The steps alternate short and long holds. Change the second cell from 9 to 0 and compare the free share below.</p>
+        <p>Save patch keeps nodes and cables. Edit as score copies the current loop into a new Ruby draft. Patches use virtual signals and fixed hands. Paths can intersect.</p>
+        <a href="../../pages/20260819100800_grip_algebra/analysis/studies/ornament.md">Study of swing and grip timing ↗</a>
+      </details>
+    </section>
+    <section class="inspector" aria-label="Scene properties">
+      <div class="row"><h2>Scene</h2><button id="newScene">New scene</button>
+        <button id="sceneUndo">Undo</button><button id="sceneRedo">Redo</button>
+      </div>
+      <div class="row">
+        <select id="addKind" aria-label="Object type">
+          <option value="mesh">Mesh</option><option value="light">Light</option><option value="ball">Ball</option>
+          <option value="poi">Poi</option><option value="hand">Hand</option>
+          <option value="toss">Toss</option>
+          <optgroup label="Equipment">
+            <option value="diabolo">Diabolo</option><option value="club">Club</option>
+            <option value="pipe">Pipe</option><option value="ring">Ring</option><option value="scarf">Scarf</option>
+            <option value="cotton">Cotton</option><option value="paper">Paper</option>
+            <option value="bubble">Bubble</option>
+          </optgroup>
+          <option value="source">Source</option>
+        </select>
+        <button id="addObject">+ Add</button>
+        <button id="saveView">Save view to score</button>
+      </div>
+      <div id="lightList" role="group" aria-label="Lighting"></div>
+      <label for="entity">Scene collection</label>
+      <select id="entity"></select>
+      <p id="coordinates"></p>
+      <p id="sceneError" role="alert" hidden></p>
+      <div class="row">
+        <button id="applyObject">Apply changes</button>
+        <button id="discardLight" hidden>Discard preview</button>
+        <button id="insertKey">Keyframe</button>
+        <button id="removeObject">Delete</button>
+      </div>
+      <div id="fields"></div>
+      <p role="status" id="sceneStatus"></p>
+      <details>
+        <summary>3D controls</summary>
+        <p>Click a prop or choose it above. Drag a coloured axis to move it. Ball offsets move both endpoints. Move a poi by its hand. For precise changes, enter metres or degrees and apply.</p>
+        <p>Drag to orbit. Shift-drag or enable Pan to move the view. Scroll or pinch to zoom. Focus the view and use arrows, 1 for front, 3 for side, 7 for top, 5 for projection or Home to fit. Save view to score records your current camera.</p>
+        <p>Choose Lighting to set the key direction toward the source, fill and shadows. Add a light to adjust its color and intensity. Point and spot lights have movable markers. Direction points along the rays of a spot or directional light. Apply changes before switching selections.</p>
+        <p>Scene also controls gravity, duration, trail length and camera clipping. The lens uses a 24 mm vertical sensor. Spin uses degrees per second, poi angular speed uses radians per second. Forces shows weight and cord tension on visible poi. Arrow lengths use the same scale within each frame.</p>
+        <p>In Studio, try Diabolo traverse for the two-stick string or Laser focus for a lens. Choose Source and + Add, select its type and apply changes. Visible switches both the emitter and its effects on or off. Select a throwable prop before adding a Toss. Use Attach to on a ball, pipe or ring to follow an earlier prop on the same hand. Throw the parent to move the whole assembly.</p>
+        <p>Meshes are scenery. Set the time, select a mesh and add a keyframe to animate position, rotation and scale. The simulation treats balls and poi heads as points. Shapes do not change collisions or grips.</p>
+        <p>Export 3D saves visible objects, motion, camera and active directional, point and spot lights. Import the GLB in Blender to continue editing. Guides and annotations stay in this viewport.</p>
+      </details>
+    </section>
+    <section class="editor">
+      <div class="row tools">
+        <label for="code">Scene code</label>
+        <button id="open" class="file" aria-haspopup="menu" aria-expanded="false" aria-controls="fileMenu" title="Open a score from a file">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h8v3M3 19l3-8h16l-3 8Z"/></svg>Open
+        </button>
+        <button id="save" class="file" aria-haspopup="menu" aria-expanded="false" aria-controls="fileMenu" title="Save a copy in the chosen format">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Save
+        </button>
+        <button id="view" class="file" aria-label="View" aria-describedby="language" aria-haspopup="menu" aria-expanded="false" aria-controls="fileMenu" title="View score as Ruby, Elixir or read-only JSON">View <strong id="language" aria-live="polite"></strong></button>
+        <div id="fileMenu" role="menu" hidden>
+          <button role="menuitem" tabindex="-1" data-format="ruby">Ruby <span>.rb</span></button>
+          <button role="menuitem" tabindex="-1" data-format="elixir">Elixir <span>.exs</span></button>
+          <button role="menuitem" tabindex="-1" data-format="json">JSON <span>.json</span></button>
+        </div>
+        <input type="file" id="import" aria-label="Score file" hidden>
+      </div>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <textarea id="json" aria-label="JSON preview" readonly hidden></textarea>
+      <p role="alert" hidden id="error"></p>
+      <p id="status" role="status"></p>
+      <button id="restore">Restore example</button>
+      <details>
+        <summary>Score guide</summary>
+        <p>View lets you edit Ruby or Elixir and preview JSON. Edits update the scene immediately. Use one call per line, quoted names or symbols, decimal numbers and three-coordinate lists. Start comments with #. In library patterns, brackets group launches and dots mark rests.</p>
+        <p>Try Cascade in View → Elixir. Start with <code>scene(duration: 2)</code> and pipe the scene into each function. In <code>tosses</code>, write one tuple per line and separate them with commas.</p>
+        <p>Open creates a new draft. Save downloads a copy. JSON omits comments and opens as Ruby. For loops or functions, edit a downloaded program, run <code>ruby gravilator.rb &gt; score.json</code> or <code>elixir gravilator.exs &gt; score.json</code>, then choose Open → JSON.</p>
+        <p>Use metres, seconds (up to two decimals for throws) and gravity in m/s². A scene lasts up to 60 seconds.</p>
+        <p>Declare up to 64 hands and 64 props. Each hand can serve as a passing station. A hand’s three coordinates give its catch point. Add a release point for a moving hand. Alternate its catches and throws with time between them.</p>
+        <p>Give each ball its first throwing hand. Use <code>at:</code> for release time and <code>flight:</code> for flight duration. A ball’s optional <code>offset:</code> gives its displacement from either hand. Return to the starting hand by the next cycle’s first throw. A flight may cross the loop boundary.</p>
+        <p>Use <code>club</code> or <code>ring</code> with whole <code>turns:</code> per throw. A <code>scarf</code>, <code>paper</code>, <code>cotton</code> tuft or <code>bubble</code> responds to air currents. A <code>diabolo</code> needs two fixed stick tips named by <code>hand:</code> and <code>other:</code> and a <code>length:</code> greater than their spacing.</p>
+        <p>Try <code>source :Fan, type: :wind, position: [-1, 1, 0]</code>. Choose a Studio example for gas, steam, water, rain, a shower, light, a laser, a lens, radiation or a radiator. Sources and particles stay outside the grip count.</p>
+        <p>For poi, set <code>length:</code> in metres and <code>mass:</code> in kg. Use <code>angle:</code> in degrees from down, <code>azimuth:</code> in degrees around the vertical, <code>omega:</code> in rad/s, <code>sideways:</code> in m/s and <code>drag:</code> in 1/s. For a moving grip, set the hand’s <code>sway:</code> vector and <code>cycle:</code> in seconds. Add <code>orbit:</code> for the cosine component.</p>
+        <p>The readout shows cord tension and head speed. The cord curves as it goes slack and straightens as it tightens. The handle remains held. Poi playback stops at the end. Play again to restart from the specified initial conditions.</p>
+        <p>Motion follows the score. The model assumes successful catches, uniform gravity and prescribed hand paths. Closest approach finds the smallest distance between two prop centres on the 0.01 s grid. Turn on Collisions in Scene to deflect throws at impact. Next impact seeks to a contact. Turn on Cord contact for coupled poi. Reach is not checked. Compare Cascade with Fixed hands to see a collision at the same grip timings.</p>
+      </details>
+    </section>
+  </div>
+  <section class="analysis">
+    <h2>What did the camera miss?</h2>
+    <p>Compare the full loop with snapshots taken at regular intervals. Shift the first snapshot to see which grips disappear.</p>
+    <canvas id="strip" height="60" aria-label="Holding signs over the loop with sample marks above"></canvas>
+    <div id="distribution" aria-label="Full loop by number held"></div>
+    <div class="measures">
+      <div>
+        <label>Interval <select id="step"></select></label>
+        <label>First snapshot <output for="phase" id="offset"></output>
+          <input type="range" id="phase" min="0" value="0">
+        </label>
+      </div>
+      <div id="comparison">
+        <table>
+          <thead><tr><th>Observation</th><th>α Free</th><th>ακ Mixed</th><th>κ Held</th></tr></thead>
+          <tbody><tr id="exact"><th>Full loop</th></tr><tr id="samples"><th>Snapshots</th></tr></tbody>
+        </table>
+        <p id="verdict" role="status"></p>
+      </div>
+    </div>
+    <details>
+      <summary>How the comparison works</summary>
+      <p>At release a ball becomes free. At its scheduled catch it becomes held until the next release. A poi counts once by its handle and a supported diabolo counts once across both sticks. α means all props are free, κ means all are held and ακ means both states occur together.</p>
+      <p>Each tick lasts 0.01 s. The interval divides the loop into equal parts. For each sign, group the ticks just before entering or leaving it by their offset within the interval. Every starting offset gives the true shares exactly when entries and exits balance in every group. The final tick leads back to the first.</p>
+      <a href="../../pages/20260819100800_grip_algebra/analysis/studies/sampling.md">Grip Algebra study and proof ↗</a>
+    </details>
+  </section>
+</main>
+<script type="module" src="studio.mjs"></script>
+</body>
+</html>

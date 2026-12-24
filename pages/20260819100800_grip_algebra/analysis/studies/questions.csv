@@ -12,10 +12,10 @@ Q10,Prime passing asymptotics,H012 · H016 · H020,Literature lead. Fix hand cou
 Q11,Pinwheel density 5/6,H022 · H028–H030,Literature lead. Slot capacity differs from simultaneous packets. Establish a reduction before transferring a density bound.,Chan Wheel Fix
 Q12,Real periods and complexity,H028–H030,Literature lead. Compare real deadlines with the integer clock only after specifying rounding.,RealWheel WheelCost
 Q13,Short repeating schedules,H022 · H028–H030,Literature lead. A finite state cycle gives existence but need not give a short period.,RealWheel
-Q14,Stronger pinwheel bound,H022 · H028,Literature lead. Reproduce the proposed counterexample in the same window convention.,Wheel RealWheel
+Q14,Stronger pinwheel bound,H022 · H028,Refutation reported by Fujiwara et al. Section 5. Original certificate not reproduced.,Wheel RealWheel
 Q15,Fraenkel’s conjecture,H021 · H024 · H027,Literature lead. Check which disjoint floor sequences also satisfy hand capacity.,Fraenkel Sturm
-Q16,"Lonely Runner, common origin",H023 · H028 · H093,Literature lead. Keep a shared origin distinct from arbitrary phase offsets.,Runner Fifteen
-Q17,Lonely Runner with adversarial phase,H027–H029,Literature lead. Keep arbitrary phases distinct from a common start.,Runner
+Q16,"Lonely Runner, common origin",H023 · H028 · H093,For speeds one through five verified the common-start maximum 1/6. General case unresolved here.,Runner Fifteen phase_offsets.json
+Q17,Lonely Runner with adversarial phase,H027–H029,Exact maximum for the specified offsets of Blanco et al. The minimization over all offsets is outside this check.,Runner phase_offsets.json
 Q18,Littlewood’s two-ratio question,H093,Literature lead. Finite near returns cannot decide an infinite limit.,Weyl TwoClock
 Q19,Identical local counts and spectrum,H025–H026 · H059–H060,Lean checks the 16-slot pair. Enumeration finds four qualifying pairs modulo cyclic shifts for five hits at length 16 and none shorter.,Kabel Homo PSD
 Q20,PacketRisk and anticipatory control,H009 · H017 · H031–H040,Empirical. Collect matched release counts and exposure durations before testing differences in failure rates.,Partner Cascade KM
@@ -30,3 +30,10 @@ Q28,Capacity two for three clocks,H093 · simultaneous contacts,Phase envelope p
 Q29,Rational bias and finite recognition,Q28 · window observations,Exact formula at zero phase. Recognition with uncertain starts and finite resolution remains open.,hybrids.md
 Q30,Three erased heights,Q26 · recovery,For a known distinct inventory two erasures are correctable. The Q26 and Q30 counts first separate at periods 9 and 15 in opposite directions.,hybrids.md
 Q31,Which joint shares determine mixed time?,Q28 · sign projection,Written sharp orders for capped walks and two-hand schedules with rests and common dwell. Lean checks the parity sum and two routed pairs. For four fixed labels the rest limit changes the order from four to two to zero. Bounded heights with crossing remain open.,signs.md closed_observations.md scheduled_shares.md
+Q32,Must one prop stay free throughout?,Q31 · quantifiers,No. An instantaneous exchange can preserve mixedness while changing the free label. A finite sampling interval can hide either order.,continuation.md Opportunities.lean
+Q33,How many hands close the tour?,Q07–Q09 · labelled places,Complete seven-label split and spare-place minima. Nine-label symmetric representatives close with six places. Five-place optimum unresolved.,continuation.md holder-return.json
+Q34,How much empty time is usable?,Q19 · Q21,Sharp curve difference for the alternating family and a shared-response reversal. Fixed height bounds and actual clap durations remain open.,continuation.md openings.json
+Q35,Which cuts preserve the next intervention?,Q04 · Q20,Common dwell preserves pending equality for feasible scores. Two individually possible rescues can conflict. Predictive value on people unknown.,continuation.md continuations.json
+Q36,When does a repeated task become infeasible?,Q20–Q21 · L061–L110,Conditional recurrence and track drift witnesses. Compare measured state with constant hazard and separate voluntary stops.,interventions.md
+Q37,Can an intervention change motion without changing grip?,Q32 · supported motion,Test a passive track against measured tilt. Resolve transfers and bond state separately. Empirical validation open.,interventions.md
+Q38,Which notion of freedom is being tested?,Q32 · Q35,Specify omitted act and task. Cultural membership has no universal threshold in the model. Compare a clap with a roll and a rebound.,interventions.md

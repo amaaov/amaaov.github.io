@@ -1,0 +1,77 @@
+{
+  "grids": 35978,
+  "balanced": 10178,
+  "divisibleButBiased": 4564,
+  "cascade": {
+    "period": 240,
+    "ticks": {
+      "α": 120,
+      "ακ": 120,
+      "κ": 0
+    },
+    "closestTick": 28,
+    "minimumMetres": 0.2449145,
+    "samples": [
+      {
+        "counts": {
+          "α": 6,
+          "ακ": 0,
+          "κ": 0
+        },
+        "balanced": false
+      },
+      {
+        "counts": {
+          "α": 0,
+          "ακ": 6,
+          "κ": 0
+        },
+        "balanced": false
+      },
+      {
+        "counts": {
+          "α": 6,
+          "ακ": 6,
+          "κ": 0
+        },
+        "balanced": true
+      }
+    ]
+  },
+  "fixed": {
+    "period": 240,
+    "ticks": {
+      "α": 120,
+      "ακ": 120,
+      "κ": 0
+    },
+    "closestTick": 30,
+    "minimumMetres": 0,
+    "samples": [
+      {
+        "counts": {
+          "α": 6,
+          "ακ": 0,
+          "κ": 0
+        },
+        "balanced": false
+      },
+      {
+        "counts": {
+          "α": 0,
+          "ακ": 6,
+          "κ": 0
+        },
+        "balanced": false
+      },
+      {
+        "counts": {
+          "α": 6,
+          "ακ": 6,
+          "κ": 0
+        },
+        "balanced": true
+      }
+    ]
+  }
+}

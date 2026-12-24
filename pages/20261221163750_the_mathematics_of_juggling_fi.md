@@ -476,6 +476,10 @@ $$
 
 Kahdeksasta reitistä saat kustakin kymmenen erilaista riviä. Kuudella muulla voit edetä kahdeksan kiinnioton verran ja numeroida pallot uudelleen niin, että luet täsmälleen saman reitin. Kymmenen katkaisukohtaa antaa kullakin tällaisella kehällä vain kaksi erilaista riviä. Kun aloituskohdan ja pallojen nimet saa valita vapaasti, reittejä jää neljätoista. Lue kukin rivi takaperin, niin voit järjestää reitit seitsemäksi pariksi.
 
+Piirrä pöydän lähilaidalle neljä ympyrää, yksi kummankin jonglöörin kummallekin kädelle. Pysähdy heti ensimmäisen kiinnioton jälkeen ja aseta ympyröihin vasemmalta oikealle 1, 5, 6 ja 7. Aina kun työnnät lapun pois, pane seuraava ottamasi lappu juuri vapautuneeseen ympyrään. Lue rivi 80 siirron jälkeen. Siinä on nyt 5, 7, 6 ja 1. Paina sormi kuutosen päälle. Se on jo omalla paikallaan. Kolme muuta palaavat omiin käsiinsä vasta kahden lisäkierroksen jälkeen.
+
+Piirrä vielä viides ympyrä ja jätä se aluksi tyhjäksi. Aloita laskeminen seuraavasta kiinniotosta. Kiinniotoilla 36–39 pane lappu siihen ympyrään, joka oli tyhjä jo ennen kuin työnsit edellisen lapun pois. Noudata muulloin vanhaa sääntöä. Nyt 80 siirron jälkeen tyhjäkin ympyrä on entisellä paikallaan. Yksi ylimääräinen käsi riittää [kaikilla neljällätoista kierroksella](20260819100800_grip_algebra/analysis/studies/continuation.md#which-hand-gets-the-ball), mutta sitä tarvitaan eri kohdissa.
+
 #### Kaksi lappua lisää
 
 Leikkaa vielä kaksi lappua ja kirjoita niihin 8 ja 9. Valitse kokeessa yhdeksän palloa ja nosta odotusraja yhdeksästä yhteentoista. Kierroksen pituus pysyy 252 askeleessa. Voit valita nelikon 126 tavalla ja viisikon yhtä monella. Tällä kertaa käyt jokaisessa tilassa täsmälleen kerran. [Kokeile, miten saat koko kierroksen 18 kiinniotosta](20261221163750_the_mathematics_of_juggling_fi.html#text-14).

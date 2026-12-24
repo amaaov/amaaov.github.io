@@ -4,6 +4,8 @@ Fix the active objects, time scale and criterion of direct retention as in [Hold
 
 The [comparison with prior work](overlap.md#what-changes-in-the-observation-problem) identifies the known Boolean expansion behind this result. The [closed-walk analysis](closed_observations.md) changes the answer when the observation clock counts events.
 
+[Assemblies and persistent holds](assemblies.md) asks how the order changes when several labels must change together or when one is held throughout.
+
 ## From labels to signs
 
 For the set $H$ of held labels, let $q=|H|$ and $n$ be the number of active labels. The two flags are $[q<n]$ and $[q>0]$, in that order. Joining disjoint groups takes the logical OR of each flag separately. For instance, one completely free group and one completely held group, both nonempty, give a mixed union.

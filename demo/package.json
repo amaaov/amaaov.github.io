@@ -3,8 +3,9 @@
   "private": true,
   "description": "Playwright coverage for interactive demos under demo/",
   "scripts": {
-    "pretest": "npm run check:video-delivery && npm run test:grip && npm run test:holding && npm run test:numerology && npm run test:video && npm run test:rings",
+    "pretest": "npm run test:gravilator && npm run check:video-delivery && npm run test:grip && npm run test:holding && npm run test:numerology && npm run test:video && npm run test:rings",
     "test": "playwright test",
+    "test:gravilator": "node --test --experimental-test-coverage --test-coverage-include='gravilator/*.mjs' --test-coverage-include='gravilator/generate/*.mjs' --test-coverage-include='gravilator/patch/*.mjs' --test-coverage-include='gravilator/space/*.mjs' gravilator/tests/*.test.mjs && node ../pages/20260819100800_grip_algebra/analysis/studies/checks/gravilator.mjs | cmp - ../pages/20260819100800_grip_algebra/analysis/studies/gravilator.json && node ../pages/20260819100800_grip_algebra/analysis/studies/checks/ornament.mjs | cmp - ../pages/20260819100800_grip_algebra/analysis/studies/ornament.json && node ../pages/20260819100800_grip_algebra/analysis/studies/checks/assemblies.mjs | cmp - ../pages/20260819100800_grip_algebra/analysis/studies/assemblies.json && ruby ../usr/scripts/check_article_delivery.rb --budget ../gravilator-delivery.json --reports ../tmp/gravilator/delivery",
     "test:grip": "node --test --experimental-test-coverage --test-coverage-include='grip_game/*.mjs' grip_game/tests/*.mjs",
     "test:holding": "node --test --experimental-test-coverage --test-coverage-include='holding_calculator/*.mjs' holding_calculator/tests/*.test.mjs",
     "test:numerology": "node holding_numerology/build.mjs --check && node --test holding_numerology/tests/*.test.mjs && node holding_numerology/tests/compare-in-repo.mjs && node holding_numerology/tests/audit.mjs && node holding_numerology/tests/page.mjs && ruby ../usr/scripts/check_article_delivery.rb --budget holding_numerology/delivery.json --reports ../tmp/holding-numerology-delivery",
