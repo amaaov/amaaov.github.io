@@ -1,0 +1,41 @@
+#grid{display:grid;grid-template-columns:repeat(var(--size),1fr);grid-template-rows:repeat(var(--size),1fr);aspect-ratio:1;gap:1px;
+  background:var(--ink);border:4px solid var(--ink);border-radius:14px;overflow:hidden;container-type:inline-size}
+#grid button{min-width:0;min-height:0;padding:0;position:relative;border:0;border-radius:0;font:650 6cqw/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--teal)}
+#grid button:focus-visible{outline-offset:-4px}
+#grid .related{background:#e2eee8}
+#grid .same{background:#b4dfcf}
+#grid .given{color:var(--ink);font-weight:800;text-decoration:underline;text-underline-offset:.12em;text-decoration-color:#9caca8}
+#grid .active{background:var(--leaf);color:var(--ink)}
+#grid .error,.slots .collision{color:#882813;background:#ffbfa7;text-decoration:underline double 1px;text-underline-offset:.12em}
+#grid .error.active{box-shadow:inset 0 0 0 3px var(--red)}
+#grid [data-number]:before{content:attr(data-number);font-size:max(10px,2.5cqw);position:absolute;top:6%;left:8%;color:var(--ink)}
+[data-game=crossword] #grid span{background:radial-gradient(circle,#416068 4%,transparent 5%)}
+[data-game=crossword] #grid button{padding-top:5%;font-size:7cqw}
+[data-game=sudoku] #grid{gap:0;border-width:3px}
+[data-game=sudoku] #grid button{border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-size:5.6cqw;font-weight:500}
+[data-game=sudoku] #grid .given{color:var(--ink);font-weight:780;text-decoration:none}
+[data-game=sudoku] #grid button:nth-child(3n){border-right:2px solid var(--ink)}
+[data-game=sudoku] #grid button:nth-child(n+19):nth-child(-n+27),[data-game=sudoku] #grid button:nth-child(n+46):nth-child(-n+54){border-bottom:2px solid var(--ink)}
+.slots{margin-top:6px;gap:4px;font-size:.88rem;font-weight:650}
+.slots span{display:grid;place-items:center;width:9%;aspect-ratio:1;background:#e6e5db;border-radius:50%}
+.slots span:first-child{margin-left:auto}
+.slots .taken{color:white;background:var(--teal)}
+[data-game=labyrinth] #grid{gap:0;border-width:7px}
+[data-game=labyrinth] #grid button{background:transparent;color:#9eb8b6;border:solid var(--paper);font-size:4.7cqw}
+[data-game=labyrinth] #grid .trail:empty:after{content:'';position:absolute;inset:44%;border-radius:50%;background:#76e3bd}
+[data-game=labyrinth] #grid .next{background:#2c545c}
+[data-game=labyrinth] #grid .gate{color:var(--gold);background:radial-gradient(circle,#533f2c 45%,transparent 48%)}
+[data-game=labyrinth] #grid .exit{color:var(--leaf);font-size:7cqw}
+[data-game=labyrinth] #grid .passed{color:#76e3bd}
+[data-game=labyrinth] #grid .active{background:radial-gradient(circle,var(--leaf) 43%,transparent 46%);color:var(--ink)}
+[data-game=labyrinth] #keys{grid-template-columns:repeat(3,1fr);max-width:290px;margin:12px auto 26px}
+[data-walk]:first-child{grid-column:2}
+[data-walk]:nth-child(2){grid-column:1}
+#answers{gap:6px;margin:14px 0}
+#answers button{flex:1;letter-spacing:.08em}
+#answers b{color:var(--teal);text-decoration:underline}
+#answers small{display:block;font:600 .75rem system-ui;opacity:.75}
+#answers [aria-pressed=true]{background:#ffbfa7}
+@media(hover:hover){
+  #grid button:not(.active):hover{box-shadow:inset 0 0 0 3px var(--gold)}
+}

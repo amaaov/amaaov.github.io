@@ -3,7 +3,8 @@
   "private": true,
   "description": "Playwright coverage for interactive demos under demo/",
   "scripts": {
-    "pretest": "npm run test:gravilator && npm run check:video-delivery && npm run test:grip && npm run test:holding && npm run test:numerology && npm run test:video && npm run test:rings",
+    "pretest": "npm run test:puzzles && npm run test:gravilator && npm run check:video-delivery && npm run test:grip && npm run test:holding && npm run test:numerology && npm run test:video && npm run test:rings",
+    "test:puzzles": "node --test --experimental-test-coverage --test-coverage-include='siteswap_games/*.mjs' siteswap_games/tests/*.test.mjs && ruby ../usr/scripts/check_article_delivery.rb --budget ../siteswap-games-delivery.json --reports ../tmp/siteswap-games/delivery",
     "test": "playwright test",
     "test:gravilator": "node --test --experimental-test-coverage --test-coverage-include='gravilator/*.mjs' --test-coverage-include='gravilator/generate/*.mjs' --test-coverage-include='gravilator/live/*.mjs' --test-coverage-include='gravilator/patch/*.mjs' --test-coverage-include='gravilator/space/*.mjs' gravilator/tests/*.test.mjs && node ../pages/20260819100800_grip_algebra/analysis/studies/checks/gravilator.mjs | cmp - ../pages/20260819100800_grip_algebra/analysis/studies/gravilator.json && node ../pages/20260819100800_grip_algebra/analysis/studies/checks/ornament.mjs | cmp - ../pages/20260819100800_grip_algebra/analysis/studies/ornament.json && node ../pages/20260819100800_grip_algebra/analysis/studies/checks/assemblies.mjs | cmp - ../pages/20260819100800_grip_algebra/analysis/studies/assemblies.json && ruby ../usr/scripts/check_article_delivery.rb --budget ../gravilator-delivery.json --reports ../tmp/gravilator/delivery",
     "test:grip": "node --test --experimental-test-coverage --test-coverage-include='grip_game/*.mjs' grip_game/tests/*.mjs",

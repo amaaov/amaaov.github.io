@@ -29,6 +29,7 @@ Covers:
 - [Holding Numerology](holding_numerology/README.md) and its arithmetic lab. Run `npm run test:numerology` from `demo/` for the mathematical checks and offline page budget.
 - [Gravilator](gravilator/README.md) with a perspective 3D scene editor, animated GLB export, a touch-friendly node editor, Ruby and Elixir scores, poi dynamics and a grip comparison. Run `npm run test:gravilator` for the language, library, motion and delivery checks. The demo pretest now needs Ruby and Elixir with their JSON modules.
 - [Grip Algebra](grip_game/README.md)
+- [Siteswap Crossword, Sudoku and Labyrinth](siteswap_games/README.md) with generated levels and separate local histories. Run `npm run test:puzzles` for generator and delivery checks.
 - `juggling_video`
 
 Run `npm run test:holding` from `demo/` to check the calculator formulas and report line, branch, and function coverage for its calculation modules. The tests compare the calculator with independently expanded event intervals. `npm test` runs those checks before Playwright.
