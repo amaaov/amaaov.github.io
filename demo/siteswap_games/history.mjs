@@ -1,7 +1,9 @@
-import {generate} from './levels.mjs'
+import {validMoves} from './play.mjs'
+import {generate,modes} from './levels.mjs'
 
 const limit=120
 function initial(level){
+  if(level.kind)return {moves:[]}
   if(level.gates)return {at:level.start,open:0,steps:0,answer:null}
   const {cells,givens=[],clues}=level
   const clue=clues?.findIndex(c=>c.ids.some(i=>!givens.includes(i)))??0
@@ -11,6 +13,9 @@ function initial(level){
 }
 
 function valid(level,s){
+  if(level.kind)return validMoves(level,s?.moves)
+  if(s?.notes!=null&&(!Array.isArray(s.notes)||s.notes.length!==81||
+    !s.notes.every(v=>Number.isInteger(v)&&v>=0&&v<1024)))return false
   if(!s||!Number.isInteger(s.at)||level.cells[s.at]==null)return false
   if(level.gates)return Number.isSafeInteger(s.steps)&&s.steps>=0&&Number.isInteger(s.open)&&
     s.open>=0&&s.open<=level.gates.length&&[null,0,1,2].includes(s.answer)
@@ -28,9 +33,11 @@ export function library(game,warn){
     try{localStorage.setItem(key,JSON.stringify({seed:record.seed,levels}))}
     catch{unavailable()}
   }
-  function select(seed){
+  function select(seed,mode){
     record=levels.find(r=>r.seed===seed)
-    level=generate(game,seed)
+    mode=record?record.mode:mode
+    if(!Object.hasOwn(modes[game]??{},mode))mode=Object.keys(modes[game]??{})[0]
+    level=generate(game,seed,mode)
     if(!record){
       record={seed,past:[],now:initial(level),future:[]}
       levels.unshift(record)
@@ -40,12 +47,17 @@ export function library(game,warn){
       Object.assign(record,{past:[],now:initial(level),future:[]})
       warn('The saved moves were unreadable. This level has been restored from its seed.')
     }
+    if(mode)record.mode=mode
     save()
   }
-  function fresh(){
+  function fresh(mode=record?.mode){
     let seed=Math.floor(Math.random()*1e9)
-    while(levels.some(r=>r.seed===seed))seed=(seed+1)%1e9
-    select(seed)
+    // Small pools (especially two players) can repeat a puzzle across seeds.
+    while(levels.some(r=>r.seed===seed)||
+      level?.kind&&JSON.stringify(generate(game,seed,mode))===JSON.stringify(level)){
+      seed=(seed+1)%1e9
+    }
+    select(seed,mode)
   }
   let raw
   try{raw=localStorage.getItem(key)}catch{unavailable()}

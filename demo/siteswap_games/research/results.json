@@ -1,0 +1,456 @@
+{
+  "batches": [
+    {
+      "seeds": [
+        0,
+        499
+      ],
+      "rhythms": 26,
+      "phases": 93,
+      "uniqueTags": 22,
+      "unique": {
+        "decimal": 0,
+        "dict": 7,
+        "rest": 58,
+        "parity": 98,
+        "rest-parity": 264,
+        "rest-parity-repeat": 500,
+        "phase": 500
+      },
+      "maze": {
+        "gates": 2000,
+        "middle": 1229,
+        "first": 666,
+        "spreadSixths": 7219,
+        "phaseFirst": 648,
+        "bridgeFirst": 695,
+        "moves": 22970,
+        "forks": 2623
+      },
+      "easy": {
+        "givens": [
+          42,
+          42,
+          42
+        ],
+        "rounds": [
+          1,
+          2,
+          3
+        ],
+        "initialSingles": [
+          26,
+          33,
+          39
+        ],
+        "landingDependent": 12053,
+        "blanks": 19500
+      },
+      "classic": {
+        "givens": [
+          27,
+          27,
+          32
+        ],
+        "rounds": [
+          2,
+          3,
+          4
+        ],
+        "initialSingles": [
+          13,
+          23,
+          34
+        ],
+        "landingDependent": 18378,
+        "blanks": 26683
+      },
+      "expert": {
+        "givens": [
+          18,
+          18,
+          18
+        ],
+        "rounds": [
+          4,
+          6,
+          10
+        ],
+        "initialSingles": [
+          1,
+          5,
+          12
+        ],
+        "landingDependent": 22745,
+        "blanks": 31500
+      },
+      "ordinaryAlternative": 493,
+      "expertSameDepth": 0,
+      "orbit": {
+        "boards": 99,
+        "oneTap": 383,
+        "multipleSolutions": 299
+      },
+      "relaySamePlayer": {
+        "2": 1412,
+        "3": 1003,
+        "4": 815
+      },
+      "ladder": {
+        "starts": 11,
+        "pairs": 425,
+        "playable": 389,
+        "tied": 297,
+        "distinctFirst": 248,
+        "example": {
+          "start": "4440",
+          "target": "5313",
+          "moves": 2,
+          "first": [
+            1,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "seeds": [
+        10000,
+        10499
+      ],
+      "rhythms": 26,
+      "phases": 93,
+      "uniqueTags": 22,
+      "unique": {
+        "decimal": 0,
+        "dict": 9,
+        "rest": 57,
+        "parity": 99,
+        "rest-parity": 251,
+        "rest-parity-repeat": 500,
+        "phase": 500
+      },
+      "maze": {
+        "gates": 2000,
+        "middle": 1195,
+        "first": 665,
+        "spreadSixths": 7059,
+        "phaseFirst": 656,
+        "bridgeFirst": 696,
+        "moves": 22650,
+        "forks": 2587
+      },
+      "easy": {
+        "givens": [
+          42,
+          42,
+          42
+        ],
+        "rounds": [
+          2,
+          2,
+          3
+        ],
+        "initialSingles": [
+          25,
+          32,
+          38
+        ],
+        "landingDependent": 11984,
+        "blanks": 19500
+      },
+      "classic": {
+        "givens": [
+          27,
+          27,
+          32
+        ],
+        "rounds": [
+          2,
+          3,
+          4
+        ],
+        "initialSingles": [
+          13,
+          24,
+          37
+        ],
+        "landingDependent": 18357,
+        "blanks": 26691
+      },
+      "expert": {
+        "givens": [
+          18,
+          18,
+          18
+        ],
+        "rounds": [
+          4,
+          6,
+          10
+        ],
+        "initialSingles": [
+          1,
+          5,
+          13
+        ],
+        "landingDependent": 22692,
+        "blanks": 31500
+      },
+      "ordinaryAlternative": 494,
+      "expertSameDepth": 0,
+      "orbit": {
+        "boards": 98,
+        "oneTap": 383,
+        "multipleSolutions": 302
+      },
+      "relaySamePlayer": {
+        "2": 1397,
+        "3": 1011,
+        "4": 869
+      },
+      "ladder": {
+        "starts": 11,
+        "pairs": 425,
+        "playable": 389,
+        "tied": 297,
+        "distinctFirst": 248,
+        "example": {
+          "start": "45141",
+          "target": "63501",
+          "moves": 2,
+          "first": [
+            1,
+            3
+          ]
+        }
+      }
+    }
+  ],
+  "bridges": [
+    {
+      "starts": 10,
+      "pairs": 90,
+      "playable": 69,
+      "tied": 27,
+      "distinctFirst": 20,
+      "example": {
+        "start": "11100",
+        "target": "10110",
+        "moves": 2,
+        "first": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "starts": 35,
+      "pairs": 1190,
+      "playable": 1096,
+      "tied": 851,
+      "distinctFirst": 388,
+      "example": {
+        "start": "1110000",
+        "target": "1011000",
+        "moves": 2,
+        "first": [
+          4,
+          5
+        ]
+      }
+    }
+  ],
+  "sixQueues": {
+    "fixed": [
+      "33",
+      "34",
+      "4",
+      "5"
+    ],
+    "queries": {
+      "3": "111000",
+      "4": "000110",
+      "5": "000101",
+      "33": "100000",
+      "34": "010000"
+    },
+    "rows": [
+      {
+        "word": "3377",
+        "queue": "1110011",
+        "fixed": "1000",
+        "path": [
+          "3+",
+          "33+"
+        ]
+      },
+      {
+        "word": "3737",
+        "queue": "1110101",
+        "fixed": "0100",
+        "path": [
+          "3+",
+          "33-",
+          "34+"
+        ]
+      },
+      {
+        "word": "3773",
+        "queue": "1110110",
+        "fixed": "0000",
+        "path": [
+          "3+",
+          "33-",
+          "34-"
+        ]
+      },
+      {
+        "word": "7337",
+        "queue": "1111001",
+        "fixed": "0011",
+        "path": [
+          "3-",
+          "4+",
+          "5+"
+        ]
+      },
+      {
+        "word": "7373",
+        "queue": "1111010",
+        "fixed": "0010",
+        "path": [
+          "3-",
+          "4+",
+          "5-"
+        ]
+      },
+      {
+        "word": "7733",
+        "queue": "1111100",
+        "fixed": "0001",
+        "path": [
+          "3-",
+          "4-"
+        ]
+      }
+    ]
+  },
+  "passing": [
+    {
+      "players": 2,
+      "boards": 3,
+      "solutions": [
+        4,
+        6
+      ],
+      "multiplePeriods": 0,
+      "periodSets": {
+        "12": 1,
+        "24": 2
+      },
+      "totals": [
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "replays": {
+        "24": "#passing=01.01.01.10"
+      }
+    },
+    {
+      "players": 3,
+      "boards": 36,
+      "solutions": [
+        4,
+        36
+      ],
+      "multiplePeriods": 12,
+      "periodSets": {
+        "12": 2,
+        "24": 12,
+        "36": 10,
+        "12/24": 1,
+        "12/36": 6,
+        "12/24/36": 3,
+        "24/36": 2
+      },
+      "totals": [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "replays": {
+        "12": "#passing=012.012.120.201",
+        "24": "#passing=012.021.102.210"
+      }
+    },
+    {
+      "players": 4,
+      "boards": 1286,
+      "solutions": [
+        4,
+        576
+      ],
+      "multiplePeriods": 1040,
+      "periodSets": {
+        "24": 42,
+        "36": 96,
+        "48": 108,
+        "24/36": 204,
+        "36/48": 12,
+        "24/48": 210,
+        "12/24/36": 100,
+        "24/36/48": 324,
+        "12/24/36/48": 190
+      },
+      "totals": [
+        [
+          3,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          2
+        ]
+      ],
+      "replays": {
+        "24": "#passing=0123.0123.0312.1230",
+        "36": "#passing=0123.0132.1320.0213"
+      }
+    }
+  ]
+}

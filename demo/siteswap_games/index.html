@@ -3,20 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Play a siteswap crossword, solve a five-ball Sudoku or unlock a juggling labyrinth. Generate new puzzles and resume each one in your browser.">
+  <meta name="description" content="Play nine siteswap games, from a five-ball Sudoku to passing with four jugglers. Generate new puzzles and resume each one in your browser.">
   <link rel="canonical" href="https://amaaov.github.io/demo/siteswap_games/index.html">
   <title>Siteswap puzzles</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="boards.css">
+  <link rel="stylesheet" href="play.css">
   <script type="module" src="app.mjs"></script>
 </head>
 <body>
 <header>
   <a class="home" href="../../demos.html">← Demos</a>
   <nav aria-label="Games">
-    <a href="#crossword"><svg viewBox="0 0 18 18"><path d="M1 1h16v16H1zM6 1v16M12 1v16M1 6h16M1 12h16"/><path fill="currentColor" d="M12 1h5v5h-5zM1 12h5v5H1z"/></svg>Crossword</a>
-    <a href="#sudoku"><svg viewBox="0 0 18 18"><path d="M1 1h16v16H1zM9 1v16M1 9h16M4 4h1v2M12 12h2l-2 2h2"/></svg>Sudoku</a>
-    <a href="#labyrinth"><svg viewBox="0 0 18 18"><path d="M1 6V1h16v16H1v-6h5V6h6v6"/></svg>Labyrinth</a>
+    <a href="#crossword">Crossword</a>
+    <a href="#sudoku">Sudoku</a>
+    <a href="#labyrinth">Labyrinth</a>
+    <a href="#bridge">State Bridge</a>
+    <a href="#observer">Observer</a>
+    <a href="#orbit">Orbit Cut</a>
+    <a href="#ladder">Swap Ladder</a>
+    <a href="#passing">Passing Net</a>
+    <a href="#relay">Pass Relay</a>
   </nav>
 </header>
 <main>
@@ -24,6 +31,7 @@
     <h1><svg viewBox="0 0 68 64" aria-hidden="true"><path d="M6 51Q32 -32 62 51M6 51Q32 0 62 51"/><circle cx="10" cy="40" r="8"/><circle cx="33" cy="11" r="9"/><circle cx="58" cy="40" r="8"/></svg>
       <span>Siteswap <em id="title">puzzles</em></span></h1>
     <div class="tools">
+      <select id="mode" aria-label="Game mode" hidden></select>
       <select aria-label="Level history by seed" id="levels"></select>
       <button id="new"><span aria-hidden="true">⟳</span> Regenerate level</button>
     </div>
@@ -32,11 +40,16 @@
   <div class="layout">
     <section class="board" aria-label="Puzzle">
       <div id="grid" role="group" aria-label="Game board"></div>
+      <div id="playfield" role="group" aria-label="Challenge" hidden></div>
       <div class="meter"><strong id="progress"></strong><progress id="bar" aria-label="Level progress"></progress></div>
     </section>
     <aside aria-label="Play">
       <div id="task"></div>
       <div id="keys"></div>
+      <div id="sudokuTools" hidden>
+        <button id="pencil" aria-pressed="false">Pencil marks</button>
+        <button id="fill" hidden>Fill this digit</button>
+      </div>
       <div class="tools edits">
         <button id="undo" title="Undo (Z)">↶ Undo</button>
         <button id="redo" title="Redo (Y)">↷ Redo</button>
@@ -44,9 +57,11 @@
         <button id="check">Check</button>
       </div>
       <p id="status" role="status"></p>
+      <a id="studio" target="_blank" rel="noopener" hidden>Open in Gravilator ↗</a>
+      <a id="study" href="../../pages/20260819100800_grip_algebra/analysis/studies/observer.md" hidden>Holding topology · Q42–46 ↗</a>
       <details id="help"><summary>How to play</summary><p id="rules"></p>
         <p>Each digit gives the number of beats until that throw lands. Zero marks an empty beat. Count beats around the loop. Each landing slot must occur once. In 531 the throws from beats 1, 2 and 3 land on beats 3, 2 and 1.</p>
-        <p>Use Z to undo and Y to redo. Regenerate level starts a fresh puzzle. The level menu keeps the last ten seeds and their moves for each game in this browser.</p>
+        <p>Use Z to undo and Y to redo. Number keys select throws, beats or choices. In passing games, use A–D for receivers. Regenerate level starts a fresh puzzle. The level menu keeps the last ten seeds and their moves for each game in this browser.</p>
       </details>
     </aside>
   </div>

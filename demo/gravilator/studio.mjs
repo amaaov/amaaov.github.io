@@ -1,3 +1,4 @@
+import {puzzleScore} from './puzzle.mjs'
 import {controls} from './generate/controls.mjs'
 import {patchBay} from './patch/bay.mjs'
 import {editor} from './editor.mjs'
@@ -175,3 +176,18 @@ end`,'New 3D scene. Select the cube to animate it or add a prop to the hand.','S
 space.bind(inspector(space,render,pause,()=>scene,()=>Math.floor(tick),seek))
 new ResizeObserver(render).observe(canvas)
 new ResizeObserver(compare).observe($('strip'))
+
+function openPuzzle(){
+  try{
+    const source=puzzleScore(location.hash)
+    if(source){
+      const [type,data]=location.hash.slice(1).split('=')
+      const title=type==='passing'?'Passing · '+data.split('.')[0].length+' jugglers · 3 balls each':
+        'Siteswap '+data+(type==='throws'?' · thrown twos':'')
+      scores.add(source,title,'Imports')
+      seek(0)
+    }
+  }catch(error){$('status').textContent=error.message}
+}
+window.addEventListener('hashchange',openPuzzle)
+openPuzzle()

@@ -120,3 +120,5 @@ A release cannot add a label. A capture adds at most one. Choose a starting stat
 Further work includes the full enumeration of prime and multiplex cycles, general stochastic laws, continuous mechanics and formalizing the [explicit homeomorphism](../studies/README.md#a-filled-square-changes-the-question) of the unrestricted mixed cubical space to a sphere.
 
 [Pair.lean](Juggling/Pair.lean) proves five results for two holders, including the adaptive inspection budget with one known list. See the [observation model and proof scope](../studies/poi.md).
+
+[Observer](Juggling/Observer.lean) proves when two distinct bounded binary queues agree on all legal strings through a specified depth. It also proves local uniqueness of the launch time from its mark and nominal landing, the arithmetic for exchanging two equal-mark arrivals and the endpoint identity. The [study](../studies/observer.md) supplies the queue reduction, cardinalities, periodic witnesses, timing bounds and grid proof separately.

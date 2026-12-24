@@ -36,7 +36,7 @@ export function conflicts(a,i,v=a[i]){
 }
 export const choices=(a,i)=>digits.filter(v=>!conflicts(a,i,v).size)
 
-export function sudoku({pick,shuffle}){
+export function sudoku({pick,shuffle},catalog,mode){
   bands??=offsets(true)
   stacks??=offsets(false)
   const [ys,xs]=shuffle([pick(bands),pick(stacks)])
@@ -46,12 +46,53 @@ export function sudoku({pick,shuffle}){
   // digit had exactly one legal value given the remaining clues.
   let left=81
   for(const i of shuffle([...cells.keys()])){
-    if(left===27)break
+    if(left===(mode==="easy"?42:27))break
     if(choices(puzzle,i).length===1){
       puzzle[i]=null
       left--
     }
   }
+  if(mode==='expert'){
+    for(const i of shuffle([...cells.keys()])){
+      if(left===18)break
+      if(puzzle[i]===null)continue
+      puzzle[i]=null
+      if(forced(puzzle.slice()))left--
+      else puzzle[i]=cells[i]
+    }
+  }
   const givens=puzzle.flatMap((v,i)=>v===null?[]:[i])
   return {size:9,cells,givens}
+}
+
+function forced(a){
+  // A deleted clue is safe only when singles can recover the entire grid.
+  while(a.includes(null)){
+    let progress=false
+    for(let i=0;i<81;i++)if(a[i]===null){
+      const options=choices(a,i)
+      if(options.length===1){a[i]=options[0];progress=true}
+    }
+    if(!progress)return false
+  }
+  return true
+}
+
+export function deduction(l,a,at){
+  const order=[at,...l.cells.keys()]
+  const wrong=order.find(i=>a[i]!=null&&a[i]!==l.cells[i])
+  if(wrong!=null)return {i:wrong,mistake:true,reason:'This entry blocks the unique solution. Erase it before using a deduction.'}
+  for(const i of order)if(a[i]==null){
+    const options=choices(a,i)
+    if(options.length!==1)continue
+    const [value]=options
+    const peers=[...row(i),...column(i),...box(i)]
+    const remaining=digits.filter(v=>!peers.some(j=>a[j]===v))
+    const why=remaining.filter(v=>v!==value).map(v=>{
+      const j=[...conflicts(a,i,v)][0]
+      const horizontal=row(i).includes(j),line=horizontal?row(i):column(i)
+      return v+' and '+a[j]+' at R'+(Math.floor(j/9)+1)+'C'+(j%9+1)+' share '+(horizontal?'row':'column')+' landing '+(slot(line.indexOf(i),v)+1)+'.'
+    })
+    return {i,value,reason:'Row, column and box leave '+remaining.join(', ')+'. '+why.join(' ')+' Only '+value+' fits.'}
+  }
 }

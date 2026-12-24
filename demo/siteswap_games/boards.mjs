@@ -1,4 +1,5 @@
 import {row,column,conflicts,slot} from './sudoku.mjs'
+import {trace,range,slots,advance} from './states.mjs'
 import {route} from './labyrinth.mjs'
 
 const $=id=>document.getElementById(id)
@@ -6,7 +7,7 @@ const mark=(i,state)=>$('grid').children[i].classList.add(state)
 const coords=(i,n)=>'Row '+(Math.floor(i/n)+1)+', column '+(i%n+1)
 const label=c=>c.number+(c.step===1?' Across':' Down')
 const buttons=names=>names.map(n=>'<button data-key="'+n+'">'+n+'</button>').join('')
-function meter(count,total,unit){
+export function meter(count,total,unit){
   $('bar').max=total
   $('bar').value=count
   $('progress').textContent=count+' / '+total+' '+unit
@@ -42,6 +43,13 @@ function crossword(l,s){
 function sudoku(l,s){
   const {at,values}=s
   const lines=[row(at),column(at)]
+  $('pencil').setAttribute('aria-pressed',String(!!s.pencil))
+  for(const [i,n] of (s.notes??[]).entries())if(n&&!values[i]){
+    const b=$('grid').children[i]
+    const notes=range(10).slice(1).filter(d=>n&(1<<d)).join(' ')
+    b.innerHTML='<span class="notes">'+notes+'</span>'
+    b.setAttribute('aria-label',coords(i,9)+', notes '+notes)
+  }
   let warning=false
   for(const [i,v] of values.entries())if(v!==null){
     if(v===values[at])mark(i,'same')
@@ -60,6 +68,12 @@ function sudoku(l,s){
 
 export const pending=(l,s)=>l.gates?.[s.open]?.at===s.at?l.gates[s.open]:null
 export const finished=(l,s)=>l.gates?s.at===l.exit&&s.open===l.gates.length:l.cells.every((v,i)=>v===s.values[i])
+
+function answers(gate,s){
+  return '<div id="answers">'+gate.words.map((word,k)=>
+    '<button data-answer="'+k+'" aria-pressed="'+(k===s.answer)+'"><small>'+(k+1)+'</small>'+
+      [...word].map((v,j)=>gate.mask?.[j]==='_'?'<b>'+v+'</b>':v).join('')+'</button>').join('')+'</div>'
+}
 
 function maze(l,s){
   const path=route(l.cells,l.start,s.at),gate=pending(l,s)
@@ -85,9 +99,23 @@ function maze(l,s){
     return 'Tap a neighbouring tile or use the arrow keys.'
   }
   $('keys').replaceChildren()
+  if(gate.target!=null){
+    const show=n=>slots(n,gate.width)
+    $('task').innerHTML='<div class="label">Bridge gate '+(s.open+1)+' · 3 balls</div>'+
+      '<h2>'+show(gate.start)+' → '+show(gate.target)+'</h2><p>Which sequence reaches the target? 1 means booked, starting now. Shift left after each throw.</p>'+answers(gate,s)
+    if(s.answer===null)return 'All three sequences are legal. Each ends in a different state.'
+    const end=[...gate.words[s.answer]].reduce((n,d)=>advance(n,Number(d)),gate.start)
+    return 'That reaches '+show(end)+'. Compare it with '+show(gate.target)+'.'
+  }
+  if(gate.state!=null){
+    const queue=slots(gate.state,gate.width).split('').join(' ')
+    $('task').innerHTML='<div class="label">Phase gate '+(s.open+1)+' · '+gate.balls+' balls</div>'+
+      '<h2>'+queue+'</h2><p>Which rotation fits? Read from now. A 1 marks a booked landing. Shift left after every throw.</p>'+
+      answers(gate,s)
+    return s.answer===null?'A throw of height 3 needs a free slot three places after now.':trace(gate.state,gate.words[s.answer])
+  }
   $('task').innerHTML='<div class="label">Gate '+(s.open+1)+' · '+gate.balls+(gate.balls===1?' ball':' balls')+'</div>'+
-    '<h2>'+[...gate.mask].join(' ')+'</h2><p>Which pattern lands once per beat?</p><div id="answers">'+gate.words.map((word,k)=>
-      '<button data-answer="'+k+'" aria-pressed="'+(k===s.answer)+'"><small>'+(k+1)+'</small>'+[...word].map((v,j)=>gate.mask[j]==='_'?'<b>'+v+'</b>':v).join('')+'</button>').join('')+'</div>'
+    '<h2>'+[...gate.mask].join(' ')+'</h2><p>Which pattern lands once per beat?</p>' +answers(gate,s)
   if(s.answer===null)return 'Choose a pattern or press 1, 2 or 3.'
   const word=gate.words[s.answer],seen=new Map()
   for(let i=0;i<word.length;i++){

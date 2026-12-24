@@ -19,3 +19,4 @@ import Juggling.Sampling
 import Juggling.Assemblies
 import Juggling.Opportunities
 import Juggling.DwellWindows
+import Juggling.Observer

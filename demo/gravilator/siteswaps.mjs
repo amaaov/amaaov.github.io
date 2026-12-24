@@ -3,10 +3,10 @@ import {fromJSON} from './language.mjs'
 
 // A half-beat dwell on a centisecond grid. Shorten the beat for high
 // patterns so their longest flight stays near one second.
-export function siteswapScore(word){
+export function siteswapScore(word,holdTwos=true){
   // Up to seven labels take at most 12 repetitions to return after
   // both hand phases. The same bound is used by the game generator.
-  const {ballCount,cycleLength,highest,events}=scheduleEvents(word,true,24*siteswapPeriod(word))
+  const {ballCount,cycleLength,highest,events}=scheduleEvents(word,holdTwos,24*siteswapPeriod(word))
   const loop=events.filter(e=>e.beat>=0 && e.beat<cycleLength).sort((a,b)=>a.beat-b.beat)
   const beat=Math.min(40,2*Math.round(50/(highest-0.5)))
   const rows=[['scene',null,{duration:cycleLength*beat/100,yaw:25,pitch:12}]]

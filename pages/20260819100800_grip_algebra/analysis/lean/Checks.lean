@@ -204,3 +204,8 @@ run_cmd do
 #print axioms HoldingTopology.DwellWindows.longerWindow
 #print axioms HoldingTopology.DwellWindows.packetInterval
 #print axioms HoldingTopology.DwellWindows.separateIntervals
+#print axioms HoldingTopology.Observer.menu
+#print axioms HoldingTopology.Observer.horizon
+#print axioms HoldingTopology.Observer.decode
+#print axioms HoldingTopology.Observer.exchange
+#print axioms HoldingTopology.Observer.endpoints

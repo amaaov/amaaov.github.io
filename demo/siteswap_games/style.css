@@ -9,16 +9,15 @@ a{text-decoration:none}
 :focus-visible{outline:3px solid #e56926;outline-offset:2px;z-index:2}
 header,.top,.tools,nav,nav a,h1,.meter,.label,.slots,#answers{display:flex;align-items:center}
 header,.top,.meter{justify-content:space-between}
-header{height:78px;border-bottom:1px solid var(--line);font-size:.92rem}
-nav{gap:4px}
-nav a,.home{padding:10px 15px;border-radius:26px;gap:7px}
+header{min-height:72px;gap:12px;border-bottom:1px solid var(--line);font-size:.92rem}
+nav{gap:4px;flex:1;justify-content:space-between}
+nav a,.home{white-space:nowrap;padding:11px 6px;font-size:clamp(.77rem,1.3vw,.89rem);justify-content:center;border-radius:26px}
 .home{padding-left:0}
-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.55}
 nav [aria-current=page],#new,#hint{color:white;background:var(--ink);border-color:var(--ink)}
-.top{margin:32px 0 30px;flex-wrap:wrap;gap:16px}
+.top{margin:24px 0;flex-wrap:wrap;gap:16px}
 h1,h2,p{margin:0}
 h1,h2{font-family:Georgia,serif;line-height:1.04;font-weight:500;letter-spacing:-.04em}
-h1{font-size:clamp(2rem,5vw,3.8rem);gap:14px}
+h1{font-size:clamp(2rem,4.2vw,3rem);gap:14px}
 h1 svg{width:1.2em;stroke:var(--ink);stroke-width:2;fill:none}
 circle{fill:var(--gold)}
 circle:nth-of-type(2){fill:var(--leaf)}
@@ -26,7 +25,7 @@ circle:last-child{fill:#fa765a}
 h1 em{color:var(--teal)}
 .tools{gap:8px;font-size:.88rem}
 #new span{font-size:1.2rem;line-height:0;vertical-align:-1px;margin-right:3px}
-#levels{background:transparent;font-variant-numeric:tabular-nums}
+#levels{width:156px;padding:4px 6px;font-size:.81rem;background:transparent;font-variant-numeric:tabular-nums}
 #storage{padding:10px;color:var(--red)}
 .layout{display:grid;grid-template-columns:1.22fr 1fr;gap:clamp(24px,5vw,64px)}
 aside,.board{min-width:0}
@@ -67,13 +66,8 @@ details p{margin:10px 0}
 }
 @media(max-width:760px){
   body{width:min(100% - 24px,500px)}
-  header{height:auto;flex-wrap:wrap;padding:6px 0}
-  .home{font-size:.85rem}
-  nav{flex:1;justify-content:space-between;gap:0}
-  nav a{padding:12px 8px;gap:4px;font-size:.83rem}
-  nav svg{display:none}
-  .top{margin:14px 0;gap:12px}
-  h1{font-size:min(9vw,2.65rem);gap:8px}
+  .top{margin:10px 0 14px;gap:12px}
+  h1{font-size:min(8vw,2.4rem);gap:8px}
   .tools{width:100%;font-size:.83rem;gap:6px}
   .top .tools>*{flex:1;min-width:0;padding:4px}
   .layout,#list{display:block}
@@ -86,9 +80,4 @@ details p{margin:10px 0}
   #keys{gap:5px}
   #keys button,#answers button{min-height:44px;font-size:1.24rem}
   #status{min-height:0;margin:12px 0}
-}
-@media(max-width:415px){
-  nav{flex-basis:100%}
-  .home{padding:5px}
-  nav a{padding:10px 8px}
 }

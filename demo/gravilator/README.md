@@ -5,6 +5,25 @@ Serve the repository root with `python3 -m http.server 8765` and open
 page runs locally with no build step. It uses the site's
 [Holding Topology sign function](../../pages/20260819100800_grip_algebra/holding.js).
 
+## Replay a puzzle
+
+The [siteswap games](../siteswap_games/README.md) open a new editable
+score under Imports. A link contains a bounded pattern or four routing
+columns. The studio creates the score locally. An invalid puzzle link
+leaves the current scene available.
+
+- [531](index.html#siteswap=531) uses the usual held-two convention.
+  [42 with a thrown two](index.html#throws=42) uses the same timing
+  as Observer. Solo links accept 1–14 decimal heights and 1–7 balls.
+- [Two jugglers](index.html#passing=10.01.10.01) alternate passes and
+  self throws. Each dot-separated beat lists receivers in sender order,
+  numbered from zero. Each beat permutes the same two to four players.
+  The studio creates two hands and three labelled balls per player.
+  Each beat lasts 0.36 seconds. A flight lasts 0.90 seconds, followed by
+  0.18 seconds of dwell. The loop closes when the routing phase, hands
+  and labelled balls return together. The display uses fixed hands and
+  separate depth lanes. It does not certify collision-free human passes.
+
 ## Generate a score
 
 Generate adds a separate draft. Choose another score to return to earlier
