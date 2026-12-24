@@ -16,6 +16,8 @@ The browser court is not an input to this analysis. It is an illustration with n
 
 [The counting study](studies/signs.md) relates labelled sets, the three nonempty-domain signs, packet changes and time shares. [Grip Algebra studies](studies/README.md) connects the return-time proof, the rhythm game, the two-clock experiment and the catalogue of model theorems, counterexamples and open questions. The stricter `Recorded` check distinguishes permissible holds from ordinary flights.
 
+[The dwell study](studies/dwell.md) compares three source collections and reconstructs release counts from a timed grip trace. It tests a change of timing independently of the animator's minimum flight time.
+
 ## Run
 
 Install the Ruby test dependencies with `bundle install` at the repository root. The numerical checks also need Julia 1.12 or newer.

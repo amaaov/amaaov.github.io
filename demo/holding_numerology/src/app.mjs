@@ -545,6 +545,10 @@ function setup(){
     if(kind==='inspect'){$('raw').focus();$('raw').select()}
     run()
   })
+  $('basic-siteswaps').onchange=({target})=>{
+    if(target.value)inspectValue(target.value)
+    target.selectedIndex=0
+  }
   $('reset').onclick=()=>{setMode(kind);if(kind==='inspect')$('raw').value='72227';run()}
   $('openFilters').onclick=()=>mobileForm(true)
   $('quick').onclick=()=>{

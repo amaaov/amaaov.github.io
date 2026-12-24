@@ -34,6 +34,22 @@ Covers:
 Run `npm run test:holding` from `demo/` to check the calculator formulas and report line, branch, and function coverage for its calculation modules. The tests compare the calculator with independently expanded event intervals. `npm test` runs those checks before Playwright.
 
 
+## Basic siteswaps
+
+[Gravilator](gravilator/README.md#explore-the-library) shares its
+[pattern list](siteswaps.mjs) with Grip Algebra, Holding Topology Animator
+(Settings, Examples), Holding Calculator and Juggling Video Lab (model).
+Holding Numerology includes decimal examples under Inspect. Rebuild its
+offline page with `node demo/holding_numerology/build.mjs` from the repository
+root after editing the list.
+
+The selection draws on [Tapani Raiko’s lessons](https://gist.github.com/amaaov/0ba12f4b61e02b8e7c8d13f8052a3bf8),
+[the author’s practice records](https://gist.github.com/amaaov/5c8d40bcd5d489c11d260397a6860dcd),
+[the siteswap collection](https://gist.github.com/amaaov/8647059)
+and [Allen Knutson’s Siteswap FAQ](https://www.jonglage.net/theorie/notation/siteswap-avancee/refs/Allen%20Knutson%20-%20Siteswap%20FAQ.html).
+Several tricks can share the same notation. Changes in style alone do not
+create extra entries.
+
 ## Juggling Video Lab
 
 Serve the site from the repository root with `python3 -m http.server 8765`.

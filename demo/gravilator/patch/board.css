@@ -7,7 +7,10 @@
 .patching{max-width:1640px;padding-inline:3vw}
 .patching .patch{display:block}
 .patching .studio{grid-template-columns:minmax(360px,1fr) minmax(812px,1.8fr);gap:16px}
-.patching .bar{display:flex;margin-bottom:16px;gap:10px}
+.patching .bar{display:flex;margin-bottom:12px;gap:6px}
+.bar button,.bar .upload{padding-inline:9px}
+.bar .upload:has(:disabled){opacity:.5;cursor:default}
+.performing #board article.selected{box-shadow:inset 0 0 0 1px #486473}
 .bar .upload{min-height:40px;font-size:.9rem}
 #nodeType{margin:0}
 #toScore{margin-left:auto}
@@ -103,3 +106,34 @@
 .cells{display:flex;flex-wrap:wrap;gap:6px;padding:4px 12px}
 #board .cells select{width:46px;color:var(--mint);padding:4px;font-weight:650;text-align:center}
 #board .cells [aria-current]{background:var(--mint);color:var(--ink)}
+
+#perform[aria-pressed=true],#newObject,#objectBox button[type=submit]{background:var(--ink);color:var(--mint)}
+.bar kbd{font:inherit;font-size:.78rem;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-left:4px}
+#objectBox:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px 0}
+#objectText{flex:1;min-width:110px;width:10rem;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit}
+#objectBox small{flex-basis:100%}
+.bay .shortcuts{padding:0 16px 8px;font-size:.87rem}
+#board .selected{box-shadow:0 0 0 3px var(--mint),0 6px 16px #0005;z-index:2}
+#board .scrub{cursor:ns-resize;user-select:none;touch-action:none;padding:5px 0}
+#board .scrub:after{content:' ↕';color:var(--mint)}
+#board input[type=range]{width:100%;min-width:50px;accent-color:var(--mint);padding:0}
+#board input[type=checkbox]{width:32px;accent-color:var(--mint);cursor:pointer}
+#board label output{margin:0;min-width:3ch}
+.performing #board h3{cursor:default}
+.performing #board .remove{visibility:hidden}
+.performing #board .ports button{opacity:.68}
+#viewport:focus-visible{outline-offset:-3px}
+@media(max-width:880px){
+  #objectText{min-height:44px}
+  .bar kbd{display:none}
+  #board h3{scroll-margin-top:155px}
+}
+
+#bang{position:absolute;top:60px;left:12px;padding:0 10px;color:#ffbe93;border-color:#ffc49e80}
+#bang:active{background:#ffbe93;color:var(--ink)}
+#board canvas[role=slider]{cursor:ew-resize;touch-action:pan-y}
+.performing .bar>div,.performing .bar>label,.performing .bar>button:disabled{display:none}
+@media(max-width:880px){
+  #board input[type=checkbox]{width:44px}
+  .performing #board article:is([data-type=Slider],[data-type=Toggle]){order:-1}
+}

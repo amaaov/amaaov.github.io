@@ -329,6 +329,7 @@ article a{color:var(--light)}
       <div class="form-part" id="inspectPane" hidden>
         <label>Number, date or siteswap<input id="raw" autocomplete="off" spellcheck="false" maxlength="32" value="72227" placeholder="2026-12-22"></label>
         <p class="hint">Each digit is one beat, including any leading zeros. Spaces, dots, dashes, colons and slashes are separators. Up to 14 beats.</p>
+        <label>Basic siteswaps<select id="basic-siteswaps"><option value="">Choose a pattern</option><option value="1">1 · Quick transfers (1)</option><option value="02">02 · One held ball (1)</option><option value="300">300 · Single cascade throw (1)</option><option value="2">2 · One held in each hand (2)</option><option value="330">330 · Cascade exchange (2)</option><option value="40">40 · Two in one hand (2)</option><option value="31">31 · Two-ball shower (2)</option><option value="501">501 · High throw, pause and pass (2)</option><option value="123">123 · Rising ladder (2)</option><option value="3">3 · Cascade (3)</option><option value="423">423 · Throw, hold and cross (3)</option><option value="441">441 · Two returns and a quick pass (3)</option><option value="531">531 · Descending throws (3)</option><option value="51">51 · Shower (3)</option><option value="522">522 · One up, two held (3)</option><option value="504">504 · High crossing with a rest (3)</option><option value="4440">4440 · Fountain with a gap (3)</option><option value="5511">5511 · Two high, two low (3)</option><option value="45141">45141 · Returns around a five (3)</option><option value="12345">12345 · Rising ladder (3)</option><option value="60">60 · Three in one hand (3)</option><option value="4">4 · Fountain (4)</option><option value="53">53 · Half shower (4)</option><option value="71">71 · Shower (4)</option><option value="534">534 · Two crossings and a return (4)</option><option value="53444">53444 · Tennis rhythm (4)</option><option value="552">552 · Two high and a hold (4)</option><option value="633">633 · High return and two crossings (4)</option><option value="642">642 · Descending returns and a hold (4)</option><option value="5551">5551 · Three high and a pass (4)</option><option value="55550">55550 · Five-ball cascade with a gap (4)</option><option value="660">660 · Two returns and a rest (4)</option><option value="5">5 · Five-ball cascade (5)</option><option value="64">64 · Alternating six and four (5)</option><option value="645">645 · Two returns and a crossing (5)</option><option value="744">744 · High crossing and two returns (5)</option><option value="753">753 · Descending crossings (5)</option><option value="97531">97531 · Five descending throws (5)</option><option value="91">91 · Shower (5)</option><option value="6">6 · Six-ball fountain (6)</option><option value="75">75 · Half shower (6)</option><option value="7">7 · Seven-ball cascade (7)</option></select></label>
         <div class="examples"><p>Try a pattern</p>
           <button type="button" data-example="72227">72227 <span>Adjacent sevens</span></button>
           <button type="button" data-example="27272">27272 <span>Separated sevens</span></button>
@@ -1400,6 +1401,10 @@ function setup(){
     if(kind==='inspect'){$('raw').focus();$('raw').select()}
     run()
   })
+  $('basic-siteswaps').onchange=({target})=>{
+    if(target.value)inspectValue(target.value)
+    target.selectedIndex=0
+  }
   $('reset').onclick=()=>{setMode(kind);if(kind==='inspect')$('raw').value='72227';run()}
   $('openFilters').onclick=()=>mobileForm(true)
   $('quick').onclick=()=>{

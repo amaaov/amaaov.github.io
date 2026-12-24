@@ -1,4 +1,5 @@
-import {generate,counts,orders,sizes} from './score.mjs'
+import {settings,setup} from './settings.mjs'
+import {generate,orders} from './score.mjs'
 import {sky} from './sky.mjs'
 import {sampler} from './domain.mjs'
 
@@ -10,18 +11,6 @@ const hints={
   mirror:'Reflect the prop types around the centre. Each prop gets its own motion and finish.'
 }
 const number=n=>n.toLocaleString('en-US')
-function statistics(){
-  const size=Number($('size').value),select=$('numerology')
-  const {combinations,sequences}=counts(size,select.value)
-  const digits=String(counts(size).recipes)
-  const estimate=(Number(digits.slice(0,6))/100000).toFixed(4)
-  const label=size===1?'1 prop':size?size+' props':'Auto'
-  $('totals').querySelector('summary').textContent=select.selectedOptions[0].text+' · '+label+' · '+
-    number(combinations)+' combinations · '+number(sequences)+' sequences'
-  $('magnitude').textContent='Free mode · '+(size?label:'1–20 props')+' · ≈ '+estimate+' × 10'
-  $('exponent').textContent=digits.length-1
-  $('recipeCount').textContent=digits
-}
 function panel(open){
   document.querySelector('header').classList.toggle('open',open)
   $('drawSettings').setAttribute('aria-expanded',String(open))
@@ -50,29 +39,31 @@ export function controls(scores,currentMix,redraw){
   }
   $('drawSettings').onclick=()=>panel($('drawSettings').getAttribute('aria-expanded')!=='true')
   $('seed').oninput=()=>$('drawError').textContent=''
-  for(const n of sizes) $('size').add(new Option(n,n))
-  $('size').onchange=statistics
+  setup()
   const numerology=$('numerology')
   numerology.onchange=()=>{
     $('drawHint').textContent=hints[numerology.value]
-    statistics()
   }
   numerology.onchange()
-  $('generate').onclick=()=>draw()
+  $('generate').onclick=$('drawNow').onclick=()=>draw()
   $('shuffle').onclick=()=>draw(currentMix())
   function draw(mix){
-    const mode=mix?'free':numerology.value,size=Number($('size').value),seed=$('seed').value
     try{
-      const {code,kinds,pulse}=generate({mode,size,seed,mix})
+      const options=settings(mix)
+      const {seed,hold}=options
+      const {code,kinds,pulse,words,length,motion}=generate(options)
       const name=mix?'Shuffle':numerology.selectedOptions[0].text
       const permutations=orders(kinds)
-      const note=[name+(pulse?' '+pulse:''),seed?'Seed '+seed:'',kinds.length===1?'1 prop':kinds.length+' props',
+      const note=[words?.join(' → '),length?length+(length===1?' beat':' beats'):'',
+        motion,length?'Heat '+options.temperature:'',hold==='include'?'Collect all':hold==='avoid'?'No full hold':'',
+        name+(pulse?' '+pulse:''),seed?'Seed '+seed:'',kinds.length===1?'1 prop':kinds.length+' props',
         permutations===1n?'1 type order':number(permutations)+' type orders'].filter(Boolean).join(' · ')
       if(document.body.classList.contains('patching')) $('scoreMode').click()
       scores.add(code,note,'Generated')
       if($('cosmology').value!=='off') reset()
       $('drawError').textContent=''
       panel(false)
+      $('generate').focus()
     }catch(error){
       panel(true)
       $('drawError').textContent=error.message

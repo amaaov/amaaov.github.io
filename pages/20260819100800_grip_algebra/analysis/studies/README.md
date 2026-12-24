@@ -4,6 +4,8 @@ Try [the rhythm game](../../../../demo/grip_game/index.html). Two people can pla
 
 [What is still possible at the next catch?](continuation.md) follows the same ball through a change of hands, computes the length of an opening and tests whether two rescues fit. [Twelve transition hypotheses](interventions.md) separate counterexamples, measurements and open questions Q32–Q38.
 
+[What survives a change of dwell?](dwell.md) compares a tutorial, practice records and a siteswap list. Q39–Q41 ask when a change of timing separates identical signs, whether a count trace predicts the change and which observations survive across the three sources.
+
 ## What has been checked
 
 The [physical limits supplement](limits/README.md) studies releases with passive floor support, guided objects, hand and prop constraints, and simulation error. Its [L001–L120 catalogue](limits/catalogue.md) has a separate Lean audit and [measurement plan](limits/experiments.md).
@@ -19,7 +21,7 @@ The [catalogue](catalogue.csv) points to a Lean declaration, its hypotheses, the
 | H081-H100 | Radiation, system boundaries, clocks and work | [Light](proofs/Light.lean) |
 | R001-R025 | Counterexamples | [Rejected](proofs/Rejected.lean) |
 
-The [31 questions](questions.csv) distinguish local results, unfinished Lean goals, experimental questions and literature leads. The [34 families](families.csv) and [16 foundations](foundations.csv) connect the identifiers to model assumptions. The [bibliography](bibliography.csv) preserves 91 discovery records from the supplied literature collection. Their presence does not establish priority, applicability or the current status of an open problem. The [finite results](results.json) are reproducible separately from Lean. Only the numerical checks for H057 and H067 use floating-point comparisons in the H/R catalogue.
+The [41 questions](questions.csv) distinguish local results, unfinished Lean goals, experimental questions and literature leads. The [34 families](families.csv) and [16 foundations](foundations.csv) connect the identifiers to model assumptions. The [bibliography](bibliography.csv) preserves 91 discovery records from the supplied literature collection. Their presence does not establish priority, applicability or the current status of an open problem. The [finite results](results.json) are reproducible separately from Lean. Only the numerical checks for H057 and H067 use floating-point comparisons in the H/R catalogue.
 
 ## Same grips, different paths
 

@@ -1,3 +1,4 @@
+import { offerSiteswaps, siteswaps } from "../siteswaps.mjs";
 import { calculateHolding, PRESETS } from "./calculator.mjs";
 import { renderCharts } from "./charts.mjs";
 import { formatQuantity, FRACTION_DIGITS } from "./display-values.mjs";
@@ -34,7 +35,10 @@ const mechanicsOutput = document.querySelector("#mechanics-output");
 const mechanicsInputs = document.querySelector("#mechanics-inputs");
 const observationInputs = document.querySelector("#observation-inputs");
 const status = document.querySelector("#calculation-status");
+// Keep the original inference set and the hybrid patterns at the slider's end.
 const presets = ["", ...PRESETS];
+const additions = siteswaps.map(([, word]) => word).filter(word => !PRESETS.includes(word));
+presets.splice(presets.findIndex(word => /[[(]/.test(word)), 0, ...additions);
 const holdTwos = form.elements.namedItem("holdTwos");
 
 function addField(field, inputs = form, results = output) {
@@ -102,6 +106,7 @@ const displayFields = [
   ...MECHANICS_FIELDS.map((field) => addField(field, field.observation ? observationInputs : mechanicsInputs, mechanicsOutput)),
 ];
 const controls = displayFields.filter(({ input }) => input);
+offerSiteswaps(document.getElementById("basic-siteswaps"), form.elements.namedItem("siteswap"));
 
 function render(values, entries, analysis, mismatches = []) {
   for (const { name, input, slider, result, max, seconds, unit = "", onlyExact, hideWhenEmpty } of displayFields) {

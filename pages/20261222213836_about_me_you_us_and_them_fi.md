@@ -1,6 +1,6 @@
 # Minusta, sinusta, meistä ja heistä
 
-amaaov · Luonnos · 22. joulukuuta 2026 · [HTML](20261222213836_about_me_you_us_and_them_fi.html)
+amaaov · 22. joulukuuta 2026 · [HTML](20261222213836_about_me_you_us_and_them_fi.html)
 
 [Русский](20261222213836_about_me_you_us_and_them.md) · [English](20261222213836_about_me_you_us_and_them_en.md) · [Suomi](20261222213836_about_me_you_us_and_them_fi.md)
 

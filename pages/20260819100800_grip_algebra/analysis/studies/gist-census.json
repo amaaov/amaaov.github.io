@@ -1,0 +1,266 @@
+{
+  "sources": {
+    "tutorial": {
+      "tokens": 302,
+      "syntax": 7,
+      "scheduler": 85,
+      "occurrences": 210,
+      "spellings": 148,
+      "routes": 131,
+      "counts": 94,
+      "signsByInventory": 80,
+      "signs": 59,
+      "clippedCounts": 104,
+      "twosThrownCounts": 76
+    },
+    "practice": {
+      "tokens": 104,
+      "syntax": 2,
+      "scheduler": 0,
+      "occurrences": 102,
+      "spellings": 64,
+      "routes": 64,
+      "counts": 44,
+      "signsByInventory": 36,
+      "signs": 20,
+      "clippedCounts": 54,
+      "twosThrownCounts": 27
+    },
+    "list": {
+      "tokens": 744,
+      "syntax": 63,
+      "scheduler": 0,
+      "occurrences": 681,
+      "spellings": 647,
+      "routes": 632,
+      "counts": 143,
+      "signsByInventory": 96,
+      "signs": 54,
+      "clippedCounts": 245,
+      "twosThrownCounts": 79
+    }
+  },
+  "union": {
+    "occurrences": 993,
+    "spellings": 813,
+    "routes": 768,
+    "counts": 220,
+    "signsByInventory": 149,
+    "signs": 96,
+    "clippedCounts": 333,
+    "twosThrownCounts": 141
+  },
+  "longDwell": {
+    "occurrences": 557,
+    "routes": 403,
+    "counts": 141,
+    "shortSigns": 96,
+    "longSigns": 52,
+    "shortClassesSplitting": 1,
+    "longClassesMerging": 11,
+    "with423": [
+      "20[43]",
+      "342",
+      "423",
+      "[43]20"
+    ]
+  },
+  "schedulerErrors": {
+    "no prop available": 74,
+    "siteswap ball count must be a positive integer": 8,
+    "unexpected end of siteswap": 1,
+    "prop landing with no toss": 2
+  },
+  "common": {
+    "word": 12,
+    "route": 16,
+    "count": 18,
+    "sign": 21
+  },
+  "records": {
+    "rows": 203,
+    "catches": 200,
+    "durations": 3,
+    "balanced": 26,
+    "word423": 13
+  },
+  "disagreements": [
+    [
+      "list",
+      29,
+      14,
+      "27[543]",
+      6,
+      7
+    ]
+  ],
+  "comparisonTotals": {
+    "distinct": 4,
+    "route": 7,
+    "unresolved": 6,
+    "inventory": 2,
+    "sign": 1
+  },
+  "comparisons": [
+    [
+      5,
+      "423",
+      "(4,2)(4x,2)*",
+      3,
+      3,
+      "distinct"
+    ],
+    [
+      9,
+      "441",
+      "441",
+      3,
+      3,
+      "route"
+    ],
+    [
+      17,
+      "531",
+      "531",
+      3,
+      3,
+      "route"
+    ],
+    [
+      18,
+      "45141",
+      "45141",
+      3,
+      3,
+      "route"
+    ],
+    [
+      33,
+      "23[43]",
+      "([4x4],2)(4x,2)*",
+      4,
+      4,
+      "distinct"
+    ],
+    [
+      34,
+      "3[33]3",
+      "R[4x3]4x4x1x*",
+      4,
+      null,
+      "unresolved"
+    ],
+    [
+      35,
+      "4[43]1",
+      "([4x4],2x)(4,2)*",
+      4,
+      4,
+      "distinct"
+    ],
+    [
+      36,
+      "([4x4],2)(0,[4x4])(4,2)*",
+      "([4x4],2)(0,[4x4])(4,2)*",
+      4,
+      4,
+      "route"
+    ],
+    [
+      37,
+      "([42x],4)(4x,2)*",
+      "([43],4)L4x1x*",
+      4,
+      null,
+      "unresolved"
+    ],
+    [
+      46,
+      "534",
+      "534",
+      4,
+      4,
+      "route"
+    ],
+    [
+      47,
+      "53534",
+      "53534",
+      4,
+      4,
+      "route"
+    ],
+    [
+      48,
+      "55514",
+      "50140",
+      4,
+      2,
+      "inventory"
+    ],
+    [
+      56,
+      "552",
+      "5520",
+      4,
+      3,
+      "inventory"
+    ],
+    [
+      62,
+      "[32]",
+      "([4x4],2)*",
+      5,
+      5,
+      "sign"
+    ],
+    [
+      63,
+      "[33][33]3",
+      "(1x,[4x3])!L[4x3]4x1x*",
+      5,
+      null,
+      "unresolved"
+    ],
+    [
+      64,
+      "[44][22]3",
+      "[5x4]1x([1x1x],3)!*",
+      5,
+      5,
+      "distinct"
+    ],
+    [
+      65,
+      "[43][32]3",
+      "(1x,[43])!L[4x3x]4x1x*",
+      5,
+      null,
+      "unresolved"
+    ],
+    [
+      67,
+      "[44]444",
+      "[5x4]5x5x5x1xR",
+      5,
+      null,
+      "unresolved"
+    ],
+    [
+      71,
+      "[43]44",
+      "1xR[5x4x]5x5x*",
+      5,
+      null,
+      "unresolved"
+    ],
+    [
+      77,
+      "24[54]",
+      "[54]24",
+      5,
+      5,
+      "route"
+    ]
+  ]
+}

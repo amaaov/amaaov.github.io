@@ -1,3 +1,4 @@
+import {liveScore} from './live/score.mjs'
 import {examples,descriptions} from './examples.mjs'
 import {convert,parse} from './language.mjs'
 import {compile} from './compiler.mjs'
@@ -12,32 +13,37 @@ let current='Cascade', lang='ruby', imported=0
 let family='All',matches=[]
 function filter(){
   const query=$('find').value.trim().toLowerCase()
+  const exact=(family==='All'||family==='Siteswaps') && Object.values(descriptions).some(d=>d.word===query)
   picker.replaceChildren()
   const groups=new Map()
-  matches=[]
-  for(const [name,{group,note,family:kind,mixed}] of Object.entries(descriptions)){
+  for(const [name,{group:section,note,family:kind,mixed,word}] of Object.entries(descriptions)){
     if(family!=='All' && !(family==='Mixed'?mixed:kind===family)) continue
-    if(![name,group,note,kind,mixed?"mixed":""].join(' ').toLowerCase().includes(query)) continue
+    const group=family==='All'&&word==='3'?'Essentials':section
+    if(exact ? word!==query : ![name,group,note,kind,mixed?"mixed":""].join(' ').toLowerCase().includes(query)) continue
     if(!groups.has(group)){
       const opt=document.createElement('optgroup')
       opt.label=group
       groups.set(group,opt)
-      picker.append(opt)
     }
-    groups.get(group).append(new Option(name,name))
-    matches.push(name)
+    groups.get(group).append(new Option(word==='3'?'3 · Cascade':name,name))
   }
+  const sections=[...groups.values()]
+  if(family==='Siteswaps') sections.sort((a,b)=>a.label.localeCompare(b.label))
+  picker.append(...sections)
+  matches=Array.from(picker.options,option=>option.value)
   const count=matches.length
   $('matches').textContent=count ? count+(count===1?' score':' scores') : 'No matches'
   $('nextScore').disabled=!count || (count===1&&matches[0]===current)
-  if(![...picker.options].some(o=>o.value===current)) picker.prepend(new Option(current+' (current)',current))
+  if(!matches.includes(current)) picker.prepend(new Option(current+' (current)',current))
   picker.value=current
 }
 
-export function editor(show,pause){
+export function editor(show,pause,seek){
+  const live=liveScore(edit,seek)
   function display(format){
     code.hidden=format==='json'
     json.hidden=!code.hidden
+    live.sync()
     $('language').textContent={ruby:'Ruby',elixir:'Elixir',json:'JSON'}[format]
     $('status').textContent=code.hidden?'Read only. Choose Ruby or Elixir to edit.':''
   }
@@ -90,7 +96,7 @@ export function editor(show,pause){
     collection(button.dataset.family)
     if(family!=='All' && matches.length){
       const first=family==='Mixed' ? matches.find(k=>descriptions[k].family==='Extreme') : matches[0]
-      load(first??matches[0])
+      load(family==='Siteswaps'?'Cascade':first??matches[0])
     }
   }
   $('nextScore').onclick=()=>load(matches[(matches.indexOf(current)+1)%matches.length])
@@ -125,5 +131,5 @@ export function editor(show,pause){
   }
   scoreMenus(code,(source,file)=>add(source,'Opened '+file,'Imports'),view)
   load(current)
-  return {add,resume:()=>load(current)}
+  return {add,update:live.update,resume:()=>load(current)}
 }

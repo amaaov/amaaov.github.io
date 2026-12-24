@@ -5,9 +5,58 @@
     <description>amaaov public page: explore my values and commitments, work-time topics, and after-work interests. Join me in problem-solving, engineering, and creative performances.</description>
     <link>https://amaaov.github.io/</link>
     <language>en</language>
-    <lastBuildDate>Thu, 24 Dec 2026 17:11:39 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 20:10:06 +0000</lastBuildDate>
     <atom:link href="https://amaaov.github.io/feed.xml" rel="self" type="application/rss/xml" />
     <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
+
+    <item>
+      <title>What Comes Back</title>
+      <description>Publish a reply with one file and a link. Follow a poi experiment across independent sites, or ask an AI assistant to run the next comparison.</description>
+      <link>https://amaaov.github.io/pages/20261224144717_the_social_web.html</link>
+      <guid>https://amaaov.github.io/pages/20261224144717_the_social_web.html</guid>
+      <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
+      <category>essay</category>
+    </item>
+    <item>
+      <title>Что возвращается</title>
+      <description>Как опубликовать ответ в одном файле со ссылкой, проследить за опытом с пои на разных сайтах и при желании поручить следующее сравнение ИИ-помощнику.</description>
+      <link>https://amaaov.github.io/pages/20261224144717_the_social_web_ru.html</link>
+      <guid>https://amaaov.github.io/pages/20261224144717_the_social_web_ru.html</guid>
+      <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
+      <category>essay</category>
+    </item>
+    <item>
+      <title>Mitä palaa takaisin</title>
+      <description>Julkaise vastaus yhdessä tiedostossa linkin kera. Seuraa poiharjoitusta eri sivustoilla ja anna halutessasi seuraava vertailu tekoälyavustajan tehtäväksi.</description>
+      <link>https://amaaov.github.io/pages/20261224144717_the_social_web_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261224144717_the_social_web_fi.html</guid>
+      <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
+      <category>essay</category>
+    </item>
+    <item>
+      <title>Обо мне, о тебе, о нас и о них</title>
+      <description>О том, как мы научились обедать по одному и заспорили на полях газеты.</description>
+      <link>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them.html</link>
+      <guid>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them.html</guid>
+      <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
+      <category>essay</category>
+    </item>
+    <item>
+      <title>About Me, You, Us and Them</title>
+      <description>How we learnt to eat alone and got into an argument in the margin of a newspaper.</description>
+      <link>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them_en.html</link>
+      <guid>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them_en.html</guid>
+      <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
+      <category>essay</category>
+    </item>
+    <item>
+      <title>Minusta, sinusta, meistä ja heistä</title>
+      <description>Miten opimme syömään yksin ja päädyimme väittelemään sanomalehden reunassa.</description>
+      <link>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them_fi.html</guid>
+      <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
+      <category>essay</category>
+    </item>
 
     <item>
       <title>The Clap Between Catches</title>

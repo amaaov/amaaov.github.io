@@ -1,3 +1,5 @@
+import {siteswaps} from '../siteswaps.mjs'
+import {siteswapScore} from './siteswaps.mjs'
 import {materialStudies} from './material-examples.mjs'
 import {workshop} from './equipment-examples.mjs'
 import {extremes} from './extremes.mjs'
@@ -56,7 +58,7 @@ examples['Fixed hands']=examples.Cascade.replace(/, release: \[.*\]/g,'')
 
 export const descriptions={}
 const intro=[
-  'Follow three balls through six crossing throws. Compare the clearance with Fixed hands.',
+  'Compare six crossing throws with Fixed hands.',
   'Trade the held identity at 0.8 s. Change the first flight to split the catch and release.',
   'A single vertical return isolates the effect of gravity on the apex.',
   'A head released from rest gains speed as it falls. Watch the pull at the bottom.',
@@ -92,4 +94,23 @@ descriptions['Depth pass']={family:'Essentials',group:'Essentials',
 for(const [name,note,code] of [...workshop,...materialStudies]){
   examples[name]=code
   descriptions[name]={family:'Studio',group:'Props and sources',note}
+}
+
+for(const [count,word,title] of siteswaps){
+  const group='Siteswaps · '+count+(count===1?' ball':' balls')
+  const name=word==='3'?'Cascade':word+' · '+title
+  if(word!=='3'){
+    if(Object.hasOwn(examples,name)) throw new Error('Duplicate example '+name)
+    examples[name]=siteswapScore(word)
+  }
+  let note=name+'. '
+  if(word==='3') note='3 · '+descriptions.Cascade.note
+  else if(word.includes('(')){
+    note+='Both hands act together.'
+    if(word.includes('x')) note+=' x crosses.'
+    if(word.endsWith('*')) note+=' * mirrors the sequence.'
+  }else if(word.includes('[')) note+='Brackets group throws from one hand.'
+  else if(word==='53444') note+='Follow the five. The score shows the rhythm without an overhand throw.'
+  else note+='0 is a rest, 1 a quick pass and 2 a hold.'
+  descriptions[name]={family:'Siteswaps',group,word,note}
 }

@@ -1,6 +1,6 @@
 # Which claims add information?
 
-Audit of the [125 H/R entries](catalogue.csv), [31 questions](questions.csv), earlier [holding derivations](../FORMAL_DERIVATIONS.md) and selected outside results. The [34 families](families.csv) organize topics. Their count measures neither priority nor mathematical independence. These are comparisons of statements and witnesses, with a targeted literature check. There is no exhaustive priority search or machine proof of independence.
+Audit of the [125 H/R entries](catalogue.csv), [first 31 questions](questions.csv), earlier [holding derivations](../FORMAL_DERIVATIONS.md) and selected outside results. The [34 families](families.csv) organize topics. Their count measures neither priority nor mathematical independence. These are comparisons of statements and witnesses, with a targeted literature check. There is no exhaustive priority search or machine proof of independence.
 
 Before counting a result, fix the objects, allowed moves, time weights, symmetry quotient, observation and target. A change of symbols or units that preserves all six is a restatement. For an implication, record its direction and the extra assumption. For a proposed distinction try two inputs with equal data under one reading and unequal data under the other. Keep an example under the claim it tests unless it also separates two quantities. An open formalization, a closed mathematical question and a new experimental measurement have different kinds of value.
 

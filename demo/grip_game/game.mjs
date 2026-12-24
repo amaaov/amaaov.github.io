@@ -1,3 +1,4 @@
+import {siteswaps} from '../siteswaps.mjs'
 import {source,schedules,dwellSweep} from './data.mjs'
 import {Round,compile,clamp,mod,macro} from './engine.mjs'
 import {ballCounts,generatePattern,holdPattern,isPatternText,timings,switches} from './generator.mjs'
@@ -453,6 +454,9 @@ function show(next,via=''){
       +button('generate',icon('dice')+tr('Generate pattern','Luo kuvio'),'gold')
       +'<div class="drills">'+button('hold-all',tr('Hold all ','Pidä kaikki ')+selectedCount)
       +button('flash-hold',tr('Flash & hold','Heitä ja pidä'))+'</div></div>'
+    const basics=siteswaps.filter(([count,word])=>count===selectedCount&&!schedules.some(s=>s.word===word))
+    body+='<details class="basics"><summary>'+tr('Basic siteswaps','Peruskuviot')+' · '+selectedCount+tr(' balls',' palloa')+'</summary><div>'+
+      basics.map(([,word])=>button('basic-'+word,word,word===p.word?'gold':'blue')).join('')+'</div></details>'
     body+='<div class="choices">'+schedules.map(({word},i)=>{
       const rec=opts.scores[i+'_'+opts.bpm]
       return `<button class="row ${word.length>7?'wideWord':''} ${p.index===i?'active':''}" aria-pressed="${p.index===i}" data-act="pattern-${i}"><span>${names()[i]}${rec?.clear?icon('check'):''}</span><span>${word}</span></button>`
@@ -614,8 +618,9 @@ function action(cmd){
     show('patterns')
     panel.querySelector('[data-act="'+cmd+'"]').focus({preventScroll:true})
   }
-  else if(['generate','hold-all','flash-hold'].includes(cmd)||cmd.startsWith('pattern-')){
-    const selection=cmd==='generate'?generatePattern(selectedCount,p.word,Math.random,opts):
+  else if(['generate','hold-all','flash-hold'].includes(cmd)||cmd.startsWith('pattern-')||cmd.startsWith('basic-')){
+    const selection=cmd.startsWith('basic-')?cmd.slice(6):
+      cmd==='generate'?generatePattern(selectedCount,p.word,Math.random,opts):
       cmd.startsWith('pattern-')?Number(cmd.split('-')[1]):holdPattern(selectedCount,cmd==='flash-hold')
     hide();choose(selection)
     if(studyPlay&&mode==='lab')snd.start(opts.bpm,{scene:'lab'})

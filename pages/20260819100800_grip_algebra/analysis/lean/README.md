@@ -79,6 +79,8 @@ For a packet in which each changed label switches once, every intermediate corne
 
 [Timing](Juggling/Timing.lean) uses integer ticks for circular overlap, cascade shares, a cross-multiplied Shannon relation under two time budgets, the second factorial moment, and a finite nonnegative load bound under an impulse budget. [Statistics](Juggling/Statistics.lean) counts mixed bit vectors and solves the scaled first-hit recurrence at three and five objects. The recurrence assumes uniformly chosen single-bit flips. Neither a probability model for human motion nor a continuous force law follows from the count.
 
+[Dwell windows](Juggling/DwellWindows.lean) proves the adjacent-sum ambiguity and its anchor and odd-period cases. It checks labelled schedules at two dwells and the overlap criterion for a double release. The [study](../studies/dwell.md) gives the continuous timing argument and the source comparison.
+
 [Contact order](validation/contact-order.md) studies when changing the clock and dwell preserves the sequence of labelled states. It includes a proved sufficient condition, an open boundary criterion and an executable comparison with Juggling Lab.
 
 [Digit order and repetition](validation/word-structure.md) gives the local exchange criterion, a height bound, a census of shortest cyclic spellings and a separate simulator comparison.

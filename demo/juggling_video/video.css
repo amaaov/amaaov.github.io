@@ -97,6 +97,7 @@ th, td { padding: 0.4rem; border-bottom: 1px solid var(--line); }
 td input[type="number"] { min-width: 5rem; }
 td .toolbar { flex-wrap: nowrap; }
 .reference-form { margin: 0.6rem 0; }
+.reference-form select { max-width: min(100%, 16rem); }
 .reference-form input { max-width: 12rem; }
 .reference-form a { align-self: center; }
 #references li { margin: 0.35rem 0; }

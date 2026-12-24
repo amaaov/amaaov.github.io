@@ -79,6 +79,10 @@ button .icon{pointer-events:none}
 .variations button{color:var(--ice);gap:.4em;font-size:clamp(1.15rem,2.7vh,2rem);min-height:clamp(32px,5vh,52px)}
 .variations .icon{color:var(--gold);width:.85em}
 .variations button:hover{color:var(--gold)}
+.basics{margin-bottom:14px}
+.basics summary{cursor:pointer;padding:10px 0;color:#ffe383;font-size:1.35rem}
+.basics div{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 10px}
+.basics button{min-height:44px;padding-inline:12px}
 #panel .generator{margin-bottom:16px}
 .generator .gold{width:100%}
 .generator .seg button{min-width:36px}

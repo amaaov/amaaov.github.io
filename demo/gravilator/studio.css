@@ -155,13 +155,16 @@ button:disabled{opacity:.55;cursor:default}
   border:0;padding:0 12px;min-height:44px;font-size:.9rem}
 #fileMenu span{font-size:.8rem;color:#48625d;font-weight:500}
 #fileMenu button:is(:hover,:focus){background:#def4eb}
+@media(max-width:430px){
+  #collections{display:grid;grid-template-columns:repeat(3,1fr)}
+}
 @media(max-width:360px){
   .file svg{display:none}
   #collections button{padding:0 4px}
-  #stamp{order:1}
+  #stamp{flex:1 1 0;min-width:0;margin:0;text-align:center;line-height:1.15}
 }
 
-.draw,.selectors,.drawInputs{display:flex;align-items:center}
+.draw,.selectors{display:flex;align-items:center}
 .draw{margin-left:auto}
 .draw button{background:var(--ink);color:var(--mint);border:0}
 .draw button:hover,#drawSettings[aria-expanded=true]{background:#176759}
@@ -172,7 +175,6 @@ header button,header select,#seed{min-height:32px;font-size:.84rem;padding-inlin
 .selectors{gap:14px;margin:0 auto 0 6px}
 .drawOptions{display:none;order:5;width:100%;padding:8px 0 12px}
 header.open .drawOptions{display:block}
-.drawInputs{gap:12px;flex-wrap:wrap;margin-bottom:6px}
 #seed{border:1px solid var(--line);border-radius:8px;background:#fffcf6;width:8.5rem;color:inherit}
 #drawError{color:#a52d14}
 #drawError:empty{display:none}
@@ -194,4 +196,60 @@ header.open .drawOptions{display:block}
 @media(max-width:360px) and (max-height:720px){
   #world{height:33svh}
   .caption{margin:4px 0 6px}
+}
+
+/* Score generation */
+.drawInputs,#propChoices:not([hidden]){display:grid;grid-template-columns:1.55fr .72fr 1fr .72fr 1.15fr 1fr;gap:10px}
+.drawInputs>label,.quantity{display:grid;gap:4px;min-width:0;font-weight:600}
+.drawInputs select,.drawInputs #seed{margin:0;width:100%;min-width:0}
+#propChoices:not([hidden]){grid-template-columns:repeat(5,1fr);margin:12px 0}
+#mixTotal{align-self:center;font-size:1rem}
+#propChoices label:not([hidden]),#carryOption:not([hidden]),.drawActions,.heat{display:flex;align-items:center;gap:8px}
+#propChoices label{cursor:pointer;padding:4px 8px;border-radius:8px;background:#17293309}
+#propChoices label:has(:checked){background:#b4edda}
+#propChoices input[type=number]{background:#fffcf6;min-height:32px;width:4rem;margin-left:auto;border:1px solid var(--line);border-radius:6px;color:inherit;padding-left:6px;font:inherit}
+.drawOptions input{accent-color:#176759}
+.drawOptions input[type=checkbox]{width:18px;height:18px;margin:0}
+.drawActions{flex-wrap:wrap;margin:12px 0}
+.heat{flex:auto}
+#heat{width:3ch;text-align:right;font-weight:650}
+#temperature{max-width:250px;flex:auto;min-width:60px}
+#drawNow{background:var(--ink);color:var(--mint)}
+#drawNow:hover{background:#176759}
+#drawError{font-weight:600}
+#patternHint{font-weight:550;margin-bottom:4px}
+#drawHint,#drawHint+p{color:#395360}
+#totals summary{cursor:pointer;overflow-wrap:anywhere}
+@media(max-width:980px){
+  .drawInputs{grid-template-columns:repeat(3,1fr)}
+  #propChoices:not([hidden]){grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:640px){
+  .drawInputs,#propChoices:not([hidden]){grid-template-columns:1.3fr 1fr;gap:6px}
+  #propChoices:not([hidden]){grid-template-columns:repeat(2,1fr)}
+  #propChoices label,#carryOption:not([hidden]),.heat{min-height:44px}
+  #propChoices input[type=number]{width:3.4rem;min-height:44px;font-size:1rem}
+  #propChoices label{padding:0 4px;gap:4px}
+  .heat,#carryOption{width:100%}
+  #temperature{min-height:38px}
+  #drawNow,#shuffle{flex:1;padding-inline:4px}
+  #drawNow{order:-1}
+  .heat,#carryOption{order:-2}
+}
+
+#liveScore:not([hidden]){display:grid;grid-template-columns:auto auto minmax(50px,1fr) auto auto auto;
+  align-items:center;gap:6px;margin-top:8px;font-size:.84rem;background:#e4f2e9;border-radius:8px;padding:4px}
+#liveScore button,#releases button{min-width:32px;min-height:32px;padding:0 6px;border-color:transparent}
+#liveScore button{font-size:1.2rem}
+#liveScore button:hover,#releases button:hover{border-color:currentColor}
+#liveValue{width:100%;margin:0;accent-color:#176759}
+#liveNumber{min-width:4ch;font-weight:650;text-align:right}
+#releases:not([hidden]){display:flex;gap:4px;overflow-x:auto;margin-top:6px}
+#releases button{font-size:.8rem;background:#f2f1e9;white-space:nowrap;min-width:46px}
+#releases [aria-current]{background:#176759;color:white}
+@media(max-width:520px),(pointer:coarse){
+  #liveScore button,#releases button{min-height:44px;min-width:44px}
+  #liveScore:not([hidden]){grid-template-columns:44px 1fr auto 44px 44px;gap:2px}
+  #liveValue{grid-row:2;grid-column:1/-1}
+  #liveLabel{overflow-wrap:anywhere}
 }

@@ -1,6 +1,6 @@
 # About Me, You, Us and Them
 
-amaaov · Draft · 22 December 2026 · [HTML](20261222213836_about_me_you_us_and_them_en.html)
+amaaov · 22 December 2026 · [HTML](20261222213836_about_me_you_us_and_them_en.html)
 
 [Русский](20261222213836_about_me_you_us_and_them.md) · [English](20261222213836_about_me_you_us_and_them_en.md) · [Suomi](20261222213836_about_me_you_us_and_them_fi.md)
 

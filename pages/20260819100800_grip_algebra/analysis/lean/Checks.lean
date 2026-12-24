@@ -193,3 +193,14 @@ run_cmd do
 #print axioms HoldingTopology.Opportunities.advantage
 #print axioms HoldingTopology.Opportunities.rescue
 #print axioms HoldingTopology.Opportunities.rotatingWitness
+#print axioms HoldingTopology.DwellWindows.readRelease
+#print axioms HoldingTopology.DwellWindows.sameWindows
+#print axioms HoldingTopology.DwellWindows.evenDifference
+#print axioms HoldingTopology.DwellWindows.anchored
+#print axioms HoldingTopology.DwellWindows.oddPeriod
+#print axioms HoldingTopology.DwellWindows.hiddenHand
+#print axioms HoldingTopology.DwellWindows.lesson
+#print axioms HoldingTopology.DwellWindows.packetSplit
+#print axioms HoldingTopology.DwellWindows.longerWindow
+#print axioms HoldingTopology.DwellWindows.packetInterval
+#print axioms HoldingTopology.DwellWindows.separateIntervals

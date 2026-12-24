@@ -18,3 +18,4 @@ import Juggling.Separation
 import Juggling.Sampling
 import Juggling.Assemblies
 import Juggling.Opportunities
+import Juggling.DwellWindows

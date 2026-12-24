@@ -69,12 +69,13 @@ section p { line-height: 1.5; color: var(--muted); }
 
 label { font-size: 0.92rem; font-weight: 600; }
 
-input {
+select, input {
   font: inherit;
   color: inherit;
   min-width: 0;
 }
 
+select,
 input[type="number"],
 input[type="text"] {
   width: 100%;

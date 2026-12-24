@@ -58,7 +58,8 @@ function render(){
   const pair=nearest(scene,t,objects)
   if(pair) $('distance').textContent=pair.pair+' · '+pair.distance.toFixed(3)+' m'
   space.draw(t,objects,weather)
-  bay?.update(t)
+  if(document.body.classList.contains('patching'))bay?.update(t)
+  else scores?.update(t)
 }
 
 function pause(){
@@ -160,7 +161,8 @@ $('closest').onclick=()=>seek(closestTick(scene))
 $('back').onclick=()=>seek(Math.floor(tick)-1)
 $('next').onclick=()=>seek(Math.floor(tick)+1)
 document.addEventListener('visibilitychange',()=>{if(document.hidden) pause()})
-const scores=editor(show,pause)
+let scores
+scores=editor(show,pause,seek)
 const advance=controls(scores,()=>scene.props.map(p=>p.kind),next=>{weather=next;render()})
 bay=patchBay(scores,show,pause,seek)
 $('newScene').onclick=()=>{

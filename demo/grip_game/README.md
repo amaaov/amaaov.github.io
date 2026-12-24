@@ -4,6 +4,12 @@
 
 Choose Generate pattern, select 3 to 7 balls and set the timing, holds and multiplex throws independently. Leave any choice on Any to let the game choose. Press G on the home screen to change the throws, music and scenery together. Replay keeps the same throws. Next pattern uses the same ball count and generator settings. You can also pick any of the seven original patterns.
 
+Open Basic siteswaps in Patterns after choosing the number of balls.
+The buttons use the same [patterns](../siteswaps.mjs) as Gravilator for
+three through seven balls. Cascade, Flash, 441 and 531 keep their original
+buttons and scores. A final `*` repeats the sequence with hands exchanged.
+The timing, holds and multiplex filters apply to Generate pattern.
+
 ## Reading a generated pattern
 
 Async alternates hands. Sync pairs the hands in parentheses. Hybrid combines single beats and pairs. A pair normally takes two beats. A trailing `!` advances straight to the next beat. Heights `a`, `b` and `c` mean 10, 11 and 12. A zero is an empty slot. An `x` reverses the usual destination, so `2x` changes hands while `2` keeps a ball in hand.

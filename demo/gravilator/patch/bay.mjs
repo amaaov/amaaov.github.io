@@ -1,17 +1,21 @@
-import {types,preset,presets,link,make,validate} from './graph.mjs'
+import {keys} from './keys.mjs'
+import {panel} from './panel.mjs'
+import {remove} from './objects.mjs'
+import {preset,presets,link,validate} from './graph.mjs'
 import {generate} from './engine.mjs'
 import {paint,layout} from './board.mjs'
 import {monitor} from './monitor.mjs'
 
 const $=id=>document.getElementById(id)
-const hint='Tap two sockets or drag a cable. Move nodes by their titles on a wide screen.'
+const hint='Tap two sockets or drag a cable. Press N to type a node. Drag number labels to tune.'
 const message=text=>{$('patchMessage').textContent=text}
 export function patchBay(editor,show,pause,seek){
-  let active=false, p=preset('531'), result, armed, update
+  let gesture,active=false, p=preset('531'), result, armed, update
   const undo=[], redo=[]
   function open(enabled,copy=false){
     pause()
     active=enabled
+    $('objectBox').hidden=true
     document.body.classList.toggle('patching',enabled)
     $('patchMode').setAttribute('aria-pressed',enabled)
     $('scoreMode').setAttribute('aria-pressed',!enabled)
@@ -28,15 +32,14 @@ export function patchBay(editor,show,pause,seek){
   function clear(){
     armed=null
     $('board').querySelector('[aria-pressed="true"]')?.removeAttribute('aria-pressed')
-    message(hint)
+    message(tools.locked()?'Perform · Wiring locked. Adjust signals and step values live.':hint)
   }
   function refresh(redraw=true,entering=false){
     const previous=result?.code
     clear()
-    $('undo').disabled=!undo.length
-    $('redo').disabled=!redo.length
     if(redraw) paint(p,actions)
     else layout(p)
+    tools.sync()
     $('savePatch').disabled=true
     try{
       result=generate(p)
@@ -47,25 +50,27 @@ export function patchBay(editor,show,pause,seek){
       $('toScore').disabled=true
       update=null
       $('mini').textContent='Check patch'
+      $('bang').disabled=true
       return
     }
+    $('bang').disabled=false
     $('savePatch').disabled=false
     $('patchError').hidden=true
     $('toScore').disabled=false
     update=monitor(p,result,seek)
-    show(result.scene,entering||previous!==result.code,0)
+    show(result.scene,entering||(redraw&&previous!==result.code),0)
   }
-  function change(edit,redraw=true){
+  function change(edit,redraw=true,drag){
     const next=structuredClone(p)
     try{
       edit(next)
       if(redraw) validate(next)
     }catch(error){
-      clear()
       message(error.message)
       return false
     }
-    undo.push(p)
+    if(!drag||gesture!==drag)undo.push(p)
+    gesture=drag
     if(undo.length>64) undo.shift()
     redo.length=0
     p=next
@@ -98,21 +103,18 @@ export function patchBay(editor,show,pause,seek){
     document.querySelector('[data-port="'+port+'"]').setAttribute('aria-pressed',true)
     message(port+' selected. Choose an '+(dir==='in'?'output':'input')+' or tap again to cancel.')
   }
-  document.addEventListener('keydown',e=>{if(armed&&e.key==='Escape') clear()})
+  const tools=panel({change,armed:()=>armed,clear,message,undo,redo})
   const actions={
-    arm,connect,
-    change:(id,key,v)=>change(n=>{n.nodes[id].params[key]=v},false),
-    move:(id,x,y)=>{
-      change(n=>Object.assign(n.nodes[id],{x,y}))
-      document.querySelector('[data-node="'+id+'"] h3').focus({preventScroll:true})
+    arm,connect,move:tools.move,locked:tools.locked,
+    change:(id,key,v,drag)=>change(n=>{n.nodes[id].params[key]=v},false,drag),
+    remove:id=>change(n=>remove(n,[id])),
+    cut:to=>{
+      if(change(n=>{n.links=n.links.filter(c=>c.to!==to)}))
+        document.querySelector('[data-port="'+to+'"]').focus({preventScroll:true})
     },
-    remove:id=>change(n=>{
-      delete n.nodes[id]
-      n.links=n.links.filter(c=>![c.from,c.to].some(k=>k.startsWith(id+'.')))
-    }),
-    cut:to=>change(n=>{n.links=n.links.filter(c=>c.to!==to)}),
     gain:(to,v)=>change(n=>{n.links.find(c=>c.to===to).gain=v},false)
   }
+  keys(tools,()=>p,()=>armed,clear,actions.cut)
   for(const label of ['Custom',...presets]) $('preset').add(new Option(label,label==='Custom'?'':label))
   $('preset').options[0].disabled=true
   $('preset').value='531'
@@ -121,18 +123,6 @@ export function patchBay(editor,show,pause,seek){
     change(n=>Object.assign(n,preset(label)))
     $('preset').value=label
     $('viewport').scrollTo(0,0)
-  }
-  for(const type of Object.keys(types)) if(!['Clock','Juggler'].includes(type)) $('nodeType').add(new Option(type,type))
-  $('addNode').onclick=()=>{
-    let i=1
-    while(p.nodes['n'+i]) i++
-    const id='n'+i, type=$('nodeType').value
-    if(change(n=>{
-      const slots=[554,16,286].map(x=>({x,y:Math.max(16,...[...$('board').querySelectorAll('article')]
-        .filter(c=>Math.abs(n.nodes[c.dataset.node].x-x)<248).map(c=>n.nodes[c.dataset.node].y+c.offsetHeight+24))}))
-      const {x,y}=slots.sort((a,b)=>a.y-b.y)[0]
-      n.nodes[id]=make(type,x,y)
-    })) document.querySelector('[data-node="'+id+'"] h3').focus()
   }
   $('arrange').onclick=()=>change(n=>{
     const bottom=[16,16,16]

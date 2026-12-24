@@ -46,7 +46,7 @@ export const defaults={near:0.01,trail:0.18,key_color:'ffffff',ambient_color:'ff
 export const lampDefaults={type:'point',intensity:1,color:'ffffff',visible:1,position:[0,2,1],direction:[0,-1,0],cone:30}
 export const isColor=k=>['color','background','key_color','ambient_color'].includes(k)
 export const toggles=['contacts','tangles','collide','visible','shadows']
-const ranges={diameter:[0.01,10],height:[0.005,10],mass:[0.001,100],weight:[0.00001,3000],thickness:[0.001,5],
+export const ranges={diameter:[0.01,10],height:[0.005,10],mass:[0.001,100],weight:[0.00001,3000],thickness:[0.001,5],
   viscosity:[0,10],flexibility:[0,1],restitution:[0,1],contacts:[0,1],tangles:[0,1],collide:[0,1],
   speed:[0.01,20],spread:[0,2],life:[0.05,5],count:[1,80],focus:[0.01,50],
   turns:[-20,20],travel:[0,0.98],flutter:[0,1],drag:[0,10],near:[0.001,100],far:[0.01,1000000],trail:[0,3],shadows:[0,1],

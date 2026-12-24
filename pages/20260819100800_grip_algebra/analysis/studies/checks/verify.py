@@ -119,6 +119,7 @@ def verify():
     ]
     packets = subprocess.check_output(['node', study/'checks/scheduled_shares.mjs'], cwd=root)
     assert packets==(study/'scheduled_shares.csv').read_bytes()
+    subprocess.run(['node', '--test', study/'checks/dwell.test.mjs'], check=True, stdout=sys.stderr)
     interventions.check()
     for filename, command in [('openings', [sys.executable, '-B', 'openings.py']),
                               ('continuations', [sys.executable, '-B', 'continuations.py']),

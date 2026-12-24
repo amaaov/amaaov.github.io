@@ -95,3 +95,13 @@ test('every catch has a playable note, including the sixth and seventh balls',()
   assert.equal(keys.length,7)
   assert.ok(keys.every(Number.isFinite))
 })
+
+test('basic siteswaps produce playable catch packets with the indicated ball count',async()=>{
+  const {siteswaps}=await import('../../siteswaps.mjs')
+  for(const [count,word] of siteswaps){
+    if(count<3)continue
+    const pattern=compile(word)
+    assert.equal(pattern.count,count,word)
+    assert.ok(new Round(pattern).next.t>0,word)
+  }
+})

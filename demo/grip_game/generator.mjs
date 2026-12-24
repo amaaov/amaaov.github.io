@@ -3,7 +3,7 @@ import {scheduleEvents,siteswapBallCount,siteswapPeriod,handForBeat,siteswapHigh
 export const ballCounts=[3,4,5,6,7]
 export const timings=['any','async','sync','hybrid']
 export const switches=['any','on','off']
-export const isPatternText=word=>typeof word==='string'&&/^[0-9abcx()[\],!]{1,40}$/.test(word)
+export const isPatternText=word=>typeof word==='string'&&word.length<=40&&/^[0-9abcx()[\],!]+\*?$/.test(word)
 
 function shuffled(items,random){
   const copy=items.slice()

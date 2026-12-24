@@ -9,16 +9,67 @@ page runs locally with no build step. It uses the site's
 
 Generate adds a separate draft. Choose another score to return to earlier
 edits. Save a draft as Ruby, Elixir or JSON before closing the page.
-The arrow beside Generate opens the count, seed and shuffle controls.
+The arrow beside Generate opens the pattern, inventory and seed controls.
 On narrow screens it also reveals Numerology and Cosmology.
 
 Leave Seed empty to draw from the browser's random source throughout
 generation. Enter an integer from 1 to 2147483646 to repeat a draw with
-the same generator version, mode and prop count. Shuffle current mix
+the same generator version and settings. Shuffle current mix
 takes the preview's ordered list of 1 to 20 types, applies a Fisher-Yates
-shuffle, then redraws the other settings in Free mode. A shuffle can
+shuffle, then uses the selected motion settings with Free numerology. A shuffle can
 return the original order. To replay a seeded shuffle, start from the
 same input order.
+
+### Direct a draw
+
+Try Siteswap sequence, 8 beats, Exact mix, 2 balls and 1 club. Set
+Temperature to 0, select Include under All held, enable Mix in
+manipulation and enter seed 411. Choose Generate score. Read the two
+words in the caption, then check the κ column in the full loop row.
+Choose Avoid and generate again to compare the same releases.
+
+- Props sets the total from 1 to 20 or lets the generator choose.
+  Choose types restricts the draw to the checked types, with repetition.
+  Exact mix takes a count for each type and displays their sum. The
+  total must be between 1 and 20. Mirror needs pairs with at most one
+  unpaired prop. A failed draw keeps the editor and selections intact.
+- Free movement gives each prop its own path. The default combination
+  of Auto beats, Either and temperature 100 retains the original draw
+  with varied routes and assemblies. Setting a beat count, lowering the
+  temperature or choosing a grip constraint uses individually timed paths.
+- Siteswap loop repeats one word. Siteswap sequence connects two
+  different rhythms. Beats sets the total length of the written pattern,
+  1–16 for a loop or free movement and 3–16 for a sequence. Auto chooses
+  4–12 for directed patterns. A word can contain a shorter repetition.
+  Playback repeats the whole pattern until prop labels and hands return.
+- Temperature runs from 0 to 100. Lower values reduce spin, hand travel
+  variation, camera angles and the number of sources and background meshes.
+  Higher values allow more exchanges of landing slots, wider exchanges
+  and more varied free timing. A sequence still changes rhythms at zero.
+  Colours, materials and other independent scene choices can still vary.
+- Mix in manipulation adds travel from catch to release. Alternating
+  throws can share two moving hands. Packet launches and early collection
+  use separate grip paths so simultaneous catches can move independently.
+  A lone throwable with Avoid turns in flight because it has no carry time.
+- All held uses the studio's κ measurement. Include collects the props
+  before the pattern repeats. Avoid keeps at least one prop in flight
+  at every tick, using immediate rethrows when necessary. Either leaves
+  the result open. Poi and diabolos remain held and move alongside
+  the siteswap. A siteswap or Avoid needs at least one throwable prop.
+  The presence of poi still makes playback finite.
+
+The [pattern generator](generate/pattern.mjs) permutes landing slots
+within each word. Both words restore the same set of occupied slots,
+so their transition preserves the inventory. Brackets mark simultaneous
+throws. When a labelled return would exceed 120 beats, the generator
+uses packets that return at each word boundary to bound the editable
+score size. Generated twos are live throws. Most catches occur half
+a beat before the next release. Include advances any flight crossing the
+repeat boundary to leave at least half a beat with all props held. The
+word records release order and destinations. Exact flight durations
+are in the score. The timing model imposes no human grip capacity.
+
+### Numerology and playback
 
 Numerology uses the [number engine](../holding_numerology/src/engine.mjs)
 when creating the score.
@@ -28,10 +79,11 @@ when creating the score.
 - Digit root adds digits repeatedly until one remains. It uses the seed
   or a fresh positive number. Prime draws a prime up to 19. Both set
   the Auto count, scene duration and throw offsets. A fixed count
-  overrides only the count.
+  overrides only the count. In directed patterns the pulse influences
+  the beat duration and automatic pattern length.
 - Mirror reflects the type sequence. Each prop has its own settings.
 
-The generator samples four hand layouts, fixed routes or moving grips,
+The original draw samples four hand layouts, fixed routes or moving grips,
 poi drives, paired sticks, up to two animated meshes, three lamps and
 three sources. It varies materials, gravity, lighting, trails and camera,
 fitting the camera to the motion before adding framing offsets. Each
@@ -57,7 +109,11 @@ the multiset formula and multiply by `k` for an odd centre. The first
 counts all distinct orders of its original mix, including orders
 outside Mirror, as `n! / product(m_i!)` for type multiplicities `m_i`.
 
-The exact Free recipe total uses integer arithmetic on the
+For a restricted draw, k counts only permitted types. When a throwable
+is required, subtract selections made entirely of poi and diabolos.
+Exact mix has one combination, with the distinct orders of its pairs
+in Mirror. The exact Free recipe total appears for the original
+unrestricted movement settings only. It uses integer arithmetic on the
 [draw domains](generate/catalog.mjs). Alternatives add, independent
 choices multiply and ordered lists sum the powers for allowed lengths.
 Let `S` count scene, mesh, lamp and source settings, and `P` count the
@@ -208,6 +264,40 @@ and gain. Replacing an input leaves the other destinations intact.
   throws needed to bring the named balls back to the same hands. A score
   export contains the resulting motion and carries no editable cables.
 
+### Play the controls
+
+Choose Live controls and start playback. Slider changes dwell from a base
+of 15 percent by five percentage points per volt. Toggle adds 50 beats per
+minute through a cable with gain 0.5. Press E or choose Perform to lock
+wiring and placement while you play. Drag a numeric label up or down to
+adjust it. Hold Shift for finer motion. A drag takes one Undo. Live edits
+keep the playhead within the updated loop.
+
+On a title, Space plays or pauses. Period or the clock's Bang button steps
+one beat. Tap or drag a Scope to seek. With the Scope focused, arrow keys
+move 0.01 s, Page Up and Page Down move 0.1 s, and Home and End jump to
+the limits.
+
+### Wire with the keyboard
+
+- Press E to leave Perform. Focus a socket and press Enter or Space.
+  Arrow keys cycle through compatible sockets. Press Enter to connect,
+  Escape to cancel or Delete on a connected input to unplug it.
+- Press N or / in the patch, or choose Type node. Type `slider 4` and
+  press Enter. Selecting an input first connects the new slider to it.
+  Slider covers 0 to 12 V in steps of 0.1 V. Toggle switches between
+  0 and 10 V.
+- Try `steps 441`, `toggle 1`, `constant 3`, `mixer -1`, `lfo triangle 8`,
+  `random walk 6 37` or `scope`. Arguments follow the field order on each
+  node. Omitted values use defaults. New Steps, LFO and Random nodes take
+  the beat clock unless you supply another clock connection.
+- Shift-click titles to select a group. On a wide screen, arrow keys on
+  a title move the selection by 16 pixels, or one pixel with Shift. D
+  duplicates the selection with its internal cables. Delete or Backspace
+  removes it. Keep the single Clock and Juggler out of these selections.
+- Use Ctrl+Z or Command+Z to undo a patch edit. Add Shift to redo.
+  Text fields keep their normal editing shortcuts.
+
 The [graph](patch/graph.mjs) adapts the two Toss Ornament prototypes. A
 clock drives a fixed inventory of one to six balls on alternating hands.
 Choose a ceiling up to 12. Each trigger takes one sample from the
@@ -246,6 +336,17 @@ writes to a JSON file. Return to Ruby or Elixir to edit.
 Each example keeps its own draft and last valid preview until reload.
 Restore example discards that example's edits. If a draft is incomplete,
 fix the highlighted error or restore the original to use View and Save.
+
+In Ruby or Elixir, put the cursor on a numeric argument or a coordinate.
+The slider beside the editor shows its line and field. Moving it writes
+the value directly into the score. Reset restores the value from when you
+selected that number. Alt+Left and Alt+Right select adjacent numbers.
+Alt+Up and Alt+Down adjust the selected value. Ctrl+Enter or Command+Enter
+plays or pauses a valid score.
+
+For throws, tap a release time to seek there and select its flight time.
+The strip highlights simultaneous releases together. If a change makes
+the score invalid, the last valid scene remains visible while you edit.
 
 ```ruby
 Gravilator.scene(duration: 4, gravity: 9.81) do
@@ -344,7 +445,30 @@ scene(duration: 3)
 
 ## Explore the library
 
-The 273 scores include [nine equipment scenes](equipment-examples.mjs),
+Choose Siteswaps and enter a word such as `531` in Find score. An exact
+word takes priority over a substring such as the end of `97531`. Next score
+opens the match. You can also search by name, for example Shower or Box.
+The [shared collection](../siteswaps.mjs) covers 60 patterns for one to
+seven balls. It reuses Cascade for `3`. Patch bay adds 39 presets for
+decimal patterns within the six-ball limit, alongside the original nine.
+Use Scores for simultaneous pairs, multiplexes and seven balls.
+
+In these examples `0` leaves a hand empty, `1` is a quick transfer and
+`2` stays in the hand. A pair gives the two hands simultaneous instructions.
+An `x` changes the destination hand and `*` repeats with hands exchanged.
+Brackets in a siteswap group actions in one hand. Compare `4` and `(4,4)`
+to see the difference between alternating and simultaneous throws.
+
+The [score builder](siteswaps.mjs) follows each ball until both the hands
+and ball identities repeat. It allows half a beat for the catch before
+the next action, using shorter beats for higher throws. It offsets the
+new balls in depth for clearance. These are models of timing and routing.
+Siteswap alone cannot specify a performer's arm path or guarantee reach.
+The [checks](tests/siteswaps.test.mjs) compare schedules up to rotation,
+hand exchange and repetition, verify catches and compare time in hand
+against Holding Calculator at 25% dwell.
+
+The 332 scores include 59 new siteswap scores, [nine equipment scenes](equipment-examples.mjs),
 [five material studies](material-examples.mjs),
 seven starting examples, [24 poi experiments](poi-examples.mjs),
 [216 passing studies](studies.mjs) and [12 extreme ensembles](extremes.mjs).

@@ -1,3 +1,5 @@
+import {siteswaps} from '../../siteswaps.mjs'
+
 // Inputs have a single driver. Clock divisions are trigger streams, not voltages.
 const range=(initial,min,max,step=1)=>({initial,min,max,step})
 const choice=(...options)=>({initial:options[0],options})
@@ -8,6 +10,8 @@ export const types={
     route:{initial:'123',pattern:/^[1-8]{1,8}$/}}},
   LFO:{in:['clock'],out:['out'],fields:{shape:choice('Sine','Triangle','Ramp','Square'),period:range(8,1,32)}},
   Random:{in:['clock'],out:['out'],fields:{mode:choice('Uniform','Walk'),span:range(8,1,12),seed:range(37,1,9999)}},
+  Slider:{out:['out'],fields:{volts:range(3,0,12,0.1)}},
+  Toggle:{out:['out'],fields:{on:range(0,0,1)}},
   Constant:{out:['out'],fields:{volts:range(3,0,12,0.1)}},
   Mixer:{in:['a','b'],out:['out'],fields:{bias:range(0,-12,12,0.1)}},
   Juggler:{in:['clock','height','dwell','tempo'],out:['actual','grip'],fields:{
@@ -41,6 +45,7 @@ export function validate(p){
       const ok=f.options ? f.options.includes(v) : f.pattern ? typeof v==='string' && f.pattern.test(v) :
         Number.isFinite(v) && v>=f.min && v<=f.max && (f.step!==1||Number.isInteger(v))
       check(ok,`Check ${type} · ${key}.`)
+      if(type==='Slider') check(Number.isInteger(v*10),'Use Slider volts in steps of 0.1.')
     }
     deps.set(id,[])
   }
@@ -74,11 +79,28 @@ export function link(p,from,to,gain=1){
   p.links=links
 }
 
-export const presets=['531','Cascade','Flash','Ping-pong','Patched 441','Wander','Breathe','Swing lab','Early catch']
+const steps=new Map(siteswaps.filter(([count,word])=>
+  count<=6 && /^\d+$/.test(word) && !['531','3','55500','441'].includes(word)
+).map(([count,word])=>[word,count]))
+export const presets=['531','Live controls','Cascade','Flash','Ping-pong','Patched 441','Wander','Breathe','Swing lab','Early catch',...steps.keys()]
 export function preset(name){
   const n={clock:make('Clock',16,16),steps:make('Steps',16,330),jug:make('Juggler',286,16),scope:make('Scope',554,16)}
   const p={version:1,nodes:n,links:[]}
   const clk=n.clock.params, row=n.steps.params
+  if(steps.has(name)){
+    row.values=name
+    clk.window=name.length
+    n.jug.params.balls=steps.get(name)
+    n.jug.params.ceiling=9
+    n.jug.params.dwell=25
+  }
+  if(name==='Live controls'){
+    n.slide=make('Slider',554,286,{volts:4})
+    n.gate=make('Toggle',554,465)
+    n.jug.params.dwell=15
+    link(p,'slide.out','jug.dwell')
+    link(p,'gate.out','jug.tempo',0.5)
+  }
   if(name==='Flash'){row.values='55500';clk.window=5}
   if(name==='Cascade'||name==='Swing lab'){
     row.values='3'
@@ -127,7 +149,8 @@ export function inputs(p){
     }
     function source(id){
       const {type,params:v}=nodes[id]
-      if(type==='Constant') return v.volts
+      if(type==='Constant'||type==='Slider') return v.volts
+      if(type==='Toggle') return 10*v.on
       if(type==='Mixer') return clamp(read(id+'.a')+read(id+'.b')+v.bias,-12,12)
       const div=division(id)
       if(!div) return 0

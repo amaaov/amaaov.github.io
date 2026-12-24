@@ -1,9 +1,11 @@
+import { offerSiteswaps } from "../siteswaps.mjs";
 const element = (id) => document.getElementById(id);
 const calculator = "../holding_calculator/index.html";
 
 export function modelControls({ observed, expected, suggestion }) {
   const frame = element("model-frame");
   const pattern = element("pattern");
+  offerSiteswaps(element("basic-siteswaps"), pattern);
   const link = element("model-link");
   const holdTwos = element("hold-twos");
   const status = element("pattern-status");

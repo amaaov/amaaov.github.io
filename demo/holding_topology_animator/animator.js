@@ -1,3 +1,4 @@
+import { offerSiteswaps } from "../siteswaps.mjs";
 import { cosmologyState } from "../../pages/20260819100800_grip_algebra/court_cosmology.js";
 import { applyCosmologySoundControls } from "../../pages/20260819100800_grip_algebra/court_cosmology_sound.js";
 import { cascadeHoldingFlags, playbackTimeBeat, playbackWindowBeats } from "../../pages/20260819100800_grip_algebra/schedule.js";
@@ -294,6 +295,8 @@ function boot() {
     scheduler.requestRender();
   }
 
+  const existing = Array.from(form.querySelectorAll("[data-pattern-source]"), button => button.dataset.patternSource);
+  offerSiteswaps(document.getElementById("basic-siteswaps"), form.elements.namedItem("source"), existing);
   controls = initializeSiteswapInterface(form, {
     initialPlaying: !motionPreference.matches,
     onPatternChange() {

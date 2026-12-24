@@ -30,20 +30,43 @@
     </div>
     <div class="drawOptions">
       <div class="drawInputs">
-        <label>Props<select id="size"><option value="0">Auto</option></select></label>
+        <label>Pattern<select id="drawPattern">
+          <option value="free">Free movement</option><option value="loop">Siteswap loop</option>
+          <option value="sequence">Siteswap sequence</option>
+        </select></label>
+        <label>Beats<select id="drawBeats"><option value="0">Auto</option></select></label>
+        <label>All held · κ<select id="drawHold">
+          <option value="auto">Either</option><option value="include">Include</option>
+          <option value="avoid">Avoid</option>
+        </select></label>
+        <div class="quantity"><label for="size" id="sizeLabel">Props</label><select id="size"><option value="0">Auto</option></select>
+          <output id="mixTotal" aria-labelledby="sizeLabel" hidden></output></div>
+        <label>Prop types<select id="propMode">
+          <option value="all">All types</option><option value="choose">Choose types</option>
+          <option value="exact">Exact mix</option>
+        </select></label>
         <label>Seed <input id="seed" inputmode="numeric" placeholder="Random" autocomplete="off"></label>
-        <button id="shuffle" title="Keep prop types from the preview and redraw everything else in Free mode">Shuffle current mix</button>
-        <span id="drawError" role="alert"></span>
       </div>
+      <div id="propChoices" hidden></div>
+      <div class="drawActions">
+        <div class="heat"><label for="temperature">Temperature</label> <output id="heat" for="temperature">100</output>
+          <input type="range" min="0" max="100" value="100" id="temperature" aria-describedby="patternHint">
+        </div>
+        <label id="carryOption" hidden><input type="checkbox" id="manipulate"> Mix in manipulation</label>
+        <button id="shuffle" title="Use the preview’s prop types with these movement settings in Free numerology">Shuffle current mix</button>
+        <button id="drawNow">Generate score</button>
+      </div>
+      <p id="drawError" role="alert"></p>
+      <p id="patternHint"></p>
       <p id="drawHint"></p>
       <p>Cosmology varies light and speed during playback. It leaves saved scenes unchanged.</p>
       <details id="totals">
         <summary></summary>
         <p>Combinations ignore order. Sequences count each order of prop types, including repeats.
-          Totals cover the selected numerology and prop count before applying a seed.</p>
-        <strong><span id="magnitude"></span><sup id="exponent"></sup> recipes</strong>
+          Totals cover the selected prop types and counts before applying a seed.</p>
+        <div id="recipes"><strong><span id="magnitude"></span><sup id="exponent"></sup> recipes</strong>
         <p>Recipes count discrete choices of layout, props, motion, materials, lights, sources and camera. Different recipes can look alike.</p>
-        <output id="recipeCount" aria-label="Exact number of recipes"></output>
+        <output id="recipeCount" aria-label="Exact number of recipes"></output></div>
       </details>
     </div>
   </div>
@@ -65,6 +88,7 @@
   </div>
   <div id="collections" role="group" aria-label="Score collections">
     <button data-family="All" aria-pressed="true">All</button>
+    <button data-family="Siteswaps" aria-pressed="false">Siteswaps</button>
     <button data-family="Studio" aria-pressed="false" title="Props and sources">Studio</button>
     <button data-family="Extreme" aria-pressed="false">Extreme</button>
     <button data-family="Mixed" aria-pressed="false" title="Throws with poi">Mixed</button>
@@ -75,6 +99,9 @@
     <label>Preset <select id="preset"></select></label>
     <div><select id="nodeType" aria-label="Node type"></select>
       <button id="addNode">+ Add node</button></div>
+    <button id="newObject" aria-keyshortcuts="N" title="Type a node and its values (N)">Type node <kbd>N</kbd></button>
+    <button id="duplicate" aria-keyshortcuts="D" disabled>Duplicate</button>
+    <button id="perform" aria-keyshortcuts="E" aria-pressed="false" title="Lock or unlock patch wiring (E)">Perform <kbd>E</kbd></button>
     <div><button id="undo">Undo</button> <button id="redo">Redo</button></div>
     <button id="arrange">Arrange</button>
     <button id="savePatch">Save patch</button>
@@ -163,8 +190,20 @@
         <div class="row"><span id="mini"></span>
           <button id="quickPlay">Play</button><button id="quickBeat">Next beat</button>
         </div>
+        <form id="objectBox" hidden>
+          <label for="objectText">New node</label>
+          <input id="objectText" placeholder="slider 4" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="64">
+          <button type="submit">Create</button><button type="button" id="cancelObject">Cancel</button>
+          <small>Try steps 441, slider 4, toggle 1, lfo triangle 8, random walk 6 37, mixer -1 or scope.</small>
+        </form>
         <p role="status" id="patchMessage" tabindex="-1"></p>
       </div>
+      <details class="shortcuts">
+        <summary>Keyboard and live controls</summary>
+        <p>Press N to type a node. Select a socket first to connect it on creation. On a socket, Enter selects, arrows visit compatible sockets and Enter connects. Delete cuts a selected input. Escape cancels.</p>
+        <p>On a title, Shift-click to group nodes. Arrows move them, Shift and arrows move one pixel, D duplicates and Delete removes. Use Ctrl or ⌘ with Z to undo and Shift with Z to redo.</p>
+        <p>Space on a title plays or pauses. Period or Bang steps one beat. Drag the scope to seek. Drag a number label vertically to adjust it. Shift slows the drag. E locks wiring and positions for performance.</p>
+      </details>
       <p role="alert" hidden id="patchError"></p>
       <div id="viewport" tabindex="0" role="region" aria-label="Nodes">
         <div id="board"><svg id="cords" aria-hidden="true"></svg></div>
@@ -180,6 +219,7 @@
         <p>Height takes one beat per volt. Dwell adds five percentage points per volt to the share of a two-beat hand cycle. Tempo adds 10 beats per minute per volt. Adjust gain below the nodes to scale or invert a signal.</p>
         <p>The juggler reserves one landing per beat and adjusts unavailable heights. Zero rests. A held two keeps the ball in hand. Orange marks adjusted beats. Playback starts at a recurring queue and repeats until the labels and hand phase return.</p>
         <p>Connect actual height or grip to a scope. Sign reads 0, 5 or 10 V for free, mixed or held. Held measures the fraction held on a 0 to 10 V scale. Gates show individual contacts. Catch, release and loop pulses last one tick.</p>
+        <p>Try Live controls. Slider changes dwell and Toggle raises tempo. Enter a voltage from 0 to 12 for Slider. Toggle sends 0 or 10 volts.</p>
         <p>Try Early catch. The steps alternate short and long holds. Change the second cell from 9 to 0 and compare the free share below.</p>
         <p>Save patch keeps nodes and cables. Edit as score copies the current loop into a new Ruby draft. Patches use virtual signals and fixed hands. Paths can intersect.</p>
         <a href="../../pages/20260819100800_grip_algebra/analysis/studies/ornament.md">Study of swing and grip timing ↗</a>
@@ -246,6 +286,15 @@
         </div>
         <input type="file" id="import" aria-label="Score file" hidden>
       </div>
+      <div id="liveScore" hidden>
+        <button id="livePrev" aria-label="Previous number" title="Previous number (Alt ←)">‹</button>
+        <label id="liveLabel" for="liveValue"></label>
+        <input id="liveValue" type="range" title="Adjust the selected number in the score">
+        <output id="liveNumber" for="liveValue"></output>
+        <button id="liveNext" aria-label="Next number" title="Next number (Alt →)">›</button>
+        <button id="liveReset" aria-label="Reset selected number" title="Reset selected number">↶</button>
+      </div>
+      <div id="releases" role="group" aria-label="Jump to a release" hidden></div>
       <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
       <textarea id="json" aria-label="JSON preview" readonly hidden></textarea>
       <p role="alert" hidden id="error"></p>
@@ -253,6 +302,7 @@
       <button id="restore">Restore example</button>
       <details>
         <summary>Score guide</summary>
+        <p>Click a number to tune it above the code. Alt and left or right select a number. Alt and up or down change it. Select a release time to jump to its flight. Ctrl or ⌘ and Enter toggle playback.</p>
         <p>View lets you edit Ruby or Elixir and preview JSON. Edits update the scene immediately. Use one call per line, quoted names or symbols, decimal numbers and three-coordinate lists. Start comments with #. In library patterns, brackets group launches and dots mark rests.</p>
         <p>Try Cascade in View → Elixir. Start with <code>scene(duration: 2)</code> and pipe the scene into each function. In <code>tosses</code>, write one tuple per line and separate them with commas.</p>
         <p>Open creates a new draft. Save downloads a copy. JSON omits comments and opens as Ruby. For loops or functions, edit a downloaded program, run <code>ruby gravilator.rb &gt; score.json</code> or <code>elixir gravilator.exs &gt; score.json</code>, then choose Open → JSON.</p>
