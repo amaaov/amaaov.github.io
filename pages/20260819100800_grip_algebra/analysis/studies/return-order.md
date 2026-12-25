@@ -17,6 +17,8 @@ Write m = n−2. Just after a catch m props are free. The next release adds one.
 
 ## Q63. What exactly is conserved?
 
+Here catches are separate and alternate with releases. See [paired catches and simultaneous releases](poi-windows.md) for the packet balance.
+
 For a release at i caught at cⱼ put Kᵢ = j−i. Its intervening catches are cᵢ through cⱼ₋₁. The return itself contributes zero. Immediate return gives Kᵢ = 0. Continuous changes of tempo preserve K whenever they preserve the event order and matching.
 
 Count incidences between catches and free intervals. Each catch lies inside precisely m other free intervals. For a finite window of N catches, count only the portion of every interval inside it, including intervals open at either cut. The total is mN. For a periodic circulation in which every free interval closes, count one start per release in a period, with its entire wait across as many seams as necessary. There are N starts, hence

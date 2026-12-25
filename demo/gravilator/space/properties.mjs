@@ -14,10 +14,10 @@ const transforms=['rotation','scale']
 const surface=['shape','radius','color','roughness','metallic','visible','spin',...transforms]
 export const cameraFields=['yaw','pitch','distance','target','lens','projection','near','far']
 export const fields={
-  scene:['duration','gravity','facing','angular_drag','contacts','tangles','light','power','key_color','shadows','ambient','ambient_color','background','trail',...cameraFields],
+  scene:['duration','gravity','turn','steps','begin','span','facing','angular_drag','contacts','tangles','light','power','key_color','shadows','ambient','ambient_color','background','trail',...cameraFields],
   hand:['at','release','sway','cycle','orbit','circle',...timing],
   ball:['hand','offset',...surface],
-  toss:['from','to','at','flight','turns','launch','tilt','extra'],
+  toss:['from','to','at','flight','turns','launch','tilt','extra','depth'],
   poi:['hand','length','mass','style',...timing,'omega','azimuth','sideways','drag',...surface],
   light:['type','color','intensity','visible','position','direction','cone'],
   source:['type','position','direction','speed','spread','life','count','color','intensity','length','radius','focus','visible'],
@@ -43,7 +43,7 @@ for(const kind of ['mesh','ball','poi',...Object.keys(equipment)]){
   if(['ball','ring','pipe'].includes(kind)) keys.push('parent')
 }
 export const vectors=['direction','release','sway','orbit','offset','light','target','position','spin',...transforms]
-export const choices={style:['spin','no_beat','flat','flat_front'],plane:['front','side','horizontal'],type:['point','spot','directional','ambient'],projection:['perspective','orthographic'],shape:shapes}
+export const choices={turn:['pirouette','frontflip','backflip'],style:['spin','no_beat','flat','flat_front'],plane:['front','side','horizontal'],type:['point','spot','directional','ambient'],projection:['perspective','orthographic'],shape:shapes}
 export const defaults={near:0.01,trail:0.18,key_color:'ffffff',ambient_color:'ffffff',shadows:1,
   yaw:23,pitch:14,lens:32,projection:'perspective',light:[-3,6,4],power:1,
   ambient:0.28,background:'122630',rotation:[0,0,0],scale:[1,1,1],spin:[0,0,0],position:[0,0,0],
@@ -51,10 +51,10 @@ export const defaults={near:0.01,trail:0.18,key_color:'ffffff',ambient_color:'ff
 export const lampDefaults={type:'point',intensity:1,color:'ffffff',visible:1,position:[0,2,1],direction:[0,-1,0],cone:30}
 export const isColor=k=>['color','background','key_color','ambient_color'].includes(k)
 export const toggles=['contacts','tangles','collide','visible','shadows']
-export const ranges={diameter:[0.01,10],height:[0.005,10],mass:[0.001,100],weight:[0.00001,3000],thickness:[0.001,5],
+export const ranges={steps:[1,4],begin:[0,60],span:[0.01,60],diameter:[0.01,10],height:[0.005,10],mass:[0.001,100],weight:[0.00001,3000],thickness:[0.001,5],
   viscosity:[0,10],flexibility:[0,1],restitution:[0,1],contacts:[0,1],tangles:[0,1],collide:[0,1],
   speed:[0.01,20],spread:[0,2],life:[0.05,5],count:[1,80],focus:[0.01,50],
-  facing:[-180,180],launch:[-180,180],tilt:[-180,180],extra:[0,8],turns:[-20,20],after:[-20,20],angle:[-360,360],circle:[0.001,5],angular_drag:[0,20],stop:[0,60],resume:[0,60],travel:[0,0.98],flutter:[0,1],drag:[0,10],near:[0.001,100],far:[0.01,1000000],trail:[0,3],shadows:[0,1],
+  depth:[-1,1],facing:[-180,180],launch:[-180,180],tilt:[-180,180],extra:[0,8],turns:[-20,20],after:[-20,20],angle:[-360,360],circle:[0.001,5],angular_drag:[0,20],stop:[0,60],resume:[0,60],travel:[0,0.98],flutter:[0,1],drag:[0,10],near:[0.001,100],far:[0.01,1000000],trail:[0,3],shadows:[0,1],
   intensity:[0,10000],direction:[-100,100],cone:[1,90],radius:[0.005,5],power:[0,5],ambient:[0,1],metallic:[0,1],roughness:[0,1],
   yaw:[-360,360],pitch:[-90,90],lens:[8,160],distance:[0.02,100000],visible:[0,1],
   light:[-100,100],target:[-100000,100000],position:[-100,100],scale:[0.01,100],spin:[-3600,3600],rotation:[-36000,36000]}

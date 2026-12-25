@@ -1,3 +1,4 @@
+import {figure} from './figure.mjs'
 import {fabric} from './fabric.mjs'
 import {flightPoint,handAt,pose} from '../model.mjs'
 import {add} from './camera.mjs'
@@ -22,7 +23,7 @@ export function world(scene){
   const lo=[Infinity,Infinity,Infinity],hi=lo.map(v=>-v)
   // A single box around a wide circular formation has empty corners. Retain
   // the sampled centres and radii for a tighter camera fit in large scenes.
-  const samples=scene.props.length>8?[]:null
+  const samples=scene.props.length>8||scene.performer?[]:null
   function include(point,pad=0.07){
     if(samples) samples.push([point,pad])
     point.forEach((v,i)=>{
@@ -31,10 +32,17 @@ export function world(scene){
     })
   }
   const emissions=sources(scene,include)
+  if(scene.performer){
+    for(let t=0;t<=scene.period;t++){
+      const {place}=scene.performer(t)
+      include(place([0,1.66,0]),0.16)
+      for(const x of [-0.16,0.16]) include(place([x,0.1,0]),0.14)
+    }
+  }
   for(const id of hands){
     include(scene.hands.get(id))
     if(scene.releases.has(id)) include(scene.releases.get(id))
-    if(scene.drives.has(id)||scene.circles.has(id)){
+    if(scene.performer||scene.drives.has(id)||scene.circles.has(id)){
       const orbit=Array.from({length:scene.period+1},(_,t)=>handAt(scene,id,t))
       for(const point of orbit) include(point)
       if(scene.circles.has(id)) paths.set(scene.circles.get(id),orbit)
@@ -70,7 +78,7 @@ export function world(scene){
       continue
     }
     for(const f of p.flights){
-      const key=JSON.stringify([f.from,f.to,scene.circles.size?f.at:0,f.duration,f.offset,f.kind,f.drag,f.flutter])
+      const key=JSON.stringify([f.from,f.to,scene.circles.size||scene.performer?f.at:0,f.duration,f.offset,f.kind,f.drag,f.flutter])
       if(!paths.has(key)) paths.set(key,Array.from({length:65},(_,i)=>flightPoint(scene,f,i/64)))
       for(const point of paths.get(key)) include(point,pad)
     }
@@ -86,10 +94,11 @@ export function world(scene){
   const center=lo.map((v,i)=>(v+hi[i])/2)
   const bounds=Array.from({length:8},(_,k)=>lo.map((v,i)=>k&(1<<i)?hi[i]:v))
   function frame(t,objects=scene.props.map(p=>pose(scene,p,t))){
+    const body=scene.performer?.(t)
     const items=hands.map(id=>{
       const grip=handAt(scene,id,t)
       const marker=pivots.has(id)||scene.circles.get(id)?.knots
-        ?{shape:'cylinder',position:grip,rotation:quaternion([0,0,90]),scale:[0.022,0.09,0.022]}
+        ?{shape:'cylinder',position:grip,rotation:body?quaternion([body.pitch,body.heading,90]):quaternion([0,0,90]),scale:[0.022,0.09,0.022]}
         :{shape:'ring',position:add(grip,[0,-0.078,0]),rotation:quaternion([90,0,0]),scale:[0.092,0.092,0.092]}
       return {id,type:'hand',color:'bed9e5',visible:1,metallic:0.3,roughness:0.4,...marker}
     })
@@ -98,6 +107,12 @@ export function world(scene){
       if(fabrics.has(p)) obj.surface=fabrics.get(p)(t)
       if(surfaces.has(p)) obj.surface=surfaces.get(p)
       items.push(obj)
+      if(body&&['ball','ring'].includes(p.kind)){
+        const ring=p.kind==='ring'
+        items.push({...obj,type:'mark',effect:true,color:'183446',shape:'sphere',surface:undefined,
+          position:add(obj.position,rotate(obj.rotation,[0,obj.scale[1]*0.92,0])),
+          scale:obj.scale.map(v=>v*(ring?0.115:0.24))})
+      }
       if(p.other){
         const a=scene.hands.get(p.hand),b=scene.hands.get(p.other)
         items.push(link(p.id,'f5e1bb',obj.visible,0,a,obj.position),link(p.id,'f5e1bb',obj.visible,1,obj.position,b))
@@ -117,6 +132,7 @@ export function world(scene){
       }
     }
     for(const m of scene.meshes) items.push(solid(m,'mesh',t,scene.period,'84baff'))
+    if(body)items.push(...figure(body,items.filter(o=>o.type==='hand')))
     return items.concat(emissions(t))
   }
   return {scene,center,bounds,samples,paths:[...paths.values()],floor:lo[1]-0.08,frame}

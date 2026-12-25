@@ -50,7 +50,7 @@ export function writeProps(rows,items,layout,period,pulse,plan,roll){
           Object.assign(poi,{style:'no_beat',turns:turn/2})
           delete poi.angle
           rows.push(['hand',hand,{at:position,...circle}],[kind,id,poi],
-            ['toss',id,{from:hand,to:hand,at:0.6,flight:0.7,launch:turn*45,tilt:round(head.angle/4),extra:1}])
+            ['toss',id,{from:hand,to:hand,at:0.6,flight:0.7,launch:turn*45,tilt:round(head.angle/4),extra:1,depth:round(sideways/100)}])
           return
         }
         if(sideways>=0) Object.assign(circle,{...pause,after:-turn})

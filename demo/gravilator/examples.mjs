@@ -1,3 +1,5 @@
+import {bodyTurns} from './turn-examples.mjs'
+import {cascades} from './cascades.mjs'
 import {spinExamples} from './spin-examples.mjs'
 import {siteswaps} from '../siteswaps.mjs'
 import {siteswapScore} from './siteswaps.mjs'
@@ -95,6 +97,16 @@ descriptions['Depth pass']={family:'Essentials',group:'Essentials',
 for(const [name,note,code] of [...workshop,...materialStudies]){
   examples[name]=code
   descriptions[name]={family:'Studio',group:'Props and sources',note}
+}
+
+for(const {name,code,note,group,mixed} of cascades){
+  examples[name]=code
+  descriptions[name]={family:'Cascades',group,note,mixed}
+}
+
+for(const {name,code,note,group,prop} of bodyTurns){
+  examples[name]=code
+  descriptions[name]={family:'Body turns',group,note,mixed:prop==='Poi'}
 }
 
 for(const {name,code,note,mixed} of spinExamples){

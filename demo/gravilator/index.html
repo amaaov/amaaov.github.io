@@ -32,8 +32,10 @@
       <div class="drawInputs">
         <label>Pattern<select id="drawPattern">
           <option value="free">Free movement</option><option value="loop">Siteswap loop</option>
-          <option value="sequence">Siteswap sequence</option>
+          <option value="sequence">Siteswap sequence</option><option value="poi">Poi spins</option><option value="turn">Body turns</option>
         </select></label>
+        <label id="turnChoice" hidden>Sequence<select id="turnRoute"></select></label>
+        <label id="routeChoice" hidden>Route<select id="poiRoute"></select></label>
         <label>Beats<select id="drawBeats"><option value="0">Auto</option></select></label>
         <label>All held · κ<select id="drawHold">
           <option value="auto">Either</option><option value="include">Include</option>
@@ -47,6 +49,7 @@
         </select></label>
         <label>Seed <input id="seed" inputmode="numeric" placeholder="Random" autocomplete="off"></label>
       </div>
+      <div id="spinChoices" hidden></div>
       <div id="propChoices" hidden></div>
       <div class="drawActions">
         <div class="heat"><label for="temperature">Temperature</label> <output id="heat" for="temperature">100</output>
@@ -62,7 +65,8 @@
       <p>Cosmology varies light and speed during playback. It leaves saved scenes unchanged.</p>
       <details id="totals">
         <summary></summary>
-        <p>Combinations ignore order. Sequences count each order of prop types, including repeats.
+        <p id="spinCounts" hidden>Each unlocked position multiplies the choices. Seeds 1 through the total visit every assignment once, then repeat. Leave Seed empty for a random assignment.</p>
+        <p id="typeCounts">Combinations ignore order. Sequences count each order of prop types, including repeats.
           Totals cover the selected prop types and counts before applying a seed.</p>
         <div id="recipes"><strong><span id="magnitude"></span><sup id="exponent"></sup> recipes</strong>
         <p>Recipes count discrete choices of layout, props, motion, materials, lights, sources and camera. Different recipes can look alike.</p>
@@ -91,6 +95,8 @@
     <button data-family="Siteswaps" aria-pressed="false">Siteswaps</button>
     <button data-family="Studio" aria-pressed="false" title="Props and sources">Studio</button>
     <button data-family="Spins" aria-pressed="false">Spins</button>
+    <button data-family="Cascades" aria-pressed="false">Cascades</button>
+    <button data-family="Body turns" aria-pressed="false">Body turns</button>
     <button data-family="Extreme" aria-pressed="false">Extreme</button>
     <button data-family="Mixed" aria-pressed="false" title="Throws with poi">Mixed</button>
     <button data-family="Studies" aria-pressed="false">Passes</button>
@@ -139,7 +145,12 @@
           <option value="1" selected>1×</option><option value="2">2×</option>
         </select>
       </div>
-      <input id="time" type="range" min="0" aria-label="Loop time">
+      <div class="playOptions">
+        <label><input id="repeat" type="checkbox" checked> Loop</label>
+        <input id="time" type="range" min="0" aria-label="Loop time">
+      </div>
+      <div id="turnStatus"></div>
+      <div id="turnSteps" role="group" aria-label="Jump to turn" hidden></div>
       <div class="guides">
         <div class="orbit">
           <button aria-label="Rotate left" id="left">↶</button>
@@ -310,12 +321,14 @@
         <p>Use metres, seconds (up to two decimals for throws) and gravity in m/s². A scene lasts up to 60 seconds.</p>
         <p>Declare up to 64 hands and 64 props. Each hand can serve as a passing station. A hand’s three coordinates give its catch point. Add a release point for a moving hand. Alternate its catches and throws with time between them.</p>
         <p>Give each ball its first throwing hand. Use <code>at:</code> for release time and <code>flight:</code> for flight duration. A ball’s optional <code>offset:</code> gives its displacement from either hand. Return to the starting hand by the next cycle’s first throw. A flight may cross the loop boundary.</p>
+        <p>Choose <a href="README.md#cascades">Cascades</a> for poi, clubs and rings. Search for sprung to follow the gold prop across the low pass. Compare simultaneous crossings (4x,4x) with alternating returns 4. In mixed patterns, F and B give the forward or backward direction for A, B and C in order. For poi, open Generate settings and choose Poi spins to set direction by throw height or by label. Grip depth offsets a toss in metres.</p>
         <p>Choose Spins to compare signed turns, flats, no-beats, flowers and isolation. In Scene set Turns per throw on a prop or override a single toss. Use <code>turns: -1.5</code> for a reverse one-and-a-half. A flat stays horizontal and a flat front stays in the vertical front plane.</p>
+        <p>Choose Body turns for a pirouette or a flip. In Scene, set the number of steps and the start and duration within each step. A pirouette divides 360° equally among the steps. Each flip makes a full turn. The figure follows the hand paths. Flight stays in the room. These are kinematic studies. The model does not enforce human joint limits or body clearance.</p>
         <p>For a controlled poi, set Turns on the poi and Circle on its hand. A fixed grip needs no Circle. Set Stop and Resume independently on either one. Turns after sets the signed turns after the pause. The light dot is the handle. For a no-beat, give the hand a Circle. On Toss, set Launch in degrees, Plane tilt and Extra turns in hand. Body yaw zero faces −Z. During a hold, rω² and dω/dt describe in-plane acceleration. For a fixed plane, τeff is the effective turning moment of a point head relative to the moving hand. Pull is the modelled cord force near a guided release or catch. The rest of the controlled path has no tension estimate. For a simulated pendulum use Angle and Speed without Turns. See the <a href="README.md#spins-and-controlled-poi">score conventions</a>.</p>
         <p>A <code>scarf</code>, <code>paper</code>, <code>cotton</code> tuft or <code>bubble</code> responds to air currents. A <code>diabolo</code> needs two fixed stick tips named by <code>hand:</code> and <code>other:</code> and a <code>length:</code> greater than their spacing.</p>
         <p>Try <code>source :Fan, type: :wind, position: [-1, 1, 0]</code>. Choose a Studio example for gas, steam, water, rain, a shower, light, a laser, a lens, radiation or a radiator. Sources and particles stay outside the grip count.</p>
         <p>For a pendulum, set <code>length:</code> in metres and <code>mass:</code> in kg. Use <code>angle:</code> in degrees from down, <code>azimuth:</code> in degrees around the vertical, <code>omega:</code> in rad/s, <code>sideways:</code> in m/s and <code>drag:</code> in 1/s. For a moving grip, set the hand’s <code>sway:</code> vector and <code>cycle:</code> in seconds. Add <code>orbit:</code> for the cosine component.</p>
-        <p>The pendulum readout shows cord tension and head speed. The cord curves as it goes slack and straightens as it tightens. The handle remains held. Poi playback stops at the end. Play again to restart from the specified initial conditions.</p>
+        <p>The pendulum readout shows cord tension and head speed. The cord curves as it goes slack and straightens as it tightens. The handle remains held. Loop repeats the score. A simulated pendulum restarts from its initial conditions. Clear Loop to stop on the final sample.</p>
         <p>Motion follows the score. The model assumes successful catches, uniform gravity and prescribed hand paths. Closest approach finds the smallest distance between two prop centres on the 0.01 s grid. Turn on Collisions in Scene to deflect throws at impact. Next impact seeks to a contact. Turn on Cord contact for coupled poi. Reach is not checked. Compare Cascade with Fixed hands to see a collision at the same grip timings.</p>
       </details>
     </section>

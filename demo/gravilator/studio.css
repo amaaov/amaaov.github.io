@@ -34,6 +34,15 @@ section{min-width:0}
 #objects span{overflow-wrap:anywhere}
 #objects span:before{content:'';display:inline-block;width:10px;height:10px;background:var(--dot);border-radius:50%;margin-right:6px}
 .transport{padding-top:8px;justify-content:flex-start}
+.playOptions,.playOptions label{display:flex;align-items:center;gap:6px}
+.playOptions{justify-content:space-between;font-size:.84rem;color:var(--mint)}
+.playOptions label{min-height:32px;cursor:pointer}
+#repeat{width:17px;height:17px;margin:0;accent-color:var(--mint)}
+#time{min-width:0;margin:0}
+#turnStatus{font-size:.84rem;text-align:center;color:var(--mint)}
+#turnSteps:not([hidden]){display:flex;gap:4px}
+#turnSteps button{padding:0 6px;flex:1;font-size:.81rem;min-height:34px}
+#turnSteps [aria-current=true]{background:var(--mint);color:var(--ink)}
 .transport button{min-width:40px}
 #play{background:var(--mint);color:var(--ink);border:0;width:84px}
 #play:hover{background:white}
@@ -156,12 +165,11 @@ button:disabled{opacity:.55;cursor:default}
 #fileMenu span{font-size:.8rem;color:#48625d;font-weight:500}
 #fileMenu button:is(:hover,:focus){background:#def4eb}
 @media(max-width:430px){
-  #collections{display:grid;grid-template-columns:repeat(4,1fr)}
-  #collections button:last-child{grid-column:span 2}
+  #collections button{flex:1 0 auto;padding:0 4px}
 }
 @media(max-width:360px){
   .file svg{display:none}
-  #collections button{padding:0 4px}
+  #collections button{font-size:.77rem}
   #stamp{flex:1 1 0;min-width:0;margin:0;text-align:center;line-height:1.15}
 }
 
@@ -188,7 +196,7 @@ header.open .drawOptions{display:block}
   .draw{margin:auto}
   #drawSettings{min-width:44px}
   .selectors{order:4;justify-content:space-between;margin:0;width:100%;gap:6px}
-  .selectors label{display:grid;flex:1}
+  .selectors label:not([hidden]){display:grid;flex:1}
   .selectors select{margin:0}
   #totals summary{min-height:44px}
   #seed{font-size:1rem}
@@ -201,7 +209,7 @@ header.open .drawOptions{display:block}
 
 /* Score generation */
 .drawInputs,#propChoices:not([hidden]){display:grid;grid-template-columns:1.55fr .72fr 1fr .72fr 1.15fr 1fr;gap:10px}
-.drawInputs>label,.quantity{display:grid;gap:4px;min-width:0;font-weight:600}
+.drawInputs>label:not([hidden]),.quantity:not([hidden]){display:grid;gap:4px;min-width:0;font-weight:600}
 .drawInputs select,.drawInputs #seed{margin:0;width:100%;min-width:0}
 #propChoices:not([hidden]){grid-template-columns:repeat(5,1fr);margin:12px 0}
 #mixTotal{align-self:center;font-size:1rem}
@@ -211,6 +219,12 @@ header.open .drawOptions{display:block}
 #propChoices input[type=number]{background:#fffcf6;min-height:32px;width:4rem;margin-left:auto;border:1px solid var(--line);border-radius:6px;color:inherit;padding-left:6px;font:inherit}
 .drawOptions input{accent-color:#176759}
 .drawOptions input[type=checkbox]{width:18px;height:18px;margin:0}
+#spinChoices:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#spinChoices label{display:grid;gap:4px;flex:1;min-width:118px}
+#turnRoute{min-width:0;width:100%}
+#spinChoices select{margin:0;width:100%}
+.drawInputs.poi{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+.drawActions .heat[hidden]{display:none}
 .drawActions{flex-wrap:wrap;margin:12px 0}
 .heat{flex:auto}
 #heat{width:3ch;text-align:right;font-weight:650}

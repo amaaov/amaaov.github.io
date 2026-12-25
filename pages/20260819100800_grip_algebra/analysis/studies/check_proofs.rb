@@ -33,14 +33,18 @@ Dir.mktmpdir do |build|
   end
 end
 
-# These independent studies use Mathlib without changing the core Lean build.
+# These independent studies run separately from the core Lean build.
 {
   "ReturnTime" => %w[Passage.returnTime],
   "MixedSphere" => %w[Mixed.homeo],
   "Reductions" => %w[ReverseQueue.flush Packets.loss Clocks.indistinguishable Ranks.imbalance Clocks.decreasing Clocks.bias],
-  "Launch" => %w[angularRate rampEnds holdBudget release drivenCord positivePull hermite]
+  "Cascades" => %w[Gravilator.Cascades.routes Gravilator.Cascades.sprungRoutes
+                   Gravilator.Cascades.packetCounts Gravilator.Cascades.spin53 Gravilator.Cascades.spin534
+                   Gravilator.Cascades.turningRoutes Gravilator.Cascades.flashWindows Gravilator.Cascades.cascadeFlash],
+  "Poi" => %w[across balance closed unique].map { |name| "HoldingTopology.Poi.#{name}" },
+  "Launch" => %w[angularRate rampEnds holdBudget release drivenCord positivePull hermite partition wallHeights wallClearance mirrorRate turnZero]
                 .map { |name| "Gravilator.Launch.#{name}" },
-  "Spin" => %w[flats reach flower petals butterfly half isolation flyingLength paused restart noBeat
+  "Spin" => %w[quarterTurns flats reach flower petals butterfly half isolation flyingLength paused restart noBeat
                reversal closes endpoints increasing].map { |name| "Gravilator.Spin.#{name}" },
   "Windows" => %w[Windows.five Windows.gap]
 }.each do |file, names|
@@ -49,10 +53,10 @@ end
   report, status = Open3.capture2e(env, "lean", "-DwarningAsError=true", source)
   abort report unless status.success?
   puts report
-  entries = report.scan(/'([^']+)' depends on axioms: \[([^\]]*)\]/)
+  entries = report.scan(/^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)$/)
   abort "Incomplete dependency report for #{file}" unless entries.map(&:first) == names
   entries.each do |name, dependencies|
-    extra = dependencies.split(", ") - %w[propext Classical.choice Quot.sound]
+    extra = dependencies.to_s.split(", ") - %w[propext Classical.choice Quot.sound]
     abort "#{name} uses #{extra.join(', ')}" unless extra.empty?
   end
 end

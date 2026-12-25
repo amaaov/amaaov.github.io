@@ -15,7 +15,7 @@ const seconds = t=>(t/100).toFixed(2)+' s'
 const labels={'∅':'No props','α':'All free','ακ':'Mixed','κ':'All held'}
 let scene, trace, frame, last, tick=10
 const space=stage(render,pause)
-let finite, bay, weather
+let bay, weather
 function compare(){
   if(!scene.props.length) return
   const step=Number($('step').value)
@@ -40,6 +40,15 @@ function compare(){
 
 function render(){
   const t=Math.floor(tick)
+  if(scene.performer){
+    const {heading,pitch}=scene.performer(t)
+    const flip=scene.options.turn!=='pirouette'
+    const angle=Math.round(flip?Math.abs(pitch):heading)
+    $('turnStatus').textContent=scene.options.turn+' · '+angle+'°'
+    const steps=$('turnSteps').children
+    const active=Math.floor(t*steps.length/scene.period)
+    for(const [i,button] of [...steps].entries())button.setAttribute('aria-current',i===active)
+  }
   const objects=scene.props.map(p=>pose(scene,p,t))
   const sign=trace.signs[t]
   $('sign').textContent=sign+'  ·  '+labels[sign]
@@ -75,7 +84,7 @@ function run(now){
   const dt=Math.max(0,now-last)
   weather=advance(dt/1000)
   tick+=dt*Number($('rate').value)/10*(weather?.tempo??1)
-  if(finite && tick>=scene.period){
+  if(!$('repeat').checked && tick>=scene.period){
     seek(scene.period-1)
     return
   }
@@ -95,9 +104,30 @@ $('toggleObjects').onclick=()=>{
   render()
 }
 
+function turnSteps(){
+  const root=$('turnSteps')
+  root.hidden=!scene.performer
+  root.replaceChildren()
+  if(!scene.performer)return
+  const {steps=1,turn,begin=0,span}=scene.options
+  const yaw=turn==='pirouette'
+  const interval=scene.period/steps
+  for(let i=0;i<steps;i++){
+    const button=document.createElement('button')
+    const start=begin*100
+    const length=span===undefined?interval-start:span*100
+    const t=i*interval+(yaw&&steps>1?0:start+length/2)
+    button.textContent=yaw&&steps>1?i*360/steps+'°':yaw?'Half turn':'Inverted '+(i+1)
+    button.onclick=()=>seek(Math.min(scene.period-1,Math.round(t)))
+    root.append(button)
+  }
+}
+
 function show(next,reset,start=10){
   scene=next
-  finite=scene.finite
+  const finite=scene.finite
+  turnSteps()
+  $('turnStatus').textContent=finite?'Replay resets the initial state':''
   if(reset){
     tick=finite?0:start
     $('phase').value=0
@@ -145,14 +175,14 @@ $('step').onchange=compare
 $('phase').oninput=compare
 $('play').onclick=()=>{
   if(frame!=null) return pause()
-  if(finite && tick>=scene.period-1) tick=0
+  if(!$('repeat').checked && tick>=scene.period-1) tick=0
   last=performance.now()
   $('quickPlay').textContent=$('play').textContent='Pause'
   frame=requestAnimationFrame(run)
 }
 function seek(t){
   pause()
-  tick=finite ? Math.max(0,Math.min(scene.period-1,t)) : (t+scene.period)%scene.period
+  tick=!$('repeat').checked ? Math.max(0,Math.min(scene.period-1,t)) : (t+scene.period)%scene.period
   render()
 }
 $('time').oninput=e=>seek(Number(e.target.value))

@@ -52,6 +52,8 @@ export function stage(redraw,pause){
   }
   function load(scene,reset){
     const changed=cameraFields.some(key=>JSON.stringify(w?.scene.options[key])!==JSON.stringify(scene.options[key]))
+    if(reset&&Boolean(scene.performer)!==Boolean(w?.scene.performer))
+      $('paths3d').checked=!scene.performer
     if(reset) $('labels3d').checked=scene.hands.size+scene.props.length+scene.meshes.length<=14&&
       !(scene.meshes.length&&scene.props.some(p=>p.lever))
     w=world(scene)

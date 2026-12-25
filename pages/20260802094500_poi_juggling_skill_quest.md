@@ -1,7 +1,7 @@
 # Poi Juggling Skill Quest — Cumulative BN Charter
 
 **Published:** 2 August 2026, Helsinki  
-**Modified:** 23 August 2026
+**Modified:** 25 December 2026
 **Author:** Boris Fontanov  
 **Language:** English  
 **HTML:** [20260802094500_poi_juggling_skill_quest.html](20260802094500_poi_juggling_skill_quest.html)  
@@ -33,13 +33,21 @@ pendulum 3 companion → backward no-beat cascade 3 principal → wallplane sync
 
 ### Digit lock (rhythm stratum)
 
-Through 2C siteswap work under backward no-beat unless stated: digit 2 always spinning; digit 1 passed with spin. Those dwell semantics follow Bow’s public no-beat siteswap catalogue (see Sources).
+Through 2C siteswap work under backward no-beat unless stated: digit 2 always spinning; digit 1 passed with spin. This is a practice rule. In a synchronous sprung cascade, 2x is a short crossing throw.
+
+### Five throws to watch (ungraded)
+
+Ask a partner to choose a four-poi wallplane 534 in [Gravilator](../demo/gravilator/index.html). Use no-beat half-turns. Keep each direction with a colour or with a throw height for the whole loop. Tell the viewer the colours and heights in release order, but keep the rule and the directions hidden. From the front, record clockwise or anticlockwise for five successive flights. Count from a four, then repeat from a five with a fresh choice.
+
+On 4, 5, 3, 4, 5 the first colour returns at the end on a different height. All four colours have appeared. Five accurate readings now settle all eighteen directions, even if both rules would give the same answer. Starting on 5 or 3, allow six readings to be certain. Try 53 as well. Five suffice from anywhere.
+
+The [observer test](20260819100800_grip_algebra/analysis/studies/poi-windows.md) predicts more correct reconstructions from a four than from a five when viewers see only five directions. Check the rest of the loop after each answer. Mark obscured turns as unreadable. This exercise adds no points and changes no grade.
 
 ### Wallplane dwell by object count
 
 Odd counts (3, 5, 7): front-wall patterns in this quest (wallplane synchronous 3 (extra spin), wallplane halfshower (extra spin), wallplane synchronous 5 (extra spin), and later odd front plane) use extra spin only. No-beat front plane on odd counts is not required.
 
-Even counts (2, 4, 6, 8): front plane work is mostly one-hand pair control. four-poi wallplane sync fountain (even; declare no-beat or extra-spin) may be no-beat or extra-spin; declare and hold. As even siteswaps grow, difficulty rises through hand and body position.
+Even counts (2, 4, 6, 8): front plane work is mostly one-hand pair control. four-poi wallplane sync fountain (even; declare no-beat or extra-spin) may be no-beat or extra-spin; declare and hold. When comparing larger patterns, record changes in hand and body position.
 
 ### Body throws: BC before BTB
 

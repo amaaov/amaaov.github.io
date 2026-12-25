@@ -1,7 +1,7 @@
 # Poi as a Sport-Juggling Prop
 
 **Published:** 2 August 2026, Helsinki  
-**Modified:** 24 August 2026
+**Modified:** 25 December 2026
 **Author:** Boris Fontanov  
 **Language:** English  
 **HTML:** [20260802120000_poi_as_sport_juggling_prop.html](20260802120000_poi_as_sport_juggling_prop.html)  
@@ -28,9 +28,9 @@ With balls, rings, and clubs there is a broad distinction between the period in 
 
 The initial convention should be categorical: sport-poi requirements must contain repeated throws and dwell, while continuous spinning alone stays outside that core. Weaves, flowers, stalls, contact sequences, wraps, and choreography without repeated throws and dwell remain available, but they do not belong to the sport; they may appear inside transitions, yet they are excluded from the core definition because they leave the flight-and-dwell structure that toss juggling shares.
 
-Spin and weave already have a mathematical state treatment of their own. [Harri Varpanen’s toss-and-spin state graphs](https://arxiv.org/abs/1405.2628) model continuous spinning structure; that work supports description, while the sport syllabus proposed here still has to choose a narrower throw-and-dwell surface for comparison.
+[Harri Varpanen’s state graphs](https://arxiv.org/abs/1405.2628) describe transitions between discrete states in toss juggling and poi spinning. For a sporting comparison we still have to decide which changes during a hold count as part of the task.
 
-Once repeated throws and dwell are required, the word cascade becomes partially recoverable: a three-poi pattern may share siteswap 3 with a three-ball cascade, but the word still names only the rhythm. Under that number lives a family of kinetic tasks (pendulum 3, backward no-beat 3, wallplane synchronous 3, backward 3 with an additional spin, forward 3, synchronous forward 3), so the rhythmic identity is shared while the kinetic task is not.
+An alternating three-poi cascade can share [siteswap 3](https://jugglinglab.org/html/ssnotation.html) with a three-ball cascade. Each prop comes up for its next throw three beats later. A pendulum throw, a backward no-beat and a throw with an extra spin can all fit that interval. In “wallplane synchronous 3” the three counts poi. The hands throw together on a different schedule.
 
 ## Excess degrees of freedom
 
@@ -38,11 +38,23 @@ A rigid prop keeps a comparatively stable geometry. A poi has at least three mov
 
 In ordinary siteswap reading, a 2 is often a hold: the object waits until its next scheduled action. For poi, dwell is rarely inert. During the interval before release the performer may maintain rotation, accelerate or decelerate the head, add a spin, reverse direction, redirect the plane, alter tether tension, or change the body’s orientation relative to the prop. The dwell phase belongs to the technical pattern.
 
-Living practice already treats that fact as convention. In [Bow’s public set titled for a hundred three-poi siteswaps](https://www.youtube.com/watch?v=gM54QfBKSGs), the accompanying catalogue frames every pattern in backward no-beat technique, treats the digit 2 as always spinning, and treats the digit 1 as passed with spin. The siteswap strings change from beginner cascade to high throws, while the modality and those digit semantics stay fixed across the set: a layered descriptor spoken aloud by performance.
+Take the convention used here for backward no-beat practice. Keep the poi spinning on a 2 and pass it with spin on a 1. With those choices fixed, a sequence of siteswaps, such as [Bow’s three-poi set](https://www.youtube.com/watch?v=gM54QfBKSGs), gives us a way to vary the rhythm while asking for the same technique.
 
-Occupancy of the poi as a unit, both parked, some flying, or all flying, is the retention layer recorded in [Holding Topology](20260819100800_grip_algebra_en.html). Spin on a scheduled 2 belongs to modality. Public record lists already split no-beat from [synchronous spun 2s](https://juggle.fandom.com/wiki/Poi).
+[Holding Topology](20260819100800_grip_algebra_en.html#paired-catches) counts each poi once. All may be held, some held and some free, or all free. A held poi can still turn. To tell a spinning 2 from a stationary hold, the judge has to watch the head.
 
 Plane freedom compounds the problem. Practice usually names the two base orientations wheelplane and wallplane; relative to the body they read naturally as side and front or back planes. Movement may be organised in wheelplane, wallplane, horizontal, diagonal, overhead, or mixed planes, and those names are always read in the relation of body and prop. A separate sport question arises when the body turns while the poi orbits stay nearly fixed in space: the body-relative name changes (side becomes front) even though the prop’s angular momentum was not redirected. Flexible props also permit corrections rigid props refuse, including late catches absorbed through tether curvature, temporary plane breaks, and additional orbits that restore timing. Those capabilities are valuable in practice, but in sport an undeclared recovery can look like a successful pattern when the judge sees the clean-up after control was already lost.
+
+## What happens to the four?
+
+In [Gravilator](../demo/gravilator/index.html), open Cascades and find the two four-poi wallplane patterns marked “534 · 3 up 5 down”. Play “4 up”, then “4 down”. Watch B first. It takes every three and gives little away. Follow the colour that takes the first four instead. It comes back to the same hand, leaves on a five and crosses the body. The next time you throw that colour, it is a four again.
+
+Keep the front view fixed. Follow the turn of the tether from handle to head during each flight. A head can rise on either side of the hand, so “up” alone cannot tell you clockwise or anticlockwise. Compare the incoming half-turn with the outgoing half-turn of the same poi. In “4 up”, A, C and D each change direction four times in the loop. In “4 down” they keep their direction. Count the last hold across the repeat as well. The same eighteen holds, in the same hands, now contain twelve changes of sign or none.
+
+Where does the turn give way? If the tether stays taut in one plane and its angular velocity changes continuously, that velocity must pass through zero somewhere in each of those twelve holds. The hand can still be drawing its circle. The signs at the two ends of a hold cannot tell us how often the head turned back in between.
+
+One prediction is that “4 up” will put the release of the four farther from the beat. Have each performer try both versions in random order at the same tempo with the same poi. Compare the median absolute timing error on the fours, check the threes for drift and record drops separately. The four also leaves at a different angle. Even a difference in timing would leave the cause open.
+
+What could a judge recover from the spins alone? Suppose the direction stays with each colour or follows the height throughout a run. At a known starting point, the sixteen colour choices and eight height choices in 534 give [twenty different sequences](20260819100800_grip_algebra/analysis/studies/poi-windows.md). Four sequences belong to both families. In 53 the count is eighteen. With the throws correctly aligned, one misread direction can be corrected in a full eighteen-throw loop of 534. In the eight throws of 53 the mistake can be detected, but two corrections may fit. The [five-throw exercise](20260802094500_poi_juggling_skill_quest.html#five-throws) asks how early the difference becomes visible.
 
 ## A layered descriptor
 
@@ -70,11 +82,11 @@ The descriptor records the parameters needed to distinguish graded tasks, leavin
 
 ## A poi-specific difficulty order
 
-Copying club or ring progression produces false assumptions. In ordinary curricula a one-up 180 may arrive before a one-up 360 because it asks for less body rotation. With poi, a 180 changes the performer’s orientation relative to the rotating prop: a normally thrown backward-spinning poi becomes forward relative to the body after the turn, whereas a 360 restores the original orientation and may preserve the backward modality without further intervention. A natural one-up 180 is therefore often a backward-to-forward transition; a backward-to-backward 180 needs a flat throw, overspin, reversal, or post-catch correction. In poi, one-up 360 can be technically simpler than one-up 180. A sport-poi programme can introduce 360 before 180, because the even turn returns the body-relative direction class.
+Consider a one-up turn with the poi spinning in a vertical wheelplane fixed in the room. After a half-turn of the body, forward and backward exchange places relative to the performer. A full turn restores the original relation. Someone asked to keep the backward spin may therefore find a 360 easier than a 180. That is a reason to try teaching the 360 first. The geometry alone cannot rank the two tasks for every performer.
 
-The same asymmetry appears in the cascade family. A programme preference proposed here places pendulum 3 beside the foundation, then backward no-beat 3, wallplane synchronous 3, backward 3 with additional spin and synchronous relation, wallplane halfshower, forward 3, then synchronous forward 3. Pendulum-first remains provisional; the sharper living signal is that forward no-beat arrives after backward no-beat. The difference arises from the path of hands, elbows, and shoulders on the throw, from rotation and release phase, and from hand position at the catch.
+The proposed cascade progression starts with pendulum 3 alongside backward no-beat 3, then wallplane synchronous 3, backward 3 with added spin and synchronous timing, wallplane halfshower, forward 3 and synchronous forward 3. The order is provisional. To compare forward and backward throws, watch the path of the elbow and shoulder, the release phase and the position of the receiving hand.
 
-Teaching culture already supports that sharper signal. Bow’s published [No Beat Course](https://poitutorials.com/series/no-beat-course-by-bow-juggler/) opens on no-beat cascade before forward cascade, then windmill, basic siteswap, halfshower, and four poi. The hundred-siteswap video builds advanced rhythm under a single backward no-beat framing in its catalogue. Living curriculum is evidence that a sport programme can grow siteswap depth inside a fixed modality; it is still far from a federation table.
+Bow’s [No Beat Course](https://poitutorials.com/series/no-beat-course-by-bow-juggler/) places the no-beat cascade at level one and the forward cascade at level two. That tells us the order of instruction. To compare difficulty we would need results from people learning both.
 
 ## Planes in space, body names, and transition class
 

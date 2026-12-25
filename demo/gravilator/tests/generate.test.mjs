@@ -54,6 +54,8 @@ test('generated motions compile, vary, close at the seam and reach every field f
     }
   }
   assert.equal(origins.size,11)
+  const turn=generate({pattern:'turn',route:'Poi 3 · pirouette · backward to forward',seed:'8'})
+  for(const key of Object.keys(compile(turn.code).options))seen.add('scene.'+key)
   for(const [kind,keys] of Object.entries(fields))
     for(const key of keys) assert.ok(seen.has(kind+'.'+key),kind+'.'+key)
 })

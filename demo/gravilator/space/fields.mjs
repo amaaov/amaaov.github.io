@@ -1,7 +1,7 @@
 import {equipment,emitters,sourceDefaults,sourceFields} from '../equipment.mjs'
 import {fields,toggles,vectors,defaults,choices,colors,lampDefaults,isColor} from './properties.mjs'
 
-const labels={facing:'Body yaw (°)',launch:'Launch (°)',tilt:'Plane tilt (°)',extra:'Extra turns in hand',style:'Turn style',plane:'Plane',circle:'Circle (m)',stop:'Stop (s)',resume:'Resume (s)',after:'Turns after',
+const labels={turn:'Body turn',steps:'Steps per loop',begin:'Start in step (s)',span:'Turn time (s)',depth:'Grip depth (m)',facing:'Body yaw (°)',launch:'Launch (°)',tilt:'Plane tilt (°)',extra:'Extra turns in hand',style:'Turn style',plane:'Plane',circle:'Circle (m)',stop:'Stop (s)',resume:'Resume (s)',after:'Turns after',
   turns:'Turns',angular_drag:'Angular drag (1/s)',weight:'Weight (N)',diameter:'Diameter (m)',height:'Height (m)',thickness:'Thickness (m)',parent:'Attach to',
   contacts:'Collisions',collide:'Solid',tangles:'Cord contact',restitution:'Bounce (0–1)',flexibility:'Flex (0–1)',
   viscosity:'Viscosity (0–10)',speed:'Speed (m/s)',life:'Lifetime (s)',focus:'Focus (m)',flutter:'Flutter (m)',other:'Other hand',
@@ -74,7 +74,7 @@ function controlsFor(root,[kind,id,o],scene){
     const toggle=toggles.includes(key)
     const parents=key==='parent'?scene.props.slice(0,scene.props.findIndex(p=>p.id===id)).filter(p=>
       p.hand===o.hand&&['ring','ball','pipe'].includes(p.kind)).map(p=>p.id):null
-    const optional=['style','plane'].includes(key)
+    const optional=['style','plane','turn'].includes(key)
     const list=optional?['',...choices[key]]:parents?['',...parents]:kind==='source'&&key==='type'?Object.keys(emitters):toggle?[1,0]:choices[key]??(['from','to','hand','other'].includes(key)?hands:null)
     const name=kind==='hand'&&key==='at'?'Position':key==='turns'&&['club','ring','pipe','ball'].includes(kind)
       ?'Turns per throw':labels[key]??title(key)
@@ -87,7 +87,7 @@ function controlsFor(root,[kind,id,o],scene){
     const controls=(vector?['x','y','z']:['']).map((axis,i)=>{
       const input=document.createElement(list?'select':'input')
       input.id='prop-'+key+(axis?'-'+axis:'')
-      if(list) for(const option of list) input.add(new Option(optional?(option?title(option.replace('_',' ')):'Auto'):toggle?(option?'On':'Off'):key==='type'?title(option):option||'None',option))
+      if(list) for(const option of list) input.add(new Option(optional?(option?title(option.replace('_',' ')):key==='turn'?'None':'Auto'):toggle?(option?'On':'Off'):key==='type'?title(option):option||'None',option))
       else if(color) input.type='color'
       else Object.assign(input,{type:'number',step: key==='extra'?'1':['turns','after'].includes(key)?'0.5':'any',placeholder:'—'})
       if(axis){
@@ -147,6 +147,9 @@ function controlsFor(root,[kind,id,o],scene){
     const out={...o}
     getters.forEach(read=>read(out))
     pairs.forEach(resolve=>resolve(out))
+    if(kind==='scene'&&!out.turn){
+      for(const field of ['steps','begin','span'])delete out[field]
+    }
     return [kind,id,out]
   }
 }

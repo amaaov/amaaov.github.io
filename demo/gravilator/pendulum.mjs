@@ -14,8 +14,10 @@ function offset(d,t){
 export function pivot(scene,id,t){
   const d=scene.drives.get(id), base=scene.hands.get(id)
   const o=scene.circles?.get(id)
-  if(o) return stroke(o,t*100,scene.period,add(base,radiusAt(o,orbitTurns(o,t*100,scene.period),o.circle)))
-  return d ? add(base,offset(d,t)) : base
+  if(d) return add(base,offset(d,t))
+  const local=o?add(base,radiusAt(o,orbitTurns(o,t*100,scene.period),o.circle)):base
+  const point=scene.performer?scene.performer(t*100).place(local):local
+  return o?stroke(o,t*100,scene.period,point):point
 }
 
 function initial(p){

@@ -76,8 +76,9 @@ test('overhead cascade has six alternating exchanges, with supported full turns'
 })
 
 test('during the final drive, the hand supplies angular acceleration through a pulling cord',()=>{
-  for(const name of ['Poi · forward no-beat','Poi · reverse no-beat','Poi · overhead cascade']){
-    const s=compile(examples[name])
+  for(const name of ['Poi · forward no-beat','Poi · reverse no-beat','Poi · overhead cascade','Poi · turning transition']){
+    const code=examples[name]
+    const s=compile(name.endsWith('transition')?code.replace('at: 2,','depth: 0.2, at: 2,'):code)
     for(const p of s.props) for(const f of p.flights){
       const t=f.at-2,h=0.005
       const head=t=>pose(s,p,t).position

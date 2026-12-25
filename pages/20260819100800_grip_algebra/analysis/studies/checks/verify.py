@@ -142,7 +142,7 @@ def verify():
                               ('return_order', [sys.executable, '-B', 'return_order.py']),
                               ('harmonization', ['node', 'harmonization-survey.mjs']),
                               *[(name, ['node', name+'.mjs']) for name in
-                                ('holder-return', 'observer', 'assemblies', 'ornament', 'gravilator')]]:
+                                ('holder-return', 'observer', 'assemblies', 'ornament', 'gravilator', 'poi_windows')]]:
         result = subprocess.check_output(command, cwd=study/'checks')
         assert result == (study/(filename+'.json')).read_bytes(), filename
     rhythm = compare.audit()

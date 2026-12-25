@@ -18,6 +18,20 @@ def radius (p : Plane) (r a : ℝ) : Point :=
 
 def normSq (v : Point) := v.1^2 + v.2.1^2 + v.2.2^2
 
+-- Apply the inverse body yaw to a room vector. The angular phase a
+-- does not change sign when the performer turns around.
+def relative (θ : ℝ) (v : Point) : Point :=
+  (v.1*cos θ - v.2.2*sin θ, v.2.1, v.1*sin θ + v.2.2*cos θ)
+
+theorem quarterTurns (r a : ℝ) :
+    let v := radius .side r a
+    relative 0 v = v ∧
+    relative (π/2) v = radius .front r a ∧
+    relative π v = radius .side r (-a) ∧
+    relative (π + π/2) v = radius .front r (-a) ∧
+    relative (2*π) v = v := by
+  simp [relative, radius, cos_add, sin_add]
+
 theorem flats (r a : ℝ) :
     (radius .horizontal r a).2.1 = 0 ∧ (radius .front r a).2.2 = 0 := by
   exact ⟨rfl,rfl⟩
@@ -134,6 +148,7 @@ theorem increasing {k u v : ℝ} (bound : 0 ≤ k) (lt : u < v) :
 end
 end Gravilator.Spin
 open Gravilator.Spin
+#print axioms quarterTurns
 #print axioms flats
 #print axioms reach
 #print axioms flower

@@ -89,13 +89,13 @@ This loss persists with exact tick observation. A state change is observed only 
 
 ## Library audit and mechanical control
 
-The [frozen output](assemblies.json) covers 349 scores and 202,515 scene ticks. The check marks root flight intervals independently of the observer, expands inherited labels and compares against both the actual pose flags and the studio histogram. All root and expanded signs agree. In Orbital assembly, one held assembly gives three held parts at all 400 ticks. Two scores had declared attachments. The 270 distinct sign words retain tick order, chosen start and duration. They do not measure diversity of movement.
+The [frozen output](assemblies.json) covers 448 scores and 239,063 scene ticks. The check marks root flight intervals independently of the observer, expands inherited labels and compares against both the actual pose flags and the studio histogram. All root and expanded signs agree. In Orbital assembly, one held assembly gives three held parts at all 400 ticks. Two scores had declared attachments. The 285 distinct sign words retain tick order, chosen start and duration. They do not measure diversity of movement.
 
 The [60 basic siteswaps](../../../../demo/siteswaps.mjs) give 44 distinct sign words under this convention. For example, `51` and `531` have identical signs at every tick. Each has three balls, a six-beat labelled cycle and a catch half a beat before each release. The intervening throws visit different heights. The [comparison](../../../../demo/gravilator/tests/siteswaps.test.mjs) checks the full traces and distinguishes the schedules even after changing the starting beat or exchanging hands.
 
 [Changing the dwell](dwell.md) separates the common advance of all catches from the minimum flight time used to display a short pass. The latter distinguishes `51` and `531` at a requested dwell of three quarters of a beat.
 
-The audit finds 8,795 scheduled root flights and 8,790 held-to-free root transitions. The difference consists of one immediate rethrow in Bubble column and two each in Thread the bore and Turning gate. This is a distinction between the release command and the change of a bit.
+The audit finds 9,973 scheduled root flights and 9,968 held-to-free root transitions. The difference consists of one immediate rethrow in Bubble column and two each in Thread the bore and Turning gate. This is a distinction between the release command and the change of a bit.
 
 In Turning gate, the same labelled grip record accompanies two computed impacts at 250 degrees per second and none at 180. The all-mixed trace follows from the booking convention. [Contact response](../../../../demo/gravilator/contacts.mjs) preserves scheduled catches. This is a control for what the projection discards. It cannot establish that real strikes leave the grip schedule unchanged.
 

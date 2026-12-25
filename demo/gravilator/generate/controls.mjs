@@ -52,12 +52,13 @@ export function controls(scores,currentMix,redraw){
       const options=settings(mix)
       const {seed,hold}=options
       const {code,kinds,pulse,words,length,motion}=generate(options)
-      const name=mix?'Shuffle':numerology.selectedOptions[0].text
+      const poi=['turn','poi'].includes(options.pattern)
+      const name=options.pattern==='turn'?'Body turns':poi?'Poi spins':mix?'Shuffle':numerology.selectedOptions[0].text
       const permutations=orders(kinds)
       const note=[words?.join(' → '),length?length+(length===1?' beat':' beats'):'',
         motion,length?'Heat '+options.temperature:'',hold==='include'?'Collect all':hold==='avoid'?'No full hold':'',
         name+(pulse?' '+pulse:''),seed?'Seed '+seed:'',kinds.length===1?'1 prop':kinds.length+' props',
-        permutations===1n?'1 type order':number(permutations)+' type orders'].filter(Boolean).join(' · ')
+        poi?'':permutations===1n?'1 type order':number(permutations)+' type orders'].filter(Boolean).join(' · ')
       if(document.body.classList.contains('patching')) $('scoreMode').click()
       scores.add(code,note,'Generated')
       if($('cosmology').value!=='off') reset()

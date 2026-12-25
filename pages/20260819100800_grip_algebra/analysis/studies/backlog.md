@@ -26,6 +26,8 @@ This is the working queue for the [theory map](verification.md). The [register](
 - Q20, Q35. Test packet risk on comparable groups with exposure, corrections, load, performer and tempo recorded. Compare prediction from grip alone with prediction after adding pending arrivals and slack. Use held-out performers. In [T01–T12](interventions.md), T07 still needs a matched test of transitions against both endpoints. Specify the target for T10 before calling a recovery successful.
 - Run the [seven siteswap hypotheses](../julia/siteswap_hypotheses.jl). Compare 3 with exposure controls, 55500 with distributed vacancies, 441 with 531, `2[22]` with lower full retention, `([44],4)(0,0)([22],2)` with smaller packets and `5(2,4)1` with matched retention. Measure correction, error dependence, load and effort separately. Do not treat a simulator replay as a trial.
 - Calibrate the [phase, force, reliability and viability models](../results/assessment.md). Fix flight, mass and dwell where feasible. Report remaining changes in tempo. Measure compliance, correlated landing errors, fatigue, voluntary stops and the attainable recovery set. Compare grid refinements and a branching model against held-out trajectories.
+- Among the [poi spin assignments](../../../../demo/gravilator/README.md#poi-spins), which describe the same motion under a label change, a phase shift or reflection? Which reversals fit a measured grip and reach envelope?
+- Beyond the fixed wallplane envelopes, can the [cascade clearance checks](../../../../demo/gravilator/README.md#cascades) certify separation between samples? Bound the motion of the whole grip, cord, club and rim over each interval, including the loop boundary.
 - Compare the [controlled spin model](../../../../demo/gravilator/README.md#spins-and-controlled-poi) with synchronized hand, handle, head and club-axis tracks. Measure the duration and direction of the [no-beat drive](../../../../demo/gravilator/README.md#guided-throws), changing planes, spin reversal, nonuniform flower phases and midpoint drift. Check tension through the middle of a carry, finger contact on a club and body clearance during overhead passes. Measure mass distribution and drag separately. Prove a sampling bound for the rendered rotations and identify ambiguous frames.
 - Q21, Q34. Measure the response of the same elastic sample to matched impulse sequences in randomized order. Estimate decay independently. Bound usable empty intervals under fixed throw heights. Measure clap preparation and duration instead of equating every empty interval with a usable opening.
 - Q36, Q37, Q38. Test cumulative drift against constant hazard. Vary tilt, support, mass distribution and object history. Distinguish an omitted action from a change of task. Agree on the status of floor support and continuing guidance before revising any definition of juggling.
@@ -50,6 +52,13 @@ This is the working queue for the [theory map](verification.md). The [register](
 - Q28, Q29. Complete the integration and orbit decomposition behind the Lean density and bias inequalities. Extend the indexed timestamp criterion to missing indices, variable drift, exact quantization and phase-linked traces.
 - Q31, Q32. Check the [crossing thresholds](recognition.md) under finite precision, prescribed routes and other inventory sizes. Annotate first touch, retention, loss and last touch. Downsample at every offset. Solve the successive two-holder inspection recursion for concrete capacity and transition laws.
 - Q42, Q43, Q44, Q45. Formalize the multiplex prefix criterion. Permit variable packet sizes. Determine the optimal adaptive error-correcting design for whole records with known or unknown repeat. Test nonadditive grids with legal columns and boxes after the [row counterexample](recognition.md).
+
+## Poi, spin and simultaneous catches
+
+- Q68. [Count paired catches](poi-windows.md) from high-speed footage. Vary the frame rate and frame offset. Report how often splitting a pair changes the wait.
+- Q69. Find the shortest distinguishing windows for unknown phase, missing labels and changes of rule. Separate ambiguity of the rule from ambiguity of the sequence.
+- Q70. Test whether viewers reconstruct more complete sequences from five throws starting on 4 than on 5 in 534. Compare six throws and record unreadable spins separately.
+- Q71. Compare the two 534 scores within each performer. Vary launch angle independently of direction where possible. Measure timing errors and unsuccessful attempts.
 
 ## Observations, sources and implementations
 

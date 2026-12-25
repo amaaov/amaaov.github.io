@@ -6,6 +6,8 @@ import {world} from '../space/world.mjs'
 import {patternPlan,throwable} from './pattern.mjs'
 import {dimensions,layouts,writeProps} from './props.mjs'
 import {temper} from './movement.mjs'
+import {bodyTurns} from '../turn-examples.mjs'
+import {poiDraw,poiChoices,assignment} from '../cascades.mjs'
 import {sampler} from './domain.mjs'
 import {types,slots,prop,set} from './catalog.mjs'
 
@@ -70,7 +72,17 @@ export function exactMix(mix,mode){
 }
 
 export function generate({seed='',mode='free',size=0,mix,pool=types,
-  pattern='free',temperature=100,beats=0,hold='auto',manipulate=false}={}){
+  pattern='free',temperature=100,beats=0,hold='auto',manipulate=false,route,spins}={}){
+  if(pattern==='turn'){
+    const template=bodyTurns.find(t=>t.name===route)
+    if(!template)throw Error('Choose a body turn.')
+    const {slots,variations}=poiChoices('3',spins)
+    const values=assignment(slots,variations,seed,sampler(seed))
+    const {code}=template.make(values)
+    const motion=route.replace('backward to forward','4 stages')+' · A, B, C · '+values.join(', ')
+    return {code,kinds:Array(3).fill(template.prop.toLowerCase()),spins:values,motion,variations}
+  }
+  if(pattern==='poi')return poiDraw(route,spins,seed,sampler(seed))
   palette(pool)
   if(!['free','loop','sequence'].includes(pattern))throw Error('Choose a pattern.')
   if(!['auto','include','avoid'].includes(hold))throw Error('Choose an all-held setting.')

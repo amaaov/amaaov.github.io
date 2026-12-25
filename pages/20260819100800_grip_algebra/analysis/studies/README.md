@@ -2,6 +2,10 @@
 
 [Theory and verification record](verification.md) · [Single research backlog](backlog.md) · [Question register](questions.csv)
 
+[What can five throws tell us?](poi-windows.md) compares spin sequences on the same hand schedule and counts catches inside a flight when two props land together.
+
+Explore [66 cascade scores](../../../../demo/gravilator/README.md#cascades) and their [13 labelled schedules](checks/Cascades.lean).
+
 Try [the rhythm game](../../../../demo/grip_game/index.html). Two people can play the same release counts with very different waits for the next ball. The question here is which information about one performance is enough to continue it as another.
 
 [What is still possible at the next catch?](continuation.md) follows the same ball through a change of hands, computes the length of an opening and tests whether two rescues fit. [Twelve transition hypotheses](interventions.md) separate counterexamples, measurements and open questions Q32–Q38.
@@ -31,7 +35,7 @@ The [catalogue](catalogue.csv) points to a Lean declaration, its hypotheses, the
 | H081-H100 | Radiation, system boundaries, clocks and work | [Light](proofs/Light.lean) |
 | R001-R025 | Counterexamples | [Rejected](proofs/Rejected.lean) |
 
-The [67 questions](questions.csv) distinguish local results, unfinished Lean goals, experimental questions and literature leads. The [34 families](families.csv) and [16 foundations](foundations.csv) connect the identifiers to model assumptions. The [bibliography](bibliography.csv) preserves 91 discovery records from the supplied literature collection. Their presence does not establish priority, applicability or the current status of an open problem. The [finite results](results.json) are reproducible separately from Lean. Only the numerical checks for H057 and H067 use floating-point comparisons in the H/R catalogue.
+The [71 questions](questions.csv) distinguish local results, unfinished Lean goals, experimental questions and literature leads. The [34 families](families.csv) and [16 foundations](foundations.csv) connect the identifiers to model assumptions. The [bibliography](bibliography.csv) preserves 91 discovery records from the supplied literature collection. Their presence does not establish priority, applicability or the current status of an open problem. The [finite results](results.json) are reproducible separately from Lean. Only the numerical checks for H057 and H067 use floating-point comparisons in the H/R catalogue.
 
 [Return times and filled faces](foundations.md) gives the biased-choice theorem, the reverse queue count, the sphere proof and the scope of the window searches. [Partial rhythms](recognition.md) covers the length-63 bound, crossing schedules, timestamps and multiplex tests. The [eight-label witnesses](../lean/validation/observations.md) distinguish the two choices of central layers.
 

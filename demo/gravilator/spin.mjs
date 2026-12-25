@@ -28,14 +28,14 @@ export function orbitTurns(o,t,period){
 export function prepareSpin(scene,p){
   const o=p.options, flights=p.flights
   if(!['ball','club','pipe','ring'].includes(p.kind)&&!p.controlled){
-    for(const f of flights) if([f.turns,f.launch,f.tilt,f.extra].some(x=>x!==undefined)) fail(f.line,'Use spin and flutter on soft props.')
+    for(const f of flights) if([f.turns,f.launch,f.tilt,f.extra,f.depth].some(x=>x!==undefined)) fail(f.line,'Use spin and flutter on soft props.')
     return
   }
   const flat=['flat','flat_front'].includes(o.style)
   const half=o.style==='no_beat'
   if(flat&&o.plane) fail(p.line,'A flat style already sets the plane.')
   if(flat) o.plane=o.style==='flat'?'horizontal':'front'
-  const guided=half||flights.some(f=>f.launch!==undefined||f.tilt!==undefined||f.extra!==undefined)
+  const guided=half||flights.some(f=>f.launch!==undefined||f.tilt!==undefined||f.extra!==undefined||f.depth!==undefined)
   if(guided&&flat) fail(p.line,'Choose either a flat or a guided launch.')
   if(guided) o.plane??='front'
   if(!p.controlled&&o.plane&&(o.spin?.some(Boolean)||o.rotation?.some(Boolean)||p.parent))
@@ -90,7 +90,13 @@ export function spinLabel(scene,p,t){
     const {f,u}=segment(p,t,scene.period)
     const held=u>0||t===(f.at+f.duration)%scene.period
     label=(o.style==='no_beat'?'no-beat':'guided')+' · '
-    if(!held) label+=f.direction+' flight'
+    if(!held){
+      label+=scene.performer?'released '+f.direction:f.direction+' flight'
+      if(p.controlled&&plane==='front'&&!f.tilt&&Math.abs(f.turns)===0.5){
+        const lift=f.turns*f.start[0]
+        if(lift*f.start[1]<-1e-10)label+=lift>0?' · starts up':' · starts down'
+      }
+    }
     else{
       const {speed,alpha}=f.drive(u)
       const late=(1-u)*f.carry<=(f.driveTicks??f.ramp)
@@ -120,5 +126,11 @@ export function spinLabel(scene,p,t){
   if(!label&&o.turns===undefined&&!p.flights.some(f=>f.turns)) return ''
   const origin=p.lever?turnAt(p,0,scene.period):0
   const n=Number((turnAt(p,t,scene.period)-origin).toFixed(2))
-  return [label,o.plane??(p.controlled?'front':''),n+(Math.abs(n)===1?' turn':' turns')].filter(Boolean).join(' · ')
+  let view=o.plane??(p.controlled?'front':'')
+  if(scene.performer&&view==='side'){
+    const {heading,pitch}=scene.performer(t)
+    const angle=Math.abs(heading%180)
+    view=pitch?'room side':angle===90?'wallplane':angle%180===0?'wheelplane':'oblique'
+  }
+  return [label,view,n+(Math.abs(n)===1?' turn':' turns')].filter(Boolean).join(' · ')
 }

@@ -1,3 +1,4 @@
+import {performer} from './turn.mjs'
 import {prepareSpin,timing,orbitTurns} from './spin.mjs'
 import {controlledPoi} from './model.mjs'
 import {couple} from './cords.mjs'
@@ -120,7 +121,7 @@ export function compile(source){
       const p=props.get(id)
       if(!p||p.other||p.parent) fail(line,'Declare a throwable prop first.')
       if(p.tether&&!p.controlled) fail(line,'Set style: :spin or turns on the poi before throwing it.')
-      p.flights.push({line,turns:o.turns,launch:o.launch,tilt:o.tilt,extra:o.extra,kind:p.kind,drag:p.options.drag,flutter:p.options.flutter,from:hand(o.from),to:hand(o.to),offset:p.offset,at:ticks(o.at,line),duration:ticks(o.flight,line)})
+      p.flights.push({line,turns:o.turns,launch:o.launch,tilt:o.tilt,extra:o.extra,depth:o.depth,kind:p.kind,drag:p.options.drag,flutter:p.options.flutter,from:hand(o.from),to:hand(o.to),offset:p.offset,at:ticks(o.at,line),duration:ticks(o.flight,line)})
     } else {
       if(props.has(id)||props.size>=64) fail(line,'Use up to 64 distinct prop names.')
       const p={id,kind,line,hand:hand(o.hand),flights:[],options:{...equipment[kind],...o}}
@@ -167,7 +168,8 @@ export function compile(source){
   }
   const scene={lang,gravity,period,hands,releases,drives,circles,options:rows[0][2],lights:[...lights.values()],sources:[...sources.values()],meshes:[...meshes.values()],props:[...props.values()]}
   if(scene.sources.reduce((n,s)=>n+(s.count??0),0)>256) fail(1,'Use up to 256 particles across sources.')
-  scene.finite=scene.props.some(p=>p.tether)||[...circles.values()].some(o=>!Number.isInteger(orbitTurns(o,period,period)))
+  scene.performer=performer(scene,lines[0])
+  scene.finite=scene.props.some(p=>p.tether&&!p.controlled)||[...circles.values()].some(o=>!Number.isInteger(orbitTurns(o,period,period)))
   for(const p of scene.props){
     validate(p,period)
     for(const f of p.flights) if(f.at+f.duration>period){

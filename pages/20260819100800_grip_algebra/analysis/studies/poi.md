@@ -2,6 +2,8 @@
 
 Take a single instant, a fixed list of $n>0$ named props and exactly two possible holders. Count a poi once for each person who retains it, regardless of how many fingers or hands they use. A support elsewhere on the body counts if it retains the poi under the chosen rule. The head and knob belong to one prop. Assume exact answers, no restrictions on hand capacity and no constraints from earlier or later instants.
 
+For changes within a hold, see [the spin observations](poi-windows.md). Counting distinct poi alone cannot identify a reversal.
+
 ## Counting distinct props
 
 Let $A,B$ be the two sets, of sizes $a,b$. Write $s=|A\cap B|$ and $q=|A\cup B|$. The shared props occur twice in the sum, so $q+s=a+b$. The possible group counts are all integers in

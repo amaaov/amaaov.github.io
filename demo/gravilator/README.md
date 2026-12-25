@@ -75,7 +75,7 @@ Choose Avoid and generate again to compare the same releases.
   at every tick, using immediate rethrows when necessary. Either leaves
   the result open. Poi and diabolos remain held and move alongside
   the siteswap. A siteswap or Avoid needs at least one throwable prop.
-  The presence of poi still makes playback finite.
+  Simulated pendulums restart from their initial conditions on replay.
 
 The [pattern generator](generate/pattern.mjs) permutes landing slots
 within each word. Both words restore the same set of occupied slots,
@@ -106,7 +106,7 @@ The original draw samples four hand layouts, fixed routes or moving grips,
 poi drives, paired sticks, up to two animated meshes, three lamps and
 three sources. It varies materials, gravity, lighting, trails and camera,
 fitting the camera to the motion before adding framing offsets. Each
-throw route returns to its starting hand. Poi keep their finite playback.
+throw route returns to its starting hand. A simulated poi resets at the seam.
 Props can cross or overlap. Use Closest approach to inspect a draw.
 
 Cosmology changes the preview during playback. Solar, Lunar, Storm and
@@ -115,6 +115,48 @@ with a random or seeded start. They vary the background, key and ambient
 light and playback speed. Pause freezes this clock. Off restores the
 score lighting and selected rate. Saved programs, GLB files and the grip
 analysis use the unmodulated scene.
+
+### Poi spins
+
+Open Generate settings, choose Poi spins under Pattern, then select a
+route. This mode supplies the hands, props and timings. Switching back
+to Free movement restores the inventory and numerology controls.
+Each draw creates an editable score.
+
+- Choose `534 · by height` or `53 · by height`. With every field set to
+  Either, seed 2 gives the [Cascades](#cascades) version with 3 up and
+  5 down. In `534` the 4 keeps the original upward turn. Seed 6 flips
+  only the 4. Both appear in Cascades under `3 up 5 down` with the
+  suffixes `4 up` and `4 down`. To compare two versions directly, fix Throw 5 to Down
+  and Throw 3 to Up and use seeds 1 and 2 for the remaining choice.
+- Choose a route by poi to keep a direction with A, B, C, D or E
+  across changes of hand. Wallplane signs refer to the unrotated
+  front view. Positive is anticlockwise. The two side routes use
+  positive for forward. Either half allows both no-beat directions.
+  Any spin allows both signs of 0.5, 1, 1.5 and 2 turns in flight.
+  The whole-turn options include a full turn in hand to keep moving.
+- The four-poi fountains use alternating `4` or simultaneous `(4,4)`.
+  In each case the receiving hand is the throwing hand. For simultaneous
+  crossings choose `(4x,4x)`.
+
+The draw counts labelled assignments. Multiply the number of choices
+at each position, using 1 for a fixed choice, 2 for either half and
+8 for any spin. With three, four or five independent directions this
+gives 8, 16 or 32 assignments. Allowing all eight spins at every
+position gives 512, 4096 or 32768. The by-height modes have 8 or 4
+assignments because a repeated height always takes the same direction.
+
+For a total of N assignments, seed s indexes `(s-1) mod N` with the
+first field changing fastest. Successive integer divisions by each
+field's size recover the remaining choices. Thus seeds 1 through N
+visit the entire product once. A blank seed draws a uniform index.
+The [exhaustive check](tests/check-poi-spins.mjs) compiles each maximal
+grid and compares the spins actually flown. Run
+`node demo/gravilator/tests/check-poi-spins.mjs` from the repository root.
+There are `8³ + 7 × 8⁴ + 8⁵ + 2³ + 2² = 61964` route and spin
+assignments. Two settings can yield the same motion. This count includes
+neither changes to the camera nor physical feasibility constraints.
+It is separate from the unrestricted Free recipe count below.
 
 ### What the counts mean
 
@@ -487,7 +529,7 @@ The [checks](tests/siteswaps.test.mjs) compare schedules up to rotation,
 hand exchange and repetition, verify catches and compare time in hand
 against Holding Calculator at 25% dwell.
 
-The 349 scores include [17 spin studies](spin-examples.mjs), 59 new siteswap scores, [nine equipment scenes](equipment-examples.mjs),
+The 448 scores include [33 body turns](turn-examples.mjs), [66 cascade studies](cascades.mjs), [17 spin studies](spin-examples.mjs), 59 new siteswap scores, [nine equipment scenes](equipment-examples.mjs),
 [five material studies](material-examples.mjs),
 seven starting examples, [24 poi experiments](poi-examples.mjs),
 [216 passing studies](studies.mjs) and [12 extreme ensembles](extremes.mjs).
@@ -496,7 +538,7 @@ Try Pendulum wave for a row of 24 independent tethers, Tidal floor for
 a ripple of 49 vertical throws or Cable loom for 10 shuttles weaving
 across a curtain of 10 poi. The ensembles have 20 to 64 moving props.
 
-Mixed selects 47 scores combining poi and throws. Passes cycles through
+Mixed selects 86 scores combining poi and throws. Passes cycles through
 the [24 formations](formations.mjs) with Next score. Search within the
 collection by title, formation, note or [release phrase](motifs.mjs).
 All clears the filters. Each letter names a thrown prop, brackets group
@@ -676,6 +718,177 @@ The bubble film and soft edges of steam use browser shading. Other
 renderers receive transparent materials. Ruby, Elixir and JSON preserve
 the editable commands.
 
+## Body turns
+
+Choose Body turns and open Poi 3 · pirouette · backward to forward.
+Watch the same poi through a complete 360° turn. Use the angle buttons
+to compare stages, then press Play to see the transitions. The hands
+move with the shoulders. Once a handle leaves a hand, the target is
+where the other hand will be at the catch.
+
+- At 0° the three poi make a backward no-beat cascade.
+- At 90° the same plane lies across the chest. The wallplane halfshower
+  alternates flights of 1.02 and 0.74 seconds.
+- At 180° the cascade runs forward relative to the performer.
+- At 270° a second wallplane halfshower leads back to the starting pose.
+
+Each stage has six throws facing one way and three linking throws
+during a 1.32 second quarter turn. The loop takes 36 throws and 15.84
+seconds. Each poi makes a negative half turn in flight and another
+in the hand. Its cord stays parallel to the same vertical plane in
+the room. The labels forward and backward depend on the facing at release.
+
+For each of balls, rings, clubs and poi, compare two half pirouettes
+with one full pirouette during a cascade or a three-up flash.
+For a frontflip or backflip, try the flash alone (`55500`) or start
+with six cascade throws (`33333355500`). Each word repeats from the
+other hand. The flip starts at the last release and ends at the first
+catch, 0.68 seconds later. Inverted 1 and Inverted 2 pause at the
+midpoints of the two flips.
+
+In Generate settings choose Pattern → Body turns and select a sequence.
+Set the signed flight turns for A, B and C independently. Any spin on
+all three gives 512 assignments per sequence, or 16,896 across the
+[33 templates](turn-examples.mjs). Different templates can generate
+the same score. Check clearance after changing spins.
+
+In Scene, select Scene to edit the turn. Use hands L and R with fixed
+or circular paths. For `turn: :pirouette`, `steps` divides one revolution
+into 1, 2 or 4 equal parts. For `:frontflip` and `:backflip` it counts
+1 or 2 complete flips. Each part lasts `duration / steps` seconds.
+Within each part, `begin` delays the turn and `span` sets its duration
+in seconds. The figure follows prescribed motion. The tests sample
+reach and clearances between props and around the head every 5 ms
+for the presets. They leave gaps between samples and omit some body
+parts. Neither these checks nor the schedule proofs establish that
+a person can perform a variation safely.
+
+Run the generator and Blender checks from the repository root.
+
+```sh
+node demo/gravilator/tests/check-body-turns.mjs
+node demo/gravilator/tests/export-cascades.mjs tmp/gravilator/turns --turns
+blender -b -t 2 --factory-startup --python-exit-code 1 --python demo/gravilator/tests/check_cascades.py -- --turns tmp/gravilator/turns
+```
+
+## Cascades
+
+Choose Cascades and search for a prop, a word such as `534` or a direction.
+Scrub one throw through the catch, then follow that same label to its
+next release. There are 30 poi scores, 21 club scores, 11 ring scores
+and four ball scores. Poi and clubs use signed half turns in these
+presets. Rings stay parallel to the front wall. The grip follows the
+centreline of the rim at the chosen material point. For an even count
+from four to ten, try the [sprung cascades](#sprung-cascades).
+
+- Compare forward and backward throws with three, four or five props.
+  Direction refers to rotation relative to the body at release.
+  In the six mixed triples, read the letters in prop order A, B, C.
+  In FBB, A keeps turning forward even after it changes hands.
+- With four props, the cascade uses simultaneous crossing throws
+  [`(4x,4x)`](https://www.solipsys.co.uk/new/SiteSwapsWithFourBalls.html).
+  The fountain uses `4`. Its hands alternate and each prop comes back
+  to the hand that threw it. Both choices are available for rings too.
+- Search for wallplane to compare the three-prop cascade and halfshower
+  with four-prop `534`. In `534`, the five and three cross, the four
+  returns to its own hand and the labelled schedule repeats after 18 beats.
+- Search for `3 up 5 down` to compare `534` and `53` with four poi.
+  The 3 starts at 45 degrees and turns +0.5 from below the handle to
+  above it. The 5 starts at 135 degrees and turns -0.5 from above to
+  below. Up and down describe initial motion relative to the handle
+  and the change of side at catch. The head can change vertical
+  direction during flight. The original `534` remains available.
+  See [Poi spins](#poi-spins) for per-height and per-prop controls.
+- Rings have cascades and halfshowers for all three counts.
+  The high throw travels farther across the body than the low return.
+  The odd halfshowers vary the time in hand within `3` or `5`.
+  The four-ring halfshower uses `53`.
+
+[Bow's lessons](https://poitutorials.com/series/no-beat-course-by-bow-juggler/)
+give poi practice context. The
+[three](https://libraryofjuggling.com/Tricks/3balltricks/Half-Shower.html)
+and [five](https://libraryofjuggling.com/Tricks/5balltricks/FiveBallHalf-Shower.html)
+ball examples illustrate the path choices. The timings and depths here
+are model parameters. These wallplane exercises deliberately keep the
+half turn even where the [poi quest](../../pages/20260802094500_poi_juggling_skill_quest.md)
+calls for an extra turn.
+
+### Sprung cascades
+
+Choose Cascades, search for `sprung` and open Ball 4. Watch the gold
+ball B. Each time one hand throws high across the body the other
+passes B low in the opposite direction. At the next pair the hands
+exchange roles. The same ball makes every low pass. Pause during
+one to see the other three balls in their alternating cascade.
+
+The [Library of Juggling](https://libraryofjuggling.com/Tricks/4balltricks/SprungCascade.html)
+gives the four-ball pattern as `(6x,2x)*`. In
+[synchronous notation](https://jugglinglab.org/html/ssnotation.html)
+each pair occupies two beats, `x` sends the prop to the other hand
+and the star appends the mirrored pair. Thus the four-beat word is
+`(6x,2x)(2x,6x)`. The short `2x` is a throw. Both hands release together.
+
+For even n, keep B on the two-beat return and let the other n−1 props
+take turns on the high path. Each high prop returns after n−1 pairs,
+an odd number, so it crosses to the hand due to throw high then. Its
+height is 2(n−1). The labelled cycle takes 2(n−1) pairs to return
+each high prop to its original hand. The larger words below follow
+from this construction. Letters a, e and i stand for 10, 14 and 18.
+
+| Props | Siteswap | Labelled cycle in beats | Low flight | High flight |
+| --- | --- | ---: | ---: | ---: |
+| 4 | `(6x,2x)*` | 12 | 0.20 s | 1.00 s |
+| 6 | `(ax,2x)*` | 20 | 0.16 s | 1.44 s |
+| 8 | `(ex,2x)*` | 28 | 0.14 s | 1.82 s |
+| 10 | `(ix,2x)*` | 36 | 0.12 s | 2.04 s |
+
+The [16 scores](sprung.mjs) use one beat in hand after each catch.
+The low pass starts and ends at equal height, with a small ballistic
+rise. For poi this refers to the midpoint between head and handle.
+The ball uses its centre as the grip reference. Rings turn once on
+high throws and half a turn on low passes. Clubs and poi use opposite
+half turns for the high and low roles. These are animation choices.
+The [motion tests](tests/sprung.test.mjs) check the paths and the
+identity of B. Reach, tension and practical execution at these tempos
+remain open, especially at the larger counts.
+
+### Cascade verification and export
+
+The [score tests](tests/cascades.test.mjs) compare all 66 compiled scores
+with 13 distinct [Lean schedules](../../pages/20260819100800_grip_algebra/analysis/studies/checks/Cascades.lean).
+The proof checks event times, labelled returns, the target permutation,
+hand order and positive dwell below two beats.
+
+In the ideal wallplane model each prop keeps its depth. The cord,
+handle and head fit within 42 mm of the poi plane. A club extends
+44.625 mm either side and the tube of a ring extends 8 mm. Subtract
+twice these widths from the plane spacings of 110, 110 and 35 mm.
+The [wallClearance proof](../../pages/20260819100800_grip_algebra/analysis/studies/checks/Launch.lean)
+gives lower bounds of 26 mm for poi and balls, 20.75 mm for clubs and 19 mm for
+rings throughout a cycle, conditional on those envelopes and fixed
+depths. A front view can still show overlap. The score tests compare
+the proof parameters to the compiled throws and sample the poses
+every 10 ms. [Wheelplane clearance](tests/clearance.test.mjs) is
+sampled every 5 ms. Body clearance, changes to geometry or depth and
+the fidelity of the renderer remain outside this result.
+
+To export editable Ruby, Elixir, JSON and animated GLB files, run these
+commands from the repository root. The second imports the GLBs and
+checks the grip at every release and catch.
+
+```sh
+node demo/gravilator/tests/export-cascades.mjs tmp/gravilator/cascades
+blender -b --factory-startup --python-exit-code 1 --python demo/gravilator/tests/check_cascades.py -- tmp/gravilator/cascades
+```
+
+For all 164 signed half-turn assignments, including the two by-height
+routes, use a separate folder. Its index lists each seed and its spins.
+
+```sh
+node demo/gravilator/tests/export-cascades.mjs tmp/gravilator/directions --directions
+blender -b --factory-startup --python-exit-code 1 --python demo/gravilator/tests/check_cascades.py -- --directions tmp/gravilator/directions
+```
+
 ## Spins and controlled poi
 
 Choose Spins, then Scene and a prop. Scrub past the catch in Club · 1.5 turns.
@@ -685,8 +898,8 @@ depends on releases and catches, so these changes leave it intact.
 
 The score accepts signed multiples of 0.5 from -20 to 20. A `toss` can
 override a prop's `turns` for one flight. The phase accumulates across
-flights, even across tick zero. An odd total number of half turns ends
-playback after one pass. The readout shows accumulated turns, excluding
+flights, even across tick zero. An odd net number of half turns leaves a different
+orientation at the end. Loop then restores the initial pose. The readout shows accumulated turns, excluding
 initial orientation and independent spin. The same fields work in Ruby
 and Elixir scores. For example, try changing the second throw to -2.
 
@@ -760,11 +973,20 @@ end
   more time than the score allows a performer.
 - `extra` adds 0 to 8 whole turns during the hold after this catch.
   The basic carry connects the catch angle to the next launch angle
-  in the incoming direction, modulo one turn. Reversals change speed
-  through zero. The same repeating half throw needs another half in
+  in the incoming direction, modulo one turn. When reversing with
+  no extra turns, take the shorter arc and pass through zero speed.
+  At exactly half a turn, keep the incoming direction for the arc. The same repeating half throw needs another half in
   hand. A new launch angle can require a different carry.
-- These three Toss fields enable guidance for the whole club or poi
-  sequence. Use an unshifted grip and whole, nonzero hand circles.
+- Grip depth (`depth`) shifts both endpoints of the toss along world
+  +Z in metres. The hand changes depth between supported intervals.
+  Wallplane scores use parallel planes, one per prop. Turn the camera
+  to see the spacing. Simultaneous side-plane crossings use separate
+  depths for the two throwing hands.
+- For a ball, use Grip depth with a centred grip. The hand matches
+  the velocity of the centre at release and catch. Launch, Plane tilt
+  and Extra turns in hand require a lever.
+- Any of these four Toss fields enables guidance for the whole club,
+  ring or poi sequence. Use an unshifted grip and whole, nonzero hand circles.
   Leave at least three 0.01 s ticks for the three rate intervals.
   A release at zero inherits its preparation from the preceding cycle.
 
@@ -778,8 +1000,11 @@ or guarantee clearance. The score prescribes the path through the hold.
 #### Drive, support and limits
 
 [Angular control](launch.mjs) matches the incoming and outgoing spin
-rates. Three constant angular accelerations integrate to the required
-angle. The two interior rates are 0.8 and 1.2 times a common rate
+rates. Each of three ramps blends rates a and b with
+`a + (b − a) u²(3 − 2u)` for local time u from 0 to 1. The blend
+integrates to `u³(1 − u/2)` before scaling by the rate difference.
+The angular acceleration vanishes on the hold side of each endpoint.
+Flight with angular drag can have a different acceleration there. The two interior rates are 0.8 and 1.2 times a common rate
 determined by this integral. These factors shape the example. They are
 not measurements. The hand follows a corrected circle. At each event
 the grip velocity equals ballistic centre velocity minus the rotational
@@ -802,7 +1027,10 @@ from grip to head, the required head acceleration is `g − ω₀² C`.
 Five-point quadrature integrates it twice from the boundary. Subtract C
 to recover the hand position. The interval lasts at most 60 ms, limited
 also by angular speed, the ramp and adjacent hand events. Pull appears
-only there. A cubic Hermite correction joins the rest of the hand path.
+only there. Quintic Hermite corrections join the orbit over at most
+34 ticks per end. The corrections match the position and numerical
+estimates of slope and curvature at the edge of local support.
+A smoother acceleration profile can require a higher peak hand speed.
 That middle interval and the airborne midpoint remain kinematic models.
 The solver does not establish positive tension throughout the trick.
 
@@ -910,8 +1138,9 @@ and offers no guarantee that a tangle will persist or release. Computing
 all pairs on long scores with many poi can slow editing.
 
 The handle stays held even when tension vanishes. Ball schedules cycle.
-Poi playback stops at the last sample because the final physical state
-may differ from the initial one. Play then restarts the experiment. The
+Loop is on by default. Switch it off to stop on the last sample.
+A simulated pendulum can end in a different state. Replaying it resets
+the initial conditions. Closed controlled turns repeat continuously. The
 contact signs alone can still repeat over that observation window.
 
 ## Verification
@@ -939,7 +1168,7 @@ blender -b -t 2 --factory-startup --python-exit-code 1 --python demo/gravilator/
 The [study](../../pages/20260819100800_grip_algebra/analysis/studies/sampling.md)
 also gives the exact sampling criterion and the real-time separation
 proof. The delivery gate stages the complete runtime including the shared
-holding, number and sky modules against a 288 KiB file budget.
+holding, number and sky modules against a 416 KiB file budget.
 
 The studio adapts the sibling Gravilator project's live coding concept,
 ball and poi examples and uniform-acceleration calculation. The original

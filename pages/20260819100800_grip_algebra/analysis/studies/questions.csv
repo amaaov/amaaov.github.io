@@ -66,3 +66,7 @@ Q64,Which lists of intervening catches are realizable?,Q03 · Q04 · Q63,The mea
 Q65,How far can return counts spread?,Q63 · Q64,Sharp maximum and variance at fixed written period. The sum of ongoing ages recovers variance over a closed cycle.,return-order.md CatchAge.lean
 Q66,What can change at fixed hand timings?,Q56 · Q65,Five props admit matched per-label release counts and mean free durations with distinct return distributions. Perception remains open.,return-order.md
 Q67,Do pooled ages recover the waiting distribution?,Q63 · Q65,Lean proves recovery of each tail count and the correction at open cuts. The histogram alone forgets order.,return-order.md CatchAge.lean
+Q68,How do tied catches change the wait?,Q63 · Q67,Lean proves the packet balance including open cuts. Splitting one pair adds one incidence. Estimate sensitivity to video resolution.,poi-windows.md Poi.lean
+Q69,Which throws identify the full spin sequence?,Q31 · Q42,Connectivity tests agreement between rules. Exact fixed-phase windows for 53 and 534 verified. Unknown phase and changes of rule remain open.,poi-windows.md Cascades.lean
+Q70,Does the first observed height matter to viewers?,Q69,The five-throw advantage of starting on 4 in 534 is combinatorial. Test reconstruction with occlusions and errors.,poi-windows.md
+Q71,Does reversing spin change release timing?,Q56 · Q69,Two 534 scores give twelve and zero sign changes across dwell. Compare release errors within performers and control for launch angle.,poi-windows.md
