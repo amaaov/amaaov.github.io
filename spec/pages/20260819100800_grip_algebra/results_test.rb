@@ -7,7 +7,7 @@ require "results"
 
 
 class ResultsTest < Minitest::Test
-  SCENARIOS_PATH = File.expand_path("../../scenarios.csv", __dir__)
+  SCENARIOS_PATH = File.expand_path("../../../pages/20260819100800_grip_algebra/analysis/scenarios.csv", __dir__)
 
   def test_shared_scenarios_load_exact_numeric_inputs
     scenarios = GripAnalysis::Scenario.load_csv(SCENARIOS_PATH)

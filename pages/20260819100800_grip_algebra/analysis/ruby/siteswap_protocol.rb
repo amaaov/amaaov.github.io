@@ -3,7 +3,7 @@ require "csv"
 module GripAnalysis
   class SiteswapProtocol
     Action = Struct.new(
-      :beat, :from_hand, :socket_index, :kind, :object_id, :height, :to_hand,
+      :beat, :from_hand, :socket_index, :kind, :prop_id, :height, :to_hand,
       keyword_init: true
     )
 
@@ -50,7 +50,7 @@ module GripAnalysis
         from_hand: Integer(row.fetch("from_hand")),
         socket_index: Integer(row.fetch("socket_index")),
         kind: kind,
-        object_id: positive ? Integer(row.fetch("object_id")) : nil,
+        prop_id: positive ? Integer(row.fetch("object_id")) : nil,
         height: Integer(row.fetch("throw_height")),
         to_hand: positive ? Integer(row.fetch("to_hand")) : nil
       )
@@ -83,8 +83,8 @@ module GripAnalysis
     end
 
     def held_intervals_by_object
-      Array.new(object_count) do |object_id|
-        positive_actions.select { |action| action.object_id == object_id }.map do |action|
+      Array.new(object_count) do |prop_id|
+        positive_actions.select { |action| action.prop_id == prop_id }.map do |action|
           if action.kind == "hold"
             [action.beat, action.height.to_r]
           else
@@ -130,7 +130,7 @@ module GripAnalysis
           raise ArgumentError, "empty action must have height zero" unless action.height.zero?
           next
         end
-        raise ArgumentError, "object outside protocol" unless (0...object_count).cover?(action.object_id)
+        raise ArgumentError, "object outside protocol" unless (0...object_count).cover?(action.prop_id)
         raise ArgumentError, "target hand outside protocol" unless (0...hand_count).cover?(action.to_hand)
         raise ArgumentError, "action height must be positive" unless action.height.positive?
         raise ArgumentError, "flight duration must be positive" unless action.kind == "hold" || flight_beats(action).positive?
@@ -140,7 +140,7 @@ module GripAnalysis
     end
 
     def validate_object_cycles!
-      grouped = positive_actions.group_by(&:object_id)
+      grouped = positive_actions.group_by(&:prop_id)
       raise ArgumentError, "every object needs an action cycle" unless grouped.keys.sort == (0...object_count).to_a
       grouped.each_value do |object_actions|
         ordered = object_actions.sort_by(&:beat)

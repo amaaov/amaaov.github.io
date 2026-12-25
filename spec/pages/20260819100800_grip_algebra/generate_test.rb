@@ -3,11 +3,11 @@
 require "minitest/autorun"
 analysis_ruby_load_path = File.expand_path("../../../pages/20260819100800_grip_algebra/analysis/ruby", __dir__)
 $LOAD_PATH.unshift(analysis_ruby_load_path) unless $LOAD_PATH.include?(analysis_ruby_load_path)
-require "generate"
+require File.join(analysis_ruby_load_path, "generate")
 
 
 class GenerateTest < Minitest::Test
-  ANALYSIS_DIRECTORY = File.expand_path("../..", __dir__)
+  ANALYSIS_DIRECTORY = File.expand_path("../../../pages/20260819100800_grip_algebra/analysis", __dir__)
 
   def test_generator_emits_the_curated_siteswap_comparison
     Dir.mktmpdir("grip-ruby-results") do |results_directory|

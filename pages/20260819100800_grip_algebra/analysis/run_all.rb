@@ -10,7 +10,7 @@ test_steps = [
     "Ruby tests",
     [
       "bundle", "exec", "polyrun", "--suite", "analysis", "parallel-minitest", "--",
-      "bundle", "exec", "ruby", "-I", ".", "-rminitest/autorun"
+      "bundle", "exec", "ruby", "spec/analysis.rb"
     ]
   ],
   ["Julia tests", ["julia", "--startup-file=no", "--check-bounds=yes", File.join(analysis_directory, "julia/test/runtests.jl")]]

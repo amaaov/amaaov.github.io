@@ -1,5 +1,5 @@
 id,title,scope,project_status,refs
-Q01,Return to the pure set,H001–H003 · R001,Same statement as H001 and Excursion.returnTime. Existence of an expectation is separate.,Kac LPW Lump
+Q01,Return to the pure set,H001–H003 · R001,Same statement as H001 and Excursion.returnTime. Finite expectation proved separately in writing.,Kac LPW Lump
 Q02,CentralLevels,H006 · tours,Known central levels theorem plus even parity obstruction. Lean formalization open.,Cube
 Q03,CountingLaw,H011–H013 · R004,Known marked-period count including repetitions. Lean formalization open.,Drops Cards
 Q04,ClosedQueueCharacterization,H011–H013 · H020,Equivalence and uniqueness up to permutation at a fixed cut proved in Juggling/ClosedQueue.lean. Independent finite check on 19607 words.,Drops JEP Primitive
@@ -45,3 +45,24 @@ Q43,How long can legal continuations agree?,Q04 · Q42,At interior inventory the
 Q44,Can catch timing recover the missing pairing?,Q40 · Q42,The minimum is H-m+1 distinct marks under predetermined periodic marking with unknown period and interior inventory. A known repeat admits a drifting binary cue.,observer.md Observer.lean
 Q45,Does a grid reveal more than its individual rows?,Q25 · Q40,The crossing matrix identifies the additive boards at odd orders divisible by three with legal rows. Grip alone leaves six groups of six at worst in the game family.,observer.md observer.json
 Q46,Do the intervention predictions survive rehearsal?,Q35 · Q44,Contrast equal grip with visible bookings and phase-locked with drifting cues. Empirical measurements and adaptive marking remain open.,observer.md
+Q47,When may one hold move?,Q31 · Q39,Other labels set the window. An edit must fit the whole symmetric difference. Lean checks the three-label edit. A six-beat phase law includes packet ties.,harmonization.md Coordination.lean
+Q48,How many changes can occur in any order?,Q06 · Q31,At depth k the maximum independent set of flips and the longest like run both have size n-2k. Arbitrary-step buffering differs.,harmonization.md
+Q49,What is the joint phase tolerance?,Q47 · Q48,Persistent labels on sliding intervals give an exact test. Lean checks the mixed-sign choice step. Equal-length arcs give a sharp bound at fixed period.,harmonization.md
+Q50,Can separate rhythms recover the margin?,Q49,At the deepest odd band isolated changes permit gap subtraction. Short individual excursions raise the supremum.,harmonization.md
+Q51,Does the count trace suffice at larger widths?,Q50,Four labels have matching counts and separate rhythms with different radii. Physical routing remains open.,harmonization.md
+Q52,How does hand capacity change the optimum?,Q39 · Q49,A minimum empty interval shifts the optimal cascade hand ratio. The rehearsal prediction is untested.,harmonization-experiments.md
+Q53,Can a rest be the coordination target?,Q46 · Q47,The common core of a prescribed rest is determined. Cue precision and perceived harmony remain open.,harmonization-experiments.md
+Q54,What changes under a one-prop hand limit?,Q48 · Q52,Three or more props force alternating count changes during continuous mixed retention. Excluding immediate returns leaves n-2 candidates.,polytempo.md
+Q55,Which marginal release rates are compatible?,Q54,Rate conservation and the half-share label cap suffice in the unrestricted limiting model without immediate recatches.,polytempo.md
+Q56,Can all five rates be pairwise incommensurable?,Q55,Three returning words give bounded waits and a positive timing margin without a common tick.,polytempo.md
+Q57,Does the odd-denominator law require a beat?,Q49 · Q52,The sharp bound on total margin divided by free exposure survives irregular releases. Lean proves the finite tick inequality and equality case. Individual ratios can differ.,polytempo.md Coordination.lean
+Q58,Can persistence coexist with zero uniform margin?,Q29 · Q57,Two rigid irrational clocks separate event frequency from vacancy overlap time. Midpoints preserve the sign.,polytempo-clocks.md
+Q59,How little must releases move to separate them?,Q58,Half the desired minimum gap is the sharp displacement budget through the mean merged gap for the two specified clocks.,polytempo-clocks.md
+Q60,Do planned and adaptive timing produce the same observations?,Q53 · Q59,Cue timing and uncertainty are needed to distinguish advance scheduling from reactive compensation. Rehearsal and listener tests remain open.,polytempo-clocks.md
+Q61,What does a minimum individual duration cost?,Q49 · Q50,Sharp radius for active labels in the deepest odd band. The optimum stops decreasing at a minimum of T/(2n). Lean checks the integer budget.,harmonization.md Coordination.lean
+Q62,How many earlier returns can wait together?,Q54 · Q55,With two unit-capacity hands the maximum is n−3. Immediate recapture raises it by one.,return-order.md
+Q63,Does the mean survive an observation cut?,Q57 · Q62,Age accounting gives the exact correction. Eventual return alone fails to imply convergence.,return-order.md CatchAge.lean
+Q64,Which lists of intervening catches are realizable?,Q03 · Q04 · Q63,The mean and a landing permutation suffice. Ranking free props counts all marked words under either recapture rule.,return-order.md
+Q65,How far can return counts spread?,Q63 · Q64,Sharp maximum and variance at fixed written period. The sum of ongoing ages recovers variance over a closed cycle.,return-order.md CatchAge.lean
+Q66,What can change at fixed hand timings?,Q56 · Q65,Five props admit matched per-label release counts and mean free durations with distinct return distributions. Perception remains open.,return-order.md
+Q67,Do pooled ages recover the waiting distribution?,Q63 · Q65,Lean proves recovery of each tail count and the correction at open cuts. The histogram alone forgets order.,return-order.md CatchAge.lean

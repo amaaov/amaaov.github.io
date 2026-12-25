@@ -1,5 +1,7 @@
 # Grip Algebra studies
 
+[Theory and verification record](verification.md) · [Single research backlog](backlog.md) · [Question register](questions.csv)
+
 Try [the rhythm game](../../../../demo/grip_game/index.html). Two people can play the same release counts with very different waits for the next ball. The question here is which information about one performance is enough to continue it as another.
 
 [What is still possible at the next catch?](continuation.md) follows the same ball through a change of hands, computes the length of an opening and tests whether two rescues fit. [Twelve transition hypotheses](interventions.md) separate counterexamples, measurements and open questions Q32–Q38.
@@ -7,6 +9,12 @@ Try [the rhythm game](../../../../demo/grip_game/index.html). Two people can pla
 [What survives a change of dwell?](dwell.md) compares a tutorial, practice records and a siteswap list. Q39–Q41 ask when a change of timing separates identical signs, whether a count trace predicts the change and which observations survive across the three sources.
 
 [Which throw can follow the same grip?](observer.md) takes Q42–Q46 from the games. Two loops agree even on every hand change and still admit different second throws. A timed cue can reveal the missing pairing. A whole Sudoku grid can distinguish rows that look alike in isolation.
+
+[How far can one hold move?](harmonization.md) follows Q47–Q51 from one catch to independent phase shifts. Q61 gives the optimal radius when individual holds and free intervals have a minimum duration. Two four-object scores agree at every count and on each separate rhythm, yet one allows twice the shift. [Hands and perceived coordination](harmonization-experiments.md) takes Q52–Q53 to a cascade and a timed rest.
+
+[Five release rates in two hands](polytempo.md) covers Q54–Q57. The odd denominators persist as a bound on total catch margin even when release gaps vary. [Two rigid clocks](polytempo-clocks.md) takes Q58–Q60 from arbitrarily close releases to the least adjustment needed for a positive margin.
+
+[How many catches fit inside one absence?](return-order.md) takes Q62–Q67 from the three-prop threshold to an exact return-order test. The mean is fixed on a complete circulation, while the spread can change even at matched individual mean free durations.
 
 ## What has been checked
 
@@ -23,7 +31,7 @@ The [catalogue](catalogue.csv) points to a Lean declaration, its hypotheses, the
 | H081-H100 | Radiation, system boundaries, clocks and work | [Light](proofs/Light.lean) |
 | R001-R025 | Counterexamples | [Rejected](proofs/Rejected.lean) |
 
-The [46 questions](questions.csv) distinguish local results, unfinished Lean goals, experimental questions and literature leads. The [34 families](families.csv) and [16 foundations](foundations.csv) connect the identifiers to model assumptions. The [bibliography](bibliography.csv) preserves 91 discovery records from the supplied literature collection. Their presence does not establish priority, applicability or the current status of an open problem. The [finite results](results.json) are reproducible separately from Lean. Only the numerical checks for H057 and H067 use floating-point comparisons in the H/R catalogue.
+The [67 questions](questions.csv) distinguish local results, unfinished Lean goals, experimental questions and literature leads. The [34 families](families.csv) and [16 foundations](foundations.csv) connect the identifiers to model assumptions. The [bibliography](bibliography.csv) preserves 91 discovery records from the supplied literature collection. Their presence does not establish priority, applicability or the current status of an open problem. The [finite results](results.json) are reproducible separately from Lean. Only the numerical checks for H057 and H067 use floating-point comparisons in the H/R catalogue.
 
 ## Same grips, different paths
 
@@ -151,7 +159,7 @@ diff -u results.json /tmp/grip-results.json
 node checks/grip-clocks.mjs --test
 python3 -B checks/transition_check.py
 (cd ../lean && lake build && ruby check_protocols.rb)
-ruby check_proofs.rb /path/to/mathlib
+bundle exec ruby check_proofs.rb /path/to/mathlib
 ```
 
 The [audit](proofs/Audit.lean) prints all 125 dependency lists. The verifier rejects unlisted axioms. The [clock solver](checks/grip-clocks.mjs) uses hard event deadlines. The [separate clocks calculation](checks/clocks.py) checks score capacity, multiplex packets and tempo variation. [Queue and contact checks](checks/route_checks.py) cover bounded samples. The general `contactBoundary` proof remains a Lean goal. The unrestricted nine-label symmetry question remains open.

@@ -290,6 +290,8 @@ Wrap the strip around your finger twice and 13 becomes 1313. Move your finger an
 
 Once both routes agree, [give the two hands different clocks](20261221163750_the_mathematics_of_juggling.html#text-9). With 13 the same three can arrive on either side of the catch from the one.
 
+Let the release times drift too. Start with a ball in each hand and a third in flight. Each time a hand lets go, have it catch the ball that was already free, halfway to the next release by either hand. A gap of 240 milliseconds gives the catch 120 milliseconds on either side. A gap of forty gives it twenty. [Two hands ticking at fixed, incommensurable periods](20260819100800_grip_algebra/analysis/studies/polytempo-clocks.md) can bring that margin as close to zero as you like while at least one ball is held at every instant. The catch was placed with advance knowledge of the next release. What could you do if you heard the cue only as it came?
+
 ### What a proof can check
 
 Open the Lean view. Change a digit and see which proposition you are asking the computer to check. The line beginning with `example` asserts that a particular list passes the vanilla definition. Copy it with its imports into the [Lean project](20260819100800_grip_algebra/analysis/lean/README.md). The page writes the statement. The proof checker runs in the project. For a general result open [the neighbour lemmas](20260819100800_grip_algebra/analysis/lean/Juggling/Neighbours.lean) and look for the quantifier over slots. The proof has to work even on a ring so short that two neighbours are the same square.

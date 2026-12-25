@@ -8,7 +8,7 @@ require "siteswap_comparison"
 
 
 class SiteswapComparisonTest < Minitest::Test
-  PROTOCOLS_PATH = File.expand_path("../../siteswap_protocols.csv", __dir__)
+  PROTOCOLS_PATH = File.expand_path("../../../pages/20260819100800_grip_algebra/analysis/siteswap_protocols.csv", __dir__)
   REQUIRED_NOTATIONS = [
     "3", "55500", "441", "531", "2[22]",
     "([44],4)(0,0)([22],2)", "5(2,4)1"
@@ -25,6 +25,12 @@ class SiteswapComparisonTest < Minitest::Test
     assert @protocols.all? { |protocol| protocol.beat_seconds == Rational(2, 5) }
     assert @protocols.all? { |protocol| protocol.dwell_ratio == Rational(1, 4) }
     assert @protocols.all?(&:valid_conservation?)
+  end
+
+  def test_repeated_throws_keep_the_prop_label_and_distinct_ruby_identities
+    first, second = @protocols.first.throws.group_by(&:prop_id).values.first
+    assert_equal first.prop_id, second.prop_id
+    refute_equal first.object_id, second.object_id
   end
 
   def test_async_packet_timing_changes_alpha_but_height_order_does_not

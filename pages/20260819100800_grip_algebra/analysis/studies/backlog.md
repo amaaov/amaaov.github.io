@@ -1,0 +1,57 @@
+# Holding Topology and Grip Algebra research backlog
+
+This is the working queue for the [theory map](verification.md). The [register](questions.csv) keeps the original questions and the strongest answer available here. Each Q number below occurs once, including settled questions with a narrower follow-up. “Open” describes the evidence in this project. It makes no claim of worldwide priority or unsolved status. Start with the first two sections to connect timing to what a performer can actually do.
+
+## Timing, hands and perceived coordination
+
+- Q47, Q48, Q49. The edit test, depth count and independent-shift criterion are established in the [unrestricted model](harmonization.md). Formalize the arbitrary-depth version in Lean. Include packets at both endpoints, stationary labels and common shifts. Separate simultaneous events from ties caused by timestamp uncertainty.
+- Q50, Q61. Prove the cyclic run count and histogram subtraction in Lean. The minimum-duration bound is sharp for a common floor and all labels active. Find the optimum with separate hold and free minima for each label. Check whether a pivot still attains it or give the smallest counterexample.
+- Q51. Route both four-label traces with equal hand capacities, explicit returns and equal flight limits. Require the same observed count trace and distinct phase radii. If infeasible, identify the first binding constraint. One object per hand in two hands already excludes count three.
+- Q52, Q53. Use the [cascade and rest protocol](harmonization-experiments.md). Define clearance and cue uncertainty before estimating dwell. Measure the effect of a minimum vacancy on the optimum. Ask about perceived grouping independently of timing error. Compare continuous mixing, a prescribed rest and a collective catch.
+- Q54, Q55, Q56. The [marginal rate construction](polytempo.md) allows unrestricted routing time. Characterize feasible hand-by-prop rates with deadlines, allowed destinations and bounded waiting. Test whether all five rates can still have pairwise irrational ratios under those same limits.
+- Q57. Formalize the clipped-exposure identity and its continuous-time version. Find the best worst individual margin divided by flight time with unequal gaps, explicit routes and more than three props. Check for permanent free labels before interpreting the denominator.
+- Q58, Q59. Extend [the two clocks](polytempo-clocks.md) to uncertain phase, asymmetric movement costs, latency and additional release streams. Prove the retiming construction with the clock ranks. Compare it with the best rule using only past and announced releases.
+- Q60. Randomize access to the next release cue. Record what the performer knew before each adjustment. Compare preplanned catches with responses to unexpected changes at equal mean rates. Retain ties and missed catches. A recording alone cannot establish intent.
+
+## Return order and intervening catches
+
+- Q62, Q63. Extend [the age accounting](return-order.md) to packets, transfers, missed catches and changing capacity. Give bounds when the initial ages are unknown. Decide what can be reconstructed from timestamp intervals alone.
+- Q64. Formalize the free-list bijection and use it to settle the marked-period counting goal. Add deadlines, fixed label routes and shortest labelled closures separately. Count admissible words at a fixed physical time limit.
+- Q65. Determine the attainable variances with a return deadline. Separate actual overtakes from the number of intervening catches. Test which age measurements survive missing labels.
+- Q66. Compare the three five-prop scores under measured routing constraints. Seek a match of complete individual free-duration distributions. Test recognition and perceived coordination with and without visible prop identity.
+- Q67. Bound the recoverable waiting histogram with missing snapshots, uncertain ages or unknown endpoints. Determine whether pooled ages plus a few named returns can recover the order.
+
+## Measurements that could change the conclusions
+
+- Q20, Q35. Test packet risk on comparable groups with exposure, corrections, load, performer and tempo recorded. Compare prediction from grip alone with prediction after adding pending arrivals and slack. Use held-out performers. In [T01–T12](interventions.md), T07 still needs a matched test of transitions against both endpoints. Specify the target for T10 before calling a recovery successful.
+- Run the [seven siteswap hypotheses](../julia/siteswap_hypotheses.jl). Compare 3 with exposure controls, 55500 with distributed vacancies, 441 with 531, `2[22]` with lower full retention, `([44],4)(0,0)([22],2)` with smaller packets and `5(2,4)1` with matched retention. Measure correction, error dependence, load and effort separately. Do not treat a simulator replay as a trial.
+- Calibrate the [phase, force, reliability and viability models](../results/assessment.md). Fix flight, mass and dwell where feasible. Report remaining changes in tempo. Measure compliance, correlated landing errors, fatigue, voluntary stops and the attainable recovery set. Compare grid refinements and a branching model against held-out trajectories.
+- Q21, Q34. Measure the response of the same elastic sample to matched impulse sequences in randomized order. Estimate decay independently. Bound usable empty intervals under fixed throw heights. Measure clap preparation and duration instead of equating every empty interval with a usable opening.
+- Q36, Q37, Q38. Test cumulative drift against constant hazard. Vary tilt, support, mass distribution and object history. Distinguish an omitted action from a change of task. Agree on the status of floor support and continuing guidance before revising any definition of juggling.
+- For [L001–L120](limits/claims.md), run the [measurement plan](limits/experiments.md) on aperture, stroke, impulse, spin, travel, tether tension, shape, tracer identity, receiver capacity, stability and repeated recovery. Check model and integration error separately. Measure scarf opening and the return after an interruption. Preserve adverse cases.
+- Q39, Q40, Q41. Replay omitted notations and measure actual contact order in the [three source collections](dwell.md). Test unequal hand advances, unknown phase, integer dwell and missing anchors. Compare inferred launches against independently marked hands.
+- Q46. Test [booking visibility and offset cues](observer.md) on new examples before and after hints. Compare puzzle orders, explanations, retention and transfer. Test the proposed Six Queues and Homecoming tasks, team participation, keyboard, touch and screen-reader access on physical devices.
+
+## Proof obligations, tours and recovery
+
+- Q01. The recurrence and its solution are checked. Formalize the [written argument](README.md#a-return-to-either-boundary) for a finite expectation and the reduction to that recurrence in Lean. Test biased or history-dependent selection separately.
+- Q02, Q03. Formalize the [central-level and marked-period results](overlap.md) in the repository conventions. Keep the parity obstruction and distinguish marked periods, least periods, rotations, prime cycles and multiplexes.
+- Q04, Q05. The closed queue at a fixed cut is settled. Extend the comparison to uncertain cuts and pickup annotations. Finish the general [contact boundary](../lean/validation/contact-order.md) proof for arbitrary fitted periods, including ties.
+- Q06. Formalize the [zero-buffer sphere maps](README.md#a-filled-square-changes-the-question). Prove the general buffered homology formula or find a counterexample beyond the enumerated dimensions. State which squares are filled.
+- Q07. Supply Lean certificates for the finite minimum-period exclusions in [five and seven](../lean/validation/coverings.md). Keep witnesses and exclusions separate.
+- Q08, Q09, Q33. Decide the tight-tour family. Test eleven labels with 462 catches covering both relevant levels. At nine, find or exclude a 252-change optimum with trivial symmetry and a closure with five places. Extend the spare-place bound. See [symmetry](../lean/validation/symmetry.md) and [holder return](continuation.md).
+- Complete the other 22 observed pairs of the [nine-label reference](../lean/validation/reconstruction.md), starting with types 14, 18, 19 and 89, and test a single moving label. Try shortening the prefix for 3 and 4. Determine whether the [eight-ball lower bound](../lean/validation/observations.md) of 144 changes is attained.
+- Q19. The sixteen-slot witness is checked. Classify longer matches with higher local orders or extra mechanical constraints. Separate rotation, reversal and relabelling before counting.
+- Q25, Q26, Q27, Q30. Complete the combinatorial reductions behind the [hybrid rows](hybrids.md). Determine the exact maximum at 63. Compare three erasures with three-position trades beyond the enumerated sizes, and test recovery with uncertain inventory.
+- Q28, Q29. Formalize the real phase envelope and rational bias. Bound recognition from a finite trace with uncertain starting phase, sampling and clock error.
+- Q31, Q32. Determine the observation order with bounded heights, crossing and limited consecutive rests. For a transfer distinguish first touch, sustained retention, loss of retention and last touch. Downsample at every offset. Extend the [two-holder inspection counts](poi.md) to successive observations with known capacities and allowed changes.
+- Q42, Q43, Q44, Q45. Extend the queue and menu proofs to multiplexes and imperfect marks. Compare adaptive marking with predetermined periodic marks. Classify crossing data outside the additive board family. Track unknown period and known repeat separately.
+
+## Observations, sources and implementations
+
+- Independently label catches, drops, handles, rotating ends and occlusions. Compare label assignment with proximity thresholds. Test the [weak-signal statistics](../../../20261223095701_the_observability_of_juggling/weak-signals.md) with drift, unequal pulses, correlated backgrounds and held-out calibration. Distinguish radio losses from a break in the task.
+- Repeat the [external comparisons](../lean/validation/external/README.md) on corrected versions. Check periodic initialization, full landing residues, synchronous validation, quantity-sensitive period reduction and short-flight display rules. Keep the unrepaired baselines. Extend the grammar and finite nonperiodic episodes before claiming equivalence.
+- Q10, Q11, Q12, Q13, Q14. Fix hand count and primality for passing growth. Give an explicit reduction before importing a slot deadline theorem into packet schedules. Check rounding, period length and the reported stronger-bound counterexample against the original certificate.
+- Q15, Q16, Q17, Q18. Compare floor partitions with hand capacity. Distinguish fixed offsets from optimization over offsets, and finite near returns from an infinite limit. The [bibliography](bibliography.csv) gives leads for these separate problems.
+- Q22, Q23, Q24. Match the body, floor, radiation and reservoir assumptions to the original physical models. Check what crosses the system boundary before interpreting the algebra as an experimental prediction.
+- Recover stable public copies of the early Object Episodes discussions. Date sources and recordings separately from the movements they document. Historical priority and any universal aesthetic or cultural criterion remain unresolved.

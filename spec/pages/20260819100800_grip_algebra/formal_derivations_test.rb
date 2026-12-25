@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "minitest/autorun"
+require "json"
 analysis_ruby_load_path = File.expand_path("../../../pages/20260819100800_grip_algebra/analysis/ruby", __dir__)
 $LOAD_PATH.unshift(analysis_ruby_load_path) unless $LOAD_PATH.include?(analysis_ruby_load_path)
 require "formal_derivations"
@@ -10,6 +11,19 @@ require "one_bit_flip_null"
 
 
 class FormalDerivationsTest < Minitest::Test
+  def test_three_label_window_agrees_with_the_javascript_phase_survey
+    filename = File.expand_path("../../../pages/20260819100800_grip_algebra/analysis/studies/harmonization.json", __dir__)
+    phases = JSON.parse(File.read(filename)).fetch("phases")
+    assert_equal (0..6).map { |i| Rational(i, 2) }, phases.map { |row| row.fetch("delay") }
+    phases.each do |row|
+      starts = [row.fetch("delay"), 2, 4]
+      path = GripAnalysis::PeriodicGripPath.new(period: 6, held_intervals_by_object: starts.map { |t| [[t, 3]] })
+      { alpha: "free", polymorphy: "mixed", kappa: "held" }.each do |sign, field|
+        assert_equal row.fetch(field), 6 * path.macrostate_share(sign)
+      end
+    end
+  end
+
   def test_piecewise_phase_law_matches_interval_enumeration
     rows = GripAnalysis::TwoObjectPhaseSweep.rows(beat_seconds: Rational(2, 5))
 

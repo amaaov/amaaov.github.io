@@ -1,5 +1,7 @@
 # Grip Algebra executable analysis
 
+[Theory and verification record](studies/verification.md) · [Research backlog](studies/backlog.md)
+
 This companion separates five kinds of result that the article must not collapse:
 
 - `theorem`: an exact consequence of the declared finite algebra;
@@ -30,7 +32,7 @@ ruby run_all.rb
 The launcher runs both test suites, generates all CSVs in a temporary directory, and replaces the result files only after all generators succeed. The individual entry points are:
 
 ```sh
-(cd ../../.. && bundle exec polyrun --suite analysis parallel-minitest -- bundle exec ruby -I. -rminitest/autorun)
+(cd ../../.. && bundle exec polyrun --suite analysis parallel-minitest -- bundle exec ruby spec/analysis.rb)
 ruby ruby/generate.rb
 julia --startup-file=no julia/test/runtests.jl
 julia --startup-file=no julia/run_analysis.jl

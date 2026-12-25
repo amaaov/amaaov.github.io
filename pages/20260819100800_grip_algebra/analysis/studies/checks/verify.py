@@ -7,6 +7,7 @@ from io import StringIO
 from itertools import permutations
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -97,12 +98,22 @@ def cross_check():
 def verify():
     if not __debug__:
         raise SystemExit('Run with assertions enabled')
+    questions = rows(study/'questions.csv')
+    ids = [row['id'] for row in questions]
+    assert ids == [f'Q{i:02d}' for i in range(1, len(ids)+1)]
+    assert all(None not in row and all(row.values()) for row in questions)
+    assert sorted(re.findall(r'\bQ\d+\b', (study/'backlog.md').read_text())) == sorted(ids)
     with redirect_stdout(StringIO()):
         values = catalogue.run()
         cuts.check()
     index = rows(study/'catalogue.csv')
-    assert set(values) == {row['id'] for row in index}
+    assert len(index) == len(values) and set(values) == {row['id'] for row in index}
+    sources = {path: (study/path).read_text().splitlines() for path in {row['file'] for row in index}}
     for row in index:
+        source = sources[row['file']]
+        line = int(row['line'])-1
+        assert source[line].split()[:2] == ['theorem', row['id']], row['id']
+        assert '-- {id} | {title} | {claim}'.format(**row) in source[:line], row['id']
         case = values[row['id']]
         assert case['cases']==int(row['cases']) and row['kind']==case['kind']
     observation_order.short_walks()
@@ -119,12 +130,19 @@ def verify():
     ]
     packets = subprocess.check_output(['node', study/'checks/scheduled_shares.mjs'], cwd=root)
     assert packets==(study/'scheduled_shares.csv').read_bytes()
-    subprocess.run(['node', '--test', study/'checks/dwell.test.mjs'], check=True, stdout=sys.stderr)
+    subprocess.run(['node', '--test', *sorted((study/'checks').glob('*.test.mjs'))],
+                   check=True, stdout=sys.stderr)
+    subprocess.run([sys.executable, '-B', '-m', 'unittest', 'discover', '-s', 'checks'],
+                   cwd=study, check=True, stdout=sys.stderr)
     interventions.check()
     for filename, command in [('openings', [sys.executable, '-B', 'openings.py']),
                               ('continuations', [sys.executable, '-B', 'continuations.py']),
                               ('phase_offsets', [sys.executable, '-B', 'phase_offsets.py']),
-                              ('holder-return', ['node', 'holder-return.mjs'])]:
+                              ('polytempo', [sys.executable, '-B', 'polytempo.py']),
+                              ('return_order', [sys.executable, '-B', 'return_order.py']),
+                              ('harmonization', ['node', 'harmonization-survey.mjs']),
+                              *[(name, ['node', name+'.mjs']) for name in
+                                ('holder-return', 'observer', 'assemblies', 'ornament', 'gravilator')]]:
         result = subprocess.check_output(command, cwd=study/'checks')
         assert result == (study/(filename+'.json')).read_bytes(), filename
     rhythm = compare.audit()

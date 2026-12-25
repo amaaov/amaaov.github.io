@@ -14,6 +14,19 @@ class CombinatoricsTest < Minitest::Test
       (0..5).map { |object_count| GripAnalysis::Combinatorics.fubini_number(object_count) }
   end
 
+  def test_minimum_flips_can_take_different_numbers_of_packets
+    (1..5).each do |changes|
+      # Assign each differing label to exactly one event, leaving no event empty.
+      histories = (1..changes).map do |events|
+        (1..events).to_a.repeated_permutation(changes).count { |assignment| assignment.uniq.size == events }
+      end
+      assert_equal 1, histories.first
+      assert_equal [1, 2], histories if changes == 2
+      assert_equal [1, 6, 6], histories if changes == 3
+      assert_equal GripAnalysis::Combinatorics.fubini_number(changes), histories.sum
+    end
+  end
+
   def test_companion_release_count_is_size_biased
     combinatorics = GripAnalysis::Combinatorics
 

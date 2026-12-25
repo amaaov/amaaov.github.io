@@ -76,3 +76,21 @@
         @test altered[1].comparison_mode == "exact"
     end
 end
+
+@testset "one displaced hold across the circular seam" begin
+    # Compare Q47 to the existing rational interval splitter, including ties.
+    period = 6 // 1
+    for step in -24:24
+        shift = step // 8
+        tracks = [GripAnalysis.split_siteswap_interval(s, 3 // 1, period)
+                  for s in (shift, 2 // 1, 4 // 1)]
+        cuts = sort!(unique!([0 // 1; period; [x for row in tracks for pair in row for x in pair]]))
+        durations = zeros(Rational{Int}, 4)
+        for (start, stop) in zip(cuts, Iterators.drop(cuts, 1))
+            q = count(row -> any(a <= start < b for (a, b) in row), tracks)
+            durations[q + 1] += stop - start
+        end
+        pure = clamp(abs(shift) - 1, 0, 1)
+        @test durations == [pure, 3 - pure, 3 - pure, pure]
+    end
+end

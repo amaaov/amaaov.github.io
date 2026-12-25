@@ -1,0 +1,464 @@
+{
+  "phases": [
+    {
+      "delay": 0,
+      "counts": "221122112211",
+      "free": 0,
+      "held": 0,
+      "mixed": 6
+    },
+    {
+      "delay": 0.5,
+      "counts": "121122212211",
+      "free": 0,
+      "held": 0,
+      "mixed": 6
+    },
+    {
+      "delay": 1,
+      "counts": "111122222211",
+      "free": 0,
+      "held": 0,
+      "mixed": 6
+    },
+    {
+      "delay": 1.5,
+      "counts": "110122223211",
+      "free": 0.5,
+      "held": 0.5,
+      "mixed": 5
+    },
+    {
+      "delay": 2,
+      "counts": "110022223311",
+      "free": 1,
+      "held": 1,
+      "mixed": 4
+    },
+    {
+      "delay": 2.5,
+      "counts": "110012223321",
+      "free": 1,
+      "held": 1,
+      "mixed": 4
+    },
+    {
+      "delay": 3,
+      "counts": "110011223322",
+      "free": 1,
+      "held": 1,
+      "mixed": 4
+    }
+  ],
+  "matched": [
+    {
+      "rows": [
+        "01000000",
+        "11110000",
+        "00011110",
+        "11111011"
+      ],
+      "counts": "23232121",
+      "radius": 0.5
+    },
+    {
+      "rows": [
+        "00000010",
+        "11110000",
+        "01111000",
+        "11011111"
+      ],
+      "counts": "23232121",
+      "radius": 1
+    }
+  ],
+  "cascades": [
+    {
+      "n": 3,
+      "values": [
+        {
+          "D": 1,
+          "mixed": 0,
+          "onePerHand": 0,
+          "halfBeatReset": 0
+        },
+        {
+          "D": 1.25,
+          "mixed": 0.125,
+          "onePerHand": 0.125,
+          "halfBeatReset": 0.125
+        },
+        {
+          "D": 1.5,
+          "mixed": 0.25,
+          "onePerHand": 0.25,
+          "halfBeatReset": 0
+        },
+        {
+          "D": 1.75,
+          "mixed": 0.125,
+          "onePerHand": 0.125,
+          "halfBeatReset": null
+        },
+        {
+          "D": 2,
+          "mixed": 0,
+          "onePerHand": 0,
+          "halfBeatReset": null
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "values": [
+        {
+          "D": 1,
+          "mixed": 0,
+          "onePerHand": 0,
+          "halfBeatReset": 0
+        },
+        {
+          "D": 1.25,
+          "mixed": 0.125,
+          "onePerHand": 0.125,
+          "halfBeatReset": 0.125
+        },
+        {
+          "D": 1.5,
+          "mixed": 0.25,
+          "onePerHand": 0.25,
+          "halfBeatReset": 0
+        },
+        {
+          "D": 1.75,
+          "mixed": 0.375,
+          "onePerHand": 0.125,
+          "halfBeatReset": null
+        },
+        {
+          "D": 2,
+          "mixed": 0.5,
+          "onePerHand": 0,
+          "halfBeatReset": null
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "values": [
+        {
+          "D": 1,
+          "mixed": 0,
+          "onePerHand": 0,
+          "halfBeatReset": 0
+        },
+        {
+          "D": 1.25,
+          "mixed": 0.125,
+          "onePerHand": 0.125,
+          "halfBeatReset": 0.125
+        },
+        {
+          "D": 1.5,
+          "mixed": 0.25,
+          "onePerHand": 0.25,
+          "halfBeatReset": 0
+        },
+        {
+          "D": 1.75,
+          "mixed": 0.375,
+          "onePerHand": 0.125,
+          "halfBeatReset": null
+        },
+        {
+          "D": 2,
+          "mixed": 0.5,
+          "onePerHand": 0,
+          "halfBeatReset": null
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "values": [
+        {
+          "D": 1,
+          "mixed": 0,
+          "onePerHand": 0,
+          "halfBeatReset": 0
+        },
+        {
+          "D": 1.25,
+          "mixed": 0.125,
+          "onePerHand": 0.125,
+          "halfBeatReset": 0.125
+        },
+        {
+          "D": 1.5,
+          "mixed": 0.25,
+          "onePerHand": 0.25,
+          "halfBeatReset": 0
+        },
+        {
+          "D": 1.75,
+          "mixed": 0.375,
+          "onePerHand": 0.125,
+          "halfBeatReset": null
+        },
+        {
+          "D": 2,
+          "mixed": 0.5,
+          "onePerHand": 0,
+          "halfBeatReset": null
+        }
+      ]
+    }
+  ],
+  "rotations": [
+    {
+      "n": 3,
+      "T": 4,
+      "k": 1,
+      "total": 4096,
+      "outside": 2800,
+      "zero": 1182,
+      "positive": 24,
+      "unlimited": 90
+    },
+    {
+      "n": 4,
+      "T": 3,
+      "k": 1,
+      "total": 4096,
+      "outside": 1352,
+      "zero": 2106,
+      "positive": 48,
+      "unlimited": 590
+    },
+    {
+      "n": 4,
+      "T": 3,
+      "k": 2,
+      "total": 4096,
+      "outside": 3880,
+      "zero": 210,
+      "positive": 0,
+      "unlimited": 6
+    }
+  ],
+  "central": [
+    {
+      "n": 3,
+      "T": 8,
+      "total": 7074,
+      "finite": 5544
+    },
+    {
+      "n": 5,
+      "T": 6,
+      "total": 7400,
+      "finite": 5520
+    }
+  ],
+  "equalArcs": {
+    "T": 8,
+    "total": 52836
+  },
+  "cube": [
+    {
+      "n": 2,
+      "bands": [
+        {
+          "k": 1,
+          "tests": 8,
+          "width": 0,
+          "orders": 1
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "bands": [
+        {
+          "k": 1,
+          "tests": 24,
+          "width": 1,
+          "orders": 1
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "bands": [
+        {
+          "k": 1,
+          "tests": 64,
+          "width": 2,
+          "orders": 2
+        },
+        {
+          "k": 2,
+          "tests": 64,
+          "width": 0,
+          "orders": 1
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "bands": [
+        {
+          "k": 1,
+          "tests": 160,
+          "width": 3,
+          "orders": 6
+        },
+        {
+          "k": 2,
+          "tests": 160,
+          "width": 1,
+          "orders": 1
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "bands": [
+        {
+          "k": 1,
+          "tests": 384,
+          "width": 4,
+          "orders": 24
+        },
+        {
+          "k": 2,
+          "tests": 384,
+          "width": 2,
+          "orders": 2
+        },
+        {
+          "k": 3,
+          "tests": 384,
+          "width": 0,
+          "orders": 1
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "bands": [
+        {
+          "k": 1,
+          "tests": 896,
+          "width": 5,
+          "orders": 120
+        },
+        {
+          "k": 2,
+          "tests": 896,
+          "width": 3,
+          "orders": 6
+        },
+        {
+          "k": 3,
+          "tests": 896,
+          "width": 1,
+          "orders": 1
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "bands": [
+        {
+          "k": 1,
+          "tests": 2048,
+          "width": 6,
+          "orders": 720
+        },
+        {
+          "k": 2,
+          "tests": 2048,
+          "width": 4,
+          "orders": 24
+        },
+        {
+          "k": 3,
+          "tests": 2048,
+          "width": 2,
+          "orders": 2
+        },
+        {
+          "k": 4,
+          "tests": 2048,
+          "width": 0,
+          "orders": 1
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "bands": [
+        {
+          "k": 1,
+          "tests": 4608,
+          "width": 7,
+          "orders": 5040
+        },
+        {
+          "k": 2,
+          "tests": 4608,
+          "width": 5,
+          "orders": 120
+        },
+        {
+          "k": 3,
+          "tests": 4608,
+          "width": 3,
+          "orders": 6
+        },
+        {
+          "k": 4,
+          "tests": 4608,
+          "width": 1,
+          "orders": 1
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "bands": [
+        {
+          "k": 1,
+          "tests": 10240,
+          "width": 8,
+          "orders": 40320
+        },
+        {
+          "k": 2,
+          "tests": 10240,
+          "width": 6,
+          "orders": 720
+        },
+        {
+          "k": 3,
+          "tests": 10240,
+          "width": 4,
+          "orders": 24
+        },
+        {
+          "k": 4,
+          "tests": 10240,
+          "width": 2,
+          "orders": 2
+        },
+        {
+          "k": 5,
+          "tests": 10240,
+          "width": 0,
+          "orders": 1
+        }
+      ]
+    }
+  ]
+}

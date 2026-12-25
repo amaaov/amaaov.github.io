@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "csv"
 require "open3"
 require "tmpdir"
 
@@ -9,6 +10,9 @@ paths = [project, mathlib, *Dir.glob("#{mathlib}/.lake/packages/*")].map do |roo
   File.join(root, ".lake/build/lib/lean")
 end
 expected = (1..100).map { |i| format("H%03d", i) } + (1..25).map { |i| format("R%03d", i) }
+catalogue = CSV.read(File.join(__dir__, "catalogue.csv"), headers: true)
+abort "Incomplete catalogue" unless catalogue["id"].sort == expected
+axioms = catalogue.to_h { |row| [row["id"], row["axioms"].to_s.split.sort] }
 
 Dir.mktmpdir do |build|
   env = { "LEAN_PATH" => [build, *paths].join(File::PATH_SEPARATOR) }
@@ -24,6 +28,7 @@ Dir.mktmpdir do |build|
     checked.each do |name, dependencies|
       extra = dependencies.to_s.split(", ") - %w[propext Classical.choice Quot.sound]
       abort "#{name} uses #{extra.join(', ')}" unless extra.empty?
+      abort "Stale axioms for #{name}" unless dependencies.to_s.split(", ").sort == axioms.fetch(name)
     end
   end
 end

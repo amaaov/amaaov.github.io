@@ -1,6 +1,7 @@
 GEM
   remote: https://rubygems.org/
   specs:
+    csv (3.3.7)
     diff-lcs (1.6.2)
     minitest (5.27.0)
     polyrun (2.2.9)
@@ -41,6 +42,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  csv (~> 3.3)
   minitest (~> 5.25)
   polyrun (~> 2.2)
   rspec (~> 3.13)
@@ -48,6 +50,7 @@ DEPENDENCIES
 
 CHECKSUMS
   bundler (4.0.24) sha256=16ca64e20816a0cf151a948fb141d788602996d2b4d73577b74388fe84fa98bc
+  csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
   minitest (5.27.0) sha256=2d3b17f8a36fe7801c1adcffdbc38233b938eb0b4966e97a6739055a45fa77d5
   polyrun (2.2.9) sha256=0ea6ea3590f3756e30fc5adb2358129ba4142cb1b86ebd7da975873444970ec3

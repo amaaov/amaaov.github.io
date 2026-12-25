@@ -1,0 +1,406 @@
+{
+  "census": [
+    {
+      "n": 3,
+      "period": 1,
+      "minimum": 1,
+      "words": 1,
+      "maximum": 1
+    },
+    {
+      "n": 3,
+      "period": 2,
+      "minimum": 1,
+      "words": 1,
+      "maximum": 1
+    },
+    {
+      "n": 3,
+      "period": 3,
+      "minimum": 1,
+      "words": 1,
+      "maximum": 1
+    },
+    {
+      "n": 3,
+      "period": 4,
+      "minimum": 1,
+      "words": 1,
+      "maximum": 1
+    },
+    {
+      "n": 3,
+      "period": 5,
+      "minimum": 1,
+      "words": 1,
+      "maximum": 1
+    },
+    {
+      "n": 4,
+      "period": 1,
+      "minimum": 1,
+      "words": 1,
+      "maximum": 2
+    },
+    {
+      "n": 4,
+      "period": 2,
+      "minimum": 1,
+      "words": 3,
+      "maximum": 3
+    },
+    {
+      "n": 4,
+      "period": 3,
+      "minimum": 1,
+      "words": 7,
+      "maximum": 4
+    },
+    {
+      "n": 4,
+      "period": 4,
+      "minimum": 1,
+      "words": 15,
+      "maximum": 5
+    },
+    {
+      "n": 4,
+      "period": 5,
+      "minimum": 1,
+      "words": 31,
+      "maximum": 6
+    },
+    {
+      "n": 5,
+      "period": 1,
+      "minimum": 1,
+      "words": 1,
+      "maximum": 3
+    },
+    {
+      "n": 5,
+      "period": 2,
+      "minimum": 1,
+      "words": 5,
+      "maximum": 5
+    },
+    {
+      "n": 5,
+      "period": 3,
+      "minimum": 1,
+      "words": 19,
+      "maximum": 7
+    },
+    {
+      "n": 5,
+      "period": 4,
+      "minimum": 1,
+      "words": 65,
+      "maximum": 9
+    },
+    {
+      "n": 5,
+      "period": 5,
+      "minimum": 1,
+      "words": 211,
+      "maximum": 11
+    },
+    {
+      "n": 6,
+      "period": 1,
+      "minimum": 1,
+      "words": 1,
+      "maximum": 4
+    },
+    {
+      "n": 6,
+      "period": 2,
+      "minimum": 1,
+      "words": 7,
+      "maximum": 7
+    },
+    {
+      "n": 6,
+      "period": 3,
+      "minimum": 1,
+      "words": 37,
+      "maximum": 10
+    },
+    {
+      "n": 6,
+      "period": 4,
+      "minimum": 1,
+      "words": 175,
+      "maximum": 13
+    },
+    {
+      "n": 6,
+      "period": 5,
+      "minimum": 1,
+      "words": 781,
+      "maximum": 16
+    },
+    {
+      "n": 3,
+      "period": 1,
+      "minimum": 0,
+      "words": 1,
+      "maximum": 1
+    },
+    {
+      "n": 3,
+      "period": 2,
+      "minimum": 0,
+      "words": 3,
+      "maximum": 2
+    },
+    {
+      "n": 3,
+      "period": 3,
+      "minimum": 0,
+      "words": 7,
+      "maximum": 3
+    },
+    {
+      "n": 3,
+      "period": 4,
+      "minimum": 0,
+      "words": 15,
+      "maximum": 4
+    },
+    {
+      "n": 3,
+      "period": 5,
+      "minimum": 0,
+      "words": 31,
+      "maximum": 5
+    },
+    {
+      "n": 4,
+      "period": 1,
+      "minimum": 0,
+      "words": 1,
+      "maximum": 2
+    },
+    {
+      "n": 4,
+      "period": 2,
+      "minimum": 0,
+      "words": 5,
+      "maximum": 4
+    },
+    {
+      "n": 4,
+      "period": 3,
+      "minimum": 0,
+      "words": 19,
+      "maximum": 6
+    },
+    {
+      "n": 4,
+      "period": 4,
+      "minimum": 0,
+      "words": 65,
+      "maximum": 8
+    },
+    {
+      "n": 4,
+      "period": 5,
+      "minimum": 0,
+      "words": 211,
+      "maximum": 10
+    },
+    {
+      "n": 5,
+      "period": 1,
+      "minimum": 0,
+      "words": 1,
+      "maximum": 3
+    },
+    {
+      "n": 5,
+      "period": 2,
+      "minimum": 0,
+      "words": 7,
+      "maximum": 6
+    },
+    {
+      "n": 5,
+      "period": 3,
+      "minimum": 0,
+      "words": 37,
+      "maximum": 9
+    },
+    {
+      "n": 5,
+      "period": 4,
+      "minimum": 0,
+      "words": 175,
+      "maximum": 12
+    },
+    {
+      "n": 5,
+      "period": 5,
+      "minimum": 0,
+      "words": 781,
+      "maximum": 15
+    },
+    {
+      "n": 6,
+      "period": 1,
+      "minimum": 0,
+      "words": 1,
+      "maximum": 4
+    },
+    {
+      "n": 6,
+      "period": 2,
+      "minimum": 0,
+      "words": 9,
+      "maximum": 8
+    },
+    {
+      "n": 6,
+      "period": 3,
+      "minimum": 0,
+      "words": 61,
+      "maximum": 12
+    },
+    {
+      "n": 6,
+      "period": 4,
+      "minimum": 0,
+      "words": 369,
+      "maximum": 16
+    },
+    {
+      "n": 6,
+      "period": 5,
+      "minimum": 0,
+      "words": 2101,
+      "maximum": 20
+    }
+  ],
+  "total": 5264,
+  "examples": [
+    {
+      "K": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ranks": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "initialAges": [
+        3,
+        2,
+        1
+      ],
+      "loads": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "ageBins": [
+        5,
+        5,
+        5
+      ],
+      "cycle": 10,
+      "released": "ABCDEABCDE",
+      "caught": "CDEABCDEAB"
+    },
+    {
+      "K": [
+        6,
+        6,
+        1,
+        1,
+        1
+      ],
+      "ranks": [
+        3,
+        1,
+        1,
+        3,
+        3
+      ],
+      "initialAges": [
+        5,
+        4,
+        1
+      ],
+      "loads": [
+        12,
+        9,
+        6,
+        8,
+        10
+      ],
+      "ageBins": [
+        5,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "cycle": 50,
+      "released": "ABECDECDABDABECBECDACDABEABECDECDABDABECBECDACDABE",
+      "caught": "ECDECDABDABECBECDACDABEABECDECDABDABECBECDACDABEAB"
+    },
+    {
+      "K": [
+        11,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ranks": [
+        3,
+        1,
+        3,
+        3,
+        3
+      ],
+      "initialAges": [
+        10,
+        5,
+        1
+      ],
+      "loads": [
+        18,
+        10,
+        12,
+        14,
+        16
+      ],
+      "ageBins": [
+        5,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "cycle": 50,
+      "released": "ABECBECBDCBDCADCADEADEABEABECBECBDCBDCADCADEADEABE",
+      "caught": "ECBECBDCBDCADCADEADEABEABECBECBDCBDCADCADEADEABEAB"
+    }
+  ]
+}

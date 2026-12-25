@@ -209,3 +209,21 @@ run_cmd do
 #print axioms HoldingTopology.Observer.decode
 #print axioms HoldingTopology.Observer.exchange
 #print axioms HoldingTopology.Observer.endpoints
+
+open HoldingTopology.Coordination in
+example : (5 * total margin [(1,1),(3,3)] ≤ total (exposure 2) [(1,1),(3,3)]) ∧
+    total (exposure 2) [(1,1),(3,3)] = 20 := by decide
+open HoldingTopology.Coordination in
+example : 3 * total margin [(1,2),(2,1)] < total (exposure 1) [(1,2),(2,1)] := by decide
+#print axioms HoldingTopology.Coordination.edit
+#print axioms HoldingTopology.Coordination.robustMixed
+#print axioms HoldingTopology.Coordination.pooled
+#print axioms HoldingTopology.Coordination.handBudget
+#print axioms HoldingTopology.Coordination.runBudget
+
+example : Vanilla [6,6,1,1,1] := by decide
+example : Vanilla [11,1,1,1,1] := by decide
+example : ¬ Vanilla [2,4,3] := by decide
+#print axioms HoldingTopology.CatchAge.accounting
+#print axioms HoldingTopology.CatchAge.closed
+#print axioms HoldingTopology.CatchAge.recover

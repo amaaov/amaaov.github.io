@@ -3,11 +3,11 @@
 require "minitest/autorun"
 analysis_ruby_load_path = File.expand_path("../../../pages/20260824170700_holding_topology_passing/analysis/ruby", __dir__)
 $LOAD_PATH.unshift(analysis_ruby_load_path) unless $LOAD_PATH.include?(analysis_ruby_load_path)
-require "generate"
+require File.join(analysis_ruby_load_path, "generate")
 
 
 class PassingCrosscheckTest < Minitest::Test
-  JULIA_CSV = File.expand_path("../../results/occupancy_julia.csv", __dir__)
+  JULIA_CSV = File.expand_path("../../../pages/20260824170700_holding_topology_passing/analysis/results/occupancy_julia.csv", __dir__)
   RUBY_COLUMNS = PassingAnalysis::Generate::COLUMNS
 
   def test_ruby_and_julia_interval_plants_agree_on_the_fixtures

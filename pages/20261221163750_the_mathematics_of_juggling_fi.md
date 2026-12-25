@@ -290,6 +290,8 @@ Kierrä nauha kahdesti sormen ympäri, niin saat kuviosta 13 merkinnän 1313. Si
 
 Kun reitit täsmäävät, [anna käsille eri pitoajat](20261221163750_the_mathematics_of_juggling_fi.html#text-9). Kuviossa 13 sama kolmonen voi saapua käteen ennen ykköstä tai sen jälkeen.
 
+Anna myös irrotusten välin vaihdella. Alussa kummassakin kädessä on pallo ja kolmas on ilmassa. Vapautunut käsi ottaa kiinni pallon, joka oli jo ilmassa. Ajoita kiinniotto kahden peräkkäisen irrotuksen puoliväliin riippumatta siitä, kumpi käsi irrottaa seuraavaksi. Jos väli on 240 millisekuntia, kiinnioton kummallekin puolelle jää 120 millisekuntia. Jos väli on 40, jää 20. Kun [käsien vakioisten irrotusjaksojen suhde on irrationaalinen](20260819100800_grip_algebra/analysis/studies/polytempo-clocks.md), tämä vara voi käydä mielivaltaisen pieneksi, vaikka käsissä on koko ajan vähintään yksi pallo. Puolivälin valinta edellytti tietoa seuraavan irrotuksen ajankohdasta. Miten ajoittaisit kiinnioton, jos kuulisit merkin vasta irrotushetkellä?
+
 ### Mitä todistuksella voi tarkistaa?
 
 Avaa Lean-näkymä. Vaihda numero ja katso, minkä väitteen pyydät konetta tarkistamaan. Sanalla `example` alkava rivi väittää tietyn luettelon täyttävän tavallisen siteswapin määritelmän. Kopioi se alkuriveineen [Lean-projektiin](20260819100800_grip_algebra/analysis/lean/README.md). Sivu kirjoittaa väitteen ja todistuksen tarkistus tapahtuu projektissa. Avaa sitten [vierekkäisiä ruutuja koskevat lemmat](20260819100800_grip_algebra/analysis/lean/Juggling/Neighbours.lean) ja etsi kaikkia ruutuja koskeva ehto. Yleisen todistuksen on toimittava jopa niin lyhyellä renkaalla, että molemmat naapurit ovat sama ruutu.
