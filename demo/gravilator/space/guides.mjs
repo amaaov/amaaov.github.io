@@ -38,14 +38,14 @@ export function lampMarker(ctx,view,{x,y,r,item},selected){
 // Project all force vectors onto the view plane with one scale per frame.
 export function forces(ctx,view,scene,objects,t){
   const legend=$('forceLegend')
-  const visible=scene.props.filter(p=>p.tether&&p.options.visible!==0)
+  const visible=scene.props.filter(p=>p.tether&&!p.controlled&&p.options.visible!==0)
   $('forceControl').hidden=!visible.length
   legend.hidden=!visible.length||!$('forces3d').checked
   if(legend.hidden) return
   const {right,up}=basis(view),arrows=[]
   let max=0,loaded=false
   for(const [i,p] of scene.props.entries()){
-    if(!p.tether||p.options.visible===0) continue
+    if(!p.tether||p.controlled||p.options.visible===0) continue
     const {position,chain,tension}=objects[i]
     const point=project(view,position)
     if(!point) continue

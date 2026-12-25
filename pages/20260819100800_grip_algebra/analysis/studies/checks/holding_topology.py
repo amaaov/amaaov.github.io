@@ -31,7 +31,7 @@ def column(face,index):
                 mask ^= 1 << index[face[:i]+(endpoint,)+face[i+1:]]
     return mask
 
-def compute(n,s):
+def compute(n,s,count=None):
     d=n-2*s-2
     faces=[{} for _ in range(d+1)]
     for q in product([0,1,2],repeat=n): # 2 means variable
@@ -43,7 +43,7 @@ def compute(n,s):
     r=[0]+[rank(column(q,faces[k-1]) for q in faces[k]) for k in range(1,d+1)]+[0]
     reduced=[size-r[k]-r[k+1]-int(k==0) for k,size in enumerate(counts)]
     R=tuple(range(s+1,n-s))
-    descent_number=descents(n)[R]
+    descent_number=descents(n)[R] if count is None else count(n,R)
     assert reduced==[0]*d+[descent_number],(n,s,reduced,descent_number)
     return [n,s,d,' '.join(map(str,counts)),' '.join(map(str,reduced)),descent_number]
 

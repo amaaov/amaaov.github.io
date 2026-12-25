@@ -1,3 +1,4 @@
+import {spinExamples} from './spin-examples.mjs'
 import {siteswaps} from '../siteswaps.mjs'
 import {siteswapScore} from './siteswaps.mjs'
 import {materialStudies} from './material-examples.mjs'
@@ -94,6 +95,11 @@ descriptions['Depth pass']={family:'Essentials',group:'Essentials',
 for(const [name,note,code] of [...workshop,...materialStudies]){
   examples[name]=code
   descriptions[name]={family:'Studio',group:'Props and sources',note}
+}
+
+for(const {name,code,note,mixed} of spinExamples){
+  examples[name]=code
+  descriptions[name]={family:'Spins',group:'Spins and poi',note,mixed}
 }
 
 for(const [count,word,title] of siteswaps){

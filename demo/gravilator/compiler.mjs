@@ -1,9 +1,12 @@
+import {prepareSpin,timing,orbitTurns} from './spin.mjs'
+import {controlledPoi} from './model.mjs'
 import {couple} from './cords.mjs'
 import {equipment,sourceDefaults} from './equipment.mjs'
 import {validateFields,lampDefaults} from './space/properties.mjs'
 import {parse, fail} from './language.mjs'
 import {contacts} from './contacts.mjs'
-import {simulate} from './pendulum.mjs'
+import {matchHands} from './stroke.mjs'
+import {simulate,pivot} from './pendulum.mjs'
 
 function check(n, min, max, line, field){
   if(!Number.isFinite(n) || n<min || n>max) fail(line,`Use ${min} to ${max} for ${field}.`)
@@ -22,7 +25,7 @@ function point(value,line,limit=10){
 }
 
 function validate(prop, period) {
-  if (prop.tether) return
+  if (prop.tether && !prop.controlled) return
   const flights = prop.flights.sort((a,b) => a.at - b.at)
   let hand = prop.hand
   for (const [i,f] of flights.entries()) {
@@ -62,7 +65,7 @@ function handPaths(scene) {
 
 export function compile(source){
   const {rows,lines,lang}=parse(source)
-  const hands=new Map(), releases=new Map(), props=new Map(), drives=new Map()
+  const hands=new Map(), releases=new Map(), props=new Map(), drives=new Map(), circles=new Map()
   const meshes=new Map(),lights=new Map(),sources=new Map()
   let period,gravity
   for(const [index,[kind,id,o]] of rows.entries()){
@@ -84,6 +87,13 @@ export function compile(source){
     } else if(kind==='hand'){
       if(hands.has(id)||hands.size>=64) fail(line,'Use up to 64 distinct hands.')
       hands.set(id,point(o.at,line))
+      if(o.circle!==undefined){
+        if(['sway','orbit','cycle','release'].some(k=>o[k]!==undefined))
+          fail(line,'Choose a circle, release point or pendulum drive.')
+        timing(o,period,line)
+        circles.set(id,{turns:1,...o})
+      }else if(['turns','angle','plane','stop','resume','after'].some(k=>o[k]!==undefined))
+        fail(line,'Set circle in metres for a turning hand.')
       if(o.release!==undefined) releases.set(id,point(o.release,line))
       if(o.sway!==undefined || o.orbit!==undefined || o.cycle!==undefined){
         if(releases.has(id)) fail(line,'Choose release points or a driven poi hand.')
@@ -108,11 +118,15 @@ export function compile(source){
       mesh.keys.push({...o,at})
     } else if(kind==='toss'){
       const p=props.get(id)
-      if(!p||p.tether||p.other||p.parent) fail(line,'Declare a throwable prop first.')
-      p.flights.push({line,kind:p.kind,drag:p.options.drag,flutter:p.options.flutter,from:hand(o.from),to:hand(o.to),offset:p.offset,at:ticks(o.at,line),duration:ticks(o.flight,line)})
+      if(!p||p.other||p.parent) fail(line,'Declare a throwable prop first.')
+      if(p.tether&&!p.controlled) fail(line,'Set style: :spin or turns on the poi before throwing it.')
+      p.flights.push({line,turns:o.turns,launch:o.launch,tilt:o.tilt,extra:o.extra,kind:p.kind,drag:p.options.drag,flutter:p.options.flutter,from:hand(o.from),to:hand(o.to),offset:p.offset,at:ticks(o.at,line),duration:ticks(o.flight,line)})
     } else {
       if(props.has(id)||props.size>=64) fail(line,'Use up to 64 distinct prop names.')
       const p={id,kind,line,hand:hand(o.hand),flights:[],options:{...equipment[kind],...o}}
+      if(['flat','flat_front'].includes(o.style)) p.options.turns=o.turns??0
+      if(o.style==='spin') p.options.turns=o.turns??1
+      if(o.style==='no_beat') p.options.turns=o.turns??0.5
       if(o.thickness!==undefined&&o.thickness>=(kind==='poi'?p.options.length:p.options.radius))
         fail(line,'Keep thickness below the radius or cord length.')
       if(o.parent!==undefined){
@@ -128,11 +142,17 @@ export function compile(source){
         p.length=check(o.length,0.1,30,line,'length')
         if(span<0.01||span>=p.length) fail(line,'Separate the sticks and use a string longer than their spacing.')
         p.options.rotation=o.rotation??[90,0,Math.atan2(b[2]-a[2],b[0]-a[0])*180/Math.PI]
-        if([p.hand,p.other].some(h=>releases.has(h)||drives.has(h))) fail(line,'Use fixed stick tips for a diabolo.')
+        if([p.hand,p.other].some(h=>releases.has(h)||drives.has(h)||circles.has(h))) fail(line,'Use fixed stick tips for a diabolo.')
       }
       if(kind==='poi'){
+        p.controlled=['style','turns','plane','stop','resume','after'].some(k=>o[k]!==undefined)
+        if(p.controlled){
+          if(['omega','sideways','azimuth','drag'].some(k=>o[k]!==undefined))
+            fail(line,'Choose controlled turns or pendulum options (omega, sideways, azimuth, drag).')
+          p.options.turns??=1
+        }else if(circles.has(p.hand)) fail(line,'Set turns for controlled poi or use sway for a pendulum.')
         for(const [key,min,max,value] of [
-          ['length',0.1,5],['mass',0.01,5,0.12],['angle',-180,180,0],
+          ['length',0.1,5],['mass',0.01,5,0.12],['angle',-360,360,0],
           ['omega',-30,30,0],['azimuth',-360,360,0],['sideways',-8,8,0],['drag',0,10,0]
         ]) p[key]=check(o[key] ?? value,min,max,line,key)
         p.tether=p.length
@@ -145,15 +165,26 @@ export function compile(source){
     m.keys.sort((a,b)=>a.at-b.at)
     if(m.keys.length&&m.keys[0].at>0) m.keys.unshift({at:0})
   }
-  const scene={lang,gravity,period,hands,releases,drives,options:rows[0][2],lights:[...lights.values()],sources:[...sources.values()],meshes:[...meshes.values()],props:[...props.values()]}
+  const scene={lang,gravity,period,hands,releases,drives,circles,options:rows[0][2],lights:[...lights.values()],sources:[...sources.values()],meshes:[...meshes.values()],props:[...props.values()]}
   if(scene.sources.reduce((n,s)=>n+(s.count??0),0)>256) fail(1,'Use up to 256 particles across sources.')
+  scene.finite=scene.props.some(p=>p.tether)||[...circles.values()].some(o=>!Number.isInteger(orbitTurns(o,period,period)))
   for(const p of scene.props){
     validate(p,period)
-    if(!p.tether && (drives.has(p.hand)||p.flights.some(f=>drives.has(f.to))))
+    for(const f of p.flights) if(f.at+f.duration>period){
+      for(const id of [f.from,f.to]){
+        const h=circles.get(id)
+        if(h&&!Number.isInteger(orbitTurns(h,period,period)))
+          fail(f.line,'Close each hand circle for a flight across the loop boundary.')
+      }
+    }
+    prepareSpin(scene,p)
+    if((!p.tether||p.controlled) && (drives.has(p.hand)||p.flights.some(f=>drives.has(f.to))))
       fail(p.line,'Reserve a driven hand for poi.')
   }
   scene.paths=handPaths(scene)
-  for(const p of scene.props) if(p.tether) p.frames=simulate(scene,p)
+  matchHands(scene,pivot)
+  for(const p of scene.props) if(p.tether) p.frames=p.controlled
+    ?Array.from({length:period+1},(_,t)=>controlledPoi(scene,p,t)):simulate(scene,p)
   if(scene.options.tangles) couple(scene)
   scene.impacts=scene.options.contacts?contacts(scene):[]
   return scene

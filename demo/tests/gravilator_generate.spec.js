@@ -18,7 +18,7 @@ for(const width of [320,375,1280]){
     await click('drawSettings')
     await expect(el('totals')).toContainText('30,045,014')
     await el('totals').locator('summary').click()
-    await expect(el('recipeCount')).toHaveText(/^\d{1577}$/)
+    await expect(el('recipeCount')).toHaveText(/^\d{1590}$/)
     await capture('counts')
     await el('totals').locator('summary').click()
     await el('seed').fill('0')

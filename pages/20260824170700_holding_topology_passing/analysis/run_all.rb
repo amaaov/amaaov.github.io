@@ -11,7 +11,7 @@ system(
   "bundle", "exec", "polyrun",
   "#{spec_dir}/passing_schedule_test.rb",
   "#{spec_dir}/passing_occupancy_cases_test.rb",
-  "--", "bundle", "exec", "ruby", "-I", ".", "-rminitest/autorun",
+  "--", "bundle", "exec", "ruby", "spec/analysis.rb",
   chdir: repo_root
 ) or abort("ruby passing tests failed")
 system("julia", julia_test) or abort("julia passing tests failed")
@@ -20,6 +20,6 @@ system("julia", julia_generate) or abort("julia occupancy generate failed")
 system(
   "bundle", "exec", "polyrun",
   "#{spec_dir}/passing_crosscheck_test.rb",
-  "--", "bundle", "exec", "ruby", "-I", ".", "-rminitest/autorun",
+  "--", "bundle", "exec", "ruby", "spec/analysis.rb",
   chdir: repo_root
 ) or abort("ruby/julia occupancy crosscheck failed")

@@ -10,13 +10,15 @@ using Prefix = std::array<int,19>;
 struct Search {
     const Schedules& schedules;
     int hidden;
+    const std::string& observed;
     int status[512] = {}, due[512] = {}, letters[130] = {};
     bool seen[512] = {};
     std::uint64_t nodes = 0;
     std::vector<Prefix> prefixes;
     const Prefix* prefix = nullptr;
 
-    Search(const Schedules& data, int free) : schedules(data), hidden(free) {
+    Search(const Schedules& data, int free, const std::string& start)
+        : schedules(data), hidden(free), observed(start) {
         for (int bit = 1; bit < 512; bit *= 2) {
             status[bit] = data.initial[5];
             due[bit] = data.states[status[bit]].latest;
@@ -44,6 +46,7 @@ struct Search {
         int known = i >= 126 ? letters[i-126] : schedules.fixed[i];
         int options = (known ? known : available) & ~tail;
         if (prefix && i < int(prefix->size())) options &= (*prefix)[i];
+        if (i < int(observed.size())) options &= 1 << (observed[i]-'1');
         if (i >= 5) options &= ~letters[i-5];
         for (; options; options &= options-1) {
             int bit = options & -options;
@@ -83,18 +86,30 @@ struct Search {
 
 int main(int argc, char** argv) {
     using namespace reconstruction;
-    if (argc != 2 || (std::string(argv[1]) != "12" && std::string(argv[1]) != "13")) return 2;
-    bool adjacent = std::string(argv[1]) == "12";
-    Schedules schedules(adjacent);
-    int hidden = 511 ^ (adjacent ? 3 : 5);
-    Search initial(schedules,hidden);
+    if (argc < 2 || argc > 3) return 2;
+    const std::string observed = argc == 3 ? argv[2] : "";
+    if (observed.size() > 126 || observed.find_first_not_of("123456789") != std::string::npos)
+        return 2;
+    std::string pair(argv[1]);
+    int offset;
+    if (pair == "12") offset = 49;
+    else if (pair == "13") offset = 5;
+    else if (pair == "14") offset = 37;
+    else if (pair == "18") offset = 89;
+    else if (pair == "19") offset = 99;
+    else if (pair == "89") offset = 107;
+    else return 2;
+    int first = 1 << (pair[0]-'1'), second = 1 << (pair[1]-'1');
+    Schedules schedules(first, second, offset, pair == "13" || pair == "14" ? 1 : -1);
+    int hidden = 511 ^ (first | second);
+    Search initial(schedules,hidden,observed);
     initial.run(nullptr);
     std::atomic_size_t cursor{0}, finished{0};
     std::atomic<std::uint64_t> total{0};
     std::vector<std::thread> pool;
     const auto& tasks = initial.prefixes;
     for (int i = 0; i < 6; ++i) pool.emplace_back([&]{
-        Search worker(schedules,hidden);
+        Search worker(schedules,hidden,observed);
         for (;;) {
             auto j = cursor++;
             if (j >= tasks.size()) break;

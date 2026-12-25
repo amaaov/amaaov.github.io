@@ -52,7 +52,8 @@ export function stage(redraw,pause){
   }
   function load(scene,reset){
     const changed=cameraFields.some(key=>JSON.stringify(w?.scene.options[key])!==JSON.stringify(scene.options[key]))
-    if(reset) $('labels3d').checked=scene.hands.size+scene.props.length+scene.meshes.length<=14
+    if(reset) $('labels3d').checked=scene.hands.size+scene.props.length+scene.meshes.length<=14&&
+      !(scene.meshes.length&&scene.props.some(p=>p.lever))
     w=world(scene)
     lines=guides(w)
     if(!view||reset||changed){
@@ -72,7 +73,7 @@ export function stage(redraw,pause){
       const points=[]
       const length=Math.round(100*(w.scene.options.trail??defaults.trail))
       for(let j=Math.min(length,w.scene.period);j>=0;j--){
-        const tick=p.tether?Math.max(0,t-j):((t-j)%w.scene.period+w.scene.period)%w.scene.period
+        const tick=w.scene.finite?Math.max(0,t-j):((t-j)%w.scene.period+w.scene.period)%w.scene.period
         points.push(...pose(w.scene,p,tick).position)
       }
       const color=items.find(o=>o.type===p.kind&&o.id===p.id).color

@@ -156,7 +156,8 @@ button:disabled{opacity:.55;cursor:default}
 #fileMenu span{font-size:.8rem;color:#48625d;font-weight:500}
 #fileMenu button:is(:hover,:focus){background:#def4eb}
 @media(max-width:430px){
-  #collections{display:grid;grid-template-columns:repeat(3,1fr)}
+  #collections{display:grid;grid-template-columns:repeat(4,1fr)}
+  #collections button:last-child{grid-column:span 2}
 }
 @media(max-width:360px){
   .file svg{display:none}

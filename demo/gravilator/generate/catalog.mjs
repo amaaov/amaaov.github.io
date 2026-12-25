@@ -24,7 +24,7 @@ const style={...finish,...dimensions,spin,useWeight:pick([true,false]),mass:rang
 const offset=vec(range(-9,9,100))
 
 const environment=combine({
-  contacts:active,tangles:active,duration:pick([3.6,4.2,4.8,5.4,6]),gravity:range(36,155,10),
+  contacts:active,tangles:active,angular_drag:range(0,8,10),duration:pick([3.6,4.2,4.8,5.4,6]),gravity:range(36,155,10),
   light:vec(range(-8,8),range(2,9),range(1,9)),key_color:tint,ambient_color:tint,
   power:range(6,14,10),ambient:range(21,45,100),shadows:pick([0,1]),
   background:pick(['12192d','0b2732','251c32','132c2c','2e1d24','172333']),
@@ -67,6 +67,9 @@ const drive=combine({sway:vec(range(-14,14,100)),orbit:vec(range(-12,12,100)),cy
 export const types=['ball','poi',...Object.keys(equipment)]
 function slot(kind){
   const main={kind:fixed(kind),...style}
+  if(['club','ball','ring','pipe','poi'].includes(kind))
+    main.motionPlane=pick(['free','front','side','horizontal'])
+  if(['ball','ring','pipe','club'].includes(kind)) main.angular_drag=range(0,20,10)
   if(['ring','poi','pipe'].includes(kind)) main.thickness=range(5,25,1000)
   if(['ball','ring','pipe'].includes(kind)) main.join={size:2n,draw:r=>r(4)===0}
   // The stick positions determine how to align the axle with the plane between the stick tips.

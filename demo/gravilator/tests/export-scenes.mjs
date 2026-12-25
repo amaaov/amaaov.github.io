@@ -8,7 +8,9 @@ import {glb} from '../space/export.mjs'
 
 const folder=process.argv[2]
 mkdirSync(folder,{recursive:true})
-for(const [file,name] of [['depth','Depth pass'],['orbit','Orbit and swing'],
+for(const [file,name] of [['half','Club · 1.5 turns'],['reverse','Poi · reverse no-beat'],
+  ['club','Club · no-beat'],['forward','Poi · forward no-beat'],['overhead','Poi · overhead cascade'],
+  ['depth','Depth pass'],['orbit','Orbit and swing'],
   ['foundry','Orbital foundry'],['slack','Inverted drop'],['diabolo','Diabolo traverse'],
   ['water','Fountain arch'],['optics','Laser focus'],['fabric','Crosswind'],['bubbles','Bubble column'],
   ['pipes','Thread the bore'],['braid','Braid and release'],['wind','Wind tunnel']]){

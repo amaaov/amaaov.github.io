@@ -32,3 +32,27 @@ Dir.mktmpdir do |build|
     end
   end
 end
+
+# These independent studies use Mathlib without changing the core Lean build.
+{
+  "ReturnTime" => %w[Passage.returnTime],
+  "MixedSphere" => %w[Mixed.homeo],
+  "Reductions" => %w[ReverseQueue.flush Packets.loss Clocks.indistinguishable Ranks.imbalance Clocks.decreasing Clocks.bias],
+  "Launch" => %w[angularRate rampEnds holdBudget release drivenCord positivePull hermite]
+                .map { |name| "Gravilator.Launch.#{name}" },
+  "Spin" => %w[flats reach flower petals butterfly half isolation flyingLength paused restart noBeat
+               reversal closes endpoints increasing].map { |name| "Gravilator.Spin.#{name}" },
+  "Windows" => %w[Windows.five Windows.gap]
+}.each do |file, names|
+  source = File.join(__dir__, "checks", "#{file}.lean")
+  env = { "LEAN_PATH" => paths.join(File::PATH_SEPARATOR) }
+  report, status = Open3.capture2e(env, "lean", "-DwarningAsError=true", source)
+  abort report unless status.success?
+  puts report
+  entries = report.scan(/'([^']+)' depends on axioms: \[([^\]]*)\]/)
+  abort "Incomplete dependency report for #{file}" unless entries.map(&:first) == names
+  entries.each do |name, dependencies|
+    extra = dependencies.split(", ") - %w[propext Classical.choice Quot.sound]
+    abort "#{name} uses #{extra.join(', ')}" unless extra.empty?
+  end
+end

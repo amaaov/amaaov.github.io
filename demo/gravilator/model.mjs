@@ -1,3 +1,5 @@
+import {attitude} from './launch.mjs'
+import {turnAt,radiusAt} from './spin.mjs'
 import {solid} from './space/body.mjs'
 import {rotate} from './space/geometry.mjs'
 import {add} from './space/camera.mjs'
@@ -7,8 +9,11 @@ import { occupancyState } from '../../pages/20260819100800_grip_algebra/holding.
 
 // Gravilator juggle-schedule.ts, ballisticVelocity, evaluated at fraction u
 // of the flight. The catch position fixes all three velocity components.
-export function flightPoint(scene, f, u) {
-  const start = scene.releases.get(f.from) ?? scene.hands.get(f.from), end = scene.hands.get(f.to)
+export function flightPoint(scene, f, u, tick) {
+  const at=tick===scene.period&&f.at===0?tick:f.at
+  const start = scene.releases.get(f.from) ?? pivot(scene,f.from,at/100)
+  const landing=at+f.duration
+  const end = pivot(scene,f.to,(landing>scene.period?landing-scene.period:landing)/100)
   const rise = f.flutter!==undefined?0:scene.gravity * (f.duration/100)**2 * u*(1-u)/2
   const point=start.map((x,i) => x + (f.offset?.[i] ?? 0) + (end[i]-x)*u + (i===1 ? rise : 0))
   return f.flutter===undefined?point:drift(scene,f,u,point)
@@ -31,6 +36,23 @@ export function handAt(scene,id,tick) {
   return a.point.map((v,k)=>v+(b.point[k]-v)*u*u*(3-2*u))
 }
 
+// The midpoint is the prescribed ballistic reference for a free poi.
+// Reconstruct both ends. The grip ceases to be a constraint in flight.
+export function controlledPoi(scene,p,t){
+  const {held,f,u}=booking(scene,p,t)
+  const phase=turnAt(p,t,scene.period)
+  const vector=angle=>radiusAt(p.options,angle,p.length)
+  const cord=p.lever?rotate(attitude(p,t,scene.period,phase),[0,-p.length,0]):vector(phase)
+  let handle
+  if(f){
+    const start=f.startTurns+Math.floor((t-f.at)/scene.period)*p.netTurns
+    const a=f.start??vector(start).map(x=>x/2),b=f.end??vector(start+f.turns).map(x=>x/2)
+    const center=add(add(flightPoint(scene,f,u,t),a,1-u),b,u)
+    handle=add(center,cord,-0.5)
+  }else handle=handAt(scene,held,t)
+  return {held,handle,position:add(handle,cord),phase,u}
+}
+
 export function pose(scene, prop, tick) {
   if(prop.parent){
     const p=prop.parent,base=pose(scene,p,tick)
@@ -39,9 +61,16 @@ export function pose(scene, prop, tick) {
   }
   if(prop.track) return prop.track[Math.min(scene.period,Math.max(0,Math.round(tick)))]
   if(prop.other) return diabolo(scene,prop,tick)
+  if(prop.controlled) return prop.frames?.[tick]??controlledPoi(scene,prop,tick)
   if(prop.frames) return prop.frames[Math.min(scene.period,Math.max(0,Math.round(tick)))]
   const {held,f,u} = booking(scene,prop,tick)
-  return {held,u,position:f ? flightPoint(scene,f,u) : handAt(scene,held,tick).map((v,i)=>v+(prop.offset?.[i] ?? 0))}
+  if(prop.lever){
+    const q=attitude(prop,tick,scene.period,turnAt(prop,tick,scene.period))
+    const offset=rotate(q,[0,prop.lever,0])
+    const position=f?add(add(flightPoint(scene,f,u,tick),f.start,1-u),f.end,u):add(handAt(scene,held,tick),offset)
+    return {held,u,position,handle:add(position,offset,-1)}
+  }
+  return {held,u,position:f ? flightPoint(scene,f,u,tick) : handAt(scene,held,tick).map((v,i)=>v+(prop.offset?.[i] ?? 0))}
 
 }
 

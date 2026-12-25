@@ -130,7 +130,8 @@ export function contacts(scene){
       b.state.previous.set(props[i],{position:b.position,rotation:b.rotation})
     })
     if(j%steps===0) for(const [p,s] of groups) if(p.flights.length)
-      s.track.push({...s.base,position:add(s.base.position,s.shift)})
+      s.track.push({...s.base,position:add(s.base.position,s.shift),
+        ...(p.controlled?{handle:add(s.base.handle,s.shift)}:{})})
   }
   for(const [p,s] of groups) if(s.changed&&s.track.length) p.track=s.track
   return impacts

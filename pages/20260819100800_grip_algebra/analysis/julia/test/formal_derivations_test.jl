@@ -94,3 +94,28 @@ end
         @test durations == [pure, 3 - pure, 3 - pure, pure]
     end
 end
+
+@testset "labelled one-bit passage" begin
+    weights = [1//2, 1//3, 1//6]
+    @test [one_bit_first_passage_steps(weights, (1:3) .== i) for i in 1:3] ==
+        [27//10, 16//5, 7//2]
+    @test_throws ArgumentError one_bit_first_passage_steps(weights, [true])
+    @test_throws ArgumentError one_bit_first_passage_steps([1//1, 0//1], [true,false])
+    @test_throws ArgumentError one_bit_first_passage_steps([1//2, 1//3], [true,false])
+    for n in 2:6
+        p = collect(1:n) .// sum(1:n)
+        times = Dict(bits => one_bit_first_passage_steps(p, collect(bits))
+                     for bits in Iterators.product(ntuple(i -> (false,true),n)...))
+        for (x,t) in times
+            next = 1 + sum(p[j]*times[Base.setindex(x,!x[j],j)] for j in 1:n)
+            if all(x) || !any(x)
+                @test t == 0
+                @test next == 2^(n-1)
+            else
+                @test t == next
+            end
+            @test one_bit_first_passage_steps(fill(1//n,n), collect(x)) ==
+                one_bit_first_passage_steps(n)[count(x)+1]
+        end
+    end
+end

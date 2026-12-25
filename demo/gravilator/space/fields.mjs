@@ -1,7 +1,8 @@
 import {equipment,emitters,sourceDefaults,sourceFields} from '../equipment.mjs'
 import {fields,toggles,vectors,defaults,choices,colors,lampDefaults,isColor} from './properties.mjs'
 
-const labels={weight:'Weight (N)',diameter:'Diameter (m)',height:'Height (m)',thickness:'Thickness (m)',parent:'Attach to',
+const labels={facing:'Body yaw (°)',launch:'Launch (°)',tilt:'Plane tilt (°)',extra:'Extra turns in hand',style:'Turn style',plane:'Plane',circle:'Circle (m)',stop:'Stop (s)',resume:'Resume (s)',after:'Turns after',
+  turns:'Turns',angular_drag:'Angular drag (1/s)',weight:'Weight (N)',diameter:'Diameter (m)',height:'Height (m)',thickness:'Thickness (m)',parent:'Attach to',
   contacts:'Collisions',collide:'Solid',tangles:'Cord contact',restitution:'Bounce (0–1)',flexibility:'Flex (0–1)',
   viscosity:'Viscosity (0–10)',speed:'Speed (m/s)',life:'Lifetime (s)',focus:'Focus (m)',flutter:'Flutter (m)',other:'Other hand',
   duration:'Duration (s)',cycle:'Cycle (s)',at:'At (s)',flight:'Flight (s)',length:'Length (m)',
@@ -48,9 +49,19 @@ function controlsFor(root,[kind,id,o],scene){
   if(kind==='poi') settings.thickness=0.01
   Object.assign(settings,{contacts:0,tangles:0,collide:1,viscosity:0,restitution:0.65,
     flexibility:['cotton','scarf','poi'].includes(kind)?0.8:0})
-  const keys=kind==='source'?sourceFields(o.type):fields[kind]
+  let keys=kind==='source'?sourceFields(o.type):fields[kind]
+  const motion=['style','turns','plane','angle','circle','stop','resume','after','angular_drag']
+  const headings=kind==='scene'?{light:'Lighting',background:'View',yaw:'Camera'}:{}
+  const controlsMotion=['club','ball','ring','pipe','poi','hand'].includes(kind)
+  if(controlsMotion){
+    const first=kind==='hand'?'at':'hand'
+    const spin=motion.filter(key=>keys.includes(key))
+    keys=[first,...spin,...keys.filter(key=>key!==first&&!spin.includes(key))]
+    headings[spin[0]]='Motion'
+    headings[keys[1+spin.length]]='Properties'
+  }
   for(const key of keys){
-    const section=kind==='scene'&&({light:'Lighting',background:'View',yaw:'Camera'})[key]
+    const section=headings[key]
     if(section){
       const h=document.createElement('h3')
       h.textContent=section
@@ -63,20 +74,22 @@ function controlsFor(root,[kind,id,o],scene){
     const toggle=toggles.includes(key)
     const parents=key==='parent'?scene.props.slice(0,scene.props.findIndex(p=>p.id===id)).filter(p=>
       p.hand===o.hand&&['ring','ball','pipe'].includes(p.kind)).map(p=>p.id):null
-    const list=parents?['',...parents]:kind==='source'&&key==='type'?Object.keys(emitters):toggle?[1,0]:choices[key]??(['from','to','hand','other'].includes(key)?hands:null)
-    const name=kind==='hand'&&key==='at'?'Position':labels[key]??title(key)
+    const optional=['style','plane'].includes(key)
+    const list=optional?['',...choices[key]]:parents?['',...parents]:kind==='source'&&key==='type'?Object.keys(emitters):toggle?[1,0]:choices[key]??(['from','to','hand','other'].includes(key)?hands:null)
+    const name=kind==='hand'&&key==='at'?'Position':key==='turns'&&['club','ring','pipe','ball'].includes(kind)
+      ?'Turns per throw':labels[key]??title(key)
     const label=document.createElement(vector?'span':'label')
     label.textContent=name
     row.append(label)
     const container=document.createElement('div')
     if(vector) container.className='triple'
-    const value=o[key]??settings[key]
+    const value=o[key]??(optional?undefined:settings[key])
     const controls=(vector?['x','y','z']:['']).map((axis,i)=>{
       const input=document.createElement(list?'select':'input')
       input.id='prop-'+key+(axis?'-'+axis:'')
-      if(list) for(const option of list) input.add(new Option(toggle?(option?'On':'Off'):key==='type'?title(option):option||'None',option))
+      if(list) for(const option of list) input.add(new Option(optional?(option?title(option.replace('_',' ')):'Auto'):toggle?(option?'On':'Off'):key==='type'?title(option):option||'None',option))
       else if(color) input.type='color'
-      else Object.assign(input,{type:'number',step:'any',placeholder:'—'})
+      else Object.assign(input,{type:'number',step: key==='extra'?'1':['turns','after'].includes(key)?'0.5':'any',placeholder:'—'})
       if(axis){
         const component=document.createElement('label')
         component.textContent=axis.toUpperCase()

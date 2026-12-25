@@ -1,11 +1,11 @@
 {
   "library": {
-    "scores": 332,
-    "ticks": 198055,
-    "rootFlights": 8775,
+    "scores": 349,
+    "ticks": 202515,
+    "rootFlights": 8795,
     "immediateRethrows": 5,
-    "rootReleases": 8770,
-    "signWords": 265,
+    "rootReleases": 8790,
+    "signWords": 270,
     "withAssemblies": [
       {
         "name": "Thread the bore",

@@ -1,12 +1,12 @@
 id,title,scope,project_status,refs
-Q01,Return to the pure set,H001–H003 · R001,Same statement as H001 and Excursion.returnTime. Finite expectation proved separately in writing.,Kac LPW Lump
-Q02,CentralLevels,H006 · tours,Known central levels theorem plus even parity obstruction. Lean formalization open.,Cube
-Q03,CountingLaw,H011–H013 · R004,Known marked-period count including repetitions. Lean formalization open.,Drops Cards
-Q04,ClosedQueueCharacterization,H011–H013 · H020,Equivalence and uniqueness up to permutation at a fixed cut proved in Juggling/ClosedQueue.lean. Independent finite check on 19607 words.,Drops JEP Primitive
-Q05,contactBoundary,H009 · H017 · R003,Written arc proof for Fits and two-track checks through period ten. General Lean proof open.,Shannon Pesp
-Q06,Topology of the mixed complex,H006 · H008,Explicit inverse maps for zero buffer. Homology compared with descent counts for n=2..9. General Lean proof open.,Tri Ranks CubeNorm BU
-Q07,FiveDeadline and SevenOptimum,H006 · tours,See validation/coverings.md. Witnesses checked. Minimality still uses finite exclusions outside Lean.,Cube Ucycle
-Q08,TightTour as a family,H006 · tours,Open family. Distinguish the period in catches from the period in single changes.,Cube Ucycle Euler Knuth
+Q01,Return to the pure set,H001–H003 · R001,Finite truncations bounded and limiting recurrence proved in Lean for fixed positive weights. History dependence permits infinite mean. See foundations.md.,Kac LPW Lump
+Q02,CentralLevels,H006 · tours,Even parity sum in Reductions.lean. Tour link and odd central levels theorem still open in Lean.,Cube
+Q03,CountingLaw,H011–H013 · R004,Written reverse-rank bijection and Lean flush lemma. Full enumeration equality in Lean open.,Drops Cards
+Q04,ClosedQueueCharacterization,H011–H013 · H020,Fixed cut in ClosedQueue.lean. Candidate queues for uncertain phases and reverse rank checks in foundations.md.,Drops JEP Primitive
+Q05,contactBoundary,H009 · H017 · R003,Written arc proof and Lean packet count. Full cyclic Fits reduction open.,Shannon Pesp
+Q06,Topology of the mixed complex,H006 · H008,MixedSphere.lean proves the zero-buffer homeomorphism. Rank selection gives integral homology. Cubical checks through ten and selected buffers at eleven.,Tri Ranks CubeNorm BU
+Q07,FiveDeadline and SevenOptimum,H006 · tours,Reduced five-label kernel exclusion and executable seven-label searches in Windows.lean. Full tour proof open.,Cube Ucycle
+Q08,TightTour as a family,H006 · tours,Open family. At eleven any nontrivial shift requires a 42- or 66-catch block. See continuation.md.,Cube Ucycle Euler Knuth
 Q09,Nine-label asymmetry,H006 · reconstruction,Open. Test the trivial stabilizer after removing cyclic starts and global renamings. See validation/symmetry.md.,Knuth Cube
 Q10,Prime passing asymptotics,H012 · H016 · H020,Literature lead. Fix hand count and a definition of prime before comparing growth rates.,Passing Prime Multi
 Q11,Pinwheel density 5/6,H022 · H028–H030,Literature lead. Slot capacity differs from simultaneous packets. Establish a reduction before transferring a density bound.,Chan Wheel Fix
@@ -17,7 +17,7 @@ Q15,Fraenkel’s conjecture,H021 · H024 · H027,Literature lead. Check which di
 Q16,"Lonely Runner, common origin",H023 · H028 · H093,For speeds one through five verified the common-start maximum 1/6. General case unresolved here.,Runner Fifteen phase_offsets.json
 Q17,Lonely Runner with adversarial phase,H027–H029,Exact maximum for the specified offsets of Blanco et al. The minimization over all offsets is outside this check.,Runner phase_offsets.json
 Q18,Littlewood’s two-ratio question,H093,Literature lead. Finite near returns cannot decide an infinite limit.,Weyl TwoClock
-Q19,Identical local counts and spectrum,H025–H026 · H059–H060,Lean checks the 16-slot pair. Enumeration finds four qualifying pairs modulo cyclic shifts for five hits at length 16 and none shorter.,Kabel Homo PSD
+Q19,Identical local counts and spectrum,H025–H026 · H059–H060,Five-hit census through 28. Dilation defeats arbitrary finite local width with equal spectrum. See recognition.md.,Kabel Homo PSD
 Q20,PacketRisk and anticipatory control,H009 · H017 · H031–H040,Empirical. Collect matched release counts and exposure durations before testing differences in failure rates.,Partner Cascade KM
 Q21,Material memory and nonlinear cost,H059 · H067–H074,Empirical. Drive the same sample with X and Y in random order and measure residual deflection before each strike.,PSD Review Fill Rain
 Q22,Finitely many elastic collisions,H075–H080,Literature lead. A sequence of impacts on a fixed floor has different assumptions from isolated elastic bodies.,Billiards Many Disks
@@ -25,13 +25,13 @@ Q23,Photon pairs and an emitting box,H081–H090 · R020–R021,Model algebra H0
 Q24,Finite work from finite information,H094–H099 · R022,Model inequalities H094-H099 checked. They do not measure heat in a particular apparatus.,Quantum Erase Bit Finite Resource
 Q25,Unique step and distinct heights,H011–H013 · affine rows,Known slope count after shifting the landing multiplier. Lean checks the gcd conditions and uniqueness from two heights.,hybrids.md
 Q26,Three-position changes,H011–H013 · permutations,Written degree formula and characterization of equality. Lean checks the normalized arithmetic and additive reduction.,hybrids.md
-Q27,Nonlinear maxima and products,Q26 · hybrid schedules,Full degree distributions through length 13. Product constructions beat the affine maximum infinitely often. Exact maximum at 63 open.,hybrids.md
-Q28,Capacity two for three clocks,H093 · simultaneous contacts,Phase envelope proved in writing. Lean checks integer-grid exclusion. Area checks cover 7320 parameter pairs.,hybrids.md
-Q29,Rational bias and finite recognition,Q28 · window observations,Exact formula at zero phase. Recognition with uncertain starts and finite resolution remains open.,hybrids.md
-Q30,Three erased heights,Q26 · recovery,For a known distinct inventory two erasures are correctable. The Q26 and Q30 counts first separate at periods 9 and 15 in opposite directions.,hybrids.md
-Q31,Which joint shares determine mixed time?,Q28 · sign projection,Written sharp orders for capped walks and two-hand schedules with rests and common dwell. Lean checks the parity sum and two routed pairs. For four fixed labels the rest limit changes the order from four to two to zero. Bounded heights with crossing remain open.,signs.md closed_observations.md scheduled_shares.md
-Q32,Must one prop stay free throughout?,Q31 · quantifiers,No. An instantaneous exchange can preserve mixedness while changing the free label. A finite sampling interval can hide either order.,continuation.md Opportunities.lean
-Q33,How many hands close the tour?,Q07–Q09 · labelled places,Complete seven-label split and spare-place minima. Nine-label symmetric representatives close with six places. Five-place optimum unresolved.,continuation.md holder-return.json
+Q27,Nonlinear maxima and products,Q26 · hybrid schedules,At length 63 the product attains 861 and a difference argument bounds the degree by 1081. Exact maximum open.,hybrids.md
+Q28,Capacity two for three clocks,H093 · simultaneous contacts,Phase envelope proved in writing. Lean checks integer-grid exclusion and folded density monotonicity. Area checks cover 7320 parameter pairs.,hybrids.md
+Q29,Rational bias and finite recognition,Q28 · window observations,Exact zero-phase bias with Lean bounds and Lean threshold for finite indexed timestamps with free offsets. Missed indices remain open.,hybrids.md
+Q30,Three erased heights,Q26 · recovery,Known inventory gives the coset correction. Partial lists and height lifts counted by a generating function in recognition.md.,hybrids.md
+Q31,Which joint shares determine mixed time?,Q28 · sign projection,For four labels with crossings allowed and heights 4 through H >= 5 the order ranges from zero to four by rest limit and dwell. See recognition.md for exact measurement assumptions.,signs.md closed_observations.md scheduled_shares.md
+Q32,Must one prop stay free throughout?,Q31 · quantifiers,No. Sampling can hide either order. Successive two-holder observations admit a finite candidate recursion.,continuation.md Opportunities.lean
+Q33,How many hands close the tour?,Q07–Q09 · labelled places,Seven-label split and nine-label symmetric closures known. Renamed block test at eleven. Asymmetric five-place case open.,continuation.md holder-return.json
 Q34,How much empty time is usable?,Q19 · Q21,Sharp curve difference for the alternating family and a shared-response reversal. Fixed height bounds and actual clap durations remain open.,continuation.md openings.json
 Q35,Which cuts preserve the next intervention?,Q04 · Q20,Common dwell preserves pending equality for feasible scores. Two individually possible rescues can conflict. Predictive value on people unknown.,continuation.md continuations.json
 Q36,When does a repeated task become infeasible?,Q20–Q21 · L061–L110,Conditional recurrence and track drift witnesses. Compare measured state with constant hazard and separate voluntary stops.,interventions.md
@@ -40,10 +40,10 @@ Q38,Which notion of freedom is being tested?,Q32 · Q35,Specify omitted act and 
 Q39,Can the signs predict a change of dwell?,Q31 · Q35,423 and [43]20 agree in short signs and count shares. Only the packet reaches full retention at longer dwell. Unequal advances give a test on people still to run.,dwell.md DwellWindows.lean
 Q40,What does the complete count trace recover?,Q04 · Q39,Known noninteger common dwell and beat grid recover launch counts and adjacent hold sums. An anchor removes the alternating ambiguity. Hands can still differ.,dwell.md DwellWindows.lean
 Q41,"Which observations recur across a tutorial, practice records and a score list?",Q38 · Q39,Three pinned revisions share 16 routes and 21 sign classes with inventory at half dwell. Unreplayed notation and measured grip timing remain open.,dwell.md gist-census.json
-Q42,How many queues have identical grip and crossing records?,Q35 · Q40,For one live throw per beat the count trace hides as many queues as ways to choose b-m among H-m slots. Extreme-height witnesses share crossing flags for even H-m.,observer.md
-Q43,How long can legal continuations agree?,Q04 · Q42,At interior inventory the sharp worst case is H-b beats without rests. One-step menus suffice with optional gaps. Lean checks the reduced horizon equivalence.,observer.md Observer.lean
-Q44,Can catch timing recover the missing pairing?,Q40 · Q42,The minimum is H-m+1 distinct marks under predetermined periodic marking with unknown period and interior inventory. A known repeat admits a drifting binary cue.,observer.md Observer.lean
-Q45,Does a grid reveal more than its individual rows?,Q25 · Q40,The crossing matrix identifies the additive boards at odd orders divisible by three with legal rows. Grip alone leaves six groups of six at worst in the game family.,observer.md observer.json
+Q42,How many queues have identical grip and crossing records?,Q35 · Q40,For c launches per beat the tail count is a bounded composition coefficient. Extreme parity witnesses extend to packets.,observer.md
+Q43,How long can legal continuations agree?,Q04 · Q42,Fixed multiplex capacity c and D >= 2 with interior mass k give the smaller depth of D-1 and D-floor(k/c). See recognition.md.,observer.md Observer.lean
+Q44,Can catch timing recover the missing pairing?,Q40 · Q42,Periodic predetermined whole-trace bound and local noisy code criterion. Adaptive whole-record optimum open.,observer.md Observer.lean
+Q45,Does a grid reveal more than its individual rows?,Q25 · Q40,Odd additive boards divisible by three identified. A nonadditive Latin pair with legal rows at nine shares the entire crossing matrix.,observer.md observer.json
 Q46,Do the intervention predictions survive rehearsal?,Q35 · Q44,Contrast equal grip with visible bookings and phase-locked with drifting cues. Empirical measurements and adaptive marking remain open.,observer.md
 Q47,When may one hold move?,Q31 · Q39,Other labels set the window. An edit must fit the whole symmetric difference. Lean checks the three-label edit. A six-beat phase law includes packet ties.,harmonization.md Coordination.lean
 Q48,How many changes can occur in any order?,Q06 · Q31,At depth k the maximum independent set of flips and the longest like run both have size n-2k. Arbitrary-step buffering differs.,harmonization.md

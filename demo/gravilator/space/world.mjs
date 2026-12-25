@@ -34,7 +34,11 @@ export function world(scene){
   for(const id of hands){
     include(scene.hands.get(id))
     if(scene.releases.has(id)) include(scene.releases.get(id))
-    if(scene.drives.has(id)) for(let j=0;j<scene.period;j++) include(handAt(scene,id,j))
+    if(scene.drives.has(id)||scene.circles.has(id)){
+      const orbit=Array.from({length:scene.period+1},(_,t)=>handAt(scene,id,t))
+      for(const point of orbit) include(point)
+      if(scene.circles.has(id)) paths.set(scene.circles.get(id),orbit)
+    }
   }
   for(const p of scene.props){
     if(p.options.visible===0) continue
@@ -51,19 +55,22 @@ export function world(scene){
       paths.set(p.id,path)
     }
     if(p.frames){
-      cords.set(p,tether(scene,p,include))
+      if(p.controlled){
+        for(const f of p.track??p.frames) {include(f.handle,0.025);include(f.position,pad)}
+      }else cords.set(p,tether(scene,p,include))
       for(const f of p.frames) include(f.position,pad)
       const stride=Math.max(1,Math.floor(p.frames.length/1200))
       paths.set(p.id,p.frames.filter((_,i)=>!(i%stride)).map(f=>f.position))
     }
-    if(p.parent||p.track){
+    if(p.controlled&&!p.track) continue
+    if(p.parent||p.track||p.lever){
       const path=Array.from({length:scene.period+1},(_,t)=>pose(scene,p,t).position)
       paths.set(p.id,path)
       for(const point of path) include(point,pad)
       continue
     }
     for(const f of p.flights){
-      const key=JSON.stringify([f.from,f.to,f.duration,f.offset,f.kind,f.drag,f.flutter])
+      const key=JSON.stringify([f.from,f.to,scene.circles.size?f.at:0,f.duration,f.offset,f.kind,f.drag,f.flutter])
       if(!paths.has(key)) paths.set(key,Array.from({length:65},(_,i)=>flightPoint(scene,f,i/64)))
       for(const point of paths.get(key)) include(point,pad)
     }
@@ -81,7 +88,7 @@ export function world(scene){
   function frame(t,objects=scene.props.map(p=>pose(scene,p,t))){
     const items=hands.map(id=>{
       const grip=handAt(scene,id,t)
-      const marker=pivots.has(id)
+      const marker=pivots.has(id)||scene.circles.get(id)?.knots
         ?{shape:'cylinder',position:grip,rotation:quaternion([0,0,90]),scale:[0.022,0.09,0.022]}
         :{shape:'ring',position:add(grip,[0,-0.078,0]),rotation:quaternion([90,0,0]),scale:[0.092,0.092,0.092]}
       return {id,type:'hand',color:'bed9e5',visible:1,metallic:0.3,roughness:0.4,...marker}
@@ -97,6 +104,12 @@ export function world(scene){
         const size=obj.scale[0]*0.1
         items.push({...obj,type:'stripe',shape:'sphere',effect:true,color:'fff5d8',scale:[size,size,size],
           position:add(obj.position,rotate(obj.rotation,[obj.scale[0]*0.94,obj.scale[1],0]))})
+      }
+      if(p.controlled){
+        const {handle}=objects[i]
+        items.push(link(p.id,obj.color,obj.visible,0,handle,obj.position,(p.options.thickness??0.01)/2))
+        items.push({id:p.id,type:'handle',effect:true,shape:'sphere',scale:[0.025,0.025,0.025],rotation:[0,0,0,1],
+          color:'fff5d8',roughness:0.4,metallic:0.1,position:handle,visible:obj.visible})
       }
       if(cords.has(p)){
         const points=cords.get(p)(t,handAt(scene,p.hand,t),obj.position)

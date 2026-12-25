@@ -36,6 +36,8 @@ Fix all appearances of 1. Count possible schedules for one more label using the 
 
 A different finite calculation takes a prefix of a pair of schedules. Enumerate tails over dot and the two names, imposing the counts, cyclic gaps and pair quotas above. If the only possible projection is the reference pair, the [earlier exhaustive pair exclusion](reconstruction.md) applies. In particular 120 slots suffice for 1 and 2 or 1 and 3. For 3 and 4, 111 suffice. In the last fifteen slots the only remaining catches of 3 are 113, 119, 125 and those of 4 are 117, 123. Starting with one fewer observed slot admits another projection in the relaxed calculation. Extending it to a whole tour is a separate question. These lengths are sufficient, with no global minimality claim. Any single known hole in the full pair is repairable by the counts alone.
 
+If the start can move, [testing all 126 cuts](check_observations.mjs) gives 107 consecutive catches for labels 3 and 4 starting at zero-based position four. This is the least sufficient length for the pair quota test over those cuts. The original origin still needs 111 for that test. The omitted four leading observations contained neither marked name. The counts and separation constraints force their values jointly with the suffix.
+
 ## An even number of balls
 
 In the [one-change covering model](coverings.md), choose n = 2r and permit either r-1 and r held balls or r and r+1. Let k be the larger number of missing balls. After a release there are k absences, so the first k catches require 2k-1 steps. At that deadline the missing sets are the successive windows of k and k-1 catches. Every k-window has distinct names. Conversely these windows generate a closed walk by catching the first name and releasing the next incoming name of the sliding window.
@@ -48,8 +50,14 @@ Both choices require every missing r-set. Of the M = C(n,r) sets, M/2 contain a 
 | 4 | 2 or 3 | 3 | 16 | 12132434 |
 | 6 | 2 or 3 | 7 | 48 | 123412354621543625461356 |
 | 6 | 3 or 4 | 5 | 48 | 123124315236145264356456 |
+| 8 | 4 or 5 | 7 | 144 | 427365843162758316578632416734157843217482513782647532814652178643526815 |
+| 8 | 3 or 4 | 9 | 156 | 517623145678325164327184672851634528617354218365217458371462384725318462573648 |
 
-Each word meets its lower bound. For eight balls the argument gives at least 144 changes. Attainment is open in this calculation. No physical hand capacity or siteswap realization is imposed.
+The first eight-label word attains the lower bound. The second gives an upper bound. [The checker](check_observations.mjs) reconstructs the held sets, including the seam, tests single changes, checks both layers and measures the maximum wait. A local search varying the circular order supplied the words. The positive certificates are independent of its stopping rule. No physical hand capacity or siteswap realization is imposed.
+
+At 72 catches each label occurs nine times, contributing 36 four-windows against 35 required. The two extra four-sets must be complements. The first example repeats 1234 and 5678. At 73 or 74 catches some label would occur at least ten times. This needs five extra four-sets, more than the three or four available. Thus the remaining candidates for the second minimum in changes are 144, 150, 152, 154 and 156.
+
+Every 72-catch solution has trivial symmetry even allowing global renaming. A nontrivial shift subgroup would have a shift of prime order two or three. It induces a permutation whose order divides that prime, since every label occurs. An involution preserves at least six four-sets and an order-three permutation preserves at least four, by counting unions of cycles. Each invariant set must recur under the shift, contradicting the two extras. A reflection induces a permutation squaring to the identity and fixes at most two window starts. At least four other invariant sets would still need repeated visits.
 
 ### Complete searches at four and six balls
 

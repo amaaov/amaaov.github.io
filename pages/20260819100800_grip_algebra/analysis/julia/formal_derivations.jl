@@ -67,6 +67,27 @@ function one_bit_first_passage_steps(object_count::Integer)
     return expectations
 end
 
+# Exact labelled wait until either corner, including time zero. This uses
+# 2^n subsets. Prefer the count recurrence for uniform probabilities.
+function one_bit_first_passage_steps(probabilities::AbstractVector{<:Rational},
+                                     held::AbstractVector{Bool})
+    n = length(held)
+    n >= 2 && length(probabilities) == n ||
+        throw(ArgumentError("provide one probability per label and at least two labels"))
+    weights = collect(Rational{BigInt}, probabilities)
+    all(>(0), weights) && sum(weights) == 1 ||
+        throw(ArgumentError("flip probabilities must be positive and sum to one"))
+    total = zero(Rational{BigInt})
+    (all(held) || !any(held)) && return total
+    for selection in Iterators.product(ntuple(_ -> (false, true), n)...)
+        # A contributing subset meets the held and free sets in odd counts.
+        iseven(count(selection)) || continue
+        isodd(sum(x && y for (x,y) in zip(selection,held))) || continue
+        total += inv(sum(weights[i] for i in 1:n if selection[i]))
+    end
+    return total
+end
+
 function one_bit_recurrence_residual(expectations, held_count::Integer)
     object_count = length(expectations) - 1
     1 <= held_count < object_count || throw(ArgumentError(

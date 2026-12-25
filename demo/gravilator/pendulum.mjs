@@ -1,3 +1,5 @@
+import {stroke} from './stroke.mjs'
+import {orbitTurns,radiusAt} from './spin.mjs'
 // Relative to the grip. Up is +y. Angles start at the downward vertical.
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const add=(a,b,k=1)=>[a[0]+k*b[0],a[1]+k*b[1],a[2]+k*b[2]]
@@ -11,6 +13,8 @@ function offset(d,t){
 
 export function pivot(scene,id,t){
   const d=scene.drives.get(id), base=scene.hands.get(id)
+  const o=scene.circles?.get(id)
+  if(o) return stroke(o,t*100,scene.period,add(base,radiusAt(o,orbitTurns(o,t*100,scene.period),o.circle)))
   return d ? add(base,offset(d,t)) : base
 }
 

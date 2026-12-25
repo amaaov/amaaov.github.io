@@ -43,6 +43,19 @@ For instance, with both marked balls present one must choose one or two of the r
 
 Both searches yield just the reference up to naming the hidden balls. A shift by 18 catches increments labels 1 through 7 cyclically while leaving 8 and 9 fixed. This bijection transfers the result to all seven pairs at cyclic distance one and all seven at distance two among labels 1 through 7. The [checker](check_pair.mjs) independently compares the returned word to the rotated or reflected reference and verifies its 252 states and deadline. Existence of an asymmetric competitor for any of the other 22 pairs remains open here. The earlier [three-schedule result](symmetry.md) covers every triple in this reference.
 
+## Adding a short fully visible interval
+
+The checker accepts an optional count of initial catches with all identities visible. Name the hidden labels by first appearance. In the following runs the program checked all remaining branches, retaining the two full schedules throughout. Offsets are zero-based in the reference above, followed by the direction of observation.
+
+| Pair | Offset | Direction | Fully visible catches | Completions modulo renaming |
+|---|---:|---:|---:|---:|
+| 14 | 37 | +1 | 15 | 1 |
+| 18 | 89 | -1 | 15 | 1 |
+| 19 | 99 | -1 | 19 | 1 |
+| 89 | 107 | -1 | 19 | 1 |
+
+The shift by 18 carries these extra observations with it. Thus all 22 outstanding pairs suffice **with** the indicated extra interval. The corresponding two-schedule searches remain open. The length 19 is the program's job boundary. No minimality is implied.
+
 ## Reproduce
 
 From the Lean directory use the following commands. The two pair searches use six worker threads and may take several minutes each.
@@ -53,6 +66,14 @@ node --test ../../../shared/holding/tests/reconstruction.test.mjs
 c++ -std=c++17 -O3 -pthread validation/pair_search.cpp -o /tmp/holding-pairs
 node validation/check_pair.mjs /tmp/holding-pairs 13
 node validation/check_pair.mjs /tmp/holding-pairs 12
+for pair in 14 18
+do
+  node validation/check_pair.mjs /tmp/holding-pairs "$pair" 15
+done
+for pair in 19 89
+do
+  node validation/check_pair.mjs /tmp/holding-pairs "$pair" 19
+done
 ```
 
 The pair searches address the displayed reference and its relabellings, shifts and reversal. They do not prove that the known optima exhaust the nine-label problem.

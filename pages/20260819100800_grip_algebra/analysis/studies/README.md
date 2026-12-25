@@ -33,6 +33,8 @@ The [catalogue](catalogue.csv) points to a Lean declaration, its hypotheses, the
 
 The [67 questions](questions.csv) distinguish local results, unfinished Lean goals, experimental questions and literature leads. The [34 families](families.csv) and [16 foundations](foundations.csv) connect the identifiers to model assumptions. The [bibliography](bibliography.csv) preserves 91 discovery records from the supplied literature collection. Their presence does not establish priority, applicability or the current status of an open problem. The [finite results](results.json) are reproducible separately from Lean. Only the numerical checks for H057 and H067 use floating-point comparisons in the H/R catalogue.
 
+[Return times and filled faces](foundations.md) gives the biased-choice theorem, the reverse queue count, the sphere proof and the scope of the window searches. [Partial rhythms](recognition.md) covers the length-63 bound, crossing schedules, timestamps and multiplex tests. The [eight-label witnesses](../lean/validation/observations.md) distinguish the two choices of central layers.
+
 ## Same grips, different paths
 
 [Toss Ornament and the patch bay](ornament.md) separate queue return, labelled return and hand phase. The swing study distinguishes a late forecast from a change in free time and recovers double holds from the free share and the mean count when at most two are held.
@@ -65,7 +67,7 @@ Choose one of $n \ge 2$ coordinates uniformly and independently on each move and
 
 $$d + e(1) = d\,2^{n-1}.$$
 
-The sum over all labelled states of a one-flip neighbour sum equals $n$ times the original sum. Complement symmetry gives equal boundary terms, so summing the recurrence cancels every interior contribution. The proof also gives uniqueness on the entire interval $0,\ldots,n$. At five objects the first flip costs one and the remaining wait averages fifteen. This solves `Questions.ReturnTime`. The argument for finite expectation above is separate from the Lean theorem.
+The sum over all labelled states of a one-flip neighbour sum equals $n$ times the original sum. Complement symmetry gives equal boundary terms, so summing the recurrence cancels every interior contribution. The proof also gives uniqueness on the entire interval $0,\ldots,n$. At five objects the first flip costs one and the remaining wait averages fifteen. This solves `Questions.ReturnTime`. [Passage](checks/ReturnTime.lean) separately proves boundedness and the limiting recurrence from finite-horizon first steps, including unequal positive weights.
 
 As an independent check, the finite cube walk is irreducible and uniform stationarity follows by counting incoming edges. The stationary mass of the two opposite vertices is $2/2^n$. Applying [the return formula in Lemma 10](https://utstat.utoronto.ca/craiu/Papers/adversarial_final1.pdf#page=15) with the stationary law conditioned on that pair gives the same answer. Complement symmetry makes either starting vertex equivalent. A player making deliberate choices generally has a different law.
 
@@ -141,7 +143,7 @@ At 00:20 gravity and a reflecting wall give different returns, even from the sam
 
 ## Reproduce
 
-From this directory use Python 3.12, Node 22.14 or newer and Ruby with CSV support. The core Lean project uses Lean 4.19.0 and its standard library. The separate H/R suite also needs an existing Mathlib v4.19.0 checkout with compiled dependencies. Pass its root to the last command. No Mathlib dependency is added to the core build.
+From this directory use Python 3.12, Node 22.14 or newer and Ruby with CSV support. The core Lean project uses Lean 4.19.0 and its standard library. The separate H/R suite and the four [additional studies](foundations.md), [spin geometry](checks/Spin.lean) and [guided releases](checks/Launch.lean) also need an existing Mathlib v4.19.0 checkout with compiled dependencies. Pass its root to the last command. No Mathlib dependency is added to the core build.
 
 ```sh
 python3 -B checks/signs.py > /tmp/grip-signs.csv
@@ -161,6 +163,8 @@ python3 -B checks/transition_check.py
 (cd ../lean && lake build && ruby check_protocols.rb)
 bundle exec ruby check_proofs.rb /path/to/mathlib
 ```
+
+To run the seven-label computation separately, run `lean --run checks/Windows.lean` with the compiled Mathlib and its packages on `LEAN_PATH`. The Ruby audit checks the theorems without executing that enumeration. Run `python3 -B checks/longer.py` for the five-hit counts.
 
 The [audit](proofs/Audit.lean) prints all 125 dependency lists. The verifier rejects unlisted axioms. The [clock solver](checks/grip-clocks.mjs) uses hard event deadlines. The [separate clocks calculation](checks/clocks.py) checks score capacity, multiplex packets and tempo variation. [Queue and contact checks](checks/route_checks.py) cover bounded samples. The general `contactBoundary` proof remains a Lean goal. The unrestricted nine-label symmetry question remains open.
 

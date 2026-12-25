@@ -71,7 +71,7 @@ Take $r=7^e$ with $e\ge1$ and a saturated row at $r$. Then $E_r=r^2$. The nine-b
 
 The finite checks also cover the slope and prime-power formulas through 1,000. For all affine multipliers at lengths 2 through 45 and at 49, 63, 81 and 91, 24,323,630 directed three-position trials on 464 base rows produce 29,196 successes, 1,432 moving the zero. These trials count the two orientations on each unordered triple once each. The independent checks on nonlinear rows are additional.
 
-**Open.** Is the construction at $9\cdot7^e$ optimal among arbitrary rows? The first unresolved length in this family is 63. A sharper bound would need to control how many ordered pairs fail to extend when exact additivity fails. A separate question asks how many changes survive a specified hand capacity, minimum flight time and permitted grip history.
+**Open.** Is the construction at $9\cdot7^e$ optimal among arbitrary rows? The first unresolved length in this family is 63. The [near-additivity argument](recognition.md) bounds the maximum at 63 between 861 and 1081. A separate question asks how many changes survive a specified hand capacity, minimum flight time and permitted grip history.
 
 ## Q28. Three clocks at the edge of capacity
 

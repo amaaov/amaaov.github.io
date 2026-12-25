@@ -27,7 +27,7 @@ For a valid vanilla word of length p with heights in {0,2,3,4,5}, count twos as 
 
 The [short run](external/order-short.json) found 74 changes in 108 words of lengths 1 through 4. The rule was then checked on [418 further words](external/order-long.json) of lengths 5 and 6. It predicted all 304 changes and 114 unchanged words there. Predictions matched all three pairwise comparisons. Rotations and repetitions count separately. All-zero words were excluded. The short run also found no changes between 0.25 and 0.75 or between 1.25 and 1.5.
 
-The general proposition `Questions.contactBoundary` concerns transition counts over a fixed labelled period. It asks whether the counts on the two sides agree and the count at 1 drops exactly when there is a simultaneous catch and release of distinct props. The [arc argument](../../studies/README.md#how-many-changes-disappear-at-a-beat) gives the exact difference in writing. Its formalization remains open. Equality of counts by itself would not imply equality of contact order.
+The general proposition `Questions.contactBoundary` concerns transition counts over a fixed labelled period. It asks whether the counts on the two sides agree and the count at 1 drops exactly when there is a simultaneous catch and release of distinct props. The [arc argument](../../studies/README.md#how-many-changes-disappear-at-a-beat) gives the exact difference in writing. [Packets.loss](../../studies/checks/Reductions.lean) proves the flag count. Deriving it from the fitted labelled periods remains open. Equality of counts by itself would not imply equality of contact order.
 
 ## Reproduce the comparison
 

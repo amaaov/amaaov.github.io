@@ -189,9 +189,9 @@ not change the simulation. Meshes have no grip identity. With no props
 the sign is ∅ and the sampling comparison is hidden.
 
 Select Scene in the collection to edit world and camera settings. Set
-`trail` in seconds from 0 to 3. Trails stop at the beginning of a poi
-experiment and repeat across the seam for cyclic scores. Axes hides or
-shows the compass. With poi, Forces shows weight in orange and tension
+`trail` in seconds from 0 to 3. Trails stop at the beginning of a finite
+score and repeat across the seam for cyclic scores. Axes hides or
+shows the compass. With simulated pendulums, Forces shows weight in orange and tension
 in mint. The arrows are projections onto the camera plane. The largest
 force magnitude in the frame sets the scale before projection. A slack
 cord contributes no tension. These arrows omit drag and impact impulses.
@@ -487,7 +487,7 @@ The [checks](tests/siteswaps.test.mjs) compare schedules up to rotation,
 hand exchange and repetition, verify catches and compare time in hand
 against Holding Calculator at 25% dwell.
 
-The 332 scores include 59 new siteswap scores, [nine equipment scenes](equipment-examples.mjs),
+The 349 scores include [17 spin studies](spin-examples.mjs), 59 new siteswap scores, [nine equipment scenes](equipment-examples.mjs),
 [five material studies](material-examples.mjs),
 seven starting examples, [24 poi experiments](poi-examples.mjs),
 [216 passing studies](studies.mjs) and [12 extreme ensembles](extremes.mjs).
@@ -496,7 +496,7 @@ Try Pendulum wave for a row of 24 independent tethers, Tidal floor for
 a ripple of 49 vertical throws or Cable loom for 10 shuttles weaving
 across a curtain of 10 poi. The ensembles have 20 to 64 moving props.
 
-Mixed selects 42 scores combining poi and throws. Passes cycles through
+Mixed selects 47 scores combining poi and throws. Passes cycles through
 the [24 formations](formations.mjs) with Next score. Search within the
 collection by title, formation, note or [release phrase](motifs.mjs).
 All clears the filters. Each letter names a thrown prop, brackets group
@@ -601,7 +601,7 @@ Try Turning gate and use Next impact to seek to the nearest displayed
 tick. Change the ring's Y spin from 250 to 180 degrees per second
 to clear the ball.
 
-At least one object must be in free flight. Grips, poi, supported diabolos
+At least one object must be in free flight. Grips, retained poi, supported diabolos
 and meshes are prescribed boundaries. Inverse mass splits the separation
 and rebound between free bodies. The velocity correction decays towards
 the scheduled catch. The score prescribes spin throughout. This model
@@ -634,7 +634,7 @@ end
   excursion along the major axis from 0 to 0.98. The grip analysis counts
   the supported diabolo once. The model omits releases, wrapping and
   friction between string and axle.
-- Use `club` and `ring` for throws with signed whole `turns` per flight.
+- Use `club` and `ring` for throws with signed whole or half `turns` per flight.
   The club turns end over end and the ring flips about its local Y axis.
   Independent `spin` continues during holds.
 - Use `scarf`, `cotton`, `paper` and `bubble` with `drag` in inverse seconds
@@ -675,6 +675,194 @@ The [emitter renderer](space/sources.mjs) exports moving geometry to GLB.
 The bubble film and soft edges of steam use browser shading. Other
 renderers receive transparent materials. Ruby, Elixir and JSON preserve
 the editable commands.
+
+## Spins and controlled poi
+
+Choose Spins, then Scene and a prop. Scrub past the catch in Club · 1.5 turns.
+The club stays inverted in the hand. Change Turns per throw to 2 and
+compare the same catch. Negative counts reverse the turn. The grip trace
+depends on releases and catches, so these changes leave it intact.
+
+The score accepts signed multiples of 0.5 from -20 to 20. A `toss` can
+override a prop's `turns` for one flight. The phase accumulates across
+flights, even across tick zero. An odd total number of half turns ends
+playback after one pass. The readout shows accumulated turns, excluding
+initial orientation and independent spin. The same fields work in Ruby
+and Elixir scores. For example, try changing the second throw to -2.
+
+```ruby
+Gravilator.scene(duration: 3) do
+  hand :H, at: [0, 1, 0]
+  club :C, hand: :H, turns: 1.5
+  toss :C, from: :H, to: :H, at: 0, flight: 1
+  toss :C, from: :H, to: :H, at: 1.5, flight: 1, turns: -1.5
+end
+```
+
+With no plane a club turns about Z, a ring flips about Y and a pipe
+twists about Y. Independent `spin` adds degrees per second, including
+during holds. A ball can take another shape. A sphere without markings
+can rotate without a visible change. Use a box to see its orientation.
+For a rigid prop, `style: :spin` defaults to one turn per flight.
+World planes exclude extra rotation, independent spin and attached parents.
+
+- `plane: :front` uses XY, `:side` uses YZ and `:horizontal` uses XZ.
+  A positive quarter turn takes a downward radius towards +X in front
+  or -Z at the side. In the horizontal plane it takes +Z towards +X.
+- `style: :flat` fixes the long axis, ring face or cord parallel to XZ.
+  `style: :flat_front` fixes it parallel to XY. Both use zero turns.
+  For rotation within either plane, choose the plane and a signed count.
+- Use `style: :no_beat` to connect a signed half turn in flight to
+  [a moving grip](#guided-throws). For a half turn without preparation,
+  specify `turns: 0.5` alone.
+
+Scene `angular_drag` in inverse seconds controls the timing of a thrown
+turn. A rigid prop may override it. With flight fraction u, duration T
+and k = angular_drag times T, the fraction completed is
+`(1-exp(-ku))/(1-exp(-k))`, or u at zero drag. This normalizes the
+initial speed to hit the prescribed count. Gravity changes the arc.
+The score supplies motion parameters. Geometry alone cannot determine
+mass distribution, torque, spin transfer or the effect of air currents.
+At 100 samples per second, a turn of half a revolution or more between
+samples can obscure direction in playback and GLB interpolation.
+
+### Guided throws
+
+In Spins, open Poi · forward no-beat. At 0 s the weight is already
+swinging. At 0.43 s the hand is driving the release. At 0.46 s the
+handle leaves the hand. It returns at 1.10 s. Scrub the same instants
+in Poi · reverse no-beat. Both have the same holds and flights.
+
+```ruby
+Gravilator.scene(duration: 2, facing: 0, yaw: -76) do
+  hand :H, at: [0, 1.3, 0], circle: 0.17, plane: :side, angle: -90, turns: 1
+  poi :P, hand: :H, length: 0.6, plane: :side, style: :no_beat
+  toss :P, from: :H, to: :H, at: 0.46, flight: 0.64, launch: 45
+end
+```
+
+- The scene's Body yaw (`facing`) defines forward as
+  `[-sin(facing), 0, -cos(facing)]` with angles in degrees. The direction
+  label uses the projection of the weighted end's rotational tangent at
+  release onto that vector. A moving grip adds translation. Camera yaw
+  only changes the view. For the reverse example use hand angle +90,
+  hand turns -1, poi turns -0.5 and launch -45.
+- Select a Toss in Scene. Launch sets the angle of the cord or the
+  club's thick end from the base radius. Vertical down is excluded at
+  release. The no-beat default is +45 or -45 degrees unless the poi's
+  initial angle is supplied. These are editable study choices. On a
+  conventional club, `launch: 90` with `turns: 1` starts the flight level.
+- Plane tilt (`tilt`) turns a vertical plane about world Y or banks a
+  horizontal plane about X. Between throws, the plane follows the
+  shorter angular arc with zero steering speed at both ends. Try
+  Poi · turning transition for a reversal with a 40 degree change.
+  Flight itself stays planar. Substantial changes of plane may need
+  more time than the score allows a performer.
+- `extra` adds 0 to 8 whole turns during the hold after this catch.
+  The basic carry connects the catch angle to the next launch angle
+  in the incoming direction, modulo one turn. Reversals change speed
+  through zero. The same repeating half throw needs another half in
+  hand. A new launch angle can require a different carry.
+- These three Toss fields enable guidance for the whole club or poi
+  sequence. Use an unshifted grip and whole, nonzero hand circles.
+  Leave at least three 0.01 s ticks for the three rate intervals.
+  A release at zero inherits its preparation from the preceding cycle.
+
+Poi · overhead cascade sends three poi between two hands every 0.4 s.
+Each 0.68 s flight leaves 0.52 s for that poi's next hold. During the
+hold it turns 1.5 times beside the head, including one extra revolution.
+The hands follow curved paths near the body landmark. The head and
+torso give a spatial reference. They do not measure shoulder reach
+or guarantee clearance. The score prescribes the path through the hold.
+
+#### Drive, support and limits
+
+[Angular control](launch.mjs) matches the incoming and outgoing spin
+rates. Three constant angular accelerations integrate to the required
+angle. The two interior rates are 0.8 and 1.2 times a common rate
+determined by this integral. These factors shape the example. They are
+not measurements. The hand follows a corrected circle. At each event
+the grip velocity equals ballistic centre velocity minus the rotational
+velocity of the lever. A club's grip lies 1.55 scaled radii below its
+centre for the default geometry. The model omits individual fingers.
+
+The readout separates in-plane radial acceleration `rω²` from angular
+acceleration `dω/dt`. The latter gives effective torque per unit inertia
+for a fixed axis. For a point head in a fixed plane the effective moment
+`τeff = mL² dω/dt` is relative to the translating hand. This includes
+gravity and the acceleration of that frame. An ideal cord pulls along
+its own direction. This value is not a couple transmitted by the cord
+or a measurement of wrist effort. See OpenStax on
+[circular motion](https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-and-nonuniform-circular-motion)
+and [torque](https://openstax.org/books/college-physics-2e/pages/10-section-summary).
+
+[Local support](stroke.mjs) prescribes a positive pull `m L ω₀²` using
+the angular speed at the nearest release or catch. With cord vector C
+from grip to head, the required head acceleration is `g − ω₀² C`.
+Five-point quadrature integrates it twice from the boundary. Subtract C
+to recover the hand position. The interval lasts at most 60 ms, limited
+also by angular speed, the ramp and adjacent hand events. Pull appears
+only there. A cubic Hermite correction joins the rest of the hand path.
+That middle interval and the airborne midpoint remain kinematic models.
+The solver does not establish positive tension throughout the trick.
+
+[Lean checks](../../pages/20260819100800_grip_algebra/analysis/studies/checks/Launch.lean)
+cover the rate integral, boundary velocity identities, fixed-plane
+support algebra and Hermite endpoint coefficients. [Trajectory tests](tests/launch.test.mjs)
+check motion in the implementation. Quadrature, collisions and physical
+executability remain outside the proofs.
+
+### Hand and cord as separate motions
+
+```ruby
+Gravilator.scene(duration: 4) do
+  hand :H, at: [0, 1.3, 0], circle: 0.46, turns: 1
+  poi :P, hand: :H, length: 0.6, turns: -3
+end
+```
+
+Here `at` is the hand circle's centre and `circle` its radius in metres.
+Remove both `circle` and the hand's `turns` for a fixed hand.
+On a hand or retained controlled poi, turns span the scene. The cord
+angle is measured in world coordinates, independently of the hand.
+Use `angle` in degrees to change either initial phase. Add
+`stop: 2, resume: 3, after: -1` to either row for a smooth stop,
+one second of rest and one reverse turn. The first count finishes
+at Stop. Omit Resume to stay still or omit After to repeat the count.
+A stopped cord can translate with its hand.
+
+- Butterfly uses two fixed grips with opposite turns. The front view
+  mirrors their motion. Different depths separate the cords.
+- For a flower with one hand turn and several signed whole cord turns
+  in one plane, the number of outer reaches is the absolute difference
+  of the counts. Hand +1 and cord +4 give three, +1 and -3 give four.
+  For radii h and r and angles a and b, squared distance to the centre
+  is `h² + r² + 2hr cos(a-b)`. Each alignment reaches h+r.
+- For midpoint isolation set the hand radius to half the cord length,
+  match signed turns and start 180 degrees apart. The head and handle
+  then lie opposite each other around a fixed midpoint.
+
+A controlled poi can also have tosses. Its count then applies per
+flight. The light dot is the handle. The prescribed midpoint follows
+a ballistic arc between the two endpoint midpoints. The handle and head
+stay half a cord length from it. Only the handle determines the grip.
+A flight across tick zero requires closed hand circles. A thrown poi
+without guidance can use a pause on the hand. Reserve cord pauses for retained poi.
+
+The straight cord model prescribes the distance. Outside guided support
+intervals it supplies no force estimate. It excludes pendulum parameters
+and Cord contact. The
+[pendulum](#poi-dynamics) instead starts from velocity and forces.
+See the [poi notes](../../pages/20260802120000_poi_as_sport_juggling_prop.md),
+[practice sequences](../../pages/20260802094500_poi_juggling_skill_quest.md)
+and [reverse no-beat exercise](../../pages/20261118_poi_workshops/poi-pois-homework.md).
+
+[Lean](../../pages/20260819100800_grip_algebra/analysis/studies/checks/Spin.lean)
+checks ideal real-valued geometry and phase laws. The petals theorem
+identifies the exact outer contacts on a half-open aligned cycle with
+positive integer relative winding. [Numerical tests](tests/spins.test.mjs)
+compare sampled poses, labels and grip states. The proof does not verify
+floating-point rendering or whether a performer can realize a score.
 
 ## Poi dynamics
 
@@ -737,10 +925,10 @@ npm run test:gravilator
 GRAVILATOR_PREVIEWS=../tmp/gravilator npx playwright test gravilator
 ```
 
-The optional integration check imports twelve generated files in a fresh
+The optional integration check imports seventeen generated files in a fresh
 background Blender process. It verifies materials, mesh geometry, camera,
 light, motion, coordinate conversion and the connections along a cord
-as it tightens, then saves editable copies.
+as it tightens. It checks a club after 1.5 turns and verifies a guided club grip, both poi directions and six overhead catches, then saves editable copies.
 Tested with Blender 5.0.1. From the repository root run
 
 ```sh

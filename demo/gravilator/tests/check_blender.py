@@ -7,7 +7,8 @@ from mathutils import Vector
 
 assert bpy.app.background
 folder = Path(sys.argv[-1]).resolve()
-ends = {'depth': 239, 'orbit': 799, 'foundry': 359, 'slack': 799, 'diabolo': 299,
+ends = {'club': 199, 'forward': 199, 'overhead': 239,
+        'half': 199, 'reverse': 199, 'depth': 239, 'orbit': 799, 'foundry': 359, 'slack': 799, 'diabolo': 299,
         'water': 399, 'optics': 199, 'fabric': 299, 'bubbles': 399, 'pipes': 199, 'braid': 499, 'wind': 299}
 for name in ends:
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -31,7 +32,50 @@ for name in ends:
     scene.frame_start = 0
     scene.frame_end = ends[name]
     scene.frame_set(0)
-    if name == 'depth':
+    if name == 'half':
+        club = objects['club P']
+        axis = Vector((0, 0, 1))
+        for frame, direction in [(0, 1), (100, -1), (175, -1)]:
+            scene.frame_set(frame)
+            assert abs((club.matrix_world.to_quaternion() @ axis).z - direction) < 0.0001
+    elif name == 'club':
+        club, hand = objects['club P'], objects['hand H']
+        for frame in range(201):
+            scene.frame_set(frame)
+            grip = club.matrix_world @ Vector((0, 0, -1.55))
+            distance = (grip - hand.location).length
+            if frame <= 46 or frame >= 110:
+                assert distance < 0.0001
+            if frame == 78:
+                assert distance > 0.1
+    elif name == 'overhead':
+        for frame in range(241):
+            scene.frame_set(frame)
+            for i, prop in enumerate('ABC'):
+                handle = objects['handle ' + prop].location
+                assert abs((objects['poi ' + prop].location - handle).length - 0.36) < 0.0001
+                elapsed = (frame - 30 - 40*i) % 240
+                if elapsed % 120 >= 68:
+                    hand = 'RL'[(i + elapsed // 120) % 2]
+                    assert (handle - objects['hand ' + hand].location).length < 0.0001
+    elif name in ['forward', 'reverse']:
+        direction = 1 if name == 'forward' else -1
+        handle, head, hand = (objects[key] for key in ['handle P', 'poi P', 'hand H'])
+        for frame in range(201):
+            scene.frame_set(frame)
+            cord = head.location - handle.location
+            assert abs(cord.length - 0.6) < 0.0001
+            if frame == 46:
+                launch = cord.copy()
+                assert direction * launch.y > 0.42 and launch.z < -0.42
+            if frame == 78:
+                assert direction * cord.y > 0.42 and cord.z > 0.42
+                assert (handle.location - hand.location).length > 0.1
+            if frame == 110:
+                assert (launch + cord).length < 0.0001
+            if frame <= 46 or frame >= 110:
+                assert (handle.location - hand.location).length < 0.0001
+    elif name == 'depth':
         assert objects['Key light'].data.type == 'SUN'
         rose, ice = objects['Rose'], objects['Ice']
         assert rose.data.type == 'POINT' and rose.data.color.r > rose.data.color.b

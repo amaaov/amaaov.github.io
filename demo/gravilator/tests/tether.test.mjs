@@ -11,7 +11,9 @@ const distance=(a,b)=>Math.hypot(...add(a,b,-1))
 
 // Recover the actual rendered ends from the transforms also written to GLB.
 function chain(w,t,p=w.scene.props[0]){
-  const points=[handAt(w.scene,p.hand,t)]
+  const frame=p.frames[t]
+  const start=p.controlled&&frame.held===null?frame.handle:handAt(w.scene,frame.held??p.hand,t)
+  const points=[start]
   const links=w.frame(t).filter(o=>o.type.startsWith('cord')&&o.id===p.id)
   for(const link of links){
     const half=rotate(link.rotation,[0,link.scale[1],0])

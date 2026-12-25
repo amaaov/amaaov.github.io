@@ -160,7 +160,7 @@ export function inspector(space,render,pause,scene,time,seek){
     if(kind==='light') options=newLamp(space.view(),i)
     if(kind==='poi') options.length=0.6
     if(kind==='toss'){
-      const ball=scene().props.find(p=>p.id===rows[index][1]&&!p.tether&&!p.other&&!p.parent)??scene().props.find(p=>!p.tether&&!p.other)
+      const ball=scene().props.find(p=>p.id===rows[index][1]&&(!p.tether||p.controlled)&&!p.other&&!p.parent)??scene().props.find(p=>(!p.tether||p.controlled)&&!p.other)
       if(!ball) return message('Add a throwable prop first.')
       id=ball.id
       const from=ball.flights.findLast(f=>f.at<time())?.to??ball.hand

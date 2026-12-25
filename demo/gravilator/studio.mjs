@@ -1,3 +1,4 @@
+import {spinLabel} from './spin.mjs'
 import {puzzleScore} from './puzzle.mjs'
 import {controls} from './generate/controls.mjs'
 import {patchBay} from './patch/bay.mjs'
@@ -52,7 +53,8 @@ function render(){
   if(!$('objects').hidden) objects.forEach(({held},i)=>{
     const {taut,tension,speed,entangled}=objects[i]
     const force=taut===undefined ? '' : ' · '+(tension>0?tension.toFixed(2)+' N':'Slack')+' · '+speed.toFixed(2)+' m/s'
-    const label=scene.props[i].id+' · '+(held ?? 'free')+force+(entangled?' · Cord contact':'')
+    const spin=spinLabel(scene,scene.props[i],t)
+    const label=scene.props[i].id+' · '+(held ?? 'free')+force+(spin?' · '+spin:'')+(entangled?' · Cord contact':'')
     const item=$('objects').children[i]
     if(item.textContent!==label) item.textContent=label
   })
@@ -95,7 +97,7 @@ $('toggleObjects').onclick=()=>{
 
 function show(next,reset,start=10){
   scene=next
-  finite=scene.props.some(p=>p.tether)
+  finite=scene.finite
   if(reset){
     tick=finite?0:start
     $('phase').value=0

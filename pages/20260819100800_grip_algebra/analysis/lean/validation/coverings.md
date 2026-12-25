@@ -11,7 +11,7 @@ Five letters give two choices. Visit every allowed set in 20 steps and let a bal
 
 These minima concern periodic walks changing one contact per step, visiting every allowed labelled set. Any label absent at time t must occur by t+d, even across the join. Units are changes of contact. The model puts no physical bound on hand capacity and imposes no siteswap flight schedule. In particular a seven-label walk visits four-ball grips. Physical realization remains a separate problem.
 
-The [Lean certificates](../Juggling/Certificates.lean) prove feasibility at the four five- and seven-label endpoints. The [deadline proof](../Juggling/Deadline.lean) gives the lower bound on waiting and the equivalence of successive odd and even deadlines. Excluding shorter periods at the tight deadline uses the argument and exhaustive finite search below. Those exclusions have not been formalized in Lean. The [results](coverings.json) include both seven-label paths as bit masks, with the low bit denoting label 1.
+The [Lean certificates](../Juggling/Certificates.lean) prove feasibility at the four five- and seven-label endpoints. The [deadline proof](../Juggling/Deadline.lean) gives the lower bound on waiting and the equivalence of successive odd and even deadlines. Excluding shorter periods at the tight deadline uses the argument and exhaustive finite search below. [Windows](../../studies/checks/Windows.lean) adds a kernel proof for the reduced five-label search, a conditional surplus inequality and executable seven-label exclusions. The full tour reductions and seven-label kernel exclusions remain open. The [results](coverings.json) include both seven-label paths as bit masks, with the low bit denoting label 1.
 
 ## Read the absent labels
 

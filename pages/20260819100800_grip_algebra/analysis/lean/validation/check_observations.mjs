@@ -37,8 +37,9 @@ assert.equal(count,71109406270n);
 console.log("Possible second schedules",count);
 
 // Fill only the tail of the two visible schedules. A second projection ends the certificate.
-function forced(pair,length) {
-  const trace=[...word].map(c=>pair.includes(c)?c:".");
+function forced(pair,length,offset=0) {
+  const target=word.slice(offset)+word.slice(0,offset);
+  const trace=[...target].map(c=>pair.includes(c)?c:".");
   const left=Object.fromEntries([...pair].map(c=>[c,14-trace.slice(0,length).filter(x=>x===c).length]));
   function alternate(i,changed) {
     if (i===126) {
@@ -51,7 +52,7 @@ function forced(pair,length) {
       if (c!=="." && (!left[c] || trace.slice(i-5,i).includes(c))) continue;
       trace[i]=c;
       if (c!==".") left[c]--;
-      if (alternate(i+1,changed || c!==(pair.includes(word[i])?word[i]:"."))) return true;
+      if (alternate(i+1,changed || c!==(pair.includes(target[i])?target[i]:"."))) return true;
       if (c!==".") left[c]++;
     }
     return false;
@@ -65,15 +66,29 @@ for (const a of "1234567") for (const b of "1234567") {
   console.log("Sufficient prefix",a+b,length);
 }
 
+// A movable starting phase changes the sufficient observation length.
+const lengths=slots.map(offset=>{
+  let length=126;
+  while (length>6 && forced("34",length-1,offset)) length--;
+  return length;
+});
+assert.equal(lengths[0],111);
+assert.equal(Math.min(...lengths),107);
+assert.equal(lengths[4],107);
+console.log("Pair 34, movable origin",Math.min(...lengths));
+
 function choose(n,k) {
   return k ? choose(n-1,k-1)*n/k : 1;
 }
 
 // Construct the held sets before and after each catch from a cyclic missing window.
 for (const [n,k,route] of [[4,2,"12132434"],[4,3,"12314234"],
-  [6,3,"123124315236145264356456"],[6,4,"123412354621543625461356"]]) {
+  [6,3,"123124315236145264356456"],[6,4,"123412354621543625461356"],
+  [8,4,"427365843162758316578632416734157843217482513782647532814652178643526815"],
+  [8,5,"517623145678325164327184672851634528617354218365217458371462384725318462573648"]]) {
   const lower=n*Math.ceil(choose(n,n/2)/n);
-  assert.equal(route.length,lower);
+  assert.equal(route.length,n===8 && k===5 ? 78 : lower);
+  assert.ok(route.length>=lower);
   const path=[];
   for (let i=0;i<route.length;i++) {
     const window=new Set((route+route).slice(i,i+k));

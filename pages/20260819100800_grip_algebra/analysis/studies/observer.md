@@ -90,7 +90,7 @@ The calculations concern schedules. A hand may change its path, compensate for a
 2. In matched recordings, a launch-linked cue whose period visits every phase will improve routing recovery relative to the same number of cues concentrated on one phase. Start with replay or simulation. For recordings, retain independently tracked flight identity as ground truth. Report missed and merged events, timing offsets, missed cues and changed throws. An effect that vanishes on held-out performers would limit external validity.
 3. In the ideal timing experiment choose advances of a quarter and three quarters of a beat. With an exact clock and isolated catches, the nearest candidate time decodes correctly for absolute errors strictly below a quarter beat, since candidate times are half a beat apart. Equality permits a tie. Test clock drift, missing events and cue errors separately. This deterministic margin does not estimate a person's timing precision.
 
-A further mathematical question is whether adaptive timing choices can use fewer aligned trials. Another is how much of the crossing result remains in nonadditive grids. No claim of historical priority is made for the constructions in this note.
+A further mathematical question is whether adaptive timing choices can use fewer aligned trials. [Further results](recognition.md) include the multiplex separation depth, a local error bound and a nonadditive Latin counterexample with legal rows. No claim of historical priority is made for the constructions in this note.
 
 ## Reproduction and limits
 

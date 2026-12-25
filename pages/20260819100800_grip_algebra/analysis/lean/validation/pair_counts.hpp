@@ -27,14 +27,13 @@ struct Schedules {
     int initial[6] = {};
     std::vector<Schedule> states = {{-1},{126}};
 
-    explicit Schedules(bool adjacent) {
+    Schedules(int first, int second, int offset, int direction) {
         const char* seed = "125643815942675948";
-        const int second = adjacent ? 2 : 4;
         for (int i = 0; i < 126; ++i) {
-            int j = adjacent ? (49 - i + 126) % 126 : (5 + i) % 126;
+            int j = (offset + direction*i + 126) % 126;
             int number = seed[j % 18] - '1';
             int bit = 1 << (number < 7 ? (number + j / 18) % 7 : number);
-            fixed[i] = bit & (1 | second);
+            fixed[i] = bit & (first | second);
         }
         for (int i = 0; i < 126; ++i) {
             cost[i] = 1ULL << 48;
@@ -43,7 +42,7 @@ struct Schedules {
                     int mask = 0;
                     for (int j = 0; j < width; ++j) mask |= fixed[(126+i-back+j)%126];
                     if (!mask) continue;
-                    int type = mask == 1 ? 1 : mask == second ? 2 : 3;
+                    int type = mask == first ? 1 : mask == second ? 2 : 3;
                     cost[i] += 1ULL << (8 * (6 - 3*(width-4) - type));
                 }
             }
