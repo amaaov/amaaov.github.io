@@ -48,6 +48,7 @@ h1, h2 { font-weight: normal; text-wrap: balance }
 h1 { font-size: clamp(2.1rem, 9.6vw, 6.85rem); line-height: .96; letter-spacing: -.06em; margin: .25em 0 .36em }
 article > p, h2, details { max-width: 36em; margin-left: 18% }
 article > p { position: relative; margin-block: 0 1.3em }
+#definition { scroll-margin-top: 2rem }
 .date { position: absolute; right: 104%; white-space: nowrap; top: .48em }
 h2 { font-size: 1.95em; line-height: 1.12; color: var(--print); margin-block: 1.6em .7em; letter-spacing: -.035em }
 details { border-top: 1px solid var(--rule) }

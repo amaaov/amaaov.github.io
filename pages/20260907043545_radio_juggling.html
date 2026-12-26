@@ -7,7 +7,7 @@
 <meta name="description" content="An analogue instrument for juggling and a recording experiment. How do you tell a release from radio silence and measure the time between catches?">
 <meta name="author" content="amaaov">
 <meta name="keywords" content="juggling, holding topology, contact timing, analogue radio, capacitive sensing, JFET, J113, metal detection, rings, control voltage, contact sensing, Finland">
-<meta property="article:modified_time" content="2026-12-23T10:20:08Z">
+<meta property="article:modified_time" content="2026-12-26T09:03:41+02:00">
 <link rel="canonical" href="https://amaaov.github.io/pages/20260907043545_radio_juggling.html">
 <link rel="alternate" hreflang="en" href="https://amaaov.github.io/pages/20260907043545_radio_juggling.html">
 <link rel="alternate" hreflang="x-default" href="https://amaaov.github.io/pages/20260907043545_radio_juggling.html">
@@ -29,10 +29,11 @@
 <header class="article-head">
 <h1>The Space Between Catches</h1>
 <p class="subtitle">Designing an analogue radio instrument for juggling</p>
-<p class="article-meta">amaaov · Prepared 7 September 2026 · Modified 23 December 2026<br>Design article · Hardware unbuilt</p>
+<p class="article-meta">amaaov · Prepared 7 September 2026 · Modified 26 December 2026<br>Design article · Hardware unbuilt</p>
 </header>
 <article class="prose" aria-label="Article text">
 <p>I want to throw three objects and hear their departures and returns. A catch could open a sustained voice; a release could strike a drum. Holding an object for another moment could sustain a sound, while a change in contact could move its timbre. The instrument would begin with the same action as juggling: taking responsibility for an object, giving it a trajectory, and meeting it again.</p>
+<p>In <a href="20261224191139_the_clap_between_catches.html#definition">The Clap Between Catches</a> I put it this way. Juggling is to object manipulation as music is to sound design. Give one ball a low, dry knock on contact. Keep that sound and move it from the catch to the release. You can shift the accent of the whole phrase without touching the oscillator.</p>
 <p>The practical wish is quite specific. Each ball, club or poi should carry a small battery-powered transmitter. Across a working distance of about ten metres, a receiver should recover a control voltage and show what it receives with light. Three objects should remain individually patchable. The preferred circuitry would use oscillators, filters, amplifiers and comparators, with adjustments available on the objects and beside the synthesizer. The movement-and-response experiments in <a href="20260623120000_music_of_objects_en.html">Music of Objects</a> are the musical starting point for this interface.</p>
 <p>This article sets out a proposed instrument and the research behind it. Component documentation supports several parts of the route; the assembled system still needs a schematic, procurement confirmation and physical tests. Ten metres, compact packaging and responsive timing are design targets. The first task is to follow one contact all the way to a sound without losing track of what was actually measured. To try the recording problem on paper, jump to <a href="20260907043545_radio_juggling.html#the-second-clock">the second clock</a> or open the <a href="20260907043545_radio_juggling/field-trial.html#practice-manual">practice manual</a>. For the cost of a larger set, see <a href="#seven-balls-on-one-receiver">seven balls on one receiver</a>.</p>
 <h2 id="where-the-hand-enters-the-circuit">Where the hand enters the circuit</h2>
