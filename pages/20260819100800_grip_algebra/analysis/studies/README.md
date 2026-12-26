@@ -2,6 +2,8 @@
 
 [Theory and verification record](verification.md) · [Single research backlog](backlog.md) · [Question register](questions.csv)
 
+[When does the hold end?](criteria.md) follows a ball from hand to air. Changing the rule for holding reverses the order of two rhythms. The same study gives the continuous comparison of 55500 and 50505.
+
 [What can five throws tell us?](poi-windows.md) compares spin sequences on the same hand schedule and counts catches inside a flight when two props land together.
 
 Explore [66 cascade scores](../../../../demo/gravilator/README.md#cascades) and their [13 labelled schedules](checks/Cascades.lean).

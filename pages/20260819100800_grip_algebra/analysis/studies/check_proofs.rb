@@ -35,6 +35,8 @@ end
 
 # These independent studies run separately from the core Lean build.
 {
+  "Continuous" => %w[FiveBeat.window FiveBeat.prefixes FiveBeat.minimum],
+  "Handoff" => %w[unbroken crossover fractional fractionalShortest].map { |name| "HoldingTopology.Criteria.#{name}" },
   "ReturnTime" => %w[Passage.returnTime],
   "MixedSphere" => %w[Mixed.homeo],
   "Reductions" => %w[ReverseQueue.flush Packets.loss Clocks.indistinguishable Ranks.imbalance Clocks.decreasing Clocks.bias],

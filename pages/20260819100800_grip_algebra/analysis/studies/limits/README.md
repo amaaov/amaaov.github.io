@@ -6,7 +6,7 @@ This research supplement (2026-12-23) adds [120 conditional results](catalogue.m
 
 ## What counts as a release?
 
-Choose the task, active labels, actuator boundary, time resolution and permitted next actions first. Record three independent flags per label.
+Choose the task, active labels, actuator boundary, time resolution and permitted next actions first. This study chooses direct retention as its hold criterion. [Other criteria](../criteria.md) can include an actuator in the held set. Record three separate flags per label.
 
 - `held` means direct retention, the existing bit in the holding cube. A shared object stays held until the last retaining point lets go.
 - `guided` means another ongoing manipulation by a designated actor. It includes a controlled field, stream or linkage currently directing this object, even without feedback or skin contact. An ambient force field belongs to the environment. Declare the distinction before a trial.
@@ -33,7 +33,7 @@ One such interval witnesses release structure. Use repeated intervals to describ
 
 ## What goes wrong in simpler tests
 
-The [earlier account of retention](../../../../20260819100800_grip_algebra.md) treats floor contact as evidence of a lost continuation. That cue depends on the task. In a booked floor pickup, the same observation is expected on every successful run (L002, L112). Changing only support leaves the verdict invariant (L001). A bounce or slide can change the physical path, so the acceptance test must still use the resulting position and speed.
+The [grip examples](../../../../20260819100800_grip_algebra.md) distinguish a planned bounce from a drop. Floor contact alone leaves the continuation unresolved. In a booked floor pickup, the same observation is expected on every successful run (L002, L112). Changing only support leaves the verdict invariant (L001). A bounce or slide can change the physical path, so the acceptance test must still use the resulting position and speed.
 
 Three other shortcuts lose information. A safe state can persist forever without a reachable return (L010). Two transfers can each retain a majority while leaving only 36% of the original material (L077). A recording can skip the entire free interval between two exact held samples (L101). These are defects in the proposed shortcuts. The binary holding theorems make none of those inferences.
 

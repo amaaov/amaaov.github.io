@@ -22,3 +22,4 @@ import Juggling.DwellWindows
 import Juggling.Observer
 import Juggling.Coordination
 import Juggling.CatchAge
+import Juggling.Criteria

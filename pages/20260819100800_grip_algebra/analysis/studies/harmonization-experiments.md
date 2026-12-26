@@ -51,3 +51,13 @@ Three hypotheses can fail separately.
 3. Perceived harmony depends on the requested phrase. Compare a sustained mixed passage, a cued rest and a collective catch. Randomize order and collect timing judgments separately from preference. Compare repeat judgments within listener. A preference for one sign across all cues would weaken the task-dependent account.
 
 Report timestamp resolution and uncertainty before inferring ties. If unresolved event orders change a conclusion, retain the range across compatible orders. No performance data or listener judgments were collected here.
+
+## Which hold does an observer follow?
+
+Use the [five-beat reversal](criteria.md#two-rhythms-exchange-places) as a paired test. An object follows G G F J F. A second object follows the same cycle one or two beats ahead. Present G as a grip, J as jet support and F as free motion. Keep both mechanisms visible in both versions. Label any schematic display as such. A diagram can test how people read a score. A performance study requires separate evidence that the depicted motions are feasible.
+
+First collect an uncued harmony judgment for each version, allowing a tie. Then ask which version spends longer with exactly one object held. Ask once about grip alone and once about grip or jet support. Counterbalance clip order and instruction order, randomize the common starting beat, and repeat with the labels exchanged. Keep the two clips identical across instructions. A grip-only comparison predicts the two-beat advance. Including jet support predicts the one-beat advance.
+
+Use a separate block with a cue to sustain the mixed state. Ask for a harmony judgment under each instruction. Record perception of the jet, mixed-time answers and harmony choices separately. Each observer contributes a paired response. Report reversals in each direction, stable choices, ties and missing responses separately. Compare the direction of the cued change with the timing answers and report the uncued judgments independently. A correct timing reversal alongside a stable preference would challenge the hypothesis that longer mixed time alone determines perceived harmony.
+
+As a control let the jet meet the stated criterion for half of its beat. Both versions then have three mixed beats. A preference can persist at the tie. This protocol has no participant data.

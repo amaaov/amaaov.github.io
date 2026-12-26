@@ -227,3 +227,13 @@ example : ¬ Vanilla [2,4,3] := by decide
 #print axioms HoldingTopology.CatchAge.accounting
 #print axioms HoldingTopology.CatchAge.closed
 #print axioms HoldingTopology.CatchAge.recover
+
+open HoldingTopology.Criteria in
+example : ¬ Mixed (read (fun e => e.1) (fun _ : Fin 2 => (false, true))) := by
+  rw [mixedInterior]; decide
+open HoldingTopology.Criteria in
+example : Mixed (read (either Prod.fst Prod.snd)
+    (fun i : Fin 2 => (false, i == 0))) := by rw [mixedInterior]; decide
+open HoldingTopology.Criteria in
+example : ¬ Mixed (read (either Prod.fst Prod.snd)
+    (fun i : Fin 2 => (i == 0, i == 1))) := by rw [mixedInterior]; decide
