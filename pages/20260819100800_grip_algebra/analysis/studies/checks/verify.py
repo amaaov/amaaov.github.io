@@ -140,6 +140,8 @@ def verify():
                               ('phase_offsets', [sys.executable, '-B', 'phase_offsets.py']),
                               ('polytempo', [sys.executable, '-B', 'polytempo.py']),
                               ('return_order', [sys.executable, '-B', 'return_order.py']),
+                              ('flight_census', [sys.executable, '-B', 'flight_census.py']),
+                              ('retention_probes', ['node', 'retention_probes.mjs']),
                               ('harmonization', ['node', 'harmonization-survey.mjs']),
                               *[(name, ['node', name+'.mjs']) for name in
                                 ('holder-return', 'observer', 'assemblies', 'ornament', 'gravilator', 'poi_windows')]]:

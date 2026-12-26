@@ -237,3 +237,12 @@ example : Mixed (read (either Prod.fst Prod.snd)
 open HoldingTopology.Criteria in
 example : ¬ Mixed (read (either Prod.fst Prod.snd)
     (fun i : Fin 2 => (i == 0, i == 1))) := by rw [mixedInterior]; decide
+
+open HoldingTopology.FlightInverse in
+example : (choices [[1,1],[1,1]]).length = 4 ∧
+    (choices [[1,1,1],[1,1,1]]).length = 0 ∧
+    (choices [[2,1,1],[0,1,1]]).length = 1 := by decide
+#print axioms HoldingTopology.FlightInverse.completionCount
+#print axioms HoldingTopology.FlightInverse.commonShifts
+#print axioms HoldingTopology.FlightInverse.oneProbe
+#print axioms HoldingTopology.FlightInverse.emptyCount

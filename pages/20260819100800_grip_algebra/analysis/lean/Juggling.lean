@@ -23,3 +23,4 @@ import Juggling.Observer
 import Juggling.Coordination
 import Juggling.CatchAge
 import Juggling.Criteria
+import Juggling.FlightInverse

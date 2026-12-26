@@ -21,6 +21,12 @@ This is the working queue for the [theory map](verification.md). The [register](
 - Q66. Compare the three five-prop scores under measured routing constraints. Seek a match of complete individual free-duration distributions. Test recognition and perceived coordination with and without visible prop identity.
 - Q67. Bound the recoverable waiting histogram with missing snapshots, uncertain ages or unknown endpoints. Determine whether pooled ages plus a few named returns can recover the order.
 
+## Recovering a signed event score
+
+- Q72. The [flight inverse](signed-events.md) uses exact release distances and flight lengths in events. Determine the minimum additional observations under a missing flight or an unknown cyclic start. Formalize the passage from chronological orders to the cycle equations.
+- Q73. With incomplete timing data, which guaranteed empty cuts last long enough for a clap and the following recovery? Preserve dependencies between alternative cuts on the same cycle.
+- Q74. Repeat the fixed-tick search with unknown phase, uncertain sample times and prop renaming. Separate identifiability of the recorded score from inference about an unseen performance.
+
 ## Measurements that could change the conclusions
 
 - Q20, Q35. Test packet risk on comparable groups with exposure, corrections, load, performer and tempo recorded. Compare prediction from grip alone with prediction after adding pending arrivals and slack. Use held-out performers. In [T01–T12](interventions.md), T07 still needs a matched test of transitions against both endpoints. Specify the target for T10 before calling a recovery successful.
