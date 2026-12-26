@@ -8,9 +8,9 @@ Holding Topology · Published: 23 December 2026 · amaaov · [CC BY 4.0](https:/
 
 ## 1. From a throw to a number
 
-Where does the ball go next? Keep that question in mind. By the end you will be trying to reconstruct a whole performance from just three marks on a strip of paper.
+When will the marked ball be back in your hand? In the last chapter you’ll use three sightings of one ball to identify a tour from a catalogue of 36.
 
-Put a narrow strip of tape around one of three balls. You can still see the little seam where the two ends of the tape overlap. In a moment you will be able to say exactly when the ball comes back. Keep an eye on the seam. There is one question about its return that all the arithmetic in the next few pages will leave unanswered.
+Wrap a narrow strip of tape around one of three balls. Feel the little seam where the ends overlap. Which way will that seam be facing when the ball comes back?
 
 Start with a cascade. Count aloud each time a hand sends a ball away, beginning at zero with the marked ball. On three the other hand sends it back. On six you have the first hand again. If someone outside the room hears only the count and asks for the length of the pattern, you already have three good answers. The instruction repeats every beat, the same ball comes up every three, and the same ball in the same hand every six.
 
@@ -18,7 +18,7 @@ Start with a cascade. Count aloud each time a hand sends a ball away, beginning 
 
 Draw a long row of squares. A digit in a square gives the distance to the next appointment of the same ball, measured in beats. In vanilla siteswap you take turns with the hands and have one square per beat. Write a three in every square. The pen can stop after the first one if you agree to repeat the writing indefinitely in both directions. That compact instruction is `3`.
 
-Now try `531`. Start at the five in square zero and advance five squares. You reach the one. One further step takes you to the next five. The marked ball alternates a high crossing with a quick pass across. Every three along the middle of the written pattern belongs to a different route. In the experiment below, select the landing view and follow the two ends of each line.
+Try `531`. Start at the five in square zero and advance five squares. You reach the one. One further step takes you to the next five. The marked ball alternates a high crossing with a quick pass across. Follow the threes separately. Every one of them belongs to the same ball. In the landing view below, trace the two ends of each line.
 
 [Open the experiment](20261221163750_the_mathematics_of_juggling.html#lab-6)
 
@@ -50,7 +50,7 @@ Return to `531` and put a small pencil mark beside each five that belongs to the
 
 Follow one cycle of the permutation until you reach your original square. Add the heights along it to obtain $S$. The number of beats travelled is a whole multiple of $p$, and $\frac{S}{p}$ balls share the route. Skip zero cycles. On a shortest spelling the return of all labelled balls and the alternating hands takes the least common multiple of 2 and the positive cycle sums. This calculation tracks the planned turns. A drawing of the hands could repeat sooner.
 
-The same calculation makes a small puzzle out of `23456` and `25364`. Both use four balls. The first has sums 15 and 5, the second 5, 5 and 10. Ask the two jugglers to begin together and stop at ten. One is home. The other still owes you twenty beats. The [study of permutations of balls](https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/Butler.Chung.Cummings.Graham.juggling_cards.pdf) gives another way to keep track of who has changed places.
+Try the calculation on `23456`. Its two routes have sums of 15 and 5. Which balls will have changed places after five beats? The [study of permutations of balls](https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/Butler.Chung.Cummings.Graham.juggling_cards.pdf) gives another way to keep track.
 
 ### What the next hand knows
 
@@ -76,7 +76,7 @@ A bounded count is a different experiment. Keep those ten keys, allow one to ten
 
 ## 2. The time a ball spends in your hand
 
-Your count tells you when to throw again. Try to close your fingers on the exact beat when the ball arrives. How much time lies between those two gestures?
+The count tells you when the ball must leave again. How early can you catch it? The time it spends in your hand is its dwell.
 
 ### Between the squares
 
@@ -88,7 +88,7 @@ The distinction has a physical counterpart worth measuring carefully. [Beek and 
 
 ### The shape of a handful
 
-Write down the letters of all the balls you hold in either hand at time $t$. Call the set $H(t)$. You have just made a second kind of state. The earlier row of counters looked ahead to future appointments. This set says what you could put down on a table right now.
+Write down the letters of the balls you hold at time $t$. Call this set $H(t)$. The earlier row of counters showed future appointments. Here you can see what you could put down on a table right now.
 
 $$
 H(t) \subseteq \{A,B,\ldots\}
@@ -98,13 +98,13 @@ $$
 x(t) \in \{0,1\}^{b}
 $$
 
-Give each ball its own switch. With three switches you have eight settings, the corners of a cube. A single catch or release takes you along an edge. A simultaneous exchange changes two switches at once. If you draw a diagonal for it, keep that mark distinct from an edge. Splitting it into two edges forces you to decide which hand moved first. That decision inserts a state you may never have seen.
+Read x(t) as a row of b switches, one per ball, with 1 for held and 0 for free. Three switches give you eight settings, the corners of a cube. A single catch or release takes you along an edge. A simultaneous exchange changes two switches at once. Draw a diagonal for it. If you take two edges instead, you have to choose which event came first and insert a state you may never have seen.
 
-Keep the same $n$ balls in view and count the ones you hold. Call that count $q$. A ball in both hands counts once. For a nonempty group, [Holding Topology](20260819100800_grip_algebra_en.html) gives you three signs. At $q=0$ you see α (a), at $q=n$ you see κ (k), and between them, at $0<q<n$, you see ακ (ak). The sign ∅ belongs to a world with no active balls. Empty hands with three balls in flight still give α.
+To read the signs in [Holding Topology](20260819100800_grip_algebra_en.html), write $n$ for the number of balls in play and $q$ for the number held. You can find the latter by counting the ones in the row. A ball in both hands counts once. With at least one ball in play, the sign is α (a) for $q=0$, κ (k) for $q=n$ and ακ (ak) for $0<q<n$. The sign ∅ means there are no active balls. Empty hands with three balls in flight still give α.
 
 There is one way to hold none and one way to hold all. That leaves $2^n-2$ mixed sets of named balls. With one ball you get zero, with two you get two and with three you get six. With nine you get 510. Require at least four balls in hand and at least four free and only 252 remain, 126 on each of the two middle levels.
 
-Here holding topology means the visited contact states and their allowed transitions, with the oriented walk retained whenever order matters. Two walks can use the same graph. In the [five-ball experiment](20261221163750_the_mathematics_of_juggling.html#text-4) you can even return to the same pair of letters and have a different ball arrive next. To reconstruct the performance you need the visit as well as the address.
+Here the topology of holds consists of the contact states you visit and the transitions between them. To recover the order, trace the directed walk on the graph. In the [five-ball experiment](20261221163750_the_mathematics_of_juggling.html#text-4), watch what happens on two visits to the same pair of letters.
 
 Select `13`, the early release and $D = 1.5$. In the contact view start at AB, with both hands full. The two buttons show the next states recorded on different visits. Choose B. From there you can go to empty hands or back to AB. You can even click back and forth forever. Look down at the score and find where the actual performance makes you leave that little loop.
 
@@ -118,21 +118,23 @@ Start with 3 on the left and 42 on the right. Keep the initial dwell times for n
 
 [Open the interactive edition](20261221163750_the_mathematics_of_juggling.html#lab-2)
 
-The numbers come from a deliberate choice of rhythm. A siteswap digit tells you how many beats will pass before the same ball is due again. In the cascade, written 3, give every ball a beat and a half in hand out of its three beats. For 42, let each flying ball spend one beat in hand out of four. Read the 2 as a continuing hold. The hand can move, even trace quite an elaborate figure, while the ball stays with it.
+In the cascade, written 3, each ball spends a beat and a half in hand out of its three beats. In 42 give each flying ball one beat in hand out of four. Read the 2 as a continuing hold. The hand can trace quite an elaborate figure while the ball stays with it.
 
-Track the letters now. In 3 you visit all six mixed sets, A, B, C, AB, AC and BC. In 42 you see only B, AB and BC. The sign stays ακ throughout both cycles. The fraction beside the sets counts different combinations you visit. The percentages tell you how long you spend under each sign. Revisit B as often as you like and it still counts as one set.
+Track the letters now. The cascade visits all six mixed sets, A, B, C, AB, AC and BC. In 42 you see only B, AB and BC. Both cycles stay mixed throughout. The percentages measure time under each sign. The fraction counts distinct sets, so B counts once however often you return to it.
 
 Choose “Track individual balls” and find the unbroken band. Run a finger along it while the other bands come and go. Each ball in the cascade spends 50% of its time in a hand. In 42 the shares are 25%, 25% and 100%. They add to 150% because two hands can be occupied at once. In both cases the average is one and a half balls.
 
-Now let the balls disappear and keep the graph. A point marked AB means that A and B are held together. A line joins consecutive sets. The cascade visits all three single letters and all three pairs. In 42 every point contains the same letter. Its three points form a path, and the walk doubles back through the middle. One ball belongs to every stop along the way.
+On the graph for 42, trace the path from AB through B to BC. To get back to AB you have to pass through B again. That unbroken band has become a letter you can’t leave out of any point on the path.
 
-There is a small practical trap here. The instruction to keep the 2 in hand belongs to this experiment. [Juggling Lab](https://jugglinglab.org/html/ssnotation.html) also lets you write 2T and throw that ball. Try picturing the instant when the closed hand opens. The count you started with can tell you how busy the hands were. To answer the person still waiting for a ball, you need to know which one you can give back without interrupting the other two.
+Which ball can you give back without interrupting the other two? Your answer depends on the choice to keep the 2 in hand. In [Juggling Lab](https://jugglinglab.org/html/ssnotation.html) you can try opening that hand too.
 
 Try 55500 / 50505. At one beat of dwell you see ακ for 60% of each cycle. Raise both dwell times to one and a half beats. Each ball now spends 30% of its time in a hand. Select just one letter below the pictures to check. Yet the mixed shares are 70% and 80%. The first pattern has two pairs of consecutive throws. The second has just one, across the join between repetitions. Each pair puts two balls in your hands together for half a beat.
 
-Now choose 12 beats · 4 balls and set both dwell times to one and a half again. Leave three letters checked. The two numbers below the pictures tell you how often all three are in hand together, whether or not you hold the fourth. Omit a different letter. The readings still agree. Try any pair or any single ball. Only when you select all four does the difference appear. The first pattern holds all four for half a beat, the second never does. A and C return every six beats, B and D every four. Only C has moved in the schedule. With the hands alternating, the mixed share rises from 70.8% to 79.2%. Try counting the possible starting phases. Each ball has two choices for a four and three for a six. Among all 625 schedules, the individual and pair times distinguish 62 classes. Triples leave those classes intact. Measuring all four balls together gives you 66. The [twelve-beat proof](20260819100800_grip_algebra/analysis/studies/scheduled_shares.md) explains why you cannot do this in fewer beats if each hand keeps its own two balls and the throws follow the same timing rules.
+Choose 12 beats · 4 balls and set both dwell times to a beat and a half. Select any three letters. The numbers below the pictures tell you how often those three balls are in hand together, wherever the fourth may be. Every triple gives matching readings, as do all pairs and single balls. Select all four. The first pattern holds them together for half a beat, the second never does.
 
-Look at the two consecutive zeros in the first pattern. Could you ban them? Keep two balls assigned to each hand, alternate hands and allow at least four beats from one release of a ball to its next. After two consecutive doubles you have to leave two beats empty. If you forbid consecutive rests, you can calculate the mixed share from individual holding times and the joint time for each hand’s own pair. Try 4 / 4[44]40 with both dwell times at one and a half. Each ball spends 37.5% of its time in hand. Now select B and C. On the right they always come back together.
+A and C return every six beats, B and D every four. Moving C alone raises the mixed share from 70.8% to 79.2%. With alternating hands each ball has two starting phases for a four and three for a six. Five choices apiece give 625 schedules. Individual and pair times divide them into 62 classes. Triples leave that division intact. Measuring all four together gives 66 classes. The [twelve-beat proof](20260819100800_grip_algebra/analysis/studies/scheduled_shares.md) explains why no shorter cycle works under these timing rules with two balls assigned to each hand.
+
+What if you forbid the two consecutive zeros in the first pattern? Keep two balls assigned to each hand, alternate hands and allow at least four beats between releases of the same ball. Two consecutive double throws use up all four balls, forcing two empty beats. Banning consecutive rests therefore rules out those doubles too. You can then calculate the mixed share from individual holding times and the joint time for each hand’s own pair. Try 4 / 4[44]40 at a dwell of a beat and a half. Each ball spends 37.5% of its time in hand. Select B and C. On the right they always come back together.
 
 Compare 4 with [44]0 and then with (4,4). At one beat of dwell every ball spends a quarter of its time in a hand. The mixed share drops from the whole cycle to half in both comparisons. In [44]0 one hand takes both balls together. In (4,4) each hand takes one. The letters alone leave that distinction out.
 
@@ -154,7 +156,7 @@ At one beat the gap closes. A catch and a release share an instant, and six exch
 
 Look across at 42. The ball in one hand stays there. The working hand throws every second beat. As the catch passes the intervening beat, it meets an empty place in the release schedule. Its place in the sequence survives the crossing. That quiet beat explains why an integer on the dial can matter so much to one pattern and so little to its neighbour.
 
-You can make a precise claim in this model. Fix every ball’s route, the holds and the beats of release. Give the throws a common dwell measured in whole ticks of a clock. Between two successive whole numbers of beats the order of the labelled contact states stays fixed. All catches move together within the beat. Lengthening one phase shortens its neighbour until a phase disappears at the boundary. The [Lean proof](20260819100800_grip_algebra/analysis/lean/Juggling/ContactOrder.lean) allows the two clocks to tick at different rates.
+Try both patterns just below and just above one beat. In which one does a catch cross a release? Later we’ll use the [Lean proof](20260819100800_grip_algebra/analysis/lean/Juggling/ContactOrder.lean) to see why the order is stable between whole beats.
 
 You can look for a possible exchange in the written pattern itself. For a throw of height $h$ on beat $i$, look one beat short of its return, at $i + h - 1$. Does another ball leave then? This test picked out 74 of the [first 108 words](20260819100800_grip_algebra/analysis/lean/validation/external/order-short.json). On [418 further words](20260819100800_grip_algebra/analysis/lean/validation/external/order-long.json) it predicted all 304 changes and 114 unchanged sequences at half, one and one and a half beats of dwell.
 
@@ -170,7 +172,7 @@ Try the same thing again with a small upward toss from the receiving hand. The b
 
 Why would the previous throw matter? In [JuggleMaster 2.0.1](https://www.npmjs.com/package/jmlib/v/2.0.1) the movement flag can stay on after the quick pass. In the default style the following two then takes the flight branch. In [Juggling Tools 1.1.0](https://www.npmjs.com/package/@juggling-tools/simulator/v/1.1.0) the chosen setting keeps every two at the hand. The drawings above reconstruct these decisions with a common clock. In the original check one observation came from movement flags and the other from ball and hand positions.
 
-The pair `12` picked out [40 differences in 227 patterns](20260819100800_grip_algebra/analysis/lean/validation/animators.json). Then came a fresh set of seven-digit patterns. It found [all 60 differences in 264](20260819100800_grip_algebra/analysis/lean/validation/animators-long.json) without a false alarm. Rotate `012` to `201`. The two is the first thing you read, and the reason it flies is the last thing on the page. Moving the pair across the join preserved all [100 differences](20260819100800_grip_algebra/analysis/lean/validation/animators-seam.json).
+The pair `12` picked out [40 differences in 227 patterns](20260819100800_grip_algebra/analysis/lean/validation/animators.json). In a fresh set of seven-digit patterns the same test found [all 60 differences in 264](20260819100800_grip_algebra/analysis/lean/validation/animators-long.json) without a false alarm. Rotate `012` to `201`. The two is the first thing you read, and the reason it flies is the last thing on the page. Counting across the join preserved all [100 differences](20260819100800_grip_algebra/analysis/lean/validation/animators-seam.json).
 
 Try `42` as a control. You can still toss its two if you choose. To tell someone exactly what you did, add the missing instruction. [Juggling Lab](https://jugglinglab.org/html/ssnotation.html) spells that choice `2T`.
 
@@ -222,7 +224,7 @@ Try to eliminate every exchange using only digits up to nine and no ones. Each r
 
 A second boundary appears when you bring the one back. Put a one in slot $j$ and let it fly for half a beat. At $D = 1.5$ a long throw due at $j + 2$ arrives at that same half beat. Look at `123`. The two keeps a ball in the receiving hand after the short catch. The three has brought the other ball to the opposite hand at exactly the same instant.
 
-Nudge the long dwell up to 1.6. In `13` one catch now falls at 0.4, the other at 0.5. Under the early release convention the short catch has already happened, at $-0.6$. You still count eight changes in four beats in either case. To hear what changed, say the letter of the ball at release and then the letter of the very next event. In one version the same letter answers immediately.
+Raise the long dwell to 1.6. In `13`, count from the beat assigned to the one. The ball thrown on the three now arrives at 0.4. The one arrives at 0.5 under the fixed rule and at $-0.6$ under early release. Both versions still give eight changes in four beats. How could you hear the difference?
 
 ### Which Ball Comes Back First?
 
@@ -236,7 +238,7 @@ In the first reading A flies for half a beat. B left on the previous three and h
 
 Try changing the tape colours. The letters change, but a repeated letter stays repeated. Starting the recording a beat later only moves the pair along the loop. That makes the number of immediate returns useful when two simulators assign different names to the balls. Count round the join too.
 
-Slide down to 1.5. In the fixed version the two catches share a row. At 1.6 they split, and their order matters again. In [312 patterns containing a one](20260819100800_grip_algebra/analysis/lean/validation/short-flights.md) the two rules gave the same number of changes at 1.6, yet 246 cyclic orders differed. All the way through that experiment the easiest question to ask aloud was still the useful one. Whose name came next?
+Slide down to 1.5. In the fixed version the two catches share a row. At 1.6 they split. Across [312 patterns containing a one](20260819100800_grip_algebra/analysis/lean/validation/short-flights.md) the two rules gave the same number of changes at 1.6, yet 246 cyclic orders differed. Whose name came next?
 
 #### Give the hands different clocks
 
@@ -264,13 +266,13 @@ Suppose the two recordings start at different times and someone has changed the 
 
 For a fixed set of labelled routes and holds, give every flight the same rational dwell $D = k + f$, with integer $k$ and $0 < f < 1$. All releases stay on the beat. All catches move together to offset $1 - f$. In the first part of each beat you see the state calculated at integer dwell $k$. In the second you see the one at $k + 1$. Change $f$ inside the interval and the phases stretch without changing order. [The proof in Lean](20260819100800_grip_algebra/analysis/lean/Juggling/ContactOrder.lean) even permits two clocks with different tick rates. At the endpoint one phase disappears.
 
-In the experiment with ones the short and long throws have different rules. Across [two groups of 312 patterns in total](20260819100800_grip_algebra/analysis/lean/validation/short-flights.md), at $D = 1.6$, the fixed model and Juggling Lab gave equal numbers of changes for every pattern. In 246 the order differed. [Give one hand 1.4 beats in the model](20261221163750_the_mathematics_of_juggling.html#text-9) and the other 1.6, then swap their clocks. For [67 of the 312 patterns](20260819100800_grip_algebra/analysis/lean/validation/clocks.md) that swap changes whether the two rules agree. At $D = 1.25$ the sampled times still disagreed but all the cyclic orders matched. You can ask a much sharper question of a simulator once you know exactly which differences you are prepared to ignore.
+The ones in [the sample of 312 patterns](20260819100800_grip_algebra/analysis/lean/validation/short-flights.md) follow a separate timing rule, so the common-dwell proof no longer applies. At $D = 1.25$ the fixed model and Juggling Lab disagreed on sampled times, yet every cyclic order matched. For the [experiment with different clocks for the two hands](20261221163750_the_mathematics_of_juggling.html#text-9), the [breakdown of the 67 changes](20260819100800_grip_algebra/analysis/lean/validation/clocks.md) shows how many went each way.
 
 ### When Simulators Disagree
 
 Write 13 on a strip of paper, over and over, and tape the ends together. Put a finger on a 1. Read four digits aloud. Move the finger one place and begin again. You get two ways into the same rhythm. If a pair of juggling programs agree on the second reading and disagree on the first, where would you look for the difference?
 
-Begin at beat zero. A 1 sends a ball to the other hand for a new throw one beat later. A 3 gives it three beats. Start with the first two rows, recorded from [Juggling Lab](https://github.com/jkboyce/jugglinglab/tree/28a141ad37ae1101f9b0f5dc73f4b024bee231b8) and [gswap](https://github.com/yDgunz/gswap/tree/d14a538a4b8e90293a381a6c2dea0784a509624c). Each column gives the throws due on that beat. Move through the intervening quarter beats to see which balls are in hand.
+Count from zero and compare the top two rows, recorded from [Juggling Lab](https://github.com/jkboyce/jugglinglab/tree/28a141ad37ae1101f9b0f5dc73f4b024bee231b8) and [gswap](https://github.com/yDgunz/gswap/tree/d14a538a4b8e90293a381a6c2dea0784a509624c). Each column gives the throws due on that beat. Move through the intervening quarter beats to see which balls are in hand.
 
 [Open the interactive edition](20261221163750_the_mathematics_of_juggling.html#lab-5)
 
@@ -278,7 +280,7 @@ With 13 selected, stop at the second column. Juggling Lab gives the returning ba
 
 The trouble begins before the first catch. The [gswap juggler](https://github.com/yDgunz/gswap/blob/d14a538a4b8e90293a381a6c2dea0784a509624c/js/Juggler.js) gives the two balls successive starting slots. When the first throw is a 1, the first ball needs that second slot too. The next throw is assigned as each ball comes back. A perfectly repeatable rhythm can grow out of the double booking.
 
-This is where a careful test can give a reassuring answer to the wrong question. Follow either ball in that unexpected loop. Each arrives in time for its own next throw. The recorded contacts agree with those routes. A second check has to read the entire strip back, including every empty place, and compare it with the digits you typed. In the [recorded comparison](20260819100800_grip_algebra/analysis/lean/validation/external/README.md), 45 of 112 valid words using only the digits 1 through 5, up to four digits long, changed in gswap even after allowing a different starting point.
+Follow either ball in that unexpected loop. Each arrives in time for its own next throw. The recorded contacts agree with those routes. Now read the entire strip back, including every empty place, and compare it with the digits you typed. In the [recorded comparison](20260819100800_grip_algebra/analysis/lean/validation/external/README.md), gswap changed 45 of 112 inputs even after allowing a different starting point.
 
 Try 2 before deciding what a disagreement means. In Juggling Lab the ball stays in the hand. In this gswap run it flies. Juggling Lab can give you the second reading too, with [2T](https://jugglinglab.org/html/ssnotation.html). Here the useful repair is to tell the other person how you read a two. With 13 you can settle the convention, take the paper round again, and still have two fingers asking for the same place.
 
@@ -286,9 +288,7 @@ Choose 312 and read the heights alone. Six rows give the same answer. Now includ
 
 The [comparison](20260819100800_grip_algebra/analysis/lean/validation/check_panel.mjs) covers every valid string of one to four digits from 1 to 5. The four external programs agreed on heights for 67 of the 112 inputs. Follow individual balls through the whole cycle and the number falls to 39. The last two rows let you check this site’s animator and FM-1 separately. The recordings sample four instants per beat. An exchange between samples can escape you.
 
-Wrap the strip around your finger twice and 13 becomes 1313. Move your finger and it becomes 3131. Counting repetitions and changes of starting point together leaves 30 families. In four, all four external programs agreed on the contact histories for every input in the family. In thirteen they never all agreed. In the remaining thirteen the answer depended on the spelling. These numbers describe these programs and settings. They tell you little about a simulator chosen at random.
-
-Once both routes agree, [give the two hands different clocks](20261221163750_the_mathematics_of_juggling.html#text-9). With 13 the same three can arrive on either side of the catch from the one.
+Wrap the strip around your finger twice and 13 becomes 1313. Move your finger and it becomes 3131. Grouping repetitions and changes of starting point leaves 30 families. All four external programs agreed on contact histories for every spelling in four families. They never all agreed in thirteen. In the remaining thirteen the answer depended on the spelling. These counts apply to the programs and settings tested here.
 
 Let the release times drift too. Start with a ball in each hand and a third in flight. Each time a hand lets go, have it catch the ball that was already free, halfway to the next release by either hand. A gap of 240 milliseconds gives the catch 120 milliseconds on either side. A gap of forty gives it twenty. [Two hands ticking at fixed, incommensurable periods](20260819100800_grip_algebra/analysis/studies/polytempo-clocks.md) can bring that margin as close to zero as you like while at least one ball is held at every instant. The catch was placed with advance knowledge of the next release. What could you do if you heard the cue only as it came?
 
@@ -308,11 +308,7 @@ Now put the clock back where it was. What freedom do you have if the only things
 
 ### Three ways to turn a row of cards
 
-With the cards still on the table, try to run `0134` backwards. Reading from the right gives `4310`. Both the four and the three send a ball to square zero. Instead, put each height where its ball lands and read that row in reverse around the ring, keeping zero fixed. You get `0413`. In [Juggling Backwards](20261221163750_the_mathematics_of_juggling.html#text-10) you can check what happens to the pairs of catches when you reverse twice.
-
-Turn `531` round by a different rule. Read from the right and subtract each digit from nine. You get `864`, a six-ball pattern. The original three balls and the new six add up to your chosen ceiling. [Change the ceiling on paper](20261221163750_the_mathematics_of_juggling.html#text-11) and the sum changes with it. You have switched the question from what an individual ball does on its way back to how much room each number leaves below a limit.
-
-Finally, keep all the cards and release the order. [The Arithmetic of Contact](20261221163750_the_mathematics_of_juggling.html#text-7) lets you compare the legal circles one at a time. If you have only ten beats before the next passage of music, take those circles to the [rehearsal table](20261221163750_the_mathematics_of_juggling.html#text-12). You can ask for a short return, few exchanges or many paired catches. Before choosing a winner, decide which event you want the audience to hear.
+Which throw would the last catch become if you [reversed the film](20261221163750_the_mathematics_of_juggling.html#text-10)? Turn a row of cards round and you can also [measure each height down from a ceiling](20261221163750_the_mathematics_of_juggling.html#text-11). Or keep the heights and [shuffle the cards](20261221163750_the_mathematics_of_juggling.html#text-7). At the [rehearsal table](20261221163750_the_mathematics_of_juggling.html#text-12) the next change of music will tell you which order you need.
 
 ### Juggling Backwards
 
@@ -356,9 +352,9 @@ At the two, take two steps. You arrive at the six. Now try the six. Its first la
 
 [Open the experiment](20261221163750_the_mathematics_of_juggling.html#lab-7)
 
-Switch to `0642`. The mean is still three, and the same two numbers trade places on the landing diagram. Call out the number of balls in your hands after each beat with a dwell of one. In `0246` you pass through a moment with empty hands. In `0642` one ball is always there. Try drawing the little join between the last two and the first zero on your cards.
+Switch from `0246` to `0642`. The mean is still three and the two and six still trade places on the landing diagram. Bend the cards into a ring. Which card now comes just before the zero?
 
-Here is a shortcut for words without ones. Begin with one ball in hand on each beat. Add one if the current digit is two, then subtract one if the next digit is zero. A held two contributes now and again on the next beat, when it takes the place of an ordinary catch. That cancellation leaves just two neighbouring cards in the [count formula](20260819100800_grip_algebra/analysis/lean/validation/word-structure.md).
+At one beat of dwell the [count formula](20260819100800_grip_algebra/analysis/lean/validation/word-structure.md) starts you with one ball in hand, adds one for a held two and subtracts one for a zero on the next beat. In `0642` the addition and subtraction fall on the same beat. In `0246` the two gives you a second ball in hand, and two beats later the six leaves both hands empty.
 
 Keep the two and the four and deal a second copy of each. Lay out [`2424`](../demo/holding_numerology/arithmetic.html#s=2424&k=1). Double every height, then triple the original heights. You can go on multiplying by any positive integer and the landings will still fit. Slide the two fours together to make `2244`. From the first two you land on a four that already claims that place.
 
@@ -366,7 +362,7 @@ Put `2424` back and mark the fours in pencil. Let every card move two places, th
 
 Bring a third height into play. The digits of [`531`](../demo/holding_numerology/arithmetic.html#s=531&k=2) add up to nine. Double them and the sum is eighteen. Both sums reduce to nine, yet all three doubled throws land in the same place. On a closed row the digit sum is the number of beats times the number of balls. The digital root tells you what remains of that product after repeated digit sums. To see the collision you still need the positions.
 
-Enter `23456` and go through the three orders. The counts stay put. Watch the return time instead. You can shorten a thirty-beat rehearsal to ten without changing a single digit in the pack. To find the shortest return in a larger hand, take the cards to [the sorting table](20261221163750_the_mathematics_of_juggling.html#text-12).
+At [the sorting table](20261221163750_the_mathematics_of_juggling.html#text-12) you can keep the same cards and sort the circles by how soon the balls come back to their starting places.
 
 ### Can You Juggle the Same Numbers Differently?
 
@@ -384,27 +380,25 @@ The search prunes a branch as soon as a second card claims an occupied slot. It 
 
 ## 5. A tour through every grip
 
-Set the height cards aside. On the back of each card draw the balls you would like to have in hand together. Can you visit every card before any ball waits too long?
+Turn the height cards face down. What if each card showed the balls you’d like to hold together?
 
 ### Can you perform a walk through the cube?
 
-Cut out five paper discs and write a letter on each. Put two on the table and keep the others to one side. Each time you move a disc you must leave either two or three on the table. Try to show every possible group of two and every possible group of three, then come home. Before you look for a route, pick one of the absent letters and ask how long you can afford to make it wait.
+Give five paper discs a letter each. Start with two on the table. On each move add or remove one disc, leaving either two or three on the table. Visit every pair and every triple, then come home. Pick a letter that’s missing. How many moves can you afford to make it wait?
 
-You can promise yourself a complete tour in twenty moves. There are ten choices of a pair and ten ways of leaving a pair out. A tour that short has to spend each visit on a fresh combination until the last move closes the loop. Follow the [twenty-move tour](20261221163750_the_mathematics_of_juggling.html#text-4) and watch the longest wait. One letter stays out for seven moves. On the longer tour you spend six extra moves visiting familiar groups. Suddenly every missing letter comes back within five.
-
-Four is out of reach. Look down at the original pair. You owe three letters a place on the table, and in the next four moves you can add a letter only on the first and third. The third arrival has to wait at least until move five. Read the [Lean statement](20260819100800_grip_algebra/analysis/lean/Juggling/Certificates.lean) aloud with that in mind.
+Call the length of the tour $p$ and the longest wait you’ll allow $d$. Here is the [Lean statement](20260819100800_grip_algebra/analysis/lean/Juggling/Certificates.lean).
 
 $$
 (\exists p,\, \mathrm{Feasible}\;5\;1\;p\;d) \iff 5 \le d
 $$
 
-For five balls, changing one contact at a time, some period $p$ meets your deadline $d$ exactly when you allow at least five steps. The word “some” is doing real work. The proof gives you a period of 26 for the tight deadline. Could you save two moves? A [search through the possible orders of catches](20260819100800_grip_algebra/analysis/lean/validation/coverings.md) rules out every shorter tour. [With seven discs](20261221163750_the_mathematics_of_juggling.html#text-13) the shortest tour that brings each back within seven moves takes 80 moves. [With nine](20261221163750_the_mathematics_of_juggling.html#text-14) you can visit every one of the 252 states exactly once and still bring each ball back within nine moves. Now try to put the tour into your hands. What would you have to change in an ordinary siteswap to visit even one of those triples?
+For five balls, changing one contact at a time, *some* tour meets the deadline exactly when you allow at least five steps. How long must that tour be? Count the moves on the [wheel](20261221163750_the_mathematics_of_juggling.html#text-4) before you look at the [search through possible catch orders](20260819100800_grip_algebra/analysis/lean/validation/coverings.md).
 
 ### The Geometry of Return
 
 Cover the centre of the wheel with a coin. Choose a ring and follow its pale stretch clockwise, all the way to the colour coming back. At the top you may have to carry your count past the little mark where the drawing begins. The ball has no occasion to come back just because you have turned the page.
 
-There are five rings, one for each ball. Each step changes whether one ball is held. A catch adds its letter to the centre, a release takes it away. Keep either two or three letters there at all times. This is a puzzle about which balls are held together. You can play it with five coins, turning over a single coin at a time.
+Each ring follows one ball. A pale arc begins at release and ends at the next catch. In the centre a catch adds a letter and a release takes one away.
 
 [Open the interactive edition](20261221163750_the_mathematics_of_juggling.html#lab-4)
 
@@ -438,7 +432,7 @@ There are 35 ways to choose the three in your hands. There are also 35 ways to c
 
 Lower the limit to eight. The tour grows to 80 steps, and the longest wait falls all the way to seven. Try to make a wait of eight with your paper. A ball leaves on a release. The next step is a catch, and every second step thereafter is another catch. A return can happen only an odd number of steps after the release. You can spend the eighth step on another ball. You cannot spend it catching the one that has been away since zero.
 
-On [five balls](20261221163750_the_mathematics_of_juggling.html#text-4) the numbers change in the same way. A twenty-step tour lets one ball wait seven. The shortest tour that promises five takes 26 steps. If you have found one such tour, you have found them all in a precise sense. Move the starting mark and rename the balls once throughout the score. Those two freedoms account for every shortest solution for five.
+How much freedom did you have on the [five-ball wheel](20261221163750_the_mathematics_of_juggling.html#text-4)? Take the shortest tour with a wait limit of five. Move its starting mark and rename the balls once throughout the score. Those two freedoms account for every shortest solution.
 
 #### Write down only the catches
 
@@ -466,7 +460,7 @@ The [exhaustive search](20260819100800_grip_algebra/analysis/lean/validation/cov
 
 #### How many ways back?
 
-Go back to your forty digits. Circle every digit that appears six times. You will circle five different names. The other two appear five times each. Could another shortest tour distribute the work differently?
+In your row of forty catches, five digits appear six times apiece and the other two appear five times each. Circle the five busiest digits. Could another shortest tour distribute the work differently?
 
 A seventh appearance of any digit would put it into eight extra windows of four. You have only five extra windows to spend. So the five spare places in your list go to five different digits. Each of those digits belongs to four of the five extra windows. Lay the five circled names on the table and take one away in turn. You have just made all five repeated quartets.
 
@@ -486,7 +480,7 @@ Try a fifth circle. Leave it empty at the start. Counting the next catch as one,
 
 Cut two more scraps and write 8 and 9. Choose nine balls above and move the wait limit from nine to eleven. The tour stays at 252 steps. There are 126 choices of four and just as many of five, and this time you visit each exactly once. [See how eighteen catches generate the whole tour](20261221163750_the_mathematics_of_juggling.html#text-14).
 
-On paper you can hold four balls together as easily as three. To turn this into a juggling pattern you would still have to decide who holds them, how the hands share the work and how much time passes between changes. In [ordinary two-hand siteswap under the assumptions used here](20261221163750_the_mathematics_of_juggling.html#part-1), the count stops at two. The scraps let you ask a question that a pair of hands would interrupt.
+On paper you can hold four balls together as easily as three. Recall the [two-hand count](20261221163750_the_mathematics_of_juggling.html#text-6-9) for a siteswap without ones, with held twos and a common dwell of at most two beats. The count never exceeds two. To play these tours you’ll have to change at least one of those rules.
 
 ### A Turn of Nine
 
@@ -532,11 +526,11 @@ You could balance the numbers another way. Write nine rows of fourteen and shift
 
 [An exhaustive search](20260819100800_grip_algebra/analysis/lean/validation/symmetry.md) tried every possible first row under each of these two rules, including the windows running over its edge. Moving all nine names by one gives no solution at 252 steps with a nine-step limit. Moving seven gives 56 rows starting with 1. Once you let yourself rename the balls and start anywhere, only two tours remain in that family. Read one backwards to get the other.
 
-Why do the missing sets come in sevens when you shift by five? Cut the page into rows. You have the same seven strips as before in a different order. Only windows across a cut can change. Every time you move down one row, all seven moving names advance by five again. Repeating this shift visits all seven names before returning to the first. A missing set contains some of those names and cannot contain them all. Its six other shifts are distinct and missing too.
+Why do sets go missing in sevens when you shift by five? Cut the page into rows and you have the original seven strips in a different order. Only windows across a cut can change. One row down, each moving name advances by five. That shift cycles through all seven names before returning to the first. A missing set contains some of those names and cannot contain them all. Its six other shifts are distinct and missing too.
 
 #### A different fold
 
-The sheet records identities. To juggle it you would still need to assign hands and flight times, and sometimes hold five balls at once. If you want another paper experiment, cut the 126 catches into three rows of 42. Cycle the names within each of the groups `123`, `456` and `789`.
+For the nine-ball tour you’d sometimes have to hold five balls at once. Keep working on paper. Cut the 126 catches into three rows of 42 and cycle the names within each of the groups `123`, `456` and `789`.
 
 Try this first row. The next one begins with 2 because 1 advances to 2.
 
@@ -550,7 +544,7 @@ Go back to the seven rows. Keep every 1, 8 and 9 in place and erase everything e
 
 ## 6. Reconstructing a performance
 
-Hand the finished strip to a friend. Let them cover most of it. You know how to build a tour now. How much of the strip do you need to see to recognise this one?
+This time let a friend keep the count. You’ll hear every catch, even when you can’t see which ball came down.
 
 ### How Many Balls Must You Watch?
 
@@ -600,7 +594,7 @@ Pick a hidden ball. You know something about its company before you know a singl
 
 [The full search](20260819100800_grip_algebra/analysis/lean/validation/reconstruction.md) leaves one completion for 1 and 3. Try 1 and 2. Again there is only one. Advance the starting point by eighteen catches and these two results give you 2 with 4 and 2 with 3. Continue round the seven moving names. You now have fourteen pairs that determine this tour even if you admit every possible asymmetric competitor. For the other 22 pairs, the unrestricted question remains open here.
 
-Leave just the ring on 1. The counter still shows one, but read the line underneath it. This time you know which symmetric tour you saw. Whether those fourteen marks alone force the other 112 catches remains open here.
+Leave the ring on ball 1 alone. The counter still shows one. Read the line underneath it. This time the counter has ruled out only the other symmetric tours.
 
 ### When a Catch Goes Missing
 
@@ -616,7 +610,7 @@ Cover square 22 with your thumb. The other tour comes back. It would have put ba
 
 Now keep only catches `1, 32 and 40`. They all belong to ball 1. You can still identify the tour. Try hiding any one of the three. Among the fourteen catches of this ball there are 91 pairs, and every pair has a rival. Of the 364 triples, `197` suffice. If your recorder logs only sightings, the first decisive triple ends at catch 40.
 
-Suppose someone else chooses what to hide. Line up the whole strip with each rival, trying every possible choice of the marked ball. Count the squares that disagree. The smallest count is 16. To make a rival fit you must cover every difference with that rival. You can safely leave one fewer gap than that.
+Suppose someone else chooses what to hide. Line up the whole strip with each rival, trying every possible choice of the marked ball. Even the nearest rival disagrees in 16 squares. To make it fit, you’d have to cover all 16. With one fewer gap you can still be sure.
 
 $$
 16 - 1 = 15
@@ -658,9 +652,9 @@ Imagine hearing the second and third catches of a cascade while the first is los
 
 [Benjamin Outram](https://www.benjaminoutram.com/writing/juggling-motion-tracking-data-free-download/) tracked three balls and two hands with OptiTrack at Keio University. He used the data in the VR game Neutrino. The 30 frames of his animation clip `cL.csv` cover one sixth of a cascade. The file gives positions without marking catches. Its companion `cR.csv` mirrors the movement.
 
-Use frame 1 as a baseline. Count a new pair when a ball and its nearest hand are closer than your limit in file units. At 0.11 only ball 1 enters on the left. At 0.14 ball 3 enters on the right before ball 1 on the left. At 0.17 only ball 3 enters. Ball 1 starts inside the limit.
+Use frame 1 as a baseline. In each later frame pair each ball with its nearest hand. Count an entry when a pair first comes within a chosen distance in file units. At 0.11 only ball 1 enters on the left. Raise the limit to 0.14 and ball 3 enters on the right before ball 1 on the left. At 0.17 only ball 3 enters because ball 1 starts inside the limit.
 
-Changing the limit changed the sequence in all 68 clips. To check the dot in square 22, compare it with catches, releases and drops marked independently on synchronized video.
+Changing the distance changed the sequence in all 68 clips. Think back to square 22. A dot there meant you positively saw another ball caught. Before giving a distance measurement that meaning, compare it with catches, releases and drops marked independently on synchronised video.
 
 ### Ten Beats to Name a Pattern
 
@@ -726,7 +720,7 @@ Keep the dwell at four and compare signs. Neither score reaches κ. Pair the 28 
 
 Compare every pair of ticks just after the events at that tick. Of the 3,600 pairs, 1,024 put exactly the same balls in the same hands. Only 48 / 24 and 49 / 25 preserve every named ball’s next event, hand and waiting time. They are two instants in one window. Allow a single exchange of the names A and C and ten more pairs work, starting at 20 / 26.
 
-Shorten the dwell to one tick. Now 2,715 pairs have identical grips. The two labelled matches stay put. To see why, write down the next release for each ball. If its next event is a catch, add the common dwell to the time remaining. If it is a release, you already have the answer. You can undo that calculation for any shared dwell that fits both scores. This [equivalence](20260819100800_grip_algebra/analysis/lean/Juggling/Switching.lean) assumes that a ball stays in the catching hand until release.
+Shorten the dwell to one tick. The number of identical grips rises to 2,715. Check the next events again. Only 48 / 24 and 49 / 25 still match with the names fixed. To see why, work out the time until each ball’s next release. If a catch comes first, add the common dwell to the time remaining until that catch. You can reverse the calculation for any shared dwell that fits both scores. This [equivalence](20260819100800_grip_algebra/analysis/lean/Juggling/Switching.lean) assumes the ball stays in the catching hand until release.
 
 Compare four ticks of dwell with five. At four, H leaves both hands empty for 28 ticks and O for 32. At five the counts are 20 and 26. The difference is a fifth of a second at this tempo. Try six. The gap shrinks again. In H, four more pairs of holds start to overlap as soon as the dwell exceeds five. With those overlaps H loses empty time more slowly than O. For these scores the largest gap occurs exactly at five, even if you allow fractions of a tick.
 
@@ -756,7 +750,7 @@ At nine, go back to a step of one. Cover positions 0, 3 and 6. The hidden cards 
 
 Can you recover the number of hidden triples from the number of changes alone? At fifteen beats, [two rows](20260819100800_grip_algebra/analysis/studies/overlap.md#words-and-erased-positions) each have five alternatives. In one row you can hide them under five different triples of cards. In the other you need just four triples, because one triple hides two alternatives.
 
-Pair that nine-beat row with the seven-beat row you started from. Each beat gets its height by satisfying both remainders at once. The combined loop runs for 63 beats. You can change three cards in 861 ways. Even the best constant step gives only 420. The same construction works for every positive power of seven in place of seven.
+Return to the nonlinear row `015348672` and pair it with `0246135`. On each beat choose the height from 0 to 62 whose remainders on division by nine and seven give the two cards showing. Over the resulting 63 beats you have 861 ways to change three cards. Even the best constant step gives only 420. You can use any positive power of seven in place of seven.
 
 Now cover the lower strip in the clock diagram. Each of three separate grips lasts for the first third of its own cycle. With rates $1$, $\sqrt{2}$ and $1+\sqrt{2}$, every pair spends one ninth of the time together in the long run. How much time would you give all three?
 

@@ -8,9 +8,9 @@ Holding Topology · Julkaistu: 23.12.2026 · amaaov · [CC BY 4.0](https://creat
 
 ## 1. Heitosta luvuksi
 
-Minne pallo menee seuraavaksi? Pidä kysymys mielessä. Lopuksi yrität päätellä koko kierroksen kulun kolmesta merkistä paperiliuskalla.
+Milloin merkitty pallo palaa käteesi? Viimeisessä luvussa tunnistat yhden kierroksen 36 vaihtoehdosta, kun näet saman pallon kolmella tietyllä hetkellä.
 
-Kierrä yhden pallon ympärille kapea teippi ja ota kaksi muuta palloa. Sauma näkyy siinä, missä teipin päät osuvat päällekkäin. Pian osaat sanoa täsmälleen, milloin merkitty pallo palaa. Pidä saumaa silmällä. Yksi paluuta koskeva kysymys jää auki kaikkien seuraavien laskujen jälkeenkin.
+Ota kolme palloa ja kierrä yhden ympärille kapea teippisuikale. Tunnustele saumaa, jossa päät menevät päällekkäin. Mihin suuntaan sauma osoittaa, kun pallo palaa käteesi?
 
 Aloita kaskadista. Laske heitot ääneen nollasta alkaen ja heitä merkitty pallo ensin. Kolmosella toinen käsi lähettää sen takaisin. Kuutosella vuorossa on taas ensimmäinen käsi. Jos joku kuulee viereiseen huoneeseen vain laskusi ja kysyy jakson pituutta, sinulla on jo kolme hyvää vastausta. Ohje toistuu joka iskulla, sama pallo tulee heittovuoroon kolmen iskun välein ja sama pallo samassa kädessä kuuden iskun välein.
 
@@ -18,7 +18,7 @@ Aloita kaskadista. Laske heitot ääneen nollasta alkaen ja heitä merkitty pall
 
 Piirrä pitkä rivi ruutuja. Numero kertoo, monenko iskun päästä sama pallo tarvitsee seuraavan ruutunsa. Tavallisessa siteswapissa kädet vuorottelevat ja jokaiselle iskulle on yksi ruutu. Kirjoita kaikkiin kolmonen. Voit lopettaa heti ensimmäisen jälkeen, kun sovit, että kirjoitus toistuu loputtomasti kumpaankin suuntaan. Lyhyt ohje on `3`.
 
-Kokeile seuraavaksi kuviota `531`. Lähde nollaruudun viitosesta ja etene viisi ruutua. Päädyt ykköseen ja askelta myöhemmin seuraavaan viitoseen. Merkitty pallo kulkee korkeassa kaaressa toiseen käteen ja palaa nopealla syötöllä. Keskimmäiset kolmoset kuuluvat omalle kiertoradalleen. Valitse alla olevasta kokeesta laskeutumispaikat ja seuraa viivojen kumpaakin päätä.
+Kokeile kuviota `531`. Lähde ruudun nolla viitosesta ja etene viisi ruutua. Päädyt ykköseen. Yksi askel lisää vie seuraavaan viitoseen. Merkitty pallo vaihtaa kättä vuoroin korkealla heitolla, vuoroin nopealla syötöllä. Seuraa nyt kolmosia. Ne kaikki kuuluvat yhdelle ja samalle pallolle. Valitse alta näkymä, joka näyttää heittojen määränpäät, ja seuraa viivoja päästä päähän.
 
 [Siirry kokeeseen](20261221163750_the_mathematics_of_juggling_fi.html#lab-6)
 
@@ -50,7 +50,7 @@ Palaa kuvioon `531` ja merkitse piste jokaisen teipatulle pallolle kuuluvan viit
 
 Seuraa yhtä permutaation sykliä lähtöruutuun saakka. Merkitse matkan varrelta laskettua korkeuksien summaa kirjaimella $S$. Iskujen määrä on luvun $p$ monikerta, ja radan jakaa $\frac{S}{p}$ palloa. Ohita nollasyklit. Kun käytät lyhintä kirjoitusasua, kaikkien nimettyjen pallojen ja vuorottelevien käsien jakso on luvun 2 ja positiivisten syklisummien pienin yhteinen jaettava. Lasku koskee pallojen vuoroja. Käsien liike voi toistua jo aiemmin.
 
-Vertaa nyt kuvioita `23456` ja `25364`. Molempiin tarvitaan neljä palloa. Ensimmäisen summat ovat 15 ja 5, toisen 5, 5 ja 10. Pyydä kahta jonglööriä aloittamaan yhdessä ja pysähtymään kymmenennen iskun kohdalla. Toinen on jo lähtötilanteessa. Toisella on vielä kaksikymmentä iskua jäljellä. [Pallojen permutaatioita käsittelevässä tutkimuksessa](https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/Butler.Chung.Cummings.Graham.juggling_cards.pdf) on toinen tapa seurata, mitkä pallot vaihtoivat paikkoja.
+Kokeile laskua kuvioon `23456`. Sen kahden reitin summat ovat 15 ja 5. Mitkä pallot ovat vaihtaneet paikkaa viiden iskun kuluttua? [Pallojen permutaatioita käsittelevä tutkimus](https://sites.math.washington.edu/~billey/classes/561.fall.2021/past.articles/Butler.Chung.Cummings.Graham.juggling_cards.pdf) tarjoaa toisen tavan seurata niitä.
 
 ### Mitä seuraava käsi tietää?
 
@@ -76,7 +76,7 @@ Rajattu laskenta on oma kokeensa. Pidä nuo kymmenen näppäintä, salli yhdest�
 
 ## 2. Kauanko pallo viipyy kädessä?
 
-Tiedät laskemalla, milloin heität uudestaan. Sulje sormesi juuri sillä hetkellä, kun pallo saapuu. Paljonko aikaa näiden kahden liikkeen väliin jää?
+Tiedät jo, millä iskulla pallo on heitettävä uudestaan. Kuinka aikaisin voit ottaa sen kiinni? Aikaa kiinniotosta heittoon kutsutaan pitoajaksi.
 
 ### Ruutujen välissä
 
@@ -88,7 +88,7 @@ Mittausta varten kannattaa tarkistaa aikayksikkö. [Beek ja Turvey](https://rese
 
 ### Mitä käsiin mahtuu?
 
-Kirjoita muistiin kaikkien hetkellä $t$ käsissä olevien pallojen kirjaimet. Kutsutaan joukkoa nimellä $H(t)$. Olet juuri määritellyt toisenlaisen tilan. Nappularivi kertoi tulevista vuoroista. Kirjaimista näet, mitä voisit laskea pöydälle juuri nyt.
+Kirjoita muistiin niiden pallojen kirjaimet, jotka ovat käsissäsi hetkellä $t$. Merkitse tätä joukkoa tunnuksella $H(t)$. Aiemmin nappularivi kertoi tulevista vuoroista. Nyt näet, mitä voisit laskea pöydälle saman tien.
 
 $$
 H(t) \subseteq \{A,B,\ldots\}
@@ -98,13 +98,13 @@ $$
 x(t) \in \{0,1\}^{b}
 $$
 
-Anna jokaiselle pallolle oma kytkin. Kolmella kytkimellä on kahdeksan asentoyhdistelmää, kuution kahdeksan kärkeä. Yksi kiinniotto tai irrotus vie särmää pitkin. Samanaikainen vaihto kääntää kahta kytkintä kerralla. Jos piirrät sille lävistäjän, erota se särmästä. Kahden särmän reitti pakottaa päättämään, kumpi käsi liikkui ensin. Samalla kuvaan ilmestyy tila, jota et ehkä koskaan nähnyt.
+Rivillä x(t) on b kytkintä, yksi kullekin pallolle. Arvo 1 merkitsee otteessa olevaa palloa ja 0 vapaata. Kolmella kytkimellä on kahdeksan asentoyhdistelmää, kuution kärjet. Yksi kiinniotto tai irrotus vie särmää pitkin seuraavaan kärkeen. Samanaikaisessa vaihdossa kahden kytkimen asento muuttuu kerralla. Piirrä silloin lävistäjä. Jos kuljet kahta särmää pitkin, joudut valitsemaan tapahtumille järjestyksen ja lisäämään väliin tilan, jota et ehkä koskaan nähnyt.
 
-Seuraa samoja $n$ palloa ja laske, montako niistä on otteessasi. Merkitse määrää kirjaimella $q$. Laske kahdella kädellä pidetty pallo vain kerran. Kun mukana on vähintään yksi pallo, [pidon topologiassa](20260819100800_grip_algebra_en.html) on kolme merkkiä. Kun $q=0$, merkki on α (a). Kun $q=n$, merkki on κ (k). Välillä $0<q<n$ olet sekatilassa ακ (ak). Merkki ∅ tarkoittaa, ettei tarkastelussa ole yhtään palloa. Jos kaikki kolme ovat ilmassa, kädet ovat tyhjät ja merkki on α.
+[Pidon topologiassa](20260819100800_grip_algebra_en.html) mukana olevien pallojen määrää merkitään kirjaimella $n$. Rivin ykkösten lukumäärä $q$ kertoo, montako palloa on otteessa. Laske kahdella kädellä pidetty pallo vain kerran. Jos mukana on vähintään yksi pallo, tyhjiä käsiä ($q=0$) merkitään kirjaimella α (a) ja kaikkien pallojen pitoa ($q=n$) kirjaimella κ (k). Välillä $0<q<n$ olet sekatilassa ακ (ak). Merkki ∅ tarkoittaa, ettei mukana ole yhtään palloa. Kolmen pallon lentäessä merkki on siis α.
 
 Voit pitää kaikkia palloja tai olla pitämättä yhtäkään. Kumpaakin tapausta vastaa yksi kytkinten asento. Nimettyjen pallojen sekatiloja jää $2^n-2$. Yhdellä pallolla niitä ei ole, kahdella on kaksi ja kolmella kuusi. Yhdeksällä pallolla sekatiloja on 510. Vaadi nyt, että vähintään neljä palloa on otteessa ja vähintään neljä vapaana. Jäljelle jää 252 tilaa, kummallekin keskimmäiselle tasolle 126.
 
-Pidon topologia tarkoittaa tässä käytyjä kosketustiloja ja niiden välisiä sallittuja siirtymiä. Kun järjestys on tärkeä, säilytetään myös suunnattu kulkureitti. Samassa verkossa voi kulkea eri reittejä. [Viiden pallon kokeessa](20261221163750_the_mathematics_of_juggling_fi.html#text-4) voit jopa palata samaan kirjainpariin ja saada seuraavaksi eri pallon. Esityksen palauttamiseksi täytyy tietää myös, monettako kertaa olet tässä kohdassa.
+Otetopologiaan kuuluvat tässä ne kontaktitilat, joissa käyt, ja siirtymät niiden välillä. Järjestys selviää, kun seuraat kulkua verkossa nuolten suuntaan. Katso [viiden pallon kokeessa](20261221163750_the_mathematics_of_juggling_fi.html#text-4), mitä tapahtuu, kun saavut kahdesti samaan kirjainpariin.
 
 Valitse `13`, aikaistettu heitto ja $D = 1{,}5$. Aloita kosketusjärjestyksen näkymässä tilasta AB, jossa kummassakin kädessä on pallo. Kahdessa painikkeessa näkyvät tilat, joihin eri kerroilla siirrytään. Valitse B. Nyt voit tyhjentää kädet tai palata tilaan AB. Voit jopa jatkaa edestakaisin loputtomiin. Etsi alla olevasta tapahtumaluettelosta kohta, jossa kuvion oikea järjestys pakottaa poistumaan tästä pienestä kierrosta.
 
@@ -118,21 +118,23 @@ Aloita kuvioista 3 ja 42. Pidä ensin pitoajat ennallaan ja seuraa käsiä muuta
 
 [Avaa vuorovaikutteinen versio](20261221163750_the_mathematics_of_juggling_fi.html#lab-2)
 
-Luvut osuvat yksiin, koska rytmit on valittu sitä varten. Siteswap-merkinnän numero kertoo, monenko iskun päästä sama pallo on taas vuorossa. Kolmen pallon kaskadissa 3 kukin pallo viettää kädessä puolitoista iskua kolmesta. Kuviossa 42 kumpikin lentävistä palloista viettää kädessä yhden iskun neljästä. Kakkonen tarkoittaa tässä yhtäjaksoista pitoa. Käsi voi piirtää ilmaan mutkikkaankin kuvion pallon pysyessä mukana.
+Kaskadissa eli kuviossa 3 kukin pallo viettää kädessä puolitoista iskua kolmesta. Kuviossa 42 pidä kumpaakin lentävää palloa kädessä yksi isku neljästä. Lue 2 yhtäjaksoiseksi pidoksi. Käsi voi piirtää monimutkaisenkin kuvion pallon pysyessä mukana.
 
 Seuraa nyt kirjaimia. Kaskadissa 3 näet kaikki kuusi sekatilaa A, B, C, AB, AC ja BC. Kuviossa 42 näet vain tilat B, AB ja BC. Merkki on kummassakin koko ajan ακ. Murtoluku kertoo, monessako eri sekatilassa käyt. Prosentit kertovat, kuinka suuren osan ajasta kukin merkki näkyy. Voit palata tilaan B monta kertaa, ja se lasketaan silti vain kerran.
 
 Valitse näkymäksi ”Seuraa yksittäisiä palloja” ja etsi yhtenäinen väripalkki. Kuljeta sormeasi sitä pitkin, kun kahden muun pallon väri välillä katkeaa. Kaskadissa jokainen pallo on kädessä 50 prosenttia ajasta. Kuviossa 42 osuudet ovat 25, 25 ja 100 prosenttia. Summaksi tulee 150 prosenttia, koska molemmat kädet voivat olla yhtä aikaa varattuina. Kummassakin kuviossa kädessä on keskimäärin puolitoista palloa.
 
-Vaihda tilaverkkoon. Kohdassa AB käsissä ovat pallot A ja B. Viiva yhdistää ajallisesti peräkkäiset tilat. Kaskadissa käyt läpi kaikki kolme yksittäistä kirjainta ja kaikki kolme paria. Kuvion 42 jokaisessa solmussa on mukana sama kirjain. Kolme solmua muodostaa polun, jota kuljetaan edestakaisin keskimmäisen kautta. Yksi pallo on mukana jokaisella pysähdyksellä.
+Seuraa kuvion 42 verkossa reittiä AB:stä B:n kautta BC:hen. Paluumatkalla AB:hen on kuljettava taas B:n kautta. Yhtenäinen nauha näkyy nyt kirjaimena, joka on mukana reitin joka pisteessä.
 
-Tässä kokeessa sovimme, että kakkonen tarkoittaa pitoa. [Juggling Labissa](https://jugglinglab.org/html/ssnotation.html) voit kirjoittaa myös 2T ja heittää pallon ilmaan. Kuvittele hetki, jolloin sormet aukeavat. Alussa laskemasi luvut kertovat, miten paljon käsillä oli tekemistä. Toinen odottaa yhä palloaan. Minkä pallon voit antaa takaisin keskeyttämättä kahden muun liikettä?
+Minkä pallon voit antaa takaisin keskeyttämättä kahden muun liikettä? Vastaus riippuu siitä, pidätkö kakkosen kädessä. [Juggling Labissa](https://jugglinglab.org/html/ssnotation.html) voit kokeilla, mitä tapahtuu, kun avaat senkin käden.
 
 Valitse 55500 / 50505. Kun pitoaika on yksi isku, sekatilan osuus on kummassakin kuviossa 60 %. Nosta kumpikin pitoaika puoleentoista iskuun. Nyt jokainen pallo on kädessä 30 % ajasta. Voit tarkistaa sen valitsemalla kuvien alta yhden kirjaimen kerrallaan. Sekatilan osuudet ovat silti 70 % ja 80 %. Ensimmäisessä kuviossa on kaksi peräkkäisten heittojen paria. Toisessa on vain yksi, jaksojen rajalla. Kunkin parin otteet osuvat päällekkäin puolen iskun ajan.
 
-Valitse nyt 12 iskua · 4 palloa ja säädä molemmat pitoajat taas puoleentoista iskuun. Jätä kolme kirjainta valituiksi. Kuvien alta näet, kuinka suuren osan ajasta kaikki kolme palloa ovat yhtä aikaa otteessa riippumatta siitä, missä neljäs on. Jätä vuorostaan jokin toinen kirjain pois. Lukemat täsmäävät yhä. Kokeile mitä tahansa paria tai yhtä palloa. Ero näkyy vasta, kun valitset kaikki neljä. Ensimmäisessä kuviossa kaikki neljä ovat otteessa puolen iskun ajan, toisessa eivät hetkeäkään. A ja C palaavat kuuden iskun välein, B ja D neljän. Vain C:n heittohetket muuttuivat. Kädet vuorottelevat. Sekatilan osuus kasvaa 70,8 prosentista 79,2 prosenttiin. Laske nyt mahdolliset aloituskohdat. Kullakin pallolla on neloselle kaksi vaihtoehtoa ja kuutoselle kolme. Näin syntyy 625 aikataulua. Yksittäisten pallojen ja parien pitoajat jakavat ne 62 luokkaan. Kolmikot eivät tarkenna jakoa. Kun mittaat kaikkia neljää yhdessä, saat 66 luokkaa. [Kahdentoista iskun todistus](20260819100800_grip_algebra/analysis/studies/scheduled_shares.md) kertoo, miksi lyhyempi jakso ei riitä, kun kummallakin kädellä on omat kaksi palloaan ja ajoitussäännöt pysyvät samoina.
+Valitse 12 iskua · 4 palloa ja säädä molemmat pitoajat puoleentoista iskuun. Valitse mitkä tahansa kolme kirjainta. Kuvien alta näet, kuinka suuren osan ajasta nämä pallot ovat yhtä aikaa käsissäsi riippumatta siitä, missä neljäs on. Lukemat täsmäävät kaikilla kolmikoilla, pareilla ja yksittäisillä palloilla. Valitse kaikki neljä. Ensimmäisessä kuviossa ne ovat yhdessä käsissäsi puolen iskun ajan, toisessa eivät hetkeäkään.
 
-Katso ensimmäisen kuvion kahta peräkkäistä nollaa. Voisiko ne kieltää? Jos kummallakin kädellä on omat kaksi palloaan ja saman pallon peräkkäisten heittojen välillä on vähintään neljä iskua, kahden peräkkäisen kaksoisheiton jälkeen tulee väistämättä kaksi tyhjää iskua. Kun kättä vaihdetaan joka iskulla eikä kahta tyhjää iskua peräkkäin sallita, kummankin käden palloparin yhteinen pitoaika ja yksittäisten pallojen pitoajat riittävät sekatilan osuuden laskemiseen. Kokeile vertailua 4 / 4[44]40 puolentoista iskun pitoajalla. Yksittäin jokainen pallo on otteessa 37,5 % ajasta. Valitse sitten B ja C. Oikealla ne palaavat aina yhdessä.
+A ja C palaavat kuuden iskun välein, B ja D neljän. Kun siirrät vain C:n heittohetkiä, sekatilan osuus kasvaa 70,8 prosentista 79,2 prosenttiin. Kun kädet vuorottelevat, kunkin pallon ensimmäiselle heitolle on kaksi mahdollista ajankohtaa nelosessa ja kolme kuutosessa. Viidestä vaihtoehdosta palloa kohden syntyy 625 aikataulua. Yksittäisten pallojen ja parien pitoajat jakavat ne 62 luokkaan. Kolmikot eivät tarkenna jakoa. Kun mittaat kaikkia neljää yhdessä, saat 66 luokkaa. [Kahdentoista iskun todistus](20260819100800_grip_algebra/analysis/studies/scheduled_shares.md) kertoo, miksi lyhyempi jakso ei riitä näillä ajoitussäännöillä, kun kummallakin kädellä on omat kaksi palloaan.
+
+Entä jos kiellät ensimmäisen kuvion kaksi peräkkäistä nollaa? Anna kummallekin kädelle kaksi omaa palloa, vuorottele käsiä ja jätä saman pallon heittojen väliin vähintään neljä iskua. Kahteen peräkkäiseen kaksoisheittoon kuluvat kaikki neljä palloa, joten seuraavat kaksi iskua jäävät tyhjiksi. Kun kiellät peräkkäiset tauot, myös peräkkäiset kaksoisheitot jäävät pois. Sekatilan osuuden laskemiseen riittävät silloin yksittäisten pallojen pitoajat ja kummankin käden palloparin yhteinen pitoaika. Kokeile vertailua 4 / 4[44]40 puolentoista iskun pitoajalla. Kukin pallo on otteessa 37,5 % ajasta. Valitse B ja C. Oikealla ne palaavat aina yhdessä.
 
 Vertaa kuviota 4 ensin kuvioon [44]0 ja sitten kuvioon (4,4). Yhden iskun pitoajalla jokainen pallo on kädessä neljäsosan ajasta. Sekatilan osuus laskee kummassakin vertailussa täydestä jaksosta puoleen. Kuviossa [44]0 yksi käsi ottaa molemmat pallot kerralla. Kuviossa (4,4) kumpikin käsi ottaa yhden. Pelkistä kirjaimista et näe tätä eroa.
 
@@ -154,7 +156,7 @@ Yhden iskun kohdalla rako sulkeutuu. Kiinniotto ja heitto osuvat yhteen. Kuudess
 
 Katso kuviota 42. Yksi pallo pysyy kädessä. Toinen käsi heittää joka toisella iskulla. Kun kiinniotto siirtyy välissä olevan iskun yli, sillä ei ole vastassaan heittoa, jonka kanssa vaihtaa paikkaa. Sen vuoro säilyy. Yksi hiljainen isku selittää, miksi sama kohta asteikolla merkitsee näille kahdelle kuviolle niin eri asioita.
 
-Mallissa voi sanoa tarkasti, mikä säilyy. Kiinnitä kunkin pallon reitti, pidot ja heittojen iskut. Valitse kaikille heitoille sama pitoaika ja mittaa se kellon kokonaisina aikayksikköinä. Kun pitoaika pysyy kahden peräkkäisen kokonaisen iskun välissä, nimettyjen pallojen kontaktitilat seuraavat toisiaan samassa järjestyksessä. Kaikki kiinniotot siirtyvät iskun sisällä yhdessä. Yksi vaihe pitenee viereisen kustannuksella, kunnes rajalla toinen häviää. [Lean-todistus](20260819100800_grip_algebra/analysis/lean/Juggling/ContactOrder.lean) sallii vertailtaville kelloille eri tikitystaajuudet.
+Kokeile kumpaakin kuviota ensin hieman yhtä iskua lyhyemmällä ja sitten hieman pidemmällä pitoajalla. Kummassa kuviossa kiinniotto ja irrotus vaihtavat paikkaa? Myöhemmin [Lean-todistus](20260819100800_grip_algebra/analysis/lean/Juggling/ContactOrder.lean) selittää, miksi järjestys säilyy kokonaisten iskujen välissä.
 
 Vaikeampi kysymys on, millä rajanylityksillä järjestys todella muuttuu. Jos heität iskulla $i$ korkeuden $h$, katso yhtä iskua ennen saman pallon seuraavaa heittoa. Lähteekö iskulla $i + h - 1$ toinen pallo? [Ensimmäisten 108 merkintäjonon](20260819100800_grip_algebra/analysis/lean/validation/external/order-short.json) joukossa ehto täyttyi 74 kertaa. Kun pitoaikoina oli puoli, yksi ja puolitoista iskua, sääntö ennusti [418 uudesta jonosta](20260819100800_grip_algebra/analysis/lean/validation/external/order-long.json) oikein kaikki 304 muutosta ja 114 ennallaan säilynyttä järjestystä.
 
@@ -222,7 +224,7 @@ Yritä poistaa kaikki vaihdot numeroilla nollasta yhdeksään ilman ykkösiä. J
 
 Kun palautat ykkösen, vastaan tulee toinen raja. Aseta ruutuun $j$ ykkönen ja anna pallon lentää puoli iskua. Arvolla $D = 1{,}5$ ruutuun $j + 2$ matkalla oleva pitkä heitto päättyy juuri samalla puoli-iskulla. Katso kuviota `123`. Kakkonen pitää syötetyn pallon vastaanottaneessa kädessä. Kolmonen tuo toisen pallon vastakkaiseen käteen täsmälleen samalla hetkellä.
 
-Pidennä pitkän heiton jälkeistä pitoaikaa arvoon 1,6. Kuviossa `13` toinen kiinniotto osuu nyt hetkeen 0,4 ja toinen hetkeen 0,5. Aikaistetussa versiossa lyhyt syöttö päättyi jo hetkellä $-0{,}6$. Kummassakin tapauksessa lasket neljässä iskussa kahdeksan muutosta. Sano pallon kirjain irrotuksen kohdalla ja sitten heti seuraavan tapahtuman kirjain. Toisessa versiossa kuulet saman kirjaimen peräkkäin.
+Pidennä pitkän heiton pitoaika 1,6 iskuun. Laske aika kuviossa `13` ykköselle varatusta iskusta. Kolmosena heitetty pallo saapuu nyt hetkellä 0,4. Lyhyen heiton kiinniotto osuu kiinteällä ajoituksella hetkeen 0,5 ja varhaisella irrotuksella hetkeen $-0{,}6$. Kummassakin versiossa on yhä kahdeksan muutosta neljän iskun aikana. Miten eron voisi kuulla?
 
 ### Kumpi pallo palaa ensin?
 
@@ -264,13 +266,13 @@ Oletetaan, että tallenteet alkavat eri hetkistä ja joku on vaihtanut pallojen 
 
 Kiinnitä pallojen reitit ja pidot. Anna kaikille lennoille sama rationaalinen pitoaika $D = k + f$, missä $k$ on kokonaisluku ja $0 < f < 1$. Heitot pysyvät iskuilla ja kaikki kiinniotot siirtyvät yhdessä iskun kohtaan $1 - f$. Iskun alkuosassa näet kokonaisluvulla $k$ lasketun tilan, loppuosassa luvulla $k + 1$ lasketun. Kun muutat lukua $f$ välin sisällä, vaiheiden kestot muuttuvat järjestyksen säilyessä. [Lean-todistus](20260819100800_grip_algebra/analysis/lean/Juggling/ContactOrder.lean) sallii jopa kahden eri tahtiin tikittävän kellon käytön. Rajalla toinen vaihe katoaa.
 
-Ykköskokeessa lyhyelle ja pitkälle heitolle on omat sääntönsä. [Kahden koeryhmän kaikissa 312 kuviossa](20260819100800_grip_algebra/analysis/lean/validation/short-flights.md) kiinteän lentoajan malli ja Juggling Lab antoivat arvolla $D = 1{,}6$ saman määrän muutoksia. Järjestys erosi 246 kuviossa. [Anna mallissa toiselle kädelle](20261221163750_the_mathematics_of_juggling_fi.html#text-9) pitoaikaa 1,4 iskua ja toiselle 1,6. Vaihda sitten pitoajat keskenään. [Aineiston 312 kuviosta 67:ssä](20260819100800_grip_algebra/analysis/lean/validation/clocks.md) vaihto ratkaisee, antavatko ajoitussäännöt saman järjestyksen. Arvolla $D = 1{,}25$ yksittäisissä näytteissä näkyi edelleen eroja, mutta kaikki sykliset järjestykset täsmäsivät. Simulaattorilta voi kysyä paljon tarkempia kysymyksiä, kun tietää, mitkä erot on valmis sivuuttamaan.
+[Otoksen 312 kuviossa](20260819100800_grip_algebra/analysis/lean/validation/short-flights.md) ykköset noudattavat omaa ajoitussääntöään, joten yhteistä pitoaikaa koskeva todistus ei päde. Kun $D = 1{,}25$, kiinteä malli ja Juggling Lab antoivat näytehetkillä eri tuloksia, vaikka kaikki sykliset järjestykset täsmäsivät. [Käsien eri pitoajoilla tehdyn kokeen](20261221163750_the_mathematics_of_juggling_fi.html#text-9) [tuloksista](20260819100800_grip_algebra/analysis/lean/validation/clocks.md) näet, miten 67 muutosta jakautuivat eri suuntiin.
 
 ### Kun simulaattorit ovat eri mieltä
 
 Kirjoita paperinauhaan monta kertaa peräkkäin 13 ja teippaa päät yhteen. Pane sormi ykköselle ja lue ääneen neljä numeroa. Siirrä sormea yksi kohta ja aloita alusta. Samaan rytmiin pääsee sisään kahdesta kohdasta. Kaksi jongleerausohjelmaa päätyy jälkimmäisellä lukutavalla samaan tulokseen. Ensimmäisellä ne ovat eri mieltä. Mistä etsisit syytä?
 
-Aloita laskeminen nollasta. Heitolla 1 pallo siirtyy toiseen käteen, joka heittää sen uudestaan yhden iskun kuluttua. Heitolla 3 aikaa on kolme iskua. Katso ensin kahta ensimmäistä riviä. Niillä näet [Juggling Labista](https://github.com/jkboyce/jugglinglab/tree/28a141ad37ae1101f9b0f5dc73f4b024bee231b8) ja [gswapista](https://github.com/yDgunz/gswap/tree/d14a538a4b8e90293a381a6c2dea0784a509624c) tallennetut tapahtumat. Kukin sarake näyttää yhden iskun heitot. Etene neljännesisku kerrallaan ja seuraa, mitkä pallot ovat käsissä.
+Vertaa kahta ylintä riviä, jotka on tallennettu [Juggling Labista](https://github.com/jkboyce/jugglinglab/tree/28a141ad37ae1101f9b0f5dc73f4b024bee231b8) ja [gswapista](https://github.com/yDgunz/gswap/tree/d14a538a4b8e90293a381a6c2dea0784a509624c). Ensimmäinen sarake näyttää iskun nolla heitot. Etene neljännesisku kerrallaan ja seuraa, mitkä pallot ovat käsissä.
 
 [Avaa vuorovaikutteinen versio](20261221163750_the_mathematics_of_juggling_fi.html#lab-5)
 
@@ -287,8 +289,6 @@ Valitse 312 ja vertaa pelkkiä heittokorkeuksia. Kaikilla kuudella rivillä näk
 [Vertailussa](20260819100800_grip_algebra/analysis/lean/validation/check_panel.mjs) ovat mukana kaikki kelvolliset yhdestä neljään numeroa pitkät merkinnät, joissa käytetään numeroita 1–5. Kaikki neljä ulkoista ohjelmaa antoivat samat heittokorkeudet 67 tapauksessa 112:sta. Kun seuraat yksittäisiä palloja koko jakson ajan, yhteisiä tuloksia jää 39. Kahdelta viimeiseltä riviltä voit tarkistaa erikseen sivuston animaattorin ja FM-1:n tulokset. Jokaiselta iskulta on neljä havaintoa. Niiden välissä tapahtuva vaihto voi jäädä huomaamatta.
 
 Kierrä nauha kahdesti sormen ympäri, niin saat kuviosta 13 merkinnän 1313. Siirrä sormea ja saat 3131. Kun yhdistät toistot ja eri kohdista alkavat merkinnät, jäljelle jää 30 kuvioperhettä. Neljässä perheessä kaikki neljä ulkoista ohjelmaa antoivat samat kontaktihistoriat jokaisella syötteellä. Kolmessatoista perheessä yksikään merkintä ei antanut kaikissa neljässä samaa tulosta. Muissa kolmessatoista tulos riippui kirjoitustavasta. Näistä luvuista voi päätellä vain vähän siitä, miten jokin muu simulaattori käyttäytyisi.
-
-Kun reitit täsmäävät, [anna käsille eri pitoajat](20261221163750_the_mathematics_of_juggling_fi.html#text-9). Kuviossa 13 sama kolmonen voi saapua käteen ennen ykköstä tai sen jälkeen.
 
 Anna myös irrotusten välin vaihdella. Alussa kummassakin kädessä on pallo ja kolmas on ilmassa. Vapautunut käsi ottaa kiinni pallon, joka oli jo ilmassa. Ajoita kiinniotto kahden peräkkäisen irrotuksen puoliväliin riippumatta siitä, kumpi käsi irrottaa seuraavaksi. Jos väli on 240 millisekuntia, kiinnioton kummallekin puolelle jää 120 millisekuntia. Jos väli on 40, jää 20. Kun [käsien vakioisten irrotusjaksojen suhde on irrationaalinen](20260819100800_grip_algebra/analysis/studies/polytempo-clocks.md), tämä vara voi käydä mielivaltaisen pieneksi, vaikka käsissä on koko ajan vähintään yksi pallo. Puolivälin valinta edellytti tietoa seuraavan irrotuksen ajankohdasta. Miten ajoittaisit kiinnioton, jos kuulisit merkin vasta irrotushetkellä?
 
@@ -308,11 +308,7 @@ Palauta kello alkuperäiseen tahtiin. Mitä voit muuttaa kuviossa, jos saat siir
 
 ### Kolme tapaa kääntää korttirivi
 
-Kun kortit ovat vielä pöydällä, kokeile kuviota `0134` takaperin. Oikealta lukien saat `4310`. Nelonen ja kolmonen lähettävät kumpikin pallon ruutuun nolla. Siirrä jokainen korkeus pallon määränpäähän ja lue uusi rivi renkaalla takaperin nollaruudusta lähtien. Saat kuvion `0413`. [Ajan kääntämistä käsittelevässä kokeessa](20261221163750_the_mathematics_of_juggling_fi.html#text-10) voit seurata, mitä kiinniottopareille tapahtuu, kun käännät ajan kahdesti.
-
-Käännä `531` toisella säännöllä. Lue oikealta ja vähennä jokainen numero yhdeksästä. Saat kuuden pallon kuvion `864`. Kun lasket alkuperäiset kolme palloa ja uudet kuusi yhteen, saat valitsemasi ylärajan. [Vaihda paperilla ylärajaa](20261221163750_the_mathematics_of_juggling_fi.html#text-11), niin summakin vaihtuu. Nyt voit jättää yksittäisen pallon paluumatkan sikseen ja kysyä, paljonko kustakin luvusta puuttuu ylärajasta.
-
-Pidä lopuksi kaikki kortit ja järjestä ne vapaasti. [Kosketusten aritmetiikassa](20261221163750_the_mathematics_of_juggling_fi.html#text-7) voit vertailla kelvollisia kehiä yksi kerrallaan. Jos seuraavaan musiikkijaksoon on vain kymmenen iskua, vie kehät [harjoitustaulukkoon](20261221163750_the_mathematics_of_juggling_fi.html#text-12). Voit tavoitella lyhyttä paluuaikaa, harvoja vaihtoja tai tiheitä kaksoiskiinniottoja. Mieti ensin, minkä äänen haluat yleisön kuulevan.
+Kuvittele, että [katsot filmiä takaperin](20261221163750_the_mathematics_of_juggling_fi.html#text-10). Millaiseksi heitoksi viimeinen kiinniotto muuttuu? Voit kääntää korttirivin ja [laskea kunkin korkeuden ylärajasta alaspäin](20261221163750_the_mathematics_of_juggling_fi.html#text-11). Voit myös pitää korkeudet ennallaan ja [sekoittaa kortit](20261221163750_the_mathematics_of_juggling_fi.html#text-7). [Harjoitustaulukossa](20261221163750_the_mathematics_of_juggling_fi.html#text-12) seuraava musiikin vaihdos ratkaisee, minkä järjestyksen tarvitset.
 
 ### Jongleerausta takaperin
 
@@ -352,13 +348,13 @@ Kun peilaat kaikki vanhat määräpaikat saman pisteen suhteen, eri paikat pysyv
 
 Aseta pöydälle neljä korttia, joissa on numerot 0, 2, 4 ja 6. Jätä nolla vasemmalle ja yritä asettaa muut kolme niin, että kukin kortti osoittaa eri paikkaan. Laske oikealle kortin luvun verran askeleita. Jatka rivin lopusta suoraan nollaan.
 
-Ota kakkoselta kaksi askelta. Päädyt kuutoseen. Kokeile nyt kuutosta. Täysi kierros vie neljä askelta ja jäljelle jäävät kaksi tuovat kakkoseen. Loput kortit osoittavat itseensä. Jokainen paikka varataan kerran. Korttien järjestystä valitessasi löysit myös paikkojen permutaation.
+Kun etenet kakkoselta kaksi askelta, päädyt kuutoseen. Kuutosen kuudesta askeleesta neljä vie täyden kierroksen ja loput kaksi takaisin kakkoseen. Muut kortit osoittavat itseensä. Jokainen paikka varataan kerran. Korttien järjestystä valitessasi löysit myös paikkojen permutaation.
 
 [Siirry kokeeseen](20261221163750_the_mathematics_of_juggling_fi.html#lab-7)
 
-Vaihda järjestykseksi `0642`. Keskiarvo on yhä kolme, ja laskeutumiskaaviossa samat kaksi paikkaa vaihtuvat keskenään. Pidä lentänyttä palloa kädessä yksi isku ennen sen vuoroa ja laske käsissä olevat pallot jokaisen iskun jälkeen. Kuviossa `0246` molemmat kädet tyhjenevät hetkeksi. Kuviossa `0642` käsissä on koko ajan yksi pallo. Vedä viiva viimeisestä kakkosesta ensimmäiseen nollaan.
+Vaihda kuvio `0246` kuvioon `0642`. Keskiarvo on yhä kolme, ja kakkonen ja kuutonen vaihtavat edelleen paikkaa laskeutumiskaaviossa. Taivuta korttirivi renkaaksi. Mikä kortti on nyt juuri ennen nollaa?
 
-Ilman ykkösiä voit laskea lyhyemmin. Aloita jokaisella iskulla yhdestä pallosta. Lisää yksi, jos kohdalla on kakkonen, ja vähennä yksi, jos seuraavana on nolla. Kakkosen pallo pysyy kädessä myös seuraavalla iskulla, jolloin se korvaa tavallisen kiinnioton. Kun nämä kumoavat toisensa, [laskukaavaan](20260819100800_grip_algebra/analysis/lean/validation/word-structure.md) jää vain kaksi vierekkäistä korttia.
+Kun pitoaika on yksi isku, [laskukaavan](20260819100800_grip_algebra/analysis/lean/validation/word-structure.md) lähtökohtana on yksi pallo kädessä. Lisää yksi kakkosen kohdalla ja vähennä yksi, jos seuraava kortti on nolla. Kuviossa `0642` lisäys ja vähennys osuvat samalle iskulle. Kuviossa `0246` kakkonen tuo käsiin toisen pallon ja kaksi iskua myöhemmin kuutonen jättää molemmat kädet tyhjiksi.
 
 Jätä pöydälle kakkonen ja nelonen ja ota pakasta toinen kumpaakin. Aseta ne järjestykseen [`2424`](../demo/holding_numerology/arithmetic.html#s=2424&k=1). Kaksinkertaista kaikki korkeudet ja kokeile sitten alkuperäisiä korkeuksia kolminkertaisina. Voit kertoa ne millä tahansa positiivisella kokonaisluvulla ja jokaiselle pallolle löytyy yhä oma paikka. Siirrä neloset vierekkäin järjestykseen `2244`. Ensimmäiseltä kakkoselta päädyt nyt neloselle, joka varaa saman paikan itselleen.
 
@@ -366,7 +362,7 @@ Palauta järjestys `2424` ja merkitse neloset lyijykynällä. Siirrä jokaista k
 
 Ota mukaan kolmas korkeus. Kuvion [`531`](../demo/holding_numerology/arithmetic.html#s=531&k=2) numeroiden summa on yhdeksän. Kun kaksinkertaistat korkeudet, saat summaksi kahdeksantoista. Senkin numerot summautuvat yhdeksäksi, vaikka nyt kaikki kolme palloa palaavat samaan paikkaan. Toimivassa kuviossa numeroiden summa on iskujen määrän ja pallojen määrän tulo. Kun lasket tulon numeroita yhteen, kunnes jäljelle jää yksi numero, saat sen digitaalisen juuren. Päällekkäisyyden huomaat vasta katsomalla korttien paikkoja.
 
-Syötä `23456` ja kokeile kolmea järjestystä. Käsissä olevien pallojen määrät pysyvät samoina. Seuraa nyt paluuaikaa. Voit lyhentää kolmenkymmenen iskun harjoituksen kymmeneen vaihtamatta yhtäkään korttia. Vie suurempi pakka [lajittelupöydälle](20261221163750_the_mathematics_of_juggling_fi.html#text-12).
+[Lajittelutaulukossa](20261221163750_the_mathematics_of_juggling_fi.html#text-12) voit pitää kortit ennallaan ja järjestää renkaat sen mukaan, kuinka pian pallot palaavat lähtöpaikoilleen.
 
 ### Voiko samoilla numeroilla jongleerata toisin?
 
@@ -384,27 +380,25 @@ Haku lopettaa haaran tutkimisen heti, kun toinen kortti vaatii jo varattua paikk
 
 ## 5. Kaikki otteet yhdellä kierroksella
 
-Käännä heittokortit nurin ja piirrä kunkin kortin taakse pallot, joita haluat pitää käsissä yhtä aikaa. Ehditkö käydä kaikki kortit läpi ennen kuin yksikään pallo joutuu odottamaan liian kauan?
+Käännä heittokortit nurin. Entä jos jokaisen taakse piirtäisit ne pallot, joita haluat pitää käsissä yhtä aikaa?
 
 ### Voiko kuution reitin jongleerata?
 
-Leikkaa paperista viisi kiekkoa ja kirjoita jokaiseen kirjain. Pane kaksi kiekkoa pöydälle ja loput syrjään. Siirrä kerrallaan yhtä kiekkoa niin, että pöydälle jää kaksi tai kolme. Yritä käydä läpi kaikki mahdolliset parit ja kolmikot ja palata alkuun. Valitse ensin yksi syrjässä olevista kirjaimista. Kuinka kauan se voi joutua odottamaan vuoroaan?
+Merkitse viisi paperikiekkoa eri kirjaimilla ja pane kaksi pöydälle. Lisää tai poista joka siirrolla yksi kiekko niin, että pöydälle jää kaksi tai kolme. Käy läpi kaikki parit ja kolmikot ja palaa alkuun. Valitse yksi puuttuvista kirjaimista. Kuinka monta siirtoa se saa odottaa?
 
-Koko kierrokseen riittää kaksikymmentä siirtoa. Voit valita parin kymmenellä tavalla ja jättää parin ulkopuolelle yhtä monella. Näin lyhyellä reitillä jokaisen siirron on tuotava esiin uusi yhdistelmä, kunnes viimeinen siirto sulkee kierroksen. Käy läpi [kahdenkymmenen siirron reitti](20261221163750_the_mathematics_of_juggling_fi.html#text-4) ja etsi pisin odotus. Yksi kirjain on poissa seitsemän siirtoa. Pidemmällä reitillä käytät kuusi ylimääräistä siirtoa tuttuihin yhdistelmiin. Nyt jokainen kirjain palaa viimeistään viidennellä siirrolla.
-
-Neljä siirtoa ei riitä. Katso alkuperäistä paria. Pöydälle pitäisi saada vielä kolme kirjainta, ja seuraavista neljästä siirrosta voit lisätä kirjaimen vain ensimmäisellä ja kolmannella. Kolmas kirjain pääsee pöydälle aikaisintaan viidennellä siirrolla. Lue nyt ääneen [Leanilla kirjoitettu väite](20260819100800_grip_algebra/analysis/lean/Juggling/Certificates.lean).
+Merkitse kierroksen pituutta kirjaimella $p$ ja pisintä sallittua odotusta kirjaimella $d$. [Leanissa väite kuuluu näin](20260819100800_grip_algebra/analysis/lean/Juggling/Certificates.lean).
 
 $$
 (\exists p,\, \mathrm{Feasible}\;5\;1\;p\;d) \iff 5 \le d
 $$
 
-Kun palloja on viisi ja yksi kosketus muuttuu kerrallaan, jokin jakso $p$ täyttää aikarajan $d$ täsmälleen silloin, kun sallit vähintään viisi siirtoa. Huomaa sana ”jokin”. Tiukimmalle aikarajalle todistus antaa jakson 26. Voisitko säästää kaksi siirtoa? [Kiinniottojärjestysten läpikäynti](20260819100800_grip_algebra/analysis/lean/validation/coverings.md) sulkee pois kaikki lyhyemmät reitit. [Seitsemällä kiekolla](20261221163750_the_mathematics_of_juggling_fi.html#text-13) lyhin reitti, jolla kukin palaa seitsemässä siirrossa, vaatii 80 siirtoa. [Yhdeksällä kiekolla](20261221163750_the_mathematics_of_juggling_fi.html#text-14) voit käydä kaikissa 252 tilassa täsmälleen kerran, ja jokainen kiekko palaa yhdeksässä siirrossa. Kokeile nyt reittiä palloilla. Mitä tavallisessa siteswapissa pitäisi muuttaa, jotta saisit käsiin edes yhden näistä kolmikoista?
+Kun viiden pallon otteista muuttuu kerrallaan yksi, *jokin* kierros täyttää ehdon täsmälleen silloin, kun sallit vähintään viiden askeleen odotuksen. Kuinka pitkä kierroksen on oltava? Laske siirrot [kehältä](20261221163750_the_mathematics_of_juggling_fi.html#text-4) ennen kuin katsot, mitä [kiinniottojärjestysten haku](20260819100800_grip_algebra/analysis/lean/validation/coverings.md) kertoo.
 
 ### Paluun geometria
 
 Peitä kiekon keskusta kolikolla. Valitse kehä ja seuraa sen vaaleaa kaarta myötäpäivään, kunnes väri palaa. Ylhäällä joudut ehkä jatkamaan laskua piirroksen aloitusmerkin yli. Tuskin pallo palaa vain siksi, että sinä käänsit sivua.
 
-Jokaisella viidellä pallolla on oma kehänsä. Yhdessä askeleessa vain yhden pallon tila vaihtuu. Kiinniotto lisää sen kirjaimen keskelle, irrotus poistaa sen. Pidä keskellä koko ajan kaksi tai kolme kirjainta. Pulma koskee sitä, mitkä pallot ovat käsissä yhtä aikaa. Voit ratkaista sitä viidellä kolikolla kääntämällä yhden kerrallaan.
+Kukin kehä kuvaa yhtä palloa. Vaalea kaari alkaa irrotuksesta ja päättyy seuraavaan kiinniottoon. Keskelle ilmestyy kiinniotossa kirjain ja irrotuksessa yksi katoaa.
 
 [Avaa vuorovaikutteinen versio](20261221163750_the_mathematics_of_juggling_fi.html#lab-4)
 
@@ -424,7 +418,7 @@ Kokeile samaa valintaa seitsemällä pallolla artikkelissa [Odottamisen matemati
 
 Kirjoita seitsemälle paperilapulle numerot yhdestä seitsemään. Vedä eteesi laput 5, 6 ja 7. Jätä loput neljä pöydän toiselle laidalle. Liu’uta ykkönen kolmen lappusi viereen ja työnnä se saman tien takaisin. Edessäsi on täsmälleen sama näkymä kuin hetki sitten. Minkä numeron otat seuraavaksi?
 
-Pidä kokeessa odotusrajana seitsemän. Etene askel kerrallaan. Alussa näet edessäsi numerot `567`. Toisella askeleella näet taas `567`. Ota vielä yksi askel, niin huomaat, minkä valinnan kaksi samanlaista kuvaa kätkivät.
+Pidä kokeessa odotusrajana seitsemän ja etene askel kerrallaan. Sekä alussa että toisen askeleen jälkeen näet edessäsi numerot `567`. Ota vielä yksi askel, niin huomaat, minkä valinnan kaksi samanlaista kuvaa kätkivät.
 
 [Siirry kokeeseen](20261221163750_the_mathematics_of_juggling_fi.html#lab-13)
 
@@ -438,7 +432,7 @@ Voit valita käsiisi kolme palloa 35 tavalla. Kun kädessä on neljä palloa, vo
 
 Laske raja kahdeksaan. Kierros pitenee 80 askeleeseen ja pisin odotus lyhenee kerralla seitsemään. Yritä saada paperilapuilla aikaan kahdeksan askeleen poissaolo. Kun päästät pallon irti, seuraava askel on kiinniotto. Sen jälkeen voit ottaa pallon kiinni joka toisella askeleella. Irrotuksesta paluuseen kuluu aina pariton määrä askelia. Kahdeksannen voit käyttää toiseen palloon. Silloin et voi ottaa kiinni palloa, josta päästit irti nollahetkellä.
 
-[Viidellä pallolla](20261221163750_the_mathematics_of_juggling_fi.html#text-4) luvut muuttuvat samaan tapaan. Kahdenkymmenen askeleen kierroksella yksi pallo odottaa seitsemän askelta. Lyhin kierros, joka takaa paluun viidessä askeleessa, vie 26 askelta. Kun olet löytänyt yhden tällaisen lyhimmän reitin, olet tietyssä mielessä löytänyt ne kaikki. Siirrä aloitusmerkkiä ja vaihda pallojen nimet samalla tavalla koko matkalla. Näin saat jokaisen lyhimmän ratkaisun viiden askeleen rajalla.
+Kuinka paljon valinnanvaraa [viiden pallon kehällä](20261221163750_the_mathematics_of_juggling_fi.html#text-4) oli? Ota lyhin kierros, jolla odotus kestää enintään viisi askelta. Siirrä aloitusmerkkiä ja nimeä pallot uudelleen samalla tavalla koko kierroksella. Näin saat kaikki lyhimmät ratkaisut.
 
 #### Kirjaa vain kiinniotot
 
@@ -486,7 +480,7 @@ Piirrä vielä viides ympyrä ja jätä se aluksi tyhjäksi. Aloita laskeminen s
 
 Leikkaa vielä kaksi lappua ja kirjoita niihin 8 ja 9. Valitse kokeessa yhdeksän palloa ja nosta odotusraja yhdeksästä yhteentoista. Kierroksen pituus pysyy 252 askeleessa. Voit valita nelikon 126 tavalla ja viisikon yhtä monella. Tällä kertaa käyt jokaisessa tilassa täsmälleen kerran. [Kokeile, miten saat koko kierroksen 18 kiinniotosta](20261221163750_the_mathematics_of_juggling_fi.html#text-14).
 
-Paperilla pidät neljää palloa yhtä helposti kuin kolmea. Jotta reitistä tulisi jongleerauskuvio, täytyisi vielä päättää, kuka palloja pitää, miten ne jakautuvat käsille ja paljonko aikaa muutosten välillä kuluu. [Tavallisessa kahden käden siteswapissa näillä oletuksilla](20261221163750_the_mathematics_of_juggling_fi.html#part-1) käsissä on enintään kaksi palloa. Paperilapuilla voit jatkaa koetta vielä siinäkin kohdassa, jossa kädet loppuvat kesken.
+Paperilla neljä palloa pysyy käsissä yhtä helposti kuin kolme. Palaa [kahden käden laskuun](20261221163750_the_mathematics_of_juggling_fi.html#text-6-9), jossa ykkösiä ei ole, kakkoset pidetään kädessä ja yhteinen pitoaika on enintään kaksi iskua. Käsissä on kerrallaan enintään kaksi palloa. Näitä kierroksia varten ainakin yhtä sääntöä on muutettava.
 
 ### Yhdeksän pallon kierros
 
@@ -536,7 +530,7 @@ Miksi joukkoja puuttuu seitsemän kerrallaan, kun siirto on viisi? Leikkaa paper
 
 #### Taita paperi toisin
 
-Paperilla näkyvät pallojen numerot. Jos haluat jongleerata tämän reitin, sinun täytyy vielä jakaa pallot käsille, valita lentoajat ja pitää välillä viittä palloa yhtä aikaa. Seuraavaa paperikoetta varten voit jakaa 126 paikkaa kolmeen 42 numeron riviin. Kierrätä numeroita kolmikoiden `123`, `456` ja `789` sisällä.
+Yhdeksän pallon kierroksella joutuisit pitämään välillä viittä palloa yhtä aikaa. Jatka paperilla. Jaa 126 kiinniottoa kolmeen 42 numeron riviin ja kierrätä numeroita kolmikoiden `123`, `456` ja `789` sisällä.
 
 Kokeile ensimmäiseksi riviksi tätä jonoa. Seuraava rivi alkaa kakkosella, koska ykkönen vaihtuu kakkoseksi.
 
@@ -550,7 +544,7 @@ Palaa seitsemään riviin. Jätä kaikki ykköset, kahdeksikot ja yhdeksiköt pa
 
 ## 6. Kuvion rekonstruointi
 
-Anna valmis paperiliuska ystävälle ja pyydä häntä peittämään siitä suurin osa. Osaat jo rakentaa kierroksen. Kuinka paljon sinun pitää nähdä tunnistaaksesi juuri tämän kierroksen?
+Anna ystävän pitää lukua. Kuulet jokaisen kiinnioton silloinkin, kun et näe, mikä pallo tuli alas.
 
 ### Montako palloa täytyy seurata?
 
@@ -600,7 +594,7 @@ Valitse yksi piilossa oleva pallo. Tiedät jo jotakin sen seurasta, vaikka et vi
 
 [Tyhjentävässä haussa](20260819100800_grip_algebra/analysis/lean/validation/reconstruction.md) palloille 1 ja 3 jää yksi täydennys. Kokeile palloja 1 ja 2. Jälleen vaihtoehtoja on vain yksi. Siirrä aloituskohtaa kahdeksantoista kiinnioton verran. Saat saman tuloksen pareille 2 ja 4 sekä 2 ja 3. Jatka näin seitsemän vaihtuvan numeron ympäri. Sinulla on nyt neljätoista paria, jotka määräävät tämän kierroksen, vaikka sallisit kaikki mahdolliset epäsymmetriset vaihtoehdot. Muiden 22 parin osalta kysymys on ilman symmetriaoletusta vielä auki.
 
-Jätä rengas vain ykköseen. Laskuri näyttää edelleen yhtä, mutta lue nyt sen alla oleva rivi. Tiedät, minkä symmetrisen kierroksen näit. Vielä on auki, määräävätkö nuo neljätoista merkintää yksinään loput 112 kiinniottoa.
+Jätä rengas vain palloon 1. Laskuri näyttää edelleen yhtä. Lue sen alla oleva rivi. Tällä kertaa laskuri on sulkenut pois vain muut symmetriset kierrokset.
 
 ### Kun kiinniotto jää näkemättä
 
@@ -660,7 +654,7 @@ Kuvittele, että ensimmäinen kiinniotto hukkuu meluun mutta kuulet kaskadin toi
 
 Ensimmäinen kuva antaa lähtötilanteen. Kirjaa uudet pallon ja lähimmän käden parit, joiden etäisyys alittaa rajan tiedoston yksiköissä. Rajalla 0,11 saat pallon 1 vasemmalla. Rajalla 0,14 saat ensin pallon 3 oikealla ja sitten pallon 1 vasemmalla. Rajalla 0,17 saat vain pallon 3. Pallo 1 on jo alussa rajan sisällä.
 
-Raja vaikutti havaintosarjaan kaikissa 68 jaksossa. Ruutuun 22 merkityn pisteen voit tarkistaa, jos joku merkitsee kiinniotot, irrotukset ja pudotukset erikseen samaan aikaan kuvatulle videolle.
+Etäisyysrajan muutos vaikutti havaintosarjaan kaikissa 68 jaksossa. Palaa mielessäsi ruutuun 22. Piste tarkoitti, että näit jonkin muun pallon jäävän käteen. Ennen kuin tulkitset etäisyysmittausta näin, vertaa sitä kiinniottoihin, irrotuksiin ja pudotuksiin, jotka on merkitty erikseen samaan aikaan kuvatulle videolle.
 
 ### Kymmenen iskua kuvion tunnistamiseen
 
@@ -726,7 +720,7 @@ Pidä pitoaikana neljä askelta ja vertaa merkkejä. Kumpikaan kuvio ei käy til
 
 Vertaa kaikkia askelpareja heti kyseisen askeleen tapahtumien jälkeen. Pareja on 3 600. Niistä 1 024:ssä samat pallot ovat samoissa käsissä. Vain pareissa 48 / 24 ja 49 / 25 jokaisen nimetyn pallon seuraava tapahtuma, käsi ja odotusaika täsmäävät. Nämä kaksi hetkeä kuuluvat samaan vaihtoväliin. Jos saat vaihtaa A:n ja C:n nimet keskenään koko loppuajaksi, löydät vielä kymmenen paria alkaen parista 20 / 26.
 
-Lyhennä pitoaika yhteen askeleeseen. Nyt ote täsmää 2 715 parissa. Nimettyjen pallojen kaksi vaihtokohtaa pysyvät paikoillaan. Syyn löydät kirjaamalla kunkin pallon seuraavan irrotuksen. Jos seuraava tapahtuma on kiinniotto, lisää jäljellä olevaan aikaan yhteinen pitoaika. Jos se on irrotus, tiedät jo vastauksen. Voit laskea myös toiseen suuntaan millä tahansa molempiin rytmeihin sopivalla yhteisellä pitoajalla. [Todistuksessa](20260819100800_grip_algebra/analysis/lean/Juggling/Switching.lean) pallo pysyy kiinniottavassa kädessä irrotukseen asti.
+Lyhennä pitoaika yhteen askeleeseen. Nyt ote täsmää 2 715 parissa. Vertaa seuraavia tapahtumia uudestaan. Kun pidät pallojen nimet ennallaan, jäljelle jäävät yhä vain parit 48 / 24 ja 49 / 25. Syyn löydät laskemalla, paljonko aikaa kunkin pallon seuraavaan irrotukseen on. Jos kiinniotto tulee ensin, lisää sitä edeltävään aikaan yhteinen pitoaika. Voit laskea myös toiseen suuntaan millä tahansa kumpaankin rytmiin sopivalla yhteisellä pitoajalla. [Todistuksessa](20260819100800_grip_algebra/analysis/lean/Juggling/Switching.lean) pallo pysyy kiinnioton jälkeen samassa kädessä irrotukseen asti.
 
 Vertaa nyt neljän ja viiden askeleen pitoaikoja. Neljän askeleen pidolla molemmat kätesi ovat tyhjinä rytmissä H yhteensä 28 askelta ja rytmissä O 32. Viiden askeleen pidolla luvut ovat 20 ja 26. Ero on tässä tempossa viidesosasekunti. Kokeile kuutta. Ero pienenee taas. Heti kun pitoaika ylittää viisi askelta, rytmissä H neljä uutta pitoparia alkaa osua ajallisesti päällekkäin. Siksi aika, jonka molemmat kädet ovat tyhjinä, lyhenee rytmissä H hitaammin kuin rytmissä O. Näillä rytmeillä ero on suurimmillaan tasan viiden askeleen kohdalla, vaikka käyttäisit myös askelten murto-osia.
 
@@ -756,7 +750,7 @@ Palaa yhdeksän ruudun kehälle ja valitse askeleeksi yksi. Peitä paikat 0, 3 j
 
 Voitko päätellä muutosten määrästä, kuinka monen eri kolmikon alle vaihtoehdot kätkeytyvät? Viidentoista iskun jaksolla [kahdella rivillä](20260819100800_grip_algebra/analysis/studies/overlap.md#words-and-erased-positions) on kummallakin viisi vaihtoehtoa. Toisella rivillä ne piilevät viiden eri korttikolmikon alla. Toisella riittää neljä kolmikkoa, sillä yksi niistä kätkee kaksi vaihtoehtoa.
 
-Yhdistä yhdeksän iskun epälineaarinen rivi alun seitsemän iskun riviin. Valitse kullakin iskulla korkeus niin, että sen jakojäännökset yhdeksällä ja seitsemällä ovat juuri näiden rivien luvut. Saat 63 iskun kierroksen, jossa kolmen kortin muutoksia on 861. Parhaalla vakioaskeleella niitä on vain 420. Voit jatkaa samalla tavalla korvaamalla seitsemän esimerkiksi luvuilla 49, 343 ja edelleen kaikilla seitsemän korkeammilla kokonaislukupotensseilla.
+Palaa epälineaariseen riviin `015348672` ja aseta sen pariksi `0246135`. Valitse kullakin iskulla luvuista 0–62 se korkeus, jonka jakojäännökset yhdeksällä ja seitsemällä ovat esillä olevien korttien luvut. Saat 63 iskun kierroksen, jossa kolmen kortin muutoksia on 861. Parhaalla vakioaskeleella niitä on 420. Voit korvata seitsemän millä tahansa seitsemän positiivisella kokonaislukupotenssilla.
 
 Peitä nyt kellokuvan alin raita. Kolmesta otteesta kukin kestää oman kierroksensa ensimmäisen kolmanneksen. Kun taajuudet ovat $1$, $\sqrt{2}$ ja $1+\sqrt{2}$, mitkä tahansa kaksi palloa ovat pitkällä aikavälillä yhtä aikaa otteessa yhdeksäsosan ajasta. Kuinka usein kaikki kolme osuvat yhteen?
 
