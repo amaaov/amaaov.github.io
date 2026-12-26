@@ -46,6 +46,8 @@ Distance counts differing signs at matched positions. In 53 each label occurs tw
 
 A complete loop therefore detects one wrong sign in either score. With 534, two candidates within one error of the same reading would differ in at most two places, which is impossible. In 53 take two sequences differing on just the two A throws. Flipping one of those signs leaves a tie. With known missing positions, any one erasure in 53 or any three in 534 can be filled uniquely. These guarantees assume alignment. Losing the position of a throw changes the problem.
 
+When the start and labels are hidden, the [phase-free test](frontier.md#unknown-phase) needs seven consecutive signs for either score.
+
 ## Q70. An observer hypothesis
 
 Randomize the 20 sequences uniformly, including the shared ones only once. Give the observer the phase, labels, heights and list of possible sequences. Show only five signed observations, starting on 4 or 5. Mask the rest of the trajectory and require a single full-sequence choice. Five observations starting on 5 have just 16 distinct readings, since B–3 repeats and all 16 label assignments remain distinct. With perfect readings the best possible accuracy is 16/20 against 20/20 starting on 4. The prediction is higher accuracy from 4. Six observations should remove the information advantage. Record incorrect and unreadable signs separately in a second test with video. Extra cues such as the release angle could remove the ambiguity.

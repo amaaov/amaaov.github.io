@@ -6,6 +6,8 @@ A grip tells us what is held now. The same grip can leave different balls due ne
 
 [Foundations](foundations.md) separates the first-step, sphere and queue proofs from finite searches. [Recognition](recognition.md) gives the finite clock criterion, the degree bound and the observation orders with crossings. The [eight-label calculation](../lean/validation/observations.md) attains 144 changes at deadline seven and gives a 156-change witness at deadline nine.
 
+[Research by question](open-results.md) links the latest proofs, finite tests and outstanding measurements.
+
 ## Model assumptions
 
 1. Choose a fixed domain of labelled objects and a [criterion for holding](criteria.md). The grip examples use direct retention. Each object contributes one bit, even with several holders. A shared object's last release changes that bit. A transfer may change the holder without changing the bit. Record missing observations separately. Keep guidance, environmental support and a requirement to return separately available when a task distinguishes them.

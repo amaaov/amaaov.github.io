@@ -80,6 +80,8 @@ On a closed labelled cycle in which every free spell ends, the full free interva
 
 At release rate $\lambda=N/T$ the free exposure per release is $(n-2+V/T)/\lambda$. At fixed $\lambda$ **adding a prop forces this average upward** even if the vacancy fraction changes, since it is strictly between zero and one on each finite record. At equal vacancy fractions the increment is exactly $1/\lambda$. No particular label need wait longer. For example, start with A and B in the hands. Repeat the hand word `LLRR` with unit gaps and midpoint catches. With three props catch `CACB`. With four catch `CADB`. Both assignments close and everyone returns. A and B each stay free for 1.5 beats in both scores. In the first, C makes two flights of 1.5 beats. In the second, C and D each make one flight of 3.5 beats. The hands have identical booking times.
 
+[Real exposure sums](frontier.md#exposure) give the exact loss at each off-centre catch and an unequal-gap construction for every inventory of four or more.
+
 ### Averages can conceal the weakest exchange
 
 At three props without immediate recatches, the prop caught in gap $j$ was released one gap earlier. Its free duration is $F_j=W_{j-1}+v_j$. Repeat widths 2 and 6 with midpoint waits 1 and 3. The two free durations are 7 and 5. The ratio of totals is $1/3$, the ordinary mean of the two ratios is $13/35$ and the smaller ratio is $1/7$. Repeat the two-gap timing as many times as needed for the labels to return.

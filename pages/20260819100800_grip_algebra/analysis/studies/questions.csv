@@ -1,5 +1,5 @@
 id,title,scope,project_status,refs
-Q01,Return to the pure set,H001–H003 · R001,Finite truncations bounded and limiting recurrence proved in Lean for fixed positive weights. History dependence permits infinite mean. See foundations.md.,Kac LPW Lump
+Q01,Return to the pure set,H001–H003 · R001,Lean proves the fixed-weight recurrence and preservation for history-dependent choices with unit expected potential drop. Other policies can have infinite mean. See foundations.md.,Kac LPW Lump
 Q02,CentralLevels,H006 · tours,Even parity sum in Reductions.lean. Tour link and odd central levels theorem still open in Lean.,Cube
 Q03,CountingLaw,H011–H013 · R004,Written reverse-rank bijection and Lean flush lemma. Full enumeration equality in Lean open.,Drops Cards
 Q04,ClosedQueueCharacterization,H011–H013 · H020,Fixed cut in ClosedQueue.lean. Candidate queues for uncertain phases and reverse rank checks in foundations.md.,Drops JEP Primitive
@@ -8,16 +8,16 @@ Q06,Topology of the mixed complex,H006 · H008,MixedSphere.lean proves the zero-
 Q07,FiveDeadline and SevenOptimum,H006 · tours,Reduced five-label kernel exclusion and executable seven-label searches in Windows.lean. Full tour proof open.,Cube Ucycle
 Q08,TightTour as a family,H006 · tours,Open family. At eleven any nontrivial shift requires a 42- or 66-catch block. See continuation.md.,Cube Ucycle Euler Knuth
 Q09,Nine-label asymmetry,H006 · reconstruction,Open. Test the trivial stabilizer after removing cyclic starts and global renamings. See validation/symmetry.md.,Knuth Cube
-Q10,Prime passing asymptotics,H012 · H016 · H020,Literature lead. Fix hand count and a definition of prime before comparing growth rates.,Passing Prime Multi
-Q11,Pinwheel density 5/6,H022 · H028–H030,Literature lead. Slot capacity differs from simultaneous packets. Establish a reduction before transferring a density bound.,Chan Wheel Fix
-Q12,Real periods and complexity,H028–H030,Literature lead. Compare real deadlines with the integer clock only after specifying rounding.,RealWheel WheelCost
-Q13,Short repeating schedules,H022 · H028–H030,Literature lead. A finite state cycle gives existence but need not give a short period.,RealWheel
-Q14,Stronger pinwheel bound,H022 · H028,Refutation reported by Fujiwara et al. Section 5. Original certificate not reproduced.,Wheel RealWheel
-Q15,Fraenkel’s conjecture,H021 · H024 · H027,Literature lead. Check which disjoint floor sequences also satisfy hand capacity.,Fraenkel Sturm
+Q10,Prime passing asymptotics,H012 · H016 · H020,One-ball passing count and two-ball lower bound in the cited paper. Prime walks require a state convention.,Passing Prime Multi
+Q11,Pinwheel density 5/6,H022 · H028–H030,One release and one freely selectable task per slot give a direct reduction. Packet schedules need a separate model.,Chan Wheel Fix frontier.md
+Q12,Real periods and complexity,H028–H030,Periodic test for rational deadlines. Lean checks the extension from one cycle of return distances given the rate bound.,RealWheel WheelCost frontier.md
+Q13,Short repeating schedules,H022 · H028–H030,A finite integer age automaton gives a product bound. See frontier.md for the sharper literature bound under a density assumption.,RealWheel frontier.md
+Q14,Stronger pinwheel bound,H022 · H028,Independent Ruby and Julia exclusion over 49 days for minimum six. Lean checks the density arithmetic and local crossing condition.,Wheel RealWheel frontier.md
+Q15,Fraenkel’s conjecture,H021 · H024 · H027,For a slot partition with common dwell d alternating hands need ceil(d/2) places each. Assigned task routes remain open.,Fraenkel Sturm
 Q16,"Lonely Runner, common origin",H023 · H028 · H093,For speeds one through five verified the common-start maximum 1/6. General case unresolved here.,Runner Fifteen phase_offsets.json
-Q17,Lonely Runner with adversarial phase,H027–H029,Exact maximum for the specified offsets of Blanco et al. The minimization over all offsets is outside this check.,Runner phase_offsets.json
+Q17,Lonely Runner with adversarial phase,H027–H029,Exact maximum for the specified offsets of Blanco et al. Phase nets bound the remaining minimization by their covering radius.,Runner phase_offsets.json
 Q18,Littlewood’s two-ratio question,H093,Literature lead. Finite near returns cannot decide an infinite limit.,Weyl TwoClock
-Q19,Identical local counts and spectrum,H025–H026 · H059–H060,Five-hit census through 28. Dilation defeats arbitrary finite local width with equal spectrum. See recognition.md.,Kabel Homo PSD
+Q19,Identical local counts and spectrum,H025–H026 · H059–H060,Five-hit census through 28 and odd exclusion through 81. Dilation defeats arbitrary finite local width with equal spectrum. See recognition.md.,Kabel Homo PSD
 Q20,PacketRisk and anticipatory control,H009 · H017 · H031–H040,Empirical. Collect matched release counts and exposure durations before testing differences in failure rates.,Partner Cascade KM
 Q21,Material memory and nonlinear cost,H059 · H067–H074,Empirical. Drive the same sample with X and Y in random order and measure residual deflection before each strike.,PSD Review Fill Rain
 Q22,Finitely many elastic collisions,H075–H080,Literature lead. A sequence of impacts on a fixed floor has different assumptions from isolated elastic bodies.,Billiards Many Disks
@@ -25,9 +25,9 @@ Q23,Photon pairs and an emitting box,H081–H090 · R020–R021,Model algebra H0
 Q24,Finite work from finite information,H094–H099 · R022,Model inequalities H094-H099 checked. They do not measure heat in a particular apparatus.,Quantum Erase Bit Finite Resource
 Q25,Unique step and distinct heights,H011–H013 · affine rows,Known slope count after shifting the landing multiplier. Lean checks the gcd conditions and uniqueness from two heights.,hybrids.md
 Q26,Three-position changes,H011–H013 · permutations,Written degree formula and characterization of equality. Lean checks the normalized arithmetic and additive reduction.,hybrids.md
-Q27,Nonlinear maxima and products,Q26 · hybrid schedules,At length 63 the product attains 861 and a difference argument bounds the degree by 1081. Exact maximum open.,hybrids.md
+Q27,Nonlinear maxima and products,Q26 · hybrid schedules,At length 63 the product attains 861 and a difference argument bounds the degree by 1037. Exact maximum open.,hybrids.md
 Q28,Capacity two for three clocks,H093 · simultaneous contacts,Phase envelope proved in writing. Lean checks integer-grid exclusion and folded density monotonicity. Area checks cover 7320 parameter pairs.,hybrids.md
-Q29,Rational bias and finite recognition,Q28 · window observations,Exact zero-phase bias with Lean bounds and Lean threshold for finite indexed timestamps with free offsets. Missed indices remain open.,hybrids.md
+Q29,Rational bias and finite recognition,Q28 · window observations,Exact zero-phase bias with Lean bounds and Lean threshold for finite indexed timestamps with free offsets. A finite missed-index budget permits an offset interval union.,hybrids.md
 Q30,Three erased heights,Q26 · recovery,Known inventory gives the coset correction. Partial lists and height lifts counted by a generating function in recognition.md.,hybrids.md
 Q31,Which joint shares determine mixed time?,Q28 · sign projection,For four labels with crossings allowed and heights 4 through H >= 5 the order ranges from zero to four by rest limit and dwell. See recognition.md for exact measurement assumptions.,signs.md closed_observations.md scheduled_shares.md
 Q32,Must one prop stay free throughout?,Q31 · quantifiers,No. Sampling can hide either order. Successive two-holder observations admit a finite candidate recursion.,continuation.md Opportunities.lean
@@ -47,29 +47,32 @@ Q45,Does a grid reveal more than its individual rows?,Q25 · Q40,Odd additive bo
 Q46,Do the intervention predictions survive rehearsal?,Q35 · Q44,Contrast equal grip with visible bookings and phase-locked with drifting cues. Empirical measurements and adaptive marking remain open.,observer.md
 Q47,When may one hold move?,Q31 · Q39,Other labels set the window. An edit must fit the whole symmetric difference. Lean checks the three-label edit. A six-beat phase law includes packet ties.,harmonization.md Coordination.lean
 Q48,How many changes can occur in any order?,Q06 · Q31,At depth k the maximum independent set of flips and the longest like run both have size n-2k. Arbitrary-step buffering differs.,harmonization.md
-Q49,What is the joint phase tolerance?,Q47 · Q48,Persistent labels on sliding intervals give an exact test. Lean checks the mixed-sign choice step. Equal-length arcs give a sharp bound at fixed period.,harmonization.md
-Q50,Can separate rhythms recover the margin?,Q49,At the deepest odd band isolated changes permit gap subtraction. Short individual excursions raise the supremum.,harmonization.md
-Q51,Does the count trace suffice at larger widths?,Q50,Four labels have matching counts and separate rhythms with different radii. Physical routing remains open.,harmonization.md
+Q49,What is the joint phase tolerance?,Q47 · Q48,Lean checks independent choices for arbitrary depth. Equal-length arcs give a sharp bound at fixed period. Coupled shifts require a different test.,harmonization.md frontier.md
+Q50,Can separate rhythms recover the margin?,Q49,At the deepest odd band isolated changes permit gap subtraction. Lean verifies the minimum given the histogram decomposition.,harmonization.md frontier.md
+Q51,Does the count trace suffice at larger widths?,Q50,Four labels have matching counts and separate rhythms with different radii. Two places per hand suffice for fixed return routes. Clearance remains open.,harmonization.md frontier.md
 Q52,How does hand capacity change the optimum?,Q39 · Q49,A minimum empty interval shifts the optimal cascade hand ratio. The rehearsal prediction is untested.,harmonization-experiments.md
 Q53,Can a rest be the coordination target?,Q46 · Q47,The common core of a prescribed rest is determined. Cue precision and perceived harmony remain open.,harmonization-experiments.md
 Q54,What changes under a one-prop hand limit?,Q48 · Q52,Three or more props force alternating count changes during continuous mixed retention. Excluding immediate returns leaves n-2 candidates.,polytempo.md
 Q55,Which marginal release rates are compatible?,Q54,Rate conservation and the half-share label cap suffice in the unrestricted limiting model without immediate recatches.,polytempo.md
 Q56,Can all five rates be pairwise incommensurable?,Q55,Three returning words give bounded waits and a positive timing margin without a common tick.,polytempo.md
-Q57,Does the odd-denominator law require a beat?,Q49 · Q52,The sharp bound on total margin divided by free exposure survives irregular releases. Lean proves the finite tick inequality and equality case. Individual ratios can differ.,polytempo.md Coordination.lean
+Q57,Does the odd-denominator law require a beat?,Q49 · Q52,Real gap identity and exact slack checked in Lean. Unequal release gaps attain the optimal worst flight ratio for every n above three.,polytempo.md Coordination.lean frontier.md
 Q58,Can persistence coexist with zero uniform margin?,Q29 · Q57,Two rigid irrational clocks separate event frequency from vacancy overlap time. Midpoints preserve the sign.,polytempo-clocks.md
-Q59,How little must releases move to separate them?,Q58,Half the desired minimum gap is the sharp displacement budget through the mean merged gap for the two specified clocks.,polytempo-clocks.md
+Q59,How little must releases move to separate them?,Q58,Sharp budget for the specified pair of clocks. Lean proves an online rule for fixed-order tick windows with variable separations.,polytempo-clocks.md frontier.md
 Q60,Do planned and adaptive timing produce the same observations?,Q53 · Q59,Cue timing and uncertainty are needed to distinguish advance scheduling from reactive compensation. Rehearsal and listener tests remain open.,polytempo-clocks.md
-Q61,What does a minimum individual duration cost?,Q49 · Q50,Sharp radius for active labels in the deepest odd band. The optimum stops decreasing at a minimum of T/(2n). Lean checks the integer budget.,harmonization.md Coordination.lean
+Q61,What does a minimum individual duration cost?,Q49 · Q50,Common floor optimum and unequal-floor counterexamples to pivot optimality. General label-dependent optimum open.,harmonization.md Coordination.lean frontier.md
 Q62,How many earlier returns can wait together?,Q54 · Q55,With two unit-capacity hands the maximum is n−3. Immediate recapture raises it by one.,return-order.md
 Q63,Does the mean survive an observation cut?,Q57 · Q62,Age accounting gives the exact correction. Eventual return alone fails to imply convergence.,return-order.md CatchAge.lean
-Q64,Which lists of intervening catches are realizable?,Q03 · Q04 · Q63,The mean and a landing permutation suffice. Ranking free props counts all marked words under either recapture rule.,return-order.md
-Q65,How far can return counts spread?,Q63 · Q64,Sharp maximum and variance at fixed written period. The sum of ongoing ages recovers variance over a closed cycle.,return-order.md CatchAge.lean
-Q66,What can change at fixed hand timings?,Q56 · Q65,Five props admit matched per-label release counts and mean free durations with distinct return distributions. Perception remains open.,return-order.md
-Q67,Do pooled ages recover the waiting distribution?,Q63 · Q65,Lean proves recovery of each tail count and the correction at open cuts. The histogram alone forgets order.,return-order.md CatchAge.lean
+Q64,Which lists of intervening catches are realizable?,Q03 · Q04 · Q63,Marked count via free-list ranks. Ruby and Julia count words with deadlines through period six and cap eight.,return-order.md frontier.md
+Q65,How far can return counts spread?,Q63 · Q64,Exact finite variance sets with a deadline. An endpoint bound characterizes when a two-value distribution is sharp.,return-order.md CatchAge.lean frontier.md
+Q66,What can change at fixed hand timings?,Q56 · Q65,Five props can match each hand and label in both hold and flight duration distributions while varying intervening catches. Perception remains open.,return-order.md frontier.md
+Q67,Do pooled ages recover the waiting distribution?,Q63 · Q65,Lean proves the tail identity and open-cut correction. Each missing single-release snapshot can remove at most one entry per age bin.,return-order.md CatchAge.lean
 Q68,How do tied catches change the wait?,Q63 · Q67,Lean proves the packet balance including open cuts. Splitting one pair adds one incidence. Estimate sensitivity to video resolution.,poi-windows.md Poi.lean
-Q69,Which throws identify the full spin sequence?,Q31 · Q42,Connectivity tests agreement between rules. Exact fixed-phase windows for 53 and 534 verified. Unknown phase and changes of rule remain open.,poi-windows.md Cascades.lean
+Q69,Which throws identify the full spin sequence?,Q31 · Q42,Unknown phase with signs alone gives seven throws for either score. One wrong sign needs fifteen or fourteen. Rule changes remain open.,poi-windows.md Cascades.lean frontier.md
 Q70,Does the first observed height matter to viewers?,Q69,The five-throw advantage of starting on 4 in 534 is combinatorial. Test reconstruction with occlusions and errors.,poi-windows.md
 Q71,Does reversing spin change release timing?,Q56 · Q69,Two 534 scores give twelve and zero sign changes across dwell. Compare release errors within performers and control for launch angle.,poi-windows.md
 Q72,Which flights determine the signed event score?,Q64 · Q66,With the release word fixed each even neutral cycle leaves exactly one independent bit. One post-release count per such cycle suffices.,signed-events.md FlightInverse.lean
 Q73,Can we guarantee an opening without knowing its place?,Q53 · Q72,The release and flight sums fix the number of empty cuts. Individual locations can remain unresolved.,signed-events.md flight_inverse.py
-Q74,How few observations retain every distinction in a score library?,Q42 · Q72,Exact fixed-tick search on marked Gravilator examples separates sign and count from labelled and holder observations. Unknown phase remains open.,signed-events.md retention_probes.mjs
+Q74,How few observations retain every distinction in a score library?,Q42 · Q72,Exact fixed-tick search on marked Gravilator examples separates sign and count from labelled and holder observations. See Q77 for consecutive windows at unknown phase.,signed-events.md retention_probes.mjs
+Q75,How many counts protect a score against one lost flight?,Q72 · Q73,Minimum arc plan for one loss. Two arbitrary erasures or one unlocated error can defeat even complete post-release counts.,one-missing-flight.md FlightLoss.lean frontier.md
+Q76,Can two timed openings be reserved together?,Q53 · Q73,Pair constraints handle joint requests. Lean checks ordered action windows with unequal recovery delays.,one-missing-flight.md OpeningClock.lean frontier.md
+Q77,How long must an observer watch without a starting cue?,Q74,Unknown phase with a common prop renaming in the 600/6 group requires 89 held ticks or 61 holder ticks. Sample jitter remains open.,one-missing-flight.md unmarked.mjs frontier.md

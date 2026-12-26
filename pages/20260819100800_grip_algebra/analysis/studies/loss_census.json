@@ -1,0 +1,83 @@
+[
+  {
+    "period": 1,
+    "words": 6,
+    "records": 6,
+    "ambiguous_flight": 5,
+    "unique_score": 1,
+    "fixed_probe_counts": {
+      "0": 1,
+      "1": 5
+    }
+  },
+  {
+    "period": 2,
+    "words": 18,
+    "records": 108,
+    "ambiguous_flight": 56,
+    "unique_score": 34,
+    "fixed_probe_counts": {
+      "0": 1,
+      "1": 4,
+      "2": 13
+    }
+  },
+  {
+    "period": 3,
+    "words": 48,
+    "records": 1158,
+    "ambiguous_flight": 297,
+    "unique_score": 777,
+    "fixed_probe_counts": {
+      "0": 1,
+      "1": 3,
+      "2": 15,
+      "3": 29
+    }
+  },
+  {
+    "period": 4,
+    "words": 130,
+    "records": 9540,
+    "ambiguous_flight": 1984,
+    "unique_score": 6972,
+    "fixed_probe_counts": {
+      "0": 1,
+      "1": 6,
+      "2": 47,
+      "3": 42,
+      "4": 34
+    }
+  },
+  {
+    "period": 5,
+    "words": 326,
+    "records": 64340,
+    "ambiguous_flight": 10440,
+    "unique_score": 50010,
+    "fixed_probe_counts": {
+      "0": 1,
+      "1": 20,
+      "2": 107,
+      "3": 120,
+      "4": 65,
+      "5": 13
+    }
+  },
+  {
+    "period": 6,
+    "words": 720,
+    "records": 445248,
+    "ambiguous_flight": 34008,
+    "unique_score": 382602,
+    "fixed_probe_counts": {
+      "0": 1,
+      "1": 43,
+      "2": 370,
+      "3": 182,
+      "4": 105,
+      "5": 15,
+      "6": 4
+    }
+  }
+]

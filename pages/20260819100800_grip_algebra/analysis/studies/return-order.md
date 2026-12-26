@@ -90,6 +90,8 @@ Now repeat seven irregular gaps of 210, 360, 240, 310, 270, 440 and 340 ms with 
 
 This gives a controlled test of the proposed counterpoint analogy. Keep hand events fixed, vary only which waiting prop returns, and measure whether an observer distinguishes the scores. Compare visible labels with masked labels. No choice of return order establishes a preference, a physically executable trajectory or a universal definition of harmony.
 
+The [seven-phase pair](frontier.md#matching-the-whole-distribution) also matches the entire distribution of individual free durations for each label and hand. The [deadline census](frontier.md#returns) gives attainable variance sets with a cap.
+
 ## Q67. Can the whole waiting distribution be recovered?
 
 After every catch record the ages of the m open free intervals, measured in intervening catches. Across a closed cycle let B(d) count the appearances of age exactly d for each positive integer d. Every wait of length K passes through ages 1 to K once each. Consequently

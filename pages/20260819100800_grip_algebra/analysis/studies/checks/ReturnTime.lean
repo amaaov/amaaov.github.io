@@ -158,6 +158,70 @@ theorem returnTime :
   rw [← funext (recurrence p), eq] at h
   linarith
 
+-- Histories are newest first. The next distribution may depend on the
+-- entire history, including labels no longer visible in the current grip.
+abbrev Policy (n : ℕ) := List (Fin n) → Cube n → Fin n → ℝ
+
+variable (q : Policy n)
+
+def adaptive : ℕ → List (Fin n) → Cube n → ℝ
+  | 0, _, _ => 0
+  | t+1, h, x =>
+    if x = corner false ∨ x = corner true then 0
+    else 1 + ∑ i, q h x i * adaptive t (i::h) (toggle i x)
+
+-- Equal expected potential drop at every mixed history is sufficient.
+-- Zero conditional probabilities are allowed.
+theorem preserved (valid : ∀ h x i, 0 ≤ q h x i)
+    (drift : ∀ h x, ¬(x = corner false ∨ x = corner true) →
+      expected p x = 1 + ∑ i, q h x i * expected p (toggle i x))
+    (h : List (Fin n)) (x : Cube n) :
+    (⨆ t, adaptive q t h x) = expected p x := by
+  have pos (y : Cube n) : 0 ≤ expected p y :=
+    le_ciSup (finite p y) 0
+  let C := ∑ y : Cube n, expected p y
+  have cap (y : Cube n) : expected p y ≤ C :=
+    Finset.single_le_sum (f := expected p) (fun z _ => pos z) (Finset.mem_univ y)
+  have bound (t : ℕ) (g : List (Fin n)) (y : Cube n) :
+      0 ≤ adaptive q t g y ∧ adaptive q t g y ≤ expected p y ∧
+      (t : ℝ) * (expected p y - adaptive q t g y) ≤ C * adaptive q t g y := by
+    induction t generalizing g y with
+    | zero => simp [adaptive, pos]
+    | succ t ih =>
+      rw [adaptive]
+      split
+      · rename_i cornerHit
+        have zero := recurrence p y
+        rw [stop, if_pos cornerHit] at zero
+        simp [zero]
+      · rename_i mixed
+        have step := drift g y mixed
+        have lower := Finset.sum_nonneg (s := Finset.univ) fun i _ =>
+          mul_nonneg (valid g y i) (ih (i::g) (toggle i y)).1
+        have upper := Finset.sum_le_sum (s := Finset.univ) fun i _ =>
+          mul_le_mul_of_nonneg_left (ih (i::g) (toggle i y)).2.1 (valid g y i)
+        refine ⟨by linarith, by linarith, ?_⟩
+        have tail := Finset.sum_le_sum (s := Finset.univ) fun i _ =>
+          mul_le_mul_of_nonneg_left (ih (i::g) (toggle i y)).2.2 (valid g y i)
+        simp only [mul_left_comm (q g y _) (t : ℝ), mul_left_comm (q g y _) C,
+          ← Finset.mul_sum, mul_sub, Finset.sum_sub_distrib] at tail
+        rw [Nat.cast_succ, step]
+        have top := cap y
+        rw [step] at top
+        linarith
+  have bounded : BddAbove (Set.range fun t => adaptive q t h x) := by
+    exact ⟨expected p x, by rintro _ ⟨t,rfl⟩; exact (bound t h x).2.1⟩
+  apply le_antisymm (ciSup_le fun t => (bound t h x).2.1)
+  by_contra! less
+  obtain ⟨t,ht⟩ := exists_nat_gt
+    (C * expected p x / (expected p x - ⨆ j, adaptive q j h x))
+  rw [div_lt_iff₀ (sub_pos.mpr less)] at ht
+  have below := le_ciSup bounded t
+  have hc : 0 ≤ C := le_trans (pos x) (cap x)
+  exact (not_le.mpr ht) (le_trans (mul_le_mul_of_nonneg_left (sub_le_sub_left below _)
+    (Nat.cast_nonneg t)) (le_trans (bound t h x).2.2 (mul_le_mul_of_nonneg_left (bound t h x).2.1 hc)))
+
 end
 end Passage
 #print axioms Passage.returnTime
+#print axioms Passage.preserved

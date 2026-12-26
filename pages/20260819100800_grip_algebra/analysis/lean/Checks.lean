@@ -246,3 +246,18 @@ example : (choices [[1,1],[1,1]]).length = 4 ∧
 #print axioms HoldingTopology.FlightInverse.commonShifts
 #print axioms HoldingTopology.FlightInverse.oneProbe
 #print axioms HoldingTopology.FlightInverse.emptyCount
+
+open HoldingTopology.FlightInverse in
+example : (flight 3 [1,1] 0 false, flight 3 [1,1] 0 true) = (5,3) ∧
+          (flight 3 [1] 0 false, flight 3 [1] 0 true) = (4,4) := by decide
+#print axioms HoldingTopology.FlightInverse.twoDistances
+#print axioms HoldingTopology.FlightInverse.equalFillings
+
+#print axioms HoldingTopology.OpeningClock.localRule
+#print axioms HoldingTopology.OpeningClock.guaranteed
+#print axioms HoldingTopology.PhaseBand.independent
+#print axioms HoldingTopology.PhaseBand.firstSurplus
+#print axioms HoldingTopology.Deadlines.finitePeriod
+#print axioms HoldingTopology.Deadlines.deficit
+#print axioms HoldingTopology.Deadlines.online
+#print axioms HoldingTopology.TradeBound.obstruction

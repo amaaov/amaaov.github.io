@@ -67,7 +67,7 @@ export function records(scene) {
   return {sign,count,held,holder}
 }
 
-function census() {
+export function catalogue() {
   const groups = new Map()
   let ticks = 0
   for (const code of Object.values(examples)) {
@@ -77,6 +77,11 @@ function census() {
     groups.get(key).push(records(scene))
     ticks += scene.period
   }
+  return {groups,ticks}
+}
+
+function census() {
+  const {groups,ticks} = catalogue()
   const scenes = ['Cascade','Fixed hands'].map(key => compile(examples[key]))
   assert.deepEqual(records(scenes[0]),records(scenes[1]))
   const distance = scenes.map(scene => nearest(scene,70).distance)

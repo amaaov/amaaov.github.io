@@ -107,7 +107,9 @@ Each label has the same cyclic rhythm in both scores, up to rotation. Every catc
 
 In the first score, cells 1 through 3 have no label free throughout. A is held in cell 1 and C in cell 3, while B and D cover all three. No two adjacent cells lose either kind of persistent label. Thus $R_1=1/2$. In the second score every triple retains both kinds, but cells 3 through 6 have no persistent free label. Thus $R_1=1$. Both tests use zero-based indices. The [rotation check](checks/harmonization-survey.mjs) translates complete rows independently and reproduces both thresholds.
 
-The same separation works at every width of at least two. Add $k-1$ permanently held and $k-1$ permanently free labels to lift the pair to $B_k$. For extra width, add permanently held labels. This relaxes the lower bound on the four varying labels while leaving the upper bound at three. The first failures exhibited above are both on the all-held side. This extension allows stationary objects. Whether a specified physical routing protocol admits a matched pair requires a separate check.
+The same separation works at every width of at least two. Add $k-1$ permanently held and $k-1$ permanently free labels to lift the pair to $B_k$. For extra width, add permanently held labels. This relaxes the lower bound on the four varying labels while leaving the upper bound at three. The first failures exhibited above are both on the all-held side. This extension allows stationary objects.
+
+For the four varying labels, route A and C back to the left hand and B and D back to the right in both scores. Give each hand two places. A and C never overlap in either nominal trace, so even one place suffices on the left. The free intervals are 7, 4, 4 and 1 beats respectively in both scores, with no transfer. Each hand still fits two under arbitrary independent phase shifts. This [route check](checks/test_frontier.py) concerns occupancy. A common flight ceiling of seven covers both, while the peak count of three excludes two single-place hands. Clearance and physical reach require trajectories.
 
 ## Q61. What if a brief excursion must last at least u?
 

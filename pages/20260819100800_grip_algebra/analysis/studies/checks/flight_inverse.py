@@ -22,8 +22,8 @@ def probes(s):
     return tuple(c[0] for c in cycles(destinations(s)) if len(c) % 2 == 0)
 
 
-def _paths(s, flights, known):
-    """Independent lists of allowed closed paths, or None for a contradiction."""
+def constraints(s, flights, known=None):
+    """Closed paths by cycle and signed displacements, or None for a contradiction."""
     pi = destinations(s)
     p = len(pi)
     if len(flights) != p or any(type(f) is not int or f < 1 for f in flights):
@@ -63,14 +63,15 @@ def _paths(s, flights, known):
     if any((step[j] == 1) != (step[j-1] == -1) for j in range(p)):
         return
 
-    return choices
+    return choices, step
 
 
 def openings(s, flights, known=None):
     """Describe all release cuts without expanding the Cartesian product."""
-    choices = _paths(s, flights, known)
-    if choices is None:
+    result = constraints(s, flights, known)
+    if result is None:
         return None
+    choices, _ = result
     status = [None] * len(s)
     unresolved = []
     for options in choices:
@@ -88,9 +89,10 @@ def openings(s, flights, known=None):
 
 def recover(s, flights, known=None):
     """Yield every matching score. An impossible observation yields no scores."""
-    choices = _paths(s, flights, known)
-    if choices is None:
+    result = constraints(s, flights, known)
+    if result is None:
         return
+    choices, _ = result
     p = len(s)
     for paths in product(*choices):
         q = [0] * p

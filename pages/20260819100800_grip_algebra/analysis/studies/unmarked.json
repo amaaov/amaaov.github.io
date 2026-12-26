@@ -1,0 +1,94 @@
+{
+  "ticks": 239063,
+  "groups": 189,
+  "layers": {
+    "sign": {
+      "classes": 319,
+      "singles": 285,
+      "needWindow": 60,
+      "fullPeriod": 0,
+      "longest": {
+        "key": "750/4",
+        "classes": 2,
+        "singles": 2,
+        "ticks": 436
+      },
+      "sixProps": {
+        "classes": 18,
+        "singles": 17,
+        "ticks": 291,
+        "markedBlock": {
+          "classes": 18,
+          "start": 82,
+          "ticks": 63
+        }
+      }
+    },
+    "count": {
+      "classes": 328,
+      "singles": 300,
+      "needWindow": 62,
+      "fullPeriod": 0,
+      "longest": {
+        "key": "240/1",
+        "classes": 2,
+        "singles": 2,
+        "ticks": 231
+      },
+      "sixProps": {
+        "classes": 19,
+        "singles": 19,
+        "ticks": 89,
+        "markedBlock": {
+          "classes": 19,
+          "start": 224,
+          "ticks": 17
+        }
+      }
+    },
+    "held": {
+      "classes": 330,
+      "singles": 304,
+      "needWindow": 64,
+      "fullPeriod": 0,
+      "longest": {
+        "key": "240/1",
+        "classes": 2,
+        "singles": 2,
+        "ticks": 231
+      },
+      "sixProps": {
+        "classes": 19,
+        "singles": 19,
+        "ticks": 74,
+        "markedBlock": {
+          "classes": 19,
+          "start": 49,
+          "ticks": 13
+        }
+      }
+    },
+    "holder": {
+      "classes": 335,
+      "singles": 313,
+      "needWindow": 65,
+      "fullPeriod": 0,
+      "longest": {
+        "key": "200/1",
+        "classes": 2,
+        "singles": 0,
+        "ticks": 165
+      },
+      "sixProps": {
+        "classes": 19,
+        "singles": 19,
+        "ticks": 61,
+        "markedBlock": {
+          "classes": 19,
+          "start": 143,
+          "ticks": 1
+        }
+      }
+    }
+  }
+}

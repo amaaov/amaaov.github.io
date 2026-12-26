@@ -24,3 +24,8 @@ import Juggling.Coordination
 import Juggling.CatchAge
 import Juggling.Criteria
 import Juggling.FlightInverse
+import Juggling.FlightLoss
+import Juggling.OpeningClock
+import Juggling.PhaseBand
+import Juggling.Deadlines
+import Juggling.TradeBound

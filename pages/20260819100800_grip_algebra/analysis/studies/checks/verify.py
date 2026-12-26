@@ -103,6 +103,7 @@ def verify():
     assert ids == [f'Q{i:02d}' for i in range(1, len(ids)+1)]
     assert all(None not in row and all(row.values()) for row in questions)
     assert sorted(re.findall(r'\bQ\d+\b', (study/'backlog.md').read_text())) == sorted(ids)
+    assert re.findall(r"^- (Q[0-9]+) ", (study/"open-results.md").read_text(), re.M) == ids
     with redirect_stdout(StringIO()):
         values = catalogue.run()
         cuts.check()
@@ -141,7 +142,10 @@ def verify():
                               ('polytempo', [sys.executable, '-B', 'polytempo.py']),
                               ('return_order', [sys.executable, '-B', 'return_order.py']),
                               ('flight_census', [sys.executable, '-B', 'flight_census.py']),
+                              ('loss_census', [sys.executable, '-B', 'loss_census.py']),
                               ('retention_probes', ['node', 'retention_probes.mjs']),
+                              ('unmarked', ['node', 'unmarked.mjs']),
+                              ('renamed', ['node', 'renamed.mjs']),
                               ('harmonization', ['node', 'harmonization-survey.mjs']),
                               *[(name, ['node', name+'.mjs']) for name in
                                 ('holder-return', 'observer', 'assemblies', 'ornament', 'gravilator', 'poi_windows')]]:

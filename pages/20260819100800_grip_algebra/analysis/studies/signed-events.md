@@ -90,6 +90,8 @@ The [search](checks/retention_probes.mjs) merges identical complete records, the
 
 Even the holder record can leave the motion unresolved. Cascade and Fixed hands agree at every tick on which hand holds each prop. At 0.70 seconds their nearest centres are 0.26 m apart in one scene and effectively coincident in the other. The [geometric argument](sampling.md) explains the missing information. This experiment measures separation within a finite library. A new performance, an unknown starting phase, an unregistered catch between ticks or a change in holder names can invalidate the proposed samples.
 
+[One missing flight](one-missing-flight.md) extends the inverse to an erased distance and the camera test to an unknown starting phase.
+
 ## Evidence and limits
 
 [FlightInverse.lean](../lean/Juggling/FlightInverse.lean) checks the local rule, cycle closure, invariance of the shifts across closed choices, the count of independent seeds, recovery from one probe and the empty-cut identity under its permutation and balance hypotheses. The chronological derivation, reconstruction of the paired shifts and sharp worst-case construction are written arguments. The Lean results concern the equations. The code and the finite simulator search have separate executable checks.

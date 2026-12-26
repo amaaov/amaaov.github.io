@@ -14,6 +14,19 @@ For probabilities $(1/2,1/3,1/6)$ the waits after flipping the respective labels
 
 **Uniform marginals do not suffice.** At three labels, start by choosing uniformly. In a mixed state exactly one label differs from the other two. Flip that label with probability $r$ and otherwise choose uniformly between the others. Symmetry makes every named choice marginally uniform. The mean is $1+1/r$ for $0<r\le1$. At zero the return never happens. For a history-dependent example use $r_j=1/(j+1)$ on the $j$th opportunity after entry. The probability of surviving $k$ opportunities is $1/(k+1)$. The return is almost sure but the mean diverges. A common positive lower bound $\delta$ on every conditional label probability restores finiteness by the chance at least $\delta^n$ of a prescribed path to a corner within each block of $n$ moves.
 
+### History can preserve the mean
+
+Keep the first flip law and let u be the original expected wait from each state with time zero eligible. At every mixed history choose a distribution whose expected next u equals the current u minus one. The distribution may depend on the entire record. At three labels with uniform baseline weights, u is three on every mixed state. Choose the minority label with probability one third. Give the other two thirds to just one of the majority labels, chosen by the previous flips. The mean first return remains four even though a conditional choice can have probability zero.
+
+[Passage.preserved](checks/ReturnTime.lean) proves this for the recursive waits. Write V(t) for the truncated adaptive wait at a history and C for the sum of u over the finite cube. Induction gives
+
+~~~text
+0 ≤ V(t) ≤ u
+t (u − V(t)) ≤ C V(t).
+~~~
+
+At a mixed node the difference at the next horizon is the weighted sum of the child differences. Multiplying by t uses the induction hypothesis. The remaining copy of the difference costs at most C, paid by the one elapsed step. Hence the supremum equals u. The algebra needs only nonnegative weights and the local identity. Interpreting weights as probabilities additionally requires normalization. The [drift criterion](open-results.md) permits cancellation in expectation when finite mean is already known.
+
 ## A closed form for each starting grip
 
 Write $X$ for the held set and $p(S)=\sum_{i\in S}p_i$. With the same independent positive probabilities, the expected wait with time zero eligible is
