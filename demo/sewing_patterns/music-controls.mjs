@@ -3,13 +3,12 @@ import { voices, techniques } from "./music.mjs";
 const $=id=>document.getElementById(id);
 const amount=el=>el.valueAsNumber/100;
 
-export function mixerControls(changeVolume) {
+export function mixerControls() {
   const channels=voices.map((voice,i)=>{
     const row=document.createElement("div"),label=document.createElement("label");
     const role=document.createElement("span");
     const slider=Object.assign(document.createElement("input"),{type:"range",value:"85"});
     slider.setAttribute("aria-label",voice+" volume");
-    slider.oninput=()=>changeVolume(i,amount(slider));
     label.append(voice,role,slider);
     const technique=document.createElement("select");
     technique.setAttribute("aria-label",voice+" technique");

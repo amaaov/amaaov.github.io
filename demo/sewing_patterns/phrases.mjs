@@ -11,16 +11,17 @@ export function phrase({phase,bar,free,roles,root,pitch,theme,random,pick,width,
   const events=[];
   const hook=phase==="Theme";
   const chord=[0,2,4,6];
+  const spread=.78+.22*width;
   for(const [voice,role] of roles.entries()) {
     if(role==="Rest") continue;
     const lead=role==="Solo";
-    const place=[-.2,0,-.55,.29,.5][voice];
-    const pan=voice===1?0:width*(place+.35*(2*random()-1));
-    const drift=voice===1?0:(random()-.5)*width;
+    const place=[0,0,-.78,.36,.78][voice];
+    const pan=voice===1?0:spread*(place+.18*(2*random()-1));
+    const drift=voice===1?0:(random()-.5)*spread*(voice===0?.8:.38);
     const technique=playing[voice];
-    function play(beat,note,length,accent=1,stroke=technique) {
+    function play(beat,note,length,accent=1,stroke=technique,position=pan) {
       const level=(lead?.94:.62)*(.82+.18*random())*accent;
-      events.push({voice,beat,note,length,level,pan,drift,technique:stroke,touch:.25+.75*random()});
+      events.push({voice,beat,note,length,level,pan:position,drift,technique:stroke,touch:.25+.75*random()});
     }
     const times=()=>loose(random,pick(floating)*(lead?.72:1.55),voice===2||lead?0:random()*.65);
     const tone=offset=>pitch(root+offset);
@@ -33,12 +34,15 @@ export function phrase({phase,bar,free,roles,root,pitch,theme,random,pick,width,
       case 0: {
         // Close-position sevenths over a separate bass. Short upbeats answer the pad.
         const cluster=chord.map(k=>tone(k+7)).map(n=>n>67?n-12:n);
-        if(technique==="Broken") cluster.forEach((n,j)=>play(groove[j],n,1.65,.92));
+        // Interleave chord tones across the stage, keeping each pitch in place.
+        const chordNote=(j,t,length,accent)=>play(t,cluster[j],length,accent,technique,
+          pan+spread*[-.82,.54,-.54,.82][j]);
+        if(technique==="Broken") cluster.forEach((_,j)=>chordNote(j,groove[j],1.65,.92));
         else if(technique==="Pulse") {
-          for(const t of [0,1.5,3]) for(const n of cluster) play(t,n,.68,.8);
-        } else cluster.forEach((n,j)=>play(free?.07*j:0,n,free?4.6:3.85,.78));
+          for(const t of [0,1.5,3]) cluster.forEach((_,j)=>chordNote(j,t,.68,.8));
+        } else cluster.forEach((_,j)=>chordNote(j,free?.07*j:0,free?4.6:3.85,.78));
         if(lead) for(const [i,t] of times().entries()) play(t,cluster[i%4]+12,1.4,.78);
-        if(!free && technique==="Cloud") for(const t of [.5,2.5]) for(const n of cluster.slice(1)) play(t,n,.24,.8);
+        if(!free && technique==="Cloud") for(const t of [.5,2.5]) for(let j=1;j<4;j++) chordNote(j,t,.24,.8);
         break;
       }
       case 1: {

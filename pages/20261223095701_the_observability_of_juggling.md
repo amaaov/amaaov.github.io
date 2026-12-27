@@ -114,7 +114,7 @@ In a [second experiment](20261223095701_the_observability_of_juggling/weak-signa
 
 A click can also come from the way you listen. Try the [recovery clock](../demo/holding_calculator/index.html#restart). Start ready and take away every thirty-first opportunity, beginning at tick zero. Imagine a click at each tick when the hand is ready and has to wait. With thirty ticks between catches at best, you get a click every thirty-one ticks. Set the minimum to thirty-one and you get just the first click. At thirty-two, the second click comes at tick 961.
 
-Now take the single click and feed it back at full strength with a delay of thirty-one ticks. In the [synthetic recording](20260819100800_grip_algebra/analysis/studies/atlas/index.html#Q89) the samples match the first run exactly. Keep the line going into the delay alongside the one coming out. Only one of the two runs has a second wait.
+Now take the single click and feed it back at full strength with a delay of thirty-one ticks. In the [synthetic recording](20260819100800_grip_algebra/analysis/studies/atlas/index.html#Q89) the samples match the first run exactly. Keep the line going into the delay alongside the one coming out. Only one of the two runs has a second wait. In [The Memory of Zero](20261227143940_the_memory_of_zero.html), even two hands that catch equally often can miss each other on every beat.
 
 ## A test for the next rehearsal
 

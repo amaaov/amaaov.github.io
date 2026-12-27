@@ -14,7 +14,7 @@ const modes={
   Wistful:{scale:[0,2,3,5,7,9,10],bpm:70,brightness:3400,changes:[[0,3,6,0],[0,6,3,0],[0,2,3,6]]},
   Sad:{scale:[0,2,3,5,7,8,10],bpm:62,brightness:2150,changes:[[0,5,3,4],[0,6,5,4],[0,3,5,4]]}
 };
-const phases=["Drift","Solo","Together","Theme","Free play","Echoes","Silence"];
+const phases=["Drift","Solo","Together","Theme","Free play","Echoes","Rest"];
 const themes=[[0,.75,1.5,2.75],[0,2,2.75,3.5],[.5,1.5,2.25,3],[0,.5,1,3.5],[0,1.25,1.75,2.5],[0,.25,2.5,3.25]];
 
 // A trim scales a generated value above its minimum. Feedback stays independent.
@@ -39,7 +39,7 @@ export function score(seed,choice="Journey") {
     if(!bag.length) bag=voices.map((_,i)=>i);
     solo=bag.splice(Math.floor(random()*bag.length),1)[0];
     theme=Array.from({length:4},()=>pick([0,1,2,4,5,6]));
-    lengths=[pick([1,2,3]),pick([2,3,4]),pick([2,4,6]),8,pick([3,4]),3,1];
+    lengths=[pick([1,2,3]),pick([2,3,4]),pick([2,4,6]),8,pick([3,4]),1,1];
     opening=pick([[2,0],[4,1],[1,3],[3,0],[0,4],[2,1],[4,2],[3,2]]);
     groove=pick(themes);
     register=pick([0,-12,-12]);
@@ -48,7 +48,7 @@ export function score(seed,choice="Journey") {
     style=techniques.map(pick);
   }
   function cast(phase) {
-    if(phase==="Echoes" || phase==="Silence") return voices.map(()=>"Rest");
+    if(phase==="Echoes" || phase==="Rest") return voices.map(()=>"Rest");
     if(phase==="Drift") return voices.map((_,i)=>i===opening[0]?"Solo":i===opening[1]?"Support":"Rest");
     if(phase==="Solo") return voices.map((_,i)=>i===solo?"Solo":pick(["Rest","Rest","Support"]));
     if(phase==="Free play") {
@@ -62,7 +62,7 @@ export function score(seed,choice="Journey") {
     const phase=phases[section];
     if(section===0 && !bar) begin();
     const free=["Solo","Drift","Free play"].includes(phase);
-    if(!bar && phase!=="Echoes" && phase!=="Silence")
+    if(!bar && phase!=="Echoes" && phase!=="Rest")
       tap=60/bpm*(free?pick([Math.SQRT1_2,Math.sqrt(2),.75]):pick([.5,.75,1.5]));
     if(!bar || phase==="Free play" || phase==="Theme" && bar===4) {
       roles=cast(phase);
@@ -89,7 +89,8 @@ export function score(seed,choice="Journey") {
     const playing=touch.map((name,i)=>overrides[i]||name);
     const events=phrase({phase,bar,free,roles,root,pitch,theme,random,pick,width:fx.width,
       playing,groove,register,drum:overrides[3]});
-    const result={mood,phase,bar,bpm,roles,fx,events,tonic:key};
+    const duration=(phase==="Rest"?60:240)/bpm;
+    const result={mood,phase,bar,bpm,duration,roles,fx,events,tonic:key};
     if(++bar===lengths[section]) {bar=0;section=(section+1)%phases.length;}
     return result;
   };

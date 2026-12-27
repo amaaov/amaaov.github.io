@@ -12,8 +12,15 @@ export function musicPlayer(seed) {
   key.value=seed;
   for(const name of moods) mood.add(new Option(name,name));
   let follow=true;
-  const panel=mixerControls((i,level)=>{if(mix) ramp(mix.channels[i],level);});
+  const panel=mixerControls();
   const {channels}=panel;
+  const faders=[...channels.map(c=>c.slider),$("nature")];
+  faders.forEach((slider,i)=>{
+    slider.oninput=()=>{
+      if(slider.id==="nature") $("natureValue").textContent=slider.value+"%";
+      if(mix) ramp(mix.channels[i],slider.valueAsNumber/100);
+    };
+  });
   key.oninput=()=>{ follow=false; };
   $("useSeed").onclick=()=>{ follow=true; key.value=seed; };
   $("newMusic").onclick=()=>{
@@ -60,7 +67,7 @@ export function musicPlayer(seed) {
       const bar=compose(panel.settings());
       mix.play(bar,next);
       queue.push({bar,at:next});
-      next+=240/bar.bpm;
+      next+=bar.duration;
     }
     while(queue.length && queue[0].at<=now+.075) display(queue.shift().bar);
   }
@@ -85,11 +92,11 @@ export function musicPlayer(seed) {
         await ctx.resume();
         mix=ensemble(ctx,key.value);
         mix.out.gain.value=master();
-        channels.forEach(({slider},i)=>mix.channels[i].gain.value=slider.valueAsNumber/100);
+        faders.forEach((slider,i)=>mix.channels[i].gain.value=slider.valueAsNumber/100);
         mix.out.connect(ctx.destination);
         compose=score(key.value,mood.value);
         queue=[];
-        next=ctx.currentTime+.06;
+        next=ctx.currentTime+($("nature").valueAsNumber?1.2:.06);
         schedule();
         timer=setInterval(tick,180);
       } else if(action==="stop" || !paused) {

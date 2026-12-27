@@ -1,3 +1,4 @@
+import { nature } from "./nature.mjs";
 import { instruments, noise } from "./instruments.mjs";
 import { voices } from "./music.mjs";
 import { seedNumber } from "./layout.mjs";
@@ -54,6 +55,17 @@ export function ensemble(ctx,seed) {
   send.connect(hall);
   echo.connect(hall);
   hall.connect(filter("lowpass",3700)).connect(space).connect(bus);
+  // Short reflections reach the opposite ear before the diffuse tail.
+  // Keep them on the room return, outside the tempo delay's feedback loop.
+  const walls=ctx.createChannelSplitter(2),early=ctx.createChannelMerger(2);
+  send.connect(filter("highpass",270)).connect(filter("lowpass",4800)).connect(walls);
+  for(const side of [0,1]) {
+    const bounce=ctx.createDelay(.05);
+    bounce.delayTime.value=side?.014:.023;
+    walls.connect(bounce,side);
+    bounce.connect(early,0,1-side);
+  }
+  early.connect(gain(.56)).connect(space);
 
   const bass=filter("lowshelf",142),cutoff=filter("lowpass",3200),drive=gain(.07);
   const compressor=ctx.createDynamicsCompressor();
@@ -67,7 +79,12 @@ export function ensemble(ctx,seed) {
   cutoff.connect(saturate(4,.4)).connect(drive).connect(compressor);
   compressor.connect(saturate(1.42,.85)).connect(gate).connect(out);
 
+  // Keep the landscape outside the musical gate and delay, under master volume.
+  const background=gain(.5);
+  background.connect(out);
+  const shore=nature(ctx,seedNumber("nature/"+seed),background);
   function play(bar,at) {
+    shore(at+bar.duration);
     const {fx,bpm,phase}=bar;
     const beat=60/bpm;
     const smooth=(param,target,seconds=.36)=>param.setTargetAtTime(target,at,seconds);
@@ -82,9 +99,9 @@ export function ensemble(ctx,seed) {
     smooth(space.gain,fx.room);
     smooth(delay.delayTime,fx.delay,.22);
     smooth(feedback.gain,fx.feedback,.14);
-    if(phase==="Echoes" && bar.bar===2) {
-      gate.gain.setValueAtTime(1,at);
-      gate.gain.linearRampToValueAtTime(0,at+4*beat);
+    if(phase==="Echoes") {
+      gate.gain.setValueAtTime(1,at+2*beat);
+      gate.gain.linearRampToValueAtTime(0,at+bar.duration);
     }
     if(phase==="Drift" && !bar.bar) {
       gate.gain.setValueAtTime(0,at);
@@ -92,5 +109,5 @@ export function ensemble(ctx,seed) {
     }
     for(const event of bar.events) note(event,at+event.beat*beat,beat,fx);
   }
-  return {out,channels,play};
+  return {out,channels:[...channels,background],play};
 }

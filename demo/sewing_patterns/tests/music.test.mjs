@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { score, voices, moods } from "../music.mjs";
+import { clarinet, rate } from "../clarinet.mjs";
 
 const bars=(seed,mood,n)=>Array.from({length:n},score(seed,mood));
 test("a music seed replays the arrangement, including solos and mix automation",()=>{
@@ -8,7 +9,7 @@ test("a music seed replays the arrangement, including solos and mix automation",
   assert.deepEqual(a,bars("linen","Journey",120));
   assert.notDeepEqual(a,bars("flax","Journey",120));
   assert.deepEqual(new Set(a.map(b=>b.mood)),new Set(moods));
-  assert.deepEqual(new Set(a.map(b=>b.phase)),new Set(["Drift","Solo","Together","Theme","Free play","Echoes","Silence"]));
+  assert.deepEqual(new Set(a.map(b=>b.phase)),new Set(["Drift","Solo","Together","Theme","Free play","Echoes","Rest"]));
   assert.deepEqual(new Set(a.filter(b=>b.phase==="Solo").map(b=>b.roles.indexOf("Solo"))),
     new Set(voices.map((_,i)=>i)));
   assert.ok(a.some(b=>b.phase==="Drift" && b.events.some(e=>Math.abs(e.beat*24-Math.round(e.beat*24))>.01)));
@@ -32,7 +33,7 @@ test("roles, envelopes, pitch and feedback stay bounded over long sessions",()=>
       assert.ok(b.fx.feedback>=0 && b.fx.feedback<.8);
       assert.ok(b.fx.delay>0 && b.fx.delay<2);
       assert.ok(b.fx.cutoff>=600 && b.fx.cutoff<10000);
-      assert.equal(!b.events.length,["Echoes","Silence"].includes(b.phase));
+      assert.equal(!b.events.length,["Echoes","Rest"].includes(b.phase));
       for(const [j,role] of b.roles.entries())
         assert.equal(b.events.some(e=>e.voice===j),role!=="Rest");
       for(const e of b.events) {
@@ -55,7 +56,7 @@ test("seeds change the opening, form, themes and playing techniques within one m
       if(!n++) casts.add(bar.roles.join());
       if(bar.phase==="Theme" && !bar.bar) lines.add(bar.events.filter(e=>e.voice===2).map(e=>e.beat).join());
       for(const e of bar.events) palette[e.voice].add(e.technique);
-    } while(bar.phase!=="Silence" && n<50);
+    } while(bar.phase!=="Rest" && n<50);
     lengths.add(n);
   }
   assert.ok(casts.size>=5,"varied openings");
@@ -98,5 +99,55 @@ test("effect trims can isolate a dry take or intensify a solo without changing t
     assert.ok(a.fx.cutoff>=600 && b.fx.cutoff<10000);
     assert.ok(b.fx.compression<=10 && b.fx.resonance<=10 && b.fx.fm<=2);
     assert.deepEqual(a.events,b.events);
+  }
+});
+
+test("the bass stays centered while the chord spans the handpan and clarinet",()=>{
+  for(const bar of bars("stage","Journey",80)) {
+    if(bar.phase!=="Theme") continue;
+    const pads=bar.events.filter(e=>e.voice===0).map(e=>e.pan);
+    assert.ok(Math.max(...pads)-Math.min(...pads)>1);
+    for(const {voice,pan,drift} of bar.events) {
+      if(voice===1) assert.ok(pan===0 && drift===0);
+      if(voice===2) assert.ok(pan<-.45 && pan+drift<0);
+      if(voice===4) assert.ok(pan>.45 && pan+drift>0);
+    }
+  }
+});
+
+test("seeded breath replays in tune at both ends of the clarinet part",()=>{
+  for(const [hz,touch] of [[261.63,.25],[698.46,1]]) {
+    const render=seed=>clarinet(hz,.6,{technique:"Breathy",touch,level:1},seed,2);
+    const samples=render(42);
+    assert.deepEqual(samples,render(42));
+    assert.notDeepEqual(samples,render(43));
+    // At the written pitch the waveform repeats after a cycle and largely
+    // reverses after half a cycle, even with vibrato at maximum depth.
+    const cycle=Math.round(rate/hz),half=Math.round(cycle/2);
+    let energy=0,repeat=0,inverted=0;
+    for(let i=rate*.2;i<rate*.45;i++) {
+      energy+=samples[i]**2;
+      repeat+=samples[i]*samples[i-cycle];
+      inverted+=samples[i]*samples[i-half];
+    }
+    assert.ok(repeat/energy>.95);
+    assert.ok(inverted/energy<-.8);
+    assert.equal(Math.abs(samples.at(-1)),0);
+  }
+});
+
+test("the next piece follows four beats of echoes and one beat of rest",()=>{
+  for(const mood of moods) {
+    const next=score("steel",mood);
+    let bar=next(),beats=0;
+    while(bar.events.length) bar=next();
+    const bpm=bar.bpm;
+    while(!bar.events.length) {
+      beats+=bar.duration*bpm/60;
+      bar=next();
+    }
+    assert.equal(bar.phase,"Drift");
+    assert.ok(Math.abs(beats-5)<1e-8,"beats without new notes: "+beats);
+    assert.equal(bar.duration,240/bar.bpm);
   }
 });

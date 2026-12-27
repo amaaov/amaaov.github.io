@@ -15,6 +15,8 @@ test("sewing radio plays independently of chart edits, pauses, resumes and stops
     await expect(field("nowPlaying")).toContainText("Wistful");
     await expect(field("voices input")).toHaveCount(5);
     await field("musicVolume").fill("25");
+    await page.getByLabel("Nature sounds").fill("20");
+    await expect(field("natureValue")).toHaveText("20%");
     await field("voices").locator("input").last().fill("0");
     expect(page.url()===recipe).toBe(true);
     await field("generate").click();
@@ -37,7 +39,7 @@ test("sewing radio plays independently of chart edits, pauses, resumes and stops
   expect(errors).toEqual([]);
 });
 
-test("the actual stereo graph produces soft phrases, decaying echoes, silence and a return",async ({page})=>{
+test("the actual stereo graph produces soft phrases, decaying echoes, silence with nature muted and a return",async ({page})=>{
   await page.goto("/demo/sewing_patterns/index.html");
   const result=await page.evaluate(async()=>{
     const {score}=await import("./music.mjs");
@@ -47,20 +49,23 @@ test("the actual stereo graph produces soft phrases, decaying echoes, silence an
     do {
       const bar=next();
       bars.push({bar,time});
-      time+=240/bar.bpm;
-    } while(bars.at(-1).bar.phase!=="Silence");
+      time+=bar.duration;
+    } while(bars.at(-1).bar.phase!=="Rest");
     bars.push({bar:next(),time});
     const rate=22050;
     const context=new OfflineAudioContext(2,Math.ceil(rate*(time+3)),rate);
     const mix=ensemble(context,"water");
+    mix.channels.at(-1).gain.value=0;
     mix.out.connect(context.destination);
     for(const {bar,time} of bars) mix.play(bar,time);
     const sound=await context.startRendering();
     const l=sound.getChannelData(0),r=sound.getChannelData(1);
-    let peak=0,stereo=0;
+    let peak=0,stereo=0,side=0,mid=0;
     for(let i=0;i<l.length;i++) {
       peak=Math.max(peak,Math.abs(l[i]),Math.abs(r[i]));
       stereo+=Math.abs(l[i]-r[i]);
+      side+=(l[i]-r[i])**2;
+      mid+=(l[i]+r[i])**2;
     }
     const rms=(start,end)=>{
       const part=l.subarray(Math.floor(start*rate),Math.floor(end*rate));
@@ -68,9 +73,12 @@ test("the actual stereo graph produces soft phrases, decaying echoes, silence an
     };
     const echo=bars.find(x=>x.bar.phase==="Echoes").time;
     const silent=bars.at(-2).time;
-    return {peak,stereo:stereo/l.length,first:rms(.1,2),echo:rms(echo,echo+1),
+    return {peak,width:Math.sqrt(side/mid),stereo:stereo/l.length,first:rms(.1,2),echo:rms(echo,echo+1),
       tail:rms(silent-1,silent),rest:rms(silent+.3,time-.1),back:rms(time+.1,time+2.9)};
   });
+  console.log("Stereo side/mid RMS",result.width,"peak",result.peak);
+  expect(result.width).toBeGreaterThan(.32);
+  expect(result.width).toBeLessThan(.85);
   expect(result.peak).toBeLessThan(.95);
   expect(result.stereo).toBeGreaterThan(.0001);
   expect(result.first).toBeGreaterThan(.001);
@@ -80,7 +88,7 @@ test("the actual stereo graph produces soft phrases, decaying echoes, silence an
   expect(result.back).toBeGreaterThan(.001);
 });
 
-test("every instrument sounds on its own and the mixer can silence all voices",async ({page})=>{
+test("each instrument and nature sound on their own and the mixer can mute all six",async ({page})=>{
   await page.goto("/demo/sewing_patterns/index.html");
   const levels=await page.evaluate(async()=>{
     const {score,voices}=await import("./music.mjs");
@@ -90,7 +98,7 @@ test("every instrument sounds on its own and the mixer can silence all voices",a
     let song=next();
     while(song.phase!=="Theme") song=next();
     const results=[];
-    for(let i=0;i<=voices.length;i++) {
+    for(let i=-1;i<=voices.length;i++) {
       const rate=24000;
       const ctx=new OfflineAudioContext(2,rate*4,rate);
       const mix=ensemble(ctx,"reed");
@@ -104,7 +112,7 @@ test("every instrument sounds on its own and the mixer can silence all voices",a
     }
     return results;
   });
-  expect(levels.pop()).toBeLessThan(.00001);
+  expect(levels.shift()).toBeLessThan(.00001);
   for(const rms of levels) {
     expect(rms).toBeGreaterThan(.001);
     expect(rms).toBeLessThan(.22);
@@ -239,4 +247,84 @@ test("the full ensemble stays bounded during an experimental free passage",async
   expect(peak).toBeLessThan(.95);
   expect(rms).toBeGreaterThan(.001);
   expect(rms).toBeLessThan(.22);
+});
+
+test("clarinet pressure changes tone colour with FM off and the tongue cuts the air early",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const result=await page.evaluate(async()=>{
+    const {instruments}=await import("./instruments.mjs");
+    const rate=48000;
+    async function play(technique,touch) {
+      const ctx=new OfflineAudioContext(1,rate*1.5,rate);
+      const note=instruments(ctx,[null,null,null,null,ctx.destination],43);
+      note({voice:4,pan:0,drift:0,note:69,length:1,level:1,technique,touch},0,1,{fm:0});
+      const data=(await ctx.startRendering()).getChannelData(0);
+      function bin(hz) {
+        let c=0,s=0;
+        for(let i=rate*.25;i<rate*.45;i++) {
+          const phase=2*Math.PI*hz*i/rate;
+          c+=data[i]*Math.cos(phase);
+          s+=data[i]*Math.sin(phase);
+        }
+        return c*c+s*s;
+      }
+      // Include vibrato sidebands when comparing the partials.
+      function amplitude(h) {
+        let power=0;
+        for(let hz=440*h-25;hz<=440*h+25;hz+=5) power+=bin(hz);
+        return Math.sqrt(power)*10/rate;
+      }
+      const rms=(a,b)=>Math.sqrt(data.slice(a*rate,b*rate).reduce((s,v)=>s+v*v,0)/((b-a)*rate));
+      return {fundamental:amplitude(1),third:amplitude(3)/amplitude(1),second:amplitude(2)/amplitude(1),
+        attack:rms(.01,.05),late:rms(.8,.9)};
+    }
+    return {soft:await play("Legato",.25),firm:await play("Legato",1),
+      airy:await play("Breathy",.6),tongue:await play("Tongued",.6)};
+  });
+  console.log("Clarinet third/fundamental RMS",result.soft.third,result.firm.third);
+  for(const sound of Object.values(result)) {
+    expect(sound.fundamental).toBeGreaterThan(.025);
+    expect(sound.third).toBeGreaterThan(sound.second);
+  }
+  expect(Math.abs(result.soft.third-result.firm.third)).toBeGreaterThan(.025);
+  expect(result.tongue.attack).toBeGreaterThan(result.airy.attack);
+  expect(result.tongue.late).toBeLessThan(result.soft.late*.1);
+});
+
+test("quiet stereo nature sounds precede the music and continue across gaps until muted",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const levels=await page.evaluate(async()=>{
+    const {ensemble}=await import("./mix.mjs");
+    const {score}=await import("./music.mjs");
+    const rate=24000,ctx=new OfflineAudioContext(2,rate*23,rate);
+    const mix=ensemble(ctx,"steel"),next=score("steel","Wistful");
+    mix.out.connect(ctx.destination);
+    let time=1.2;
+    while(time<23) {
+      const bar=next();
+      mix.play({...bar,events:[]},time);
+      time+=bar.duration;
+    }
+    mix.channels.at(-1).gain.setValueAtTime(0,21);
+    const audio=await ctx.startRendering();
+    const l=audio.getChannelData(0),r=audio.getChannelData(1);
+    let stereo=0,peak=0;
+    const windows=Array.from({length:23},(_,j)=>{
+      let sum=0;
+      for(let i=rate*j;i<rate*(j+1);i++) {
+        sum+=l[i]**2+r[i]**2;
+        stereo+=(l[i]-r[i])**2;
+        peak=Math.max(peak,Math.abs(l[i]),Math.abs(r[i]));
+      }
+      return Math.sqrt(sum/(2*rate));
+    });
+    return {windows,peak,side:Math.sqrt(stereo/audio.length)};
+  });
+  const active=levels.windows.slice(0,21);
+  console.log("Nature RMS range",Math.min(...active),Math.max(...active),"peak",levels.peak);
+  expect(Math.min(...active)).toBeGreaterThan(.0005);
+  expect(Math.max(...active)).toBeLessThan(.015);
+  expect(levels.peak).toBeLessThan(.09);
+  expect(levels.side).toBeGreaterThan(.001);
+  expect(levels.windows.at(-1)).toBeLessThan(.00001);
 });

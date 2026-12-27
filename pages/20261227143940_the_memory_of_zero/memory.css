@@ -1,0 +1,89 @@
+:root {
+  --ink: #321d37;
+  --paper: #f5f0f9;
+  --lime: #e1fc79;
+  --accent: #9c301d;
+  --sans: "Gill Sans", "Trebuchet MS", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font: 100% var(--sans);
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+nav, footer, header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+  width: min(91%, 69rem);
+}
+nav, footer { padding: 1.25rem 0; border-bottom: 1px solid; font-size: 1.05rem }
+footer { margin-top: 5rem; border-block: 1px solid transparent; border-top-color: currentColor }
+a { color: inherit; text-underline-offset: .16em; text-decoration-thickness: 1px }
+a:hover { color: var(--accent) }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+header { padding: clamp(2.5rem, 6vw, 5rem) 0; border-bottom: 1px solid; margin-bottom: 3rem }
+header p { margin: 0; letter-spacing: .04em }
+header svg { width: 31% }
+h1 { margin: .25em 0; font-size: min(9vw, 6.7rem); letter-spacing: -.075em; line-height: .96; font-weight: 600 }
+h1 em { display: block; font-family: Baskerville, "Times New Roman", serif; font-weight: 400; font-size: 1.22em }
+.text { width: min(89%, 40rem); margin: auto; font: clamp(1.2rem, 1rem + .42vw, 1.42rem)/1.57 Baskerville, "Palatino Linotype", Palatino, serif }
+.text p { margin-block: 1.1em }
+.text a { color: var(--accent) }
+.text a:hover { color: var(--ink) }
+h2 { font: 600 clamp(1.8rem, 3.9vw, 2.85rem)/1.08 var(--sans); margin: 1.8em 0 .55em; letter-spacing: -.04em }
+#working-notes, #working-notes + p { font-family: var(--sans); font-size: 1.07rem; line-height: 1.55; letter-spacing: 0 }
+#working-notes { margin-top: 3.5rem; border-top: 1px solid; padding-top: 1rem }
+#long-example { position: relative; top: 2rem }
+#experiment {
+  width: min(96%, 56rem);
+  margin: 3rem auto;
+  padding: clamp(1rem, 4vw, 2.6rem);
+  color: white;
+  background: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  scroll-margin: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+#experiment h2 { margin-top: 0; color: var(--lime) }
+#experiment p { margin-block: .8rem }
+.buttons { display: flex; flex-wrap: wrap; gap: .55rem }
+button { min-height: 44px; padding: .35rem .85rem; font: inherit; color: inherit; border: 1px solid currentColor; background: transparent; border-radius: 2rem }
+button:enabled, summary, input { cursor: pointer }
+button:disabled { opacity: .58 }
+button[aria-pressed=true], button:hover:enabled { color: var(--ink); background: var(--lime); border-color: var(--lime) }
+button:focus-visible { outline-color: white }
+.dials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin-top: 1.25rem }
+.dials b { color: var(--lime); padding-left: .3em }
+.dials input { width: 100%; margin: 0; height: 2rem; accent-color: var(--lime) }
+.toggle { display: flex; align-items: center; gap: .55rem; cursor: pointer }
+.toggle input { width: 1.15rem; height: 1.15rem; accent-color: var(--lime) }
+table { width: 100%; table-layout: fixed; border-spacing: 0; border-block: 1px solid #947f99; margin-top: 1.6rem }
+th { font-weight: 400; padding: .45rem 0 }
+th[scope=row] { text-align: left; width: 5.3rem }
+td { text-align: center; padding: .35rem 0; border-left: 1px solid #55425c }
+td span, .key i { display: inline-block; vertical-align: middle; font-size: 0; width: clamp(.85rem, 2.6vw, 1.55rem); aspect-ratio: 1; border-radius: 50% }
+.catch { background: var(--lime) }
+.rest { border: 1px solid #dac6e0 }
+.gap { background: #ff977e; height: 3px; border-radius: 0 }
+.join { background: #604368 }
+.key { display: flex; align-items: center; gap: .45rem; font-size: .95rem }
+.key i { width: .85rem }
+.key i + i { margin-left: .7rem }
+.key + .buttons { margin-block: 1.5rem }
+#verdict { color: var(--lime); font-size: 1.45rem }
+details { border-top: 1px solid #947f99; padding-top: 1rem; margin-top: 1.35rem }
+@media (max-width: 39rem) {
+  header { position: relative; margin-bottom: 2rem }
+  header svg { position: absolute; right: 0; bottom: 3.5rem; width: 28% }
+  h1 { font-size: 13.6vw; margin-block: .46em }
+  .dials { gap: .5rem; grid-template-columns: auto }
+  .buttons { display: grid; grid-template-columns: 1fr 1fr }
+  .presets button:last-child { grid-column: span 2 }
+  button { font-size: 1rem; padding: .3rem }
+  #experiment { width: 100%; padding-inline: .75rem }
+  th[scope=row] { width: 4rem }
+  table { font-size: clamp(.7rem, 3.25vw, .94rem) }
+  .key { gap: .28rem; font-size: .88rem }
+}

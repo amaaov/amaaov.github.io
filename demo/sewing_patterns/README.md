@@ -180,6 +180,17 @@ Under Mood & instruments, try these seeds with Wistful selected.
 - `night` brings in sliding bass and djembe.
 - `steel` pairs breathy clarinet with handpan harmonics.
 
+Nature sounds starts 1.2 seconds before the first notes and continues
+between pieces. Adjust it under Mood & instruments. Set it to zero before
+Play to skip the introduction. To hear the shore alone, lower all five
+instrument volumes. Master volume, Pause and Stop affect the whole mix.
+
+The [soundscape](nature.mjs) filters seeded stereo noise into wind, breaking
+waves, rain and occasional distant thunder. Short insect pulses give way to
+sliding bird calls as the night turns to dawn. These are synthesized sounds
+with no field recordings or species identification. The player crossfades
+successive 12-second passages over three seconds, outside the delay loop.
+
 Each instrument has a volume and a technique selector. Auto lets the player
 change approach by section. Select a technique to keep it. The atmosphere can
 swell, pulse or break a chord into individual notes. Bass can sustain, slide
@@ -195,7 +206,7 @@ tone on the dominant. Each piece gives one player a solo before the group
 rejoins. All five take a turn before the next shuffle. Independent clocks
 use irrational ratios and small timing variations. Together returns to a
 shared pulse. The handpan passes a four-bar theme to the clarinet. Free play
-leads to three bars of echoes, one silent bar and a new piece.
+leads to one bar of echoes and one beat of rest before the next piece.
 
 [Percussion](percussion.mjs) uses the [Grip Algebra synthesizer](../grip_game/timbre.mjs).
 It generates the steel modes and drum transients locally and reuses the
@@ -204,13 +215,26 @@ the attack. This is a sound design control. It does not measure moisture or
 predict how an individual drum responds. Auto wetness chooses a value per
 piece. Moving the slider overrides it.
 
+The [clarinet](clarinet.mjs) models a single reed and a cylindrical bore at
+48 kHz. Breath pressure and the wave returning from the open end determine
+airflow through the reed. The pressure difference moves the reed, changing
+the opening for the next sample. Seeded turbulence enters with the flow.
+Breathy increases turbulence, Legato sustains the pressure and Tongued
+starts and releases it quickly. Vibrato varies pressure and pitch together.
+
 Experiment increases the range of modulation and effects, especially during
 free passages. In Shape the sound, 100% follows the score. Each trim scales
 its generated value above a minimum. At zero, compression reaches a 1:1
 ratio and cutoff reaches 600 Hz. Other trims can fall to zero. The
 [instruments](instruments.mjs) apply pitch-tracking FM with a decaying
-index. The [mix](mix.mjs) automates filter cutoff and resonance, compression,
-distortion, echo and stereo reverb. Bass stays centered. Delay feedback
+index to oscillator tones. On clarinet the FM control changes vibrato depth.
+
+The [mix](mix.mjs) spreads chord tones across the stereo field, with handpan
+on the left, clarinet on the right and bass in the center. Reverb adds short,
+filtered reflections on the opposite side before the room tail builds.
+The output is two-channel stereo without Dolby Atmos encoding. The score
+automates filter cutoff and resonance, compression, distortion, echo and
+reverb. The reflections stay outside the delay loop. Delay feedback
 stays below 0.8 even with maximum trims. The master has soft limiting.
 Browser suspension can interrupt playback.
 
@@ -496,14 +520,17 @@ peak panel counts, pair rules, active yarn and per-color metres.
 Node tests pin a small v1 chart. Browser tests compare printed symbols with
 the generated grid and exercise duplex layouts. The Lean results concern
 the base model. The overlays and print layout have executable checks.
-Score tests cover seed replay, solo rotation, meter and parameter bounds.
-Chromium renders a full piece in an offline audio context to check stereo
-output, peak amplitude, echo decay, silence and return. A separate render
-isolates each voice and checks that muting all five silences the output.
+Score tests cover seed replay, solo rotation, meter, placement and parameter
+bounds. Clarinet tests check tuning, changes in harmonic balance with touch
+and the attack and release of tongued notes. Chromium renders a full piece
+in an offline audio context to compare side and mid energy and check peak
+amplitude, echo decay, silence with nature muted and return. Separate
+renders check the background across transitions, isolate each channel
+and check that muting all six silences the output.
 The audio tests compare the open handpan attack and tail with Grip Algebra,
 measure the shift in djembe resonance and check a full free passage with
 maximum effect trims.
-Delivery checks stage the studio files (188 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+Delivery checks stage the studio files (190 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
 percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
 
 ## Sources and rights review

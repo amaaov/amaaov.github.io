@@ -1,3 +1,4 @@
+import { clarinet, rate } from "./clarinet.mjs";
 import { percussion } from "./percussion.mjs";
 import { seededRandom } from "../../pages/20260819100800_grip_algebra/siteswap_generator.js";
 
@@ -12,10 +13,8 @@ export function noise(context,seed,seconds=1,channels=1) {
 }
 
 export function instruments(ctx,channels,seed) {
-  const air=noise(ctx,seed,3);
   const wave=partials=>ctx.createPeriodicWave(new Float32Array(partials.length),Float32Array.from(partials));
   const pad=wave([0,1,.28,.16,.045,.02]);
-  const reed=wave([0,1,.045,.55,.04,.22,.025,.095,.013,.04]);
   const bass=wave([0,1,.32,.11,.025]);
   const strike=percussion(ctx);
   return (e,start,beat,fx)=>{
@@ -56,16 +55,6 @@ export function instruments(ctx,channels,seed) {
       osc.stop(start+end+.02);
       return osc;
     }
-    function breath(center,amp,end) {
-      const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter();
-      source.buffer=air;
-      filter.type="bandpass";
-      filter.frequency.value=center;
-      filter.Q.value=1.1;
-      source.connect(filter);
-      envelope(filter,amp,.008,0,end);
-      source.start(start,touch*.6,end+.02);
-    }
     switch(e.voice) {
       case 0:
         if(e.length<1) tone(pad,hz,.085,.014,0,span*1.65,.6);
@@ -91,20 +80,12 @@ export function instruments(ctx,channels,seed) {
         strike(e,start,fx,stereo);
         break;
       case 4: {
-        const tongue=technique==="Tongued",soft=technique==="Breathy";
-        const length=span*(tongue?.61:soft?.96:1.15);
-        const osc=tone(reed,hz,soft?.106:.133,Math.min(tongue?.014:.116,length*.38),
-          length*.81,length+.24,tongue?.85:.38);
-        osc.detune.setValueAtTime(-9,start);
-        osc.detune.linearRampToValueAtTime(0,start+.105);
-        const vibrato=ctx.createOscillator(),depth=ctx.createGain();
-        vibrato.frequency.value=4.1+1.7*touch;
-        depth.gain.setValueAtTime(0,start);
-        depth.gain.linearRampToValueAtTime(3+9*touch,start+.39);
-        vibrato.connect(depth).connect(osc.detune);
-        vibrato.start(start);
-        vibrato.stop(start+length+.26);
-        breath(1250+touch*1150,soft?.072:.022,length+.06);
+        const samples=clarinet(hz,span,e,seed,fx.fm);
+        const source=ctx.createBufferSource();
+        source.buffer=ctx.createBuffer(1,samples.length,rate);
+        source.buffer.copyToChannel(samples,0);
+        source.connect(stereo);
+        source.start(start);
         break;
       }
     }
