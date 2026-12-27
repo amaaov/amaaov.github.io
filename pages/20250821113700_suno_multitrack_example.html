@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <!--
     © Andrei Makarov / amaaov
-    Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+    Player code and page text licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
     Suggested credit: 20250821113700_suno_multitrack_example.html — https://amaaov.github.io/pages/20250821113700_suno_multitrack_example.html — CC BY 4.0
   -->
   <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
@@ -21,7 +21,7 @@
   <meta property="og:image" content="https://amaaov.github.io/index.jpeg">
   <meta property="og:url" content="https://amaaov.github.io/pages/20250821113700_suno_multitrack_example.html">
   <meta property="og:type" content="article">
-  <meta property="article:modified_time" content="2026-09-04T17:35:00+03:00">
+  <meta property="article:modified_time" content="2026-12-27T14:14:11+02:00">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Suno Multitrack Player - amaaåv">
   <meta name="twitter:description" content="Multi-track audio player for Suno-generated music">
@@ -32,7 +32,7 @@
     "@type": "WebApplication",
     "name": "Suno Multitrack Player",
     "url": "https://amaaov.github.io/pages/20250821113700_suno_multitrack_example.html",
-    "dateModified": "2026-09-04T17:35:00+03:00",
+    "dateModified": "2026-12-27T14:14:11+02:00",
     "inLanguage": "en",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Any"
@@ -95,6 +95,12 @@
       letter-spacing: -0.03em;
       text-shadow: 0 0 30px rgba(100, 255, 218, 0.3);
       line-height: 1.1;
+    }
+
+    header p + p {
+      max-width: 38rem;
+      margin: 1rem auto 0;
+      line-height: 1.5;
     }
 
     .subtitle {
@@ -795,7 +801,7 @@
       }
 
       h1 {
-        font-size: 2rem;
+        font-size: clamp(1.35rem, 7.5vw, 2rem);
       }
 
 
@@ -1774,6 +1780,7 @@
     <header>
       <h1>Suno Multitrack Player</h1>
       <p class="subtitle">Multi-track audio player for Suno-generated music with individual track controls</p>
+      <p>The page’s CC BY 4.0 licence covers the player code and text. Check the rights to each recording separately before reuse.</p>
     </header>
 
         <div id="webamp" class="webamp-container">

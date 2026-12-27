@@ -554,7 +554,22 @@ body {
   color: var(--ink-faint);
 }
 
+.plate-caption:has(a[href*="commons.wikimedia.org"]),
+.materials-link[href*="commons.wikimedia.org"] + .materials-meta {
+  color: var(--ink-dim);
+  font: 0.88rem/1.55 system-ui, sans-serif;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+.plate-caption a[href*="creativecommons.org"],
+.materials-meta a {
+  color: var(--route);
+  text-decoration: underline;
+}
+
 /* —— responsive —— */
+
 @media (max-width: 720px) {
   .dispatch-block:not(.dispatch-hero)::before {
     margin-bottom: 0.75rem;
