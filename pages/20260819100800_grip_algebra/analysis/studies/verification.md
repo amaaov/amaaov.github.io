@@ -15,6 +15,10 @@ A grip tells us what is held now. The same grip can leave different balls due ne
 3. For an isolated event change one bit. For a packet specify the whole simultaneous change. Use half-open holds from catch through the instant before release. On a continuous clock require locally finite events. State explicitly whether the seam closes, which identities may be renamed and whether hands, routes and deadlines constrain a move.
 4. Occupancy shares weight duration. Event frequencies count changes. Phase moves a whole trace. An edit may change a duration. A prescribed rest and continuous mixing are both admissible coordination targets. Calling a result harmonious is an interpretation requiring separate evidence.
 
+The [drop study](drop-zero.md) also projects the same inventory onto a changing active set. A retired prop contributes to neither flag of that projection. The [Lean development](../lean/Juggling/DropZero.lean) checks entry to zero and the sharp threshold for recovering the number of failed returns from complete episode signs.
+
+[DropSpread.lean](../lean/Juggling/DropSpread.lean) bounds the difference in drop totals with and without active counts. It also checks held parity and the rule for deliberate exits without live returns. The [constructions and census](drop-spread.md) separate attainability from frequency.
+
 These are definitions and model choices. [Lean's dependency check](../lean/Checks.lean) separately permits only propext, Classical.choice and Quot.sound. A proposition declared as a question carries no proof merely because its file compiles.
 
 ## What follows, in order
@@ -30,6 +34,8 @@ Independent one-bit choices with fixed positive probabilities give an expected 2
 ### Schedules, observations and interventions
 
 [Landing queues](../lean/README.md) keep pending obligations. The vanilla criterion is equivalent to a closed collision-free queue at a fixed cut. Declared holds, simultaneous throws, crossing, passing and assignment to hands add constraints. The period of a notation can be shorter than the return of the labelled assignment. The [passing analysis](../../../20260824170700_holding_topology_passing/analysis/results/occupancy_julia.csv) also distinguishes one person's occupancy from the whole group's.
+
+[Release grips](grip-modes.md) add a finite mode to each labelled contact. With a prescribed permutation per throw, the fixed modes of each route determine whether the grips return with the labels. Two scores can agree on the height counts of each club and give different answers. [Replay limits](grip-access.md) determine how many release modes an observer must inspect to recover a minimum-change assignment. A separate finite search admits per-step restrictions.
 
 A tour that visits every allowed grip need not meet a tight deadline. At deadlines equal to inventory the minimum periods for 3, 5, 7 and 9 labels are respectively 6, 26, 80 and 252 single changes in the [covering model](../lean/validation/coverings.md). Five and seven rely partly on exhaustive exclusion. At nine, two [completion searches](../lean/validation/reconstruction.md) give the reference up to renaming and cover 14 of its 36 label pairs by symmetry. For the remaining 22 pairs a fully visible stretch of 15 or 19 catches suffices alongside both complete schedules. Pair-only identification there remains open.
 
@@ -62,6 +68,8 @@ Between releases let v be the time before the catch and l the time after it. The
 ### Return order at a fixed hand clock
 
 Count other catches strictly inside each absence. For separate alternating events with two held after each catch and a closed age list, the mean is n−2. For ties use the [packet balance](poi-windows.md). For a finite cut add the initial total age and subtract the final total age from (n−2) times the catch count to obtain the sum over completed catches. Eventual return alone need not give a limiting mean. [Q62–Q67](return-order.md) give the permutation test, exact counts, sharp variance bound and three matched five-prop examples. Each label averages 1,050 ms free on the chosen irregular clock, yet the variances in catch counts are 0, 6 and 16.
+
+The [deadline extension](return-spread.md) corrects the endpoint bound for a nonzero remainder and counts all maximizing words. At a fixed period, variance determines the total distance of all overtakes in release indices and in catch indices. The number of overtakes can still vary.
 
 [CatchAge](../lean/Juggling/CatchAge.lean) proves the finite accounting identities and their closed forms. The pooled number of appearances of age d after catches gives the number of waits reaching d on a closed cycle. Successive differences recover the full waiting histogram. The extension brought the imported declaration audit to 911. The [census](return_order.json) compares two enumerations over 5,264 accepted words across the tested domains.
 

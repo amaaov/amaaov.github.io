@@ -82,7 +82,7 @@ The numbers below follow the register. Each entry gives a conclusion, a narrower
 - Q62 — With packets, count the old free intervals that survive the whole return batch. Subtract the returning old intervals once, without imposing a fictitious order on them. A transfer with no free interval adds no waiting prop under the grip rule.
 - Q63 — In the [boundary identity](return-order.md) the correction is initial minus final total age. Bound it below by the initial lower bound minus the final upper bound, and above by the converse endpoints. Divide by the observed catch count for the mean. Dependence can narrow these bounds.
 - Q64 — [Two independent counts](frontier.md#returns) enumerate marked waits with both recapture rules and deadlines. A fixed physical limit becomes a start-dependent allowed list when the entire periodic timing is given. Shortest labelled closure still requires tracing the induced permutation.
-- Q65 — The [endpoint criterion](frontier.md#returns) detects when the variance bound is sharp. The attainable values can have internal holes. Overtakes require comparing paired return indices, beyond a single waiting histogram.
+- Q65 — [Resolved for marked single exchanges](return-spread.md). A partial cycle attains the corrected variance maximum when the two endpoints alone cannot. Closed age paths count all attainable variances and overtakes. Variance fixes the sum of overtake distances. Ordered age sums determine the actual pairs.
 - Q66 — [Two new seven-phase scores](frontier.md#matching-the-whole-distribution) agree on the separate free and held distributions per hand and label while changing the wait distribution. Recognition and routing experiments are open.
 - Q67 — On a closed cycle, if r snapshots are missing, each positive-age bin can lose at most r entries in the single-release model, since different open starts have distinct ages. For observed bin counts b the true tail count lies between b and b+r. Successive differences give histogram bounds with error at most r per bin. Repeated ages in packets require a multiplicity factor.
 - Q68 — Fully separating a packet of k returns of already free props adds k(k−1)/2 incidences if no other event crosses them. With partial groups of sizes b subtract the sum of b(b−1)/2. Compare frame offsets with independently marked simultaneous catches.
@@ -95,6 +95,21 @@ The numbers below follow the register. Each entry gives a conclusion, a narrower
 - Q75 — [Swapping a double catch](frontier.md#two-losses-and-a-timing-rule) defeats complete post-release counts under two arbitrary erasures or one unlocated substitution, whenever a double catch is possible. The minimum plan for a restricted family of erased pairs remains open.
 - Q76 — [Hand-specific windows](frontier.md#two-losses-and-a-timing-rule) allow different recovery delays in a fixed order. They can be used inside each feasible branch of the joint opening test. They do not model an unseen change in release order.
 - Q77 — The [six-prop replay](renamed.json) keeps all 19 classes under a common renaming. Recovering a class takes 89 consecutive held observations or 61 with holders. Freely chosen offsets could reduce the sample count. Their optimum remains open.
+
+## Club grips
+
+- Q78 — With the [specified swaps](grip-modes.md), all 27 initial grip assignments for 111177 return at 18 beats. For 111717 none returns until 54 beats at the marked label and hand phase. Six of the 36 ternary rule pairs reverse the comparison.
+- Q79 — [Resolved for the stated grip model](grip-access.md). On 111717 one live pass needs 18 readings. One replay or a seven-beat rolling window attains the unrestricted minimum of 12. A six-beat window needs 13. Measured transition restrictions remain open.
+
+## Drops and empty episodes
+
+- Q80 — [The active sign](drop-zero.md) becomes 00 on loss of the last free return with no held props. A deliberate removal can reach the same endpoint. An inactive but visible prop still contributes to a fixed-inventory observation.
+- Q81 — [Lean proves](../lean/Juggling/DropZero.lean) that a full sign trace from n held props to zero determines how many leases failed for n at most three. For every larger n the shortest ambiguous histories have n+2 events. The [census](drop_zero.txt) counts finite examples.
+- Q82 — The [largest difference](drop-spread.md#q82-the-largest-hidden-difference) is the largest even number within both the inventory beyond two and the event budget beyond n, with zero as the floor. Adding the active count consumes one more event for any positive difference. Lean checks the bounds. Explicit pairs attain them.
+- Q83 — With six props in twelve events, [1093 of 3926 traces](drop-spread.md#q83-which-case-is-typical) are ambiguous. Those traces carry 23726 of 33081 event words. Neither distribution describes measured performance.
+- Q84 — [One bit](drop-spread.md#q84-what-would-remove-the-ambiguity) of held parity on the event clock locates every drop. In the ambiguous regime the unique minimum fixed schedule for the total reads steps 3 through L−3. A policy permitting deliberate retirement only with no free returns makes the drop total readable from signs alone.
+- Q85 — [Competition timing and a VR experiment](drop-spread.md#q85-which-clock-dates-the-loss) give different criteria for a loss. The last feasible rescue needs its own evidence.
+- Q86 — [Add-drop juggling](drop-spread.md#q86-what-already-exists) permits an empty landing schedule. The prevalence of an explicit empty active set in juggling definitions is unmeasured.
 
 ## Evidence outside the numbered register
 

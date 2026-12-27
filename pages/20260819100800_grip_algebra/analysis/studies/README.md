@@ -2,7 +2,15 @@
 
 [Theory and verification record](verification.md) · [Single research backlog](backlog.md) · [Question register](questions.csv)
 
-[Results across the 77 questions](open-results.md) · [Proofs and experiments on deadlines, phases and return order](frontier.md)
+[Results across the 86 questions](open-results.md) · [Proofs and experiments on deadlines, phases and return order](frontier.md)
+
+[When the last return is lost](drop-zero.md) follows the active set through a drop, separates empty hands from an empty episode and finds the first number of props for which complete sign observations can hide a difference in drop count.
+
+[How many drops can the same signs hide?](drop-spread.md) gives sharp bounds, compares two sampling laws and links scoring rules, experiments and empty landing schedules to the measurement problem.
+
+[Returns under a deadline](return-spread.md) gives the exact maximum variance, counts the orders that attain it and shows why two identical wait histograms can hide different numbers of overtakes.
+
+[When does the grip come back?](grip-modes.md) compares two three-club scores with the same throw counts per club. It gives the minimum number of grip changes needed to close the loop and the cost of locating them in a recording. [How much replay?](grip-access.md) gives the exact observation cost under a pass limit or a rolling window.
 
 [One missing flight](one-missing-flight.md) determines where to record the number held before a flight distance goes missing. It tests joint requests for empty hands and measures how long an observer needs to watch a Gravilator loop without a start cue.
 
@@ -43,7 +51,7 @@ The [catalogue](catalogue.csv) points to a Lean declaration, its hypotheses, the
 | H081-H100 | Radiation, system boundaries, clocks and work | [Light](proofs/Light.lean) |
 | R001-R025 | Counterexamples | [Rejected](proofs/Rejected.lean) |
 
-The [77 questions](questions.csv) distinguish local results, unfinished Lean goals, experimental questions and literature leads. The [34 families](families.csv) and [16 foundations](foundations.csv) connect the identifiers to model assumptions. The [bibliography](bibliography.csv) preserves 91 discovery records from the supplied literature collection. Their presence does not establish priority, applicability or the current status of an open problem. The [finite results](results.json) are reproducible separately from Lean. Only the numerical checks for H057 and H067 use floating-point comparisons in the H/R catalogue.
+The [86 questions](questions.csv) distinguish local results, unfinished Lean goals, experimental questions and literature leads. The [34 families](families.csv) and [16 foundations](foundations.csv) connect the identifiers to model assumptions. The [bibliography](bibliography.csv) preserves 91 discovery records from the supplied literature collection. Their presence does not establish priority, applicability or the current status of an open problem. The [finite results](results.json) are reproducible separately from Lean. Only the numerical checks for H057 and H067 use floating-point comparisons in the H/R catalogue.
 
 [Return times and filled faces](foundations.md) gives the biased-choice theorem, the reverse queue count, the sphere proof and the scope of the window searches. [Partial rhythms](recognition.md) covers the length-63 bound, crossing schedules, timestamps and multiplex tests. The [eight-label witnesses](../lean/validation/observations.md) distinguish the two choices of central layers.
 

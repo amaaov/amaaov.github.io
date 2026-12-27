@@ -74,6 +74,8 @@ For Q64–Q65 fix period p and bounds u ≤ K ≤ D on intervening catches. The 
 
 At p = 5, m = 3, u = 1, D = 5 the variance numerators are 0, 10, 20, 30, 40, 50, 70 and 80. The hole at 60 matters. Maximizing alone misses it. In general averaging (K−u)(D−K) ≥ 0 bounds variance by (m−u)(D−m). For D > u equality requires only endpoints. The high sites must be invariant under translation by D−u, because their landing residues must fill exactly the holes they left in the all-low permutation. This is possible exactly when p(m−u)/(D−u) is a whole number of orbits of size p/gcd(p,D−u). For integer m in range this follows as soon as the high count is integral, by cancelling the gcd. At D = u the word is constant.
 
+The [exact maximum and joint count](return-spread.md) also handle nonintegral high counts. They use the open ages to compute the number of overtakes at each variance.
+
 ### Matching the whole distribution
 
 For Q66 alternate hands, catch one tick after each release and repeat these seven phases. A wait K at i returns in gap i+K, then leaves at i+K+2.

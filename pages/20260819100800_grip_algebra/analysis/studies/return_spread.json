@@ -1,0 +1,341 @@
+{
+  "cases": [
+    {
+      "period": 5,
+      "mean": 3,
+      "floor": 1,
+      "cap": 5,
+      "peak": 80,
+      "maximizers": 5,
+      "witness": [
+        5,
+        1,
+        1,
+        3,
+        5
+      ],
+      "bins": [
+        {
+          "numerator": 0,
+          "overtakes": 0,
+          "words": 1
+        },
+        {
+          "numerator": 10,
+          "overtakes": 1,
+          "words": 5
+        },
+        {
+          "numerator": 20,
+          "overtakes": 2,
+          "words": 5
+        },
+        {
+          "numerator": 30,
+          "overtakes": 2,
+          "words": 10
+        },
+        {
+          "numerator": 40,
+          "overtakes": 3,
+          "words": 15
+        },
+        {
+          "numerator": 50,
+          "overtakes": 3,
+          "words": 10
+        },
+        {
+          "numerator": 50,
+          "overtakes": 4,
+          "words": 5
+        },
+        {
+          "numerator": 70,
+          "overtakes": 4,
+          "words": 10
+        },
+        {
+          "numerator": 80,
+          "overtakes": 4,
+          "words": 5
+        }
+      ]
+    },
+    {
+      "period": 6,
+      "mean": 3,
+      "floor": 1,
+      "cap": 5,
+      "peak": 144,
+      "maximizers": 2,
+      "witness": [
+        5,
+        1,
+        5,
+        1,
+        5,
+        1
+      ],
+      "bins": [
+        {
+          "numerator": 0,
+          "overtakes": 0,
+          "words": 1
+        },
+        {
+          "numerator": 12,
+          "overtakes": 1,
+          "words": 6
+        },
+        {
+          "numerator": 24,
+          "overtakes": 2,
+          "words": 9
+        },
+        {
+          "numerator": 36,
+          "overtakes": 2,
+          "words": 12
+        },
+        {
+          "numerator": 36,
+          "overtakes": 3,
+          "words": 2
+        },
+        {
+          "numerator": 48,
+          "overtakes": 3,
+          "words": 30
+        },
+        {
+          "numerator": 60,
+          "overtakes": 3,
+          "words": 12
+        },
+        {
+          "numerator": 60,
+          "overtakes": 4,
+          "words": 12
+        },
+        {
+          "numerator": 72,
+          "overtakes": 4,
+          "words": 24
+        },
+        {
+          "numerator": 84,
+          "overtakes": 4,
+          "words": 12
+        },
+        {
+          "numerator": 84,
+          "overtakes": 5,
+          "words": 12
+        },
+        {
+          "numerator": 96,
+          "overtakes": 4,
+          "words": 6
+        },
+        {
+          "numerator": 96,
+          "overtakes": 6,
+          "words": 3
+        },
+        {
+          "numerator": 108,
+          "overtakes": 5,
+          "words": 18
+        },
+        {
+          "numerator": 144,
+          "overtakes": 6,
+          "words": 2
+        }
+      ]
+    },
+    {
+      "period": 6,
+      "mean": 2,
+      "floor": 1,
+      "cap": 5,
+      "peak": 84,
+      "maximizers": 6,
+      "witness": [
+        5,
+        1,
+        1,
+        1,
+        3,
+        1
+      ],
+      "bins": [
+        {
+          "numerator": 0,
+          "overtakes": 0,
+          "words": 1
+        },
+        {
+          "numerator": 12,
+          "overtakes": 1,
+          "words": 6
+        },
+        {
+          "numerator": 24,
+          "overtakes": 2,
+          "words": 9
+        },
+        {
+          "numerator": 36,
+          "overtakes": 2,
+          "words": 6
+        },
+        {
+          "numerator": 36,
+          "overtakes": 3,
+          "words": 2
+        },
+        {
+          "numerator": 48,
+          "overtakes": 3,
+          "words": 12
+        },
+        {
+          "numerator": 72,
+          "overtakes": 3,
+          "words": 6
+        },
+        {
+          "numerator": 72,
+          "overtakes": 4,
+          "words": 3
+        },
+        {
+          "numerator": 84,
+          "overtakes": 4,
+          "words": 6
+        }
+      ]
+    },
+    {
+      "period": 3,
+      "mean": 3,
+      "floor": 0,
+      "cap": 9,
+      "peak": 162,
+      "maximizers": 3,
+      "witness": [
+        9,
+        0,
+        0
+      ],
+      "bins": [
+        {
+          "numerator": 0,
+          "overtakes": 0,
+          "words": 1
+        },
+        {
+          "numerator": 6,
+          "overtakes": 1,
+          "words": 3
+        },
+        {
+          "numerator": 18,
+          "overtakes": 2,
+          "words": 6
+        },
+        {
+          "numerator": 24,
+          "overtakes": 3,
+          "words": 3
+        },
+        {
+          "numerator": 42,
+          "overtakes": 3,
+          "words": 6
+        },
+        {
+          "numerator": 54,
+          "overtakes": 4,
+          "words": 6
+        },
+        {
+          "numerator": 72,
+          "overtakes": 4,
+          "words": 3
+        },
+        {
+          "numerator": 78,
+          "overtakes": 5,
+          "words": 3
+        },
+        {
+          "numerator": 114,
+          "overtakes": 5,
+          "words": 3
+        },
+        {
+          "numerator": 162,
+          "overtakes": 6,
+          "words": 3
+        }
+      ]
+    }
+  ],
+  "matched_histogram": [
+    {
+      "word": [
+        1,
+        3,
+        5,
+        2,
+        4
+      ],
+      "sums": [
+        7,
+        9,
+        7,
+        6,
+        6
+      ],
+      "pooled": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "overtakes": 3,
+      "release_distance": 5,
+      "catch_distance": 5
+    },
+    {
+      "word": [
+        1,
+        4,
+        2,
+        5,
+        3
+      ],
+      "sums": [
+        6,
+        8,
+        8,
+        6,
+        7
+      ],
+      "pooled": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "overtakes": 4,
+      "release_distance": 5,
+      "catch_distance": 5
+    }
+  ]
+}

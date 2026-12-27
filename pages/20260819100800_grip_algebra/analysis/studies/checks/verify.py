@@ -141,6 +141,8 @@ def verify():
                               ('phase_offsets', [sys.executable, '-B', 'phase_offsets.py']),
                               ('polytempo', [sys.executable, '-B', 'polytempo.py']),
                               ('return_order', [sys.executable, '-B', 'return_order.py']),
+                              ('return_spread', [sys.executable, '-B', 'return_spread.py']),
+                              ('grip_modes', [sys.executable, '-B', 'grip_modes.py']),
                               ('flight_census', [sys.executable, '-B', 'flight_census.py']),
                               ('loss_census', [sys.executable, '-B', 'loss_census.py']),
                               ('retention_probes', ['node', 'retention_probes.mjs']),

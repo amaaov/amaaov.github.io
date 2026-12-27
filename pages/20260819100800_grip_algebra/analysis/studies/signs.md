@@ -17,7 +17,7 @@ For the set $H$ of held labels, let $q=|H|$ and $n$ be the number of active labe
 | κ (k) | 01 | all held | 1 |
 | ∅ | 00 | no active objects | 0 |
 
-At zero objects there is exactly one state, ∅. With active objects an empty held set gives α. At rank $q$ choose $q$ of the $n$ labels. The six mixed sets for three labels all have sign ακ. Nine labels give 510 mixed sets. Keeping only ranks four and five leaves $2\binom94=252$. These counts describe the full binary cube and a specified restriction. A physical protocol can exclude further vertices.
+At zero objects there is exactly one state, ∅. The [drop study](drop-zero.md) describes how a changing active set reaches it. With active objects an empty held set gives α. At rank $q$ choose $q$ of the $n$ labels. The six mixed sets for three labels all have sign ακ. Nine labels give 510 mixed sets. Keeping only ranks four and five leaves $2\binom94=252$. These counts describe the full binary cube and a specified restriction. A physical protocol can exclude further vertices.
 
 ## How many labels change at once?
 

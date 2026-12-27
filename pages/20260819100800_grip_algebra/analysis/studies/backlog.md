@@ -19,7 +19,7 @@ The [research review](open-results.md) separates the results to date from the ne
 
 - Q62, Q63. Extend [the age accounting](return-order.md) to packets, transfers, missed catches and changing capacity. Give bounds when the initial ages are unknown. Decide what can be reconstructed from timestamp intervals alone.
 - Q64. Formalize the free-list bijection and use it to settle the marked-period counting goal. Add deadlines, fixed label routes and shortest labelled closures separately. Count admissible words at a fixed physical time limit.
-- Q65. Determine the attainable variances with a return deadline. Separate actual overtakes from the number of intervening catches. Test which age measurements survive missing labels.
+- Q65. [Resolved for a common deadline in intervening catches](return-spread.md). The maximum, its multiplicity and the joint variance and overtake counts are determined for every marked period. Ordered age sums recover the word without names. Revisit for missing age totals or a deadline in seconds on an irregular clock.
 - Q66. Compare the three five-prop scores under measured routing constraints. Test the [matched distributions](frontier.md#returns) with prescribed flight limits. Test recognition and perceived coordination with and without visible prop identity.
 - Q67. Bound the recoverable waiting histogram with missing snapshots, uncertain ages or unknown endpoints. Determine whether pooled ages plus a few named returns can recover the order.
 
@@ -31,6 +31,21 @@ The [research review](open-results.md) separates the results to date from the ne
 - Q75. The [single-loss result](one-missing-flight.md) assumes a known missing index. Formalize the arc argument and classify restricted erasure pairs after the [two-loss obstruction](frontier.md#observations).
 - Q76. Extend the timed windows to hand-specific recovery delays and uncertain catch time ranges. Test the gap predictions on performances with annotated missed cues.
 - Q77. Compare consecutive observations with freely chosen offsets under unknown phase. Extend the [common-renaming check](frontier.md#unknown-phase) beyond the six-prop group.
+
+## Drops and the empty episode
+
+- Q80. [Zero entry](drop-zero.md) is characterized for a declared active set. Compare scheduled return, recoverable return and observed contact deadlines. Record catches, permitted bounces, deliberate exits, pickups and uncertain intervals separately. For a future source review, distinguish definitions that exclude empty episodes from those that encode them implicitly or explicitly.
+- Q81. [Resolved for complete single-event records](drop-zero.md#q81-can-the-signs-count-drops). Determine how the threshold changes with packets, missing observations, re-entry and unlabeled starts. Measure how much ambiguity remains when only the times of sign changes are stored.
+- Q82. [Sharp bounds](drop-spread.md#q82-the-largest-hidden-difference) are resolved for both observation rules. For one fixed trace, do the possible drop counts fill every other integer between the extremes? Find a hole or prove an exchange rule.
+- Q83. [Short histories](drop-spread.md#q83-which-case-is-typical) show different frequencies under uniform words and uniform traces. For fixed n from four upward, compute the large-length limits separately on even and odd lengths. Compare with choosing a legal event uniformly at each step conditioned on the same endpoint and length.
+- Q84. [Fixed parity sampling](drop-spread.md#q84-what-would-remove-the-ambiguity) is resolved for totals. Given the sign trace in advance, find the smallest sufficient set of parity queries for that trace. Compare with choosing the next query after receiving each bit. Test the cost of a single wrong bit separately from an erasure.
+- Q85. [Three loss times](drop-spread.md#q85-which-clock-dates-the-loss) are the first measurement priority. Validate event labels against both hand masks. Annotate a late save, bounce, deliberate retirement and missed catch independently. Count unobservable events and disagreements before fitting a rate.
+- Q86. [Prior models](drop-spread.md#q86-what-already-exists) include empty landing schedules. Define separate sampling frames for formal descriptions, rules and experiments. Code explicit zero, implicit zero, excluded and unresolved independently for scheduled arrivals and active membership. Test coder agreement before estimating prevalence.
+
+## Club grips and recorded changes
+
+- Q78. Test the [permutation assumption](grip-modes.md) on labelled clubs. Separate contact region, orientation, release and capture. Compare a height-only rule with rules conditioned on hand and spin. Check whether two starting modes can merge.
+- Q79. [Resolved for exact readings on independent marked routes with arbitrary edits](grip-access.md). Both bounded passes and a rolling window have sharp costs. Follow-up work needs measured pairs of attainable release grips at each dwell. Test unknown phase, occlusions and reading errors separately.
 
 ## Measurements that could change the conclusions
 

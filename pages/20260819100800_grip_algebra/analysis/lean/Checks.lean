@@ -261,3 +261,19 @@ example : (flight 3 [1,1] 0 false, flight 3 [1,1] 0 true) = (5,3) ∧
 #print axioms HoldingTopology.Deadlines.deficit
 #print axioms HoldingTopology.Deadlines.online
 #print axioms HoldingTopology.TradeBound.obstruction
+
+open HoldingTopology.DropZero in
+example : witness 0 = [(true,true), (true,true), (true,true),
+    (false,true), (false,true), (false,false)] := by decide
+#print axioms HoldingTopology.DropZero.countsSign
+#print axioms HoldingTopology.DropZero.dropZero
+#print axioms HoldingTopology.DropZero.zeroEntry
+#print axioms HoldingTopology.DropZero.dropCount
+#print axioms HoldingTopology.DropZero.minAmbiguity
+#print axioms HoldingTopology.DropZero.ambiguity
+#print axioms HoldingTopology.DropZero.witnessLength
+#print axioms HoldingTopology.DropZero.reverseSmall
+#print axioms HoldingTopology.DropZero.parityMiss
+#print axioms HoldingTopology.DropZero.spreadBound
+#print axioms HoldingTopology.DropZero.sizedBound
+#print axioms HoldingTopology.DropZero.visibleDump

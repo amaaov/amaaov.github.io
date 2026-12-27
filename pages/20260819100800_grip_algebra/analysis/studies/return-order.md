@@ -60,6 +60,8 @@ without immediate recapture, and $(n-1)^p-(n-2)^p$ with it. These counts include
 
 ## Q65. How uneven can returns become?
 
+For a fixed ceiling on K, the [deadline result](return-spread.md) determines the exact maximum and every attainable variance. It also recovers the marked return word from ordered age sums.
+
 Let u be 1 without immediate returns and 0 with them. A single wait cannot exceed u+p(m−u), since every other wait costs at least u. This maximum is attained by placing all excess in one entry. Every entry is then congruent to u modulo p. The same list maximizes population variance, because for nonnegative excesses the sum of their squares is at most the square of their sum.
 
 $$0\le \operatorname{Var}(K)\le(p-1)(m-u)^2.$$
