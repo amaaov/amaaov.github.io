@@ -1,0 +1,66 @@
+record,locator,review
+Q01,adversarial_final1.pdf,Lemma 10 uses a stationary law conditioned on the return set. Arbitrary initial distributions need separate reasoning.
+Q02,1912.01566,The central levels construction is for an odd dimensional cube. An arbitrary capacity restriction can delete its edges.
+Q10,2603.17284,Theorems 5.1 and 5.4 count one-ball walks and bound two-ball walks. Conjecture 5.1 is separate.
+Q11,2606.27104,The abstract uses one task per day and integer periods at density at most 5/6. A packet transfer needs a reduction.
+Q13,2611.10624,Theorem 3 assumes density at most 5/6 and real-period block constraints. Its period bound gives no minimal routing.
+Q15,2609.01570,The v2 abstract reports normalized binary densities under distinct moduli. No independent proof review of the preprint.
+Q17,2603.24784,The introduction distinguishes shifted counterexamples from the common-start question.
+Q42,ssnotation.html,The Multiplexing section permits simultaneous throws by one hand. It does not specify hidden pairing.
+Q85,ija-numbers-championships-rules,Sections 12 and 13 use the expected catch or touch time. The score can end before ground contact.
+Q85,1424-8220/21/9/2966,Section 2.5 counts collisions with floor or table. The timing rule differs from the competition rule.
+Q85,dryad.dbrv15ffp,The data dictionary describes left and right hold masks. Failed obligations still require annotation.
+Q86,0302257,Section 4 allows zero throws and all occupancy states. Empty active membership is an additional interpretation.
+Q86,1504.02688,Section 3 separates a shared transition graph from its transition probabilities.
+Q93,Clough%26Douthett,Definition 1.7 constrains distance spectra. The phase constraint is additional.
+Q94,itu.int,Annex 1 section 2 supplies relative mark and space lengths. Timing error bounds are derived locally.
+Q95,180-4,The abstract specifies message digests. The observable encoding is a local choice.
+Q95,38/d/final,The abstract specifies authenticated encryption with associated data. A local round trip checks only the fixture.
+Q96,Chong_et_al,Contact diagrams distinguish duty factor and phase. A required hand opening adds a constraint.
+Q97,RobotControl.html,The trapezoidal profile assumes bounded acceleration and speed with zero endpoint velocity.
+input:P,Henrys_Booklet,The booklet gives approximately 185 g for 76 mm. Other variants and tolerances need separate confirmation.
+input:R,J09040-06,The listing gives 320 mm diameter and 0.1 kg mass. Aperture is separate.
+input:J,2018.00807,Experiment 1 and Data Collection distinguish target intervals from 100 Hz observations. Ball mass is 130 g.
+input:C,0158606,The abstract reports touch above 90 percent and grasp success from 2 to 85 percent among eleven participants.
+input:A,2076-3417,The participant description gives mean length and width. A smartphone posture study cannot set a usable catch aperture.
+input:B,tro2012,The opening analysis concerns a curved paddle without ball feedback. Local stability has a restricted domain.
+input:D,modern-drag,The opening equation uses squared relative speed and a coefficient dependent on conditions.
+input:V,Meyers,Section 2.5 describes directional permeability. A constant area omits that contrast.
+input:K,14_1_26,Part III concerns free-falling cotton tufts and a length-dependent resistance convention.
+input:W,annrev,The dimensional analysis distinguishes Weber and Reynolds numbers. Neither determines all surface outcomes.
+input:X,0501149,The abstract reports suppression of splashing by decreasing gas pressure in the studied setup.
+input:Y,10837,The abstract reports horizontal oscillations in confined vertical tubes of three diameters.
+input:N,NewtonMa,The abstract distinguishes suspension from reaching the suspension point by constant blowing.
+input:M,Levitation,Equation 2.3 assumes positive gap and a quadratic current ratio.
+input:G,guide08,Equations 8.4.14 and 8.4.15 involve a field gradient. Fixed alignment remains an assumption.
+Q31,FourierSAT.pdf,The NAE expansion on page 16 vanishes at odd degrees by symmetry.
+Q93,bridges2005-47,The introduction treats rhythmic onsets distributed over cyclic pulses. Omission sensitivity is additional.
+Q34,2412.08997,The abstract defines homometry by cyclic distances. Matching distances does not impose a common opening.
+Q33,0102186,The abstract treats projectivities of pure simplicial complexes. The holder queue has its own moves.
+Q64,1312.3848,The siteswap section counts periodic and primitive words separately. The choice of event clock matters.
+Q42,1510.01068,Proposition 2.5 gives a conjugacy to a finite state representation. Label recovery is additional.
+Q26,1607.04429,The introduction discusses small changes from linear cyclic orthomorphisms. A maximum trade count is a different target.
+Q26,2103.02153,Theorem 3 excludes field orders 2 and 5 and 8 for a pair at distance three. The statement concerns fields.
+Q45,2109.08083,The introduction gives existence on a toroidal board for orders congruent to 1 or 5 modulo 6.
+Q31,2211.01596,The intersection bounds distinguish dependence assumptions. Translating event probabilities to time shares requires a sampling law.
+Q06,0602226,Example 3.4.3 concerns rank selection in the Boolean algebra. The face reduction is local.
+Q54,shannons-juggling,Theorem 1 states the ratio of flight plus dwell to vacancy plus dwell for a uniform juggle.
+Q46,siteswap_and_rhythm_problem,The 441 example describes tempo variation. This is testimony about practice.
+Q85,datadryad.org/help/guides/reuse,The Dryad guide describes CC0 for datasets. The schema alone does not establish event quality.
+Q42,pjs.pdf,Section 2 describes a juggling state as a landing schedule. A labelled identity can carry extra information.
+Q68,SprungCascade.html,The trick entry lists the synchronous pattern used in the example.
+Q52,26340275,The abstract reports stable patterns at 0.83 and 0.75 with weaker evidence at 0.67 and no observed 0.50.
+Q43,guide_to_myhill_nerode,The distinguishing strings argument motivates testing different futures after similar prefixes.
+Q31,Graph_Theory_B2,Theorem 9.1.8 distinguishes the incidence ranks of connected bipartite and nonbipartite graphs.
+Q41,0ba12f4b61e02b8e7c8d13f8052a3bf8,The tutorial revision passed the pinned census extractor. Lesson order is not a timing observation.
+Q41,5c8d40bcd5d489c11d260397a6860dcd,The practice revision reproduced the aggregate counts. No person-level records are imported.
+Q41,8647059,The siteswap list revision reproduced the recorded census. Interpretation still uses the local parser.
+Q86,94_01a_juggling,Page 143 defines a permutation drop by a downward displacement. It need not describe a failed catch.
+Q25,transurveyBCC,Section 6 gives the count for linear orthomorphisms. The local landing multiplier has a shift.
+Q58,intro-ET,Section 1.1 uses irrational circle rotation. No positive lower bound on separation follows from uniform distribution.
+Q31,PMC7759571,The movement profiles use receiver contact as the start of handover. This is a measurement convention.
+Q03,94_01_juggling,Theorems 2 and 3 give the landing permutation criterion and a count with fewer than b balls. Retain the index shift.
+Q19,Mandereau.pdf,The section on homometry uses equality of the Patterson function. Local word histograms require a separate check.
+Q28,2007.05763,The introduction gives equidistribution on a subtorus of dimension equal to the rational rank. Check the frequencies first.
+Q31,1706.03977,Theorem 2.21 relates polydiagonal synchrony to balanced equivalence. Correlation alone is insufficient.
+Q49,126943.pdf,The alternative abstract at https://pubmed.ncbi.nlm.nih.gov/10664101/ reports negative lag-one correlation for consecutive catches on one hand. Figure 16 was not rechecked.

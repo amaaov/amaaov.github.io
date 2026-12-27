@@ -1,0 +1,39 @@
+src,dst,kind,origin
+Q01,H001,same recurrence,overlap.md
+H052,H051,implies for equal dwells,overlap.md
+H053,H051,implies for two deviations,overlap.md
+H005,H036,shared identity,overlap.md
+H005,H082,shared identity,overlap.md
+R024,H091,shared obstruction,overlap.md
+file:FORMAL_DERIVATIONS.md,H001,one-bit law,overlap.md
+file:FORMAL_DERIVATIONS.md,H004,product law,overlap.md
+file:FORMAL_DERIVATIONS.md,file:results/assessment.md,model assumptions,../README.md
+file:results/assessment.md,next:calibration,measurement needed,backlog.md
+file:limits/claims.md,next:measurement,measurement needed,backlog.md
+file:lean/validation/external/README.md,next:comparisons,repeat comparison,backlog.md
+Q80,L005,compare active membership,atlas/README.md
+Q85,L006,compare contact and return,atlas/README.md
+Q91,Q97,compare recovery and movement,atlas/README.md
+Q98,Q49,test phase uncertainty,atlas/README.md
+file:lean/Juggling.lean,file:lean/Checks.lean,imported by,../lean/Checks.lean
+file:scenarios.csv,file:results/assessment.md,scenario input,../README.md
+file:siteswap_protocols.csv,file:results/siteswap_crosscheck.csv,scenario input,../lean/check_protocols.rb
+file:checks/drop_zero.rb,file:drop_zero.txt,reproduces,checks/check_drop_zero.rb
+file:checks/drop_zero.jl,file:drop_zero.txt,reproduces,checks/check_drop_zero.rb
+file:checks/recovery_phase.rb,file:recovery_phase.txt,reproduces,recovery-phase.md
+file:checks/recovery_phase.jl,file:recovery_phase.txt,reproduces,recovery-phase.md
+file:checks/contact_rhythm.rb,file:contact_rhythm.txt,reproduces,contact-rhythm.md
+file:checks/contact_rhythm.jl,file:contact_rhythm.txt,reproduces,contact-rhythm.md
+file:checks/rest_cost.rb,file:rest_cost.txt,reproduces,rest-cost.md
+file:checks/rest_cost.jl,file:rest_cost.txt,reproduces,rest-cost.md
+file:checks/rest_cost.jl,file:rest_fraction.txt,reproduces,rest-cost.md
+file:checks/rescue_clock.rb,file:rescue_clock.txt,reproduces,checks/check_rescue_clock.rb
+file:checks/rescue_clock.jl,file:rescue_clock.txt,reproduces,checks/check_rescue_clock.rb
+file:checks/restart_clock.rb,file:restart_clock.txt,reproduces,checks/check_restart_clock.rb
+file:checks/restart_clock.jl,file:restart_clock.txt,reproduces,checks/check_restart_clock.rb
+file:checks/check_frontier.rb,file:checks/frontier.rb,compares,checks/check_frontier.rb
+file:checks/check_frontier.rb,file:checks/frontier.jl,compares,checks/check_frontier.rb
+file:checks/check_frontier.rb,file:checks/odd_peaks.jl,compares,checks/check_frontier.rb
+file:checks/check_drop_zero.rb,file:drop_zero.txt,compares,checks/check_drop_zero.rb
+A01,file:lean/Checks.lean,axiom audit,../lean/README.md
+Q61,Q98,compare duration floors,atlas/README.md

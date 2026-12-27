@@ -108,8 +108,24 @@ The numbers below follow the register. Each entry gives a conclusion, a narrower
 - Q82 — The [largest difference](drop-spread.md#q82-the-largest-hidden-difference) is the largest even number within both the inventory beyond two and the event budget beyond n, with zero as the floor. Adding the active count consumes one more event for any positive difference. Lean checks the bounds. Explicit pairs attain them.
 - Q83 — With six props in twelve events, [1093 of 3926 traces](drop-spread.md#q83-which-case-is-typical) are ambiguous. Those traces carry 23726 of 33081 event words. Neither distribution describes measured performance.
 - Q84 — [One bit](drop-spread.md#q84-what-would-remove-the-ambiguity) of held parity on the event clock locates every drop. In the ambiguous regime the unique minimum fixed schedule for the total reads steps 3 through L−3. A policy permitting deliberate retirement only with no free returns makes the drop total readable from signs alone.
-- Q85 — [Competition timing and a VR experiment](drop-spread.md#q85-which-clock-dates-the-loss) give different criteria for a loss. The last feasible rescue needs its own evidence.
+- Q85 — [Competition timing and a VR experiment](drop-spread.md#q85-which-clock-dates-the-loss) give different criteria for a loss. [Bounds on possible and guaranteed opportunities](rescue-clock.md#return-to-recordings) give a provisional interval. Real recordings still need validation.
 - Q86 — [Add-drop juggling](drop-spread.md#q86-what-already-exists) permits an empty landing schedule. The prevalence of an explicit empty active set in juggling definitions is unmeasured.
+- Q87 — [Waiting or catching](rescue-clock.md) can each cost at most one eventual save when opportunities stay fixed. A cost can precede every individual loss. Two props suffice for waiting and three for catching. The [Lean proof](../lean/Juggling/RescueClock.lean) checks the decision bounds.
+- Q88 — [Five props and five slots](rescue-clock.md#q88-what-needs-to-be-recorded) suffice and are necessary for two boards with identical first and last chances and counts per prop and slot to disagree about saving all props. Contiguous windows are determined by their endpoints.
+- Q89 — [One gap per period](recovery-phase.md) produces at most a transient delay when the period and recovery spacing share a factor greater than one. Otherwise every starting phase eventually incurs recurring waits. A delay filter can mimic the same pulses.
+- Q90 — [Any fixed periodic pattern](recovery-phase.md#q90-moving-one-gap) permits the full steady rate exactly when a whole residue class modulo the greatest common divisor is available. The first clear class gives the exact number of waits before recovery.
+- Q91 — [Matched restarts](restart-clock.md) preserve future catches when readiness and future opportunities agree. Even unequal readiness changes cumulative counts by at most one on any common input. [Lean](../lean/Juggling/RestartClock.lean) checks this for arbitrary finite words.
+- Q92 — [Two clocks](restart-clock.md#q92-when-do-the-clocks-merge) with period p and spacing s either merge within (s−1)p ticks or stay distinct forever. The bound is attained. Adjacent spacings 30, 31 and 32 give 1, 30 and 31 eventual catch calendars for one gap in 31 ticks.
+
+## Rhythm, records and movement
+
+- Q93 — [Maximally even timing](contact-rhythm.md#q93-spacing-and-omissions) attains the ceiling of the mean span for every fixed number of consecutive omitted cues. It need not leave a joint motion window.
+- Q94 — [Morse timing](contact-rhythm.md#q94-boundaries-in-time) distinguishes the two example orders. With a known unit, closed relative error bands for spaces first touch at 40 percent and those for marks at 50 percent.
+- Q95 — [Record checks](contact-rhythm.md#q95-what-is-preserved) agree on a labelled recording across two APIs. The histogram alone cannot recover order. The authenticated transfer test rejects an altered domain or payload.
+- Q96 — [Equal contact fractions](contact-rhythm.md#q96-contact-and-phase) and equal total overlap permit two versus three consecutive free ticks for the pair.
+- Q97 — [A three-tick move](contact-rhythm.md#q97-can-the-motion-fit) separates two orders at shift five. Moving the phase to seven restores the unconstrained omission optimum in the finite family.
+- Q98 — [Order constraints](rest-cost.md#q98-fixed-phase-and-unequal-holds) give an attainable bound for a prescribed opening. With integer inputs the integer optimum is the ceiling of the real optimum. Reordering unequal holds can destroy feasibility.
+- Q99 — [At phase one](rest-cost.md#q99-paired-unit-contacts) the continuous omission cost for unit pairs first increases above the mean at openings longer than one mean spare interval for odd counts and two for even counts.
 
 ## Evidence outside the numbered register
 

@@ -1,12 +1,24 @@
 # Grip Algebra studies
 
+[Interactive research atlas](atlas/index.html) · [Verification scope and database](atlas/README.md)
+
 [Theory and verification record](verification.md) · [Single research backlog](backlog.md) · [Question register](questions.csv)
 
-[Results across the 86 questions](open-results.md) · [Proofs and experiments on deadlines, phases and return order](frontier.md)
+[Results across the 99 questions](open-results.md) · [Proofs and experiments on deadlines, phases and return order](frontier.md)
 
 [When the last return is lost](drop-zero.md) follows the active set through a drop, separates empty hands from an empty episode and finds the first number of props for which complete sign observations can hide a difference in drop count.
 
 [How many drops can the same signs hide?](drop-spread.md) gives sharp bounds, compares two sampling laws and links scoring rules, experiments and empty landing schedules to the measurement problem.
+
+[When does a miss become unavoidable?](rescue-clock.md) distinguishes a lost opportunity to save everyone from the loss of a particular return. It gives the last start for each target number of catches.
+
+[One missing catch opportunity](recovery-phase.md) tests delayed recovery, shifts a single gap and compares the resulting patterns with a feedback artifact.
+
+[Does zero reset the clock?](restart-clock.md) separates a pause from a change of readiness and tests when two restarts give the same future catches.
+
+[Four contacts in sixteen ticks](contact-rhythm.md) connects maximal evenness, Morse timing, authenticated records, gait diagrams and a bounded movement to the same contact traces.
+
+[The cost of one uninterrupted opening](rest-cost.md) gives exact bounds for unequal hold lengths and explains why an odd number of paired contacts changes the cost of a long rest.
 
 [Returns under a deadline](return-spread.md) gives the exact maximum variance, counts the orders that attain it and shows why two identical wait histograms can hide different numbers of overtakes.
 
@@ -51,7 +63,7 @@ The [catalogue](catalogue.csv) points to a Lean declaration, its hypotheses, the
 | H081-H100 | Radiation, system boundaries, clocks and work | [Light](proofs/Light.lean) |
 | R001-R025 | Counterexamples | [Rejected](proofs/Rejected.lean) |
 
-The [86 questions](questions.csv) distinguish local results, unfinished Lean goals, experimental questions and literature leads. The [34 families](families.csv) and [16 foundations](foundations.csv) connect the identifiers to model assumptions. The [bibliography](bibliography.csv) preserves 91 discovery records from the supplied literature collection. Their presence does not establish priority, applicability or the current status of an open problem. The [finite results](results.json) are reproducible separately from Lean. Only the numerical checks for H057 and H067 use floating-point comparisons in the H/R catalogue.
+The [99 questions](questions.csv) distinguish local results, unfinished Lean goals, experimental questions and literature leads. The [34 families](families.csv) and [16 foundations](foundations.csv) connect the identifiers to model assumptions. The [bibliography](bibliography.csv) preserves 91 discovery records from the supplied literature collection. Their presence does not establish priority, applicability or the current status of an open problem. The [finite results](results.json) are reproducible separately from Lean. Only the numerical checks for H057 and H067 use floating-point comparisons in the H/R catalogue.
 
 [Return times and filled faces](foundations.md) gives the biased-choice theorem, the reverse queue count, the sphere proof and the scope of the window searches. [Partial rhythms](recognition.md) covers the length-63 bound, crossing schedules, timestamps and multiplex tests. The [eight-label witnesses](../lean/validation/observations.md) distinguish the two choices of central layers.
 

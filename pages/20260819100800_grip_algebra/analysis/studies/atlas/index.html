@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Research atlas · Holding Topology</title>
+<link rel="stylesheet" href="atlas.css">
+<script defer src="records.js"></script>
+<script defer src="graph.js"></script>
+<script defer src="map.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#Q80"><svg viewBox="0 0 42 38" width="40" height="38" aria-hidden="true">
+    <path d="M7 29L21 8L35 29Z" stroke="currentColor" fill="none" stroke-width="2"/>
+    <circle cx="7" cy="29" r="6"/><circle cx="35" cy="29" r="6"/><circle cx="21" cy="8" r="7" fill="#ca572d"/>
+  </svg>Holding Topology</a>
+  <span id="totals"></span>
+  <nav><a href="README.md">Guide</a> <a href="atlas.sqlite" download>SQLite ↓</a></nav>
+</header>
+<div id="error" role="status">Loading the research atlas…</div>
+<main hidden>
+  <aside>
+    <h1>Research atlas</h1>
+    <label for="query">Search all records</label>
+    <input id="query" type="search" placeholder="ID, term or file name" autocomplete="off">
+    <select id="type" aria-label="Record type"><option value="">All records</option></select>
+    <div class="filters" aria-label="Attention filters" role="group">
+      <button data-filter="all">All</button><button data-filter="repeat">Repeated</button><button data-filter="faint">Faint</button>
+    </div>
+    <p id="method"></p>
+    <div id="count" role="status"></div>
+    <div id="list"></div>
+  </aside>
+  <article>
+    <div class="actions">
+      <button id="trace">Find a path</button>
+      <button id="overview" aria-expanded="false" aria-controls="field">Signal map</button>
+      <button id="weight">Sampling effect</button>
+      <button id="clock">Clock effect</button>
+    </div>
+    <section id="field" hidden>
+      <h3>Questions by register ID</h3>
+      <p>Colour counts repeated ID mentions within a study. A ring marks one study and no later question using that ID.</p>
+      <label for="strict"><input id="strict" type="checkbox"> Stricter filters</label>
+      <p id="threshold"></p>
+      <div id="tiles"></div>
+      <p id="preview" aria-live="polite"></p>
+    </section>
+    <div id="route" role="status"></div>
+    <section aria-labelledby="heading">
+      <div id="label"></div>
+      <h2 tabindex="-1" id="heading"></h2>
+      <div id="signals"></div>
+    </section>
+    <div class="tools">
+      <label for="relation">Connections</label><select id="relation"></select>
+      <button id="prev" aria-label="Previous connections">←</button><span id="page"></span>
+      <button id="next" aria-label="More connections">→</button>
+    </div>
+    <div id="map"></div>
+    <div class="columns">
+      <section id="read"></section>
+      <section id="related"></section>
+    </div>
+  </article>
+</main>
+</body></html>

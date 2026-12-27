@@ -1,0 +1,62 @@
+scope,mode,excerpt,source
+Q01,Lean,Uniform recurrence and the fixed potential argument. General history laws need a separate stopping argument.,checks/ReturnTime.lean
+Q02,Lean,Parity obstruction only. The odd tour construction is separate.,checks/Reductions.lean
+Q03,Lean,Flush lemma only. Full counting bijection remains written.,checks/Reductions.lean
+Q04,Lean,Fixed observation cut. Uncertain phases require a set of queues.,../lean/Juggling/ClosedQueue.lean
+Q05,Lean,Packet loss count. A complete cyclic reduction remains open.,checks/Reductions.lean
+Q06,Lean,Zero-buffer homeomorphism. Extra capacity restrictions change the space.,checks/MixedSphere.lean
+Q07,Lean,Reduced window search. The seam and the tour reduction need separate checks.,checks/Windows.lean
+Q08–Q09,Finite,Bounded symmetry and covering tests. General existence and asymmetry remain open.,../lean/validation/coverings.md
+Q10,Literature,Counting depends on the state and hand convention. No asymptotic proof here.,open-results.md
+Q11,Reduction,Single-service assumption. Releases with cooldown need a new reduction.,frontier.md
+Q12–Q13,Lean,Periodic distance check under rate bounds. Search complexity and short periods are separate.,../lean/Juggling/Deadlines.lean
+Q14,Finite,Independent implementations check the bounded deadline obstruction. No full kernel enumeration.,checks/check_frontier.rb
+Q15,Reduction,Capacity for assigned half-open holds is conditional on the partition.,open-results.md
+Q16–Q17,Finite,Exact fixed-offset examples only. Adversarial optimization needs a covering argument.,phase_offsets.json
+Q18,Literature,No conclusion about an infinite liminf follows from bounded denominators.,open-results.md
+Q19,Finite,Odd exclusions through length 81. Larger lengths need a proof or a witness.,checks/odd_peaks.jl
+Q20–Q21,Measurement,Exposure and sample histories require matched trials. No new observations.,backlog.md
+Q22,Literature,Compare rigid elastic bodies and sustained floor contact separately.,open-results.md
+Q23–Q24,Lean,Model inequalities require an explicit system boundary. No apparatus calibration.,proofs/Light.lean
+Q25–Q27,Reduction,Affine and trade arithmetic. Product constructions need separate upper bounds.,hybrids.md
+Q28–Q30,Finite,Clock and recovery examples. Finite tests cannot establish continuous orbit integration.,hybrids.md
+Q31,Finite,Finite schedule shares and count projections. The admissible heights and hand capacities matter.,scheduled_shares.csv
+Q32,Lean,Finite opportunities and prefixes under an observation rule.,../lean/Juggling/Opportunities.lean
+Q33–Q35,Finite,Holder return and opening examples under fixed intervention choices.,continuation.md
+Q36–Q38,Model,Intervention counterexamples are conditional on drift and support choices. Physical calibration pending.,interventions.md
+Q39–Q40,Lean,Window identities under declared dwell and label assumptions.,../lean/Juggling/DwellWindows.lean
+Q41,Finite,Stored source census. Sampling of practitioners is unknown.,gist-census.json
+Q42–Q45,Finite,Selected observation and grid examples. No universal uniqueness test.,observer.json
+Q46,Measurement,Rehearsal and booking visibility need paired observations.,observer.md
+Q47–Q49,Lean,Independent edits and shifts. Coupled timing is a separate domain.,../lean/Juggling/Coordination.lean
+Q50–Q51,Finite,Equal summaries can conceal different margins. Keep the counterexample conditions.,harmonization.json
+Q52–Q53,Model,Capacity and common rest calculations. Human precision is unmeasured.,harmonization-experiments.md
+Q54–Q56,Finite,Returning words and feasible margins in the stated hand model.,polytempo.json
+Q57,Lean,Gap identity and cascade bounds. The choice of tempo model remains substantive.,../lean/Juggling/Coordination.lean
+Q58–Q59,Reduction,Near returns and uniform separation use different quantifiers.,polytempo-clocks.md
+Q60,Measurement,Observations without cue timing cannot test adaptation.,polytempo-clocks.md
+Q61,Lean,Common duration constraints. Unequal floors need additional cases.,../lean/Juggling/Coordination.lean
+Q62–Q64,Finite,Rank and count tests under a fixed event clock. Keep boundary corrections.,return_order.json
+Q65–Q67,Lean,Age identities. Attaining orders and timing counterexamples have separate constructions.,../lean/Juggling/CatchAge.lean
+Q68,Lean,Packet balance. Splitting a tie can change the order.,checks/Poi.lean
+Q69,Finite,Marked spin windows and phase-free examples under chosen observation channels.,checks/check_frontier.rb
+Q70,Measurement,Combinatorial windows do not measure audience recognition.,poi-windows.md
+Q71,Finite,An exact timing contrast between scores. Performer effects remain open.,poi_windows.json
+Q72–Q73,Reduction,Flight inversion and opening counts assume the release word is given.,signed-events.md
+Q74,Finite,Fixed ticks on the declared library. Recalibrate for new patterns.,retention_probes.json
+Q75–Q76,Reduction,Known missing index and paired window constraints. Extra unknowns can invalidate recovery.,one-missing-flight.md
+Q77,Finite,Renaming and starting phase are controlled on a finite library.,unmarked.json
+Q78–Q79,Finite,Fixed routes and mode readings. The result depends on the allowed observations.,grip_modes.json
+Q80–Q81,Lean,Active membership and the complete isolated-event threshold. Simultaneous events require a new model.,../lean/Juggling/DropZero.lean
+Q82,Lean,Extremal count difference on the closed event clock. A fixed trace can have a smaller range.,../lean/Juggling/DropSpread.lean
+Q83,Finite,Counts by history and by observation. No performer probability is estimated.,drop_zero.txt
+Q84,Lean,Parity on the full clock. Missing events can erase a parity query.,../lean/Juggling/DropSpread.lean
+Q85,Literature,Scoring time and collision time differ. Event validation remains open.,drop-spread.md
+Q86,Literature,An empty schedule is representable. Prevalence and active membership remain separate.,drop-spread.md
+Q87–Q88,Finite,Fixed opportunity boards with unit capacity. Actions that change future slots require a new comparison.,rescue_clock.txt
+Q89–Q90,Finite,Fixed recovery and periodic availability. No evidence of performer feedback.,recovery_phase.txt
+Q91–Q92,Lean,Readiness and active-set reset are separate under a common input.,../lean/Juggling/RestartClock.lean
+Q93–Q94,Lean,Span bounds and scaled separation inequalities. Calibration is assumed.,../lean/Juggling/ContactRhythm.lean
+Q95,Finite,Labelled synthetic records and API round trips only.,checks/contact-rhythm.test.mjs
+Q96–Q97,Finite,Integral overlap and elapsed openings. Actual velocity profiles have not been measured.,contact_rhythm.txt
+Q98–Q99,Reduction,Exact written order and parity bounds with formal sublemmas and independent grid tests.,rest-cost.md

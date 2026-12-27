@@ -31,3 +31,8 @@ import Juggling.PhaseBand
 import Juggling.Deadlines
 import Juggling.TradeBound
 import Juggling.DropSpread
+import Juggling.RescueClock
+import Juggling.RecoveryPhase
+import Juggling.RestartClock
+import Juggling.ContactRhythm
+import Juggling.RestCost

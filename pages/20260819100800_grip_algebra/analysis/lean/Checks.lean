@@ -277,3 +277,52 @@ example : witness 0 = [(true,true), (true,true), (true,true),
 #print axioms HoldingTopology.DropZero.spreadBound
 #print axioms HoldingTopology.DropZero.sizedBound
 #print axioms HoldingTopology.DropZero.visibleDump
+
+section
+open HoldingTopology.RescueClock
+private def allLive : Pool := fun _ => true
+example : saves [[0,1],[1,2],[0]] allLive = 3 := by decide
+example : saves [[1,2],[0]] (without allLive 0) = 1 := by decide
+example : saves [[1,2],[0]] (without allLive 1) = 2 := by decide
+example : saves [[0,1]] allLive = 1 := by decide
+end
+#print axioms HoldingTopology.RescueClock.waitCost
+#print axioms HoldingTopology.RescueClock.catchCost
+#print axioms HoldingTopology.RescueClock.harmful
+#print axioms HoldingTopology.RescueClock.lossBalance
+
+section
+open HoldingTopology.RecoveryPhase
+example : ready 31 30 1 = 31 := by decide
+example : ready 31 31 1 = 32 := by decide
+example : ready 31 32 30 = 961 := by decide
+end
+#print axioms HoldingTopology.RecoveryPhase.beforeReturn
+#print axioms HoldingTopology.RecoveryPhase.noRepeat
+#print axioms HoldingTopology.RecoveryPhase.restart
+#print axioms HoldingTopology.RecoveryPhase.bound
+#print axioms HoldingTopology.RecoveryPhase.peak
+
+section
+open HoldingTopology.RestartClock
+example : (run 2 [true, true, true] 0 0).2 = 2 := by decide
+example : (run 2 [true, true, true] 1 0).2 = 1 := by decide
+example : clock 3 (blocks 3 2) 2 = 0 := by decide
+end
+#print axioms HoldingTopology.RestartClock.oneCatch
+#print axioms HoldingTopology.RestartClock.projection
+#print axioms HoldingTopology.RestartClock.pause
+#print axioms HoldingTopology.RestartClock.turn
+#print axioms HoldingTopology.RestartClock.slow
+
+#print axioms HoldingTopology.ContactRhythm.floorWindow
+#print axioms HoldingTopology.ContactRhythm.necessary
+#print axioms HoldingTopology.ContactRhythm.spaceBands
+#print axioms HoldingTopology.ContactRhythm.markBands
+#print axioms HoldingTopology.ContactRhythm.duty
+#print axioms HoldingTopology.ContactRhythm.fourGaps
+
+#print axioms HoldingTopology.RestCost.cycleBound
+#print axioms HoldingTopology.RestCost.roundDown
+#print axioms HoldingTopology.RestCost.phaseFive
+#print axioms HoldingTopology.RestCost.oddCapacity

@@ -93,6 +93,8 @@ The [IJA Numbers rules, sections 12–13](https://2025festival.juggle.org/ija-nu
 
 A third choice is the earliest loss of every permitted rescue. The sign model does not supply dynamics or a deadline. Record expected catch, last confirmed recoverable time, first confirmed failure, contact and scoring stop separately. Include a permitted bounce as a negative control and a late successful rescue to challenge any proposed earlier failure. Use two independent annotations and retain unresolved intervals. A score ending, an empty episode and a recording cut can occur at three different times.
 
+[Fixed catch opportunities](rescue-clock.md) make a narrower question decidable. They separate the time when some miss becomes inevitable from the time when a particular return has no chance left.
+
 [Kim et al.'s Dryad record](https://datadryad.org/dataset/doi:10.5061/dryad.dbrv15ffp) describes per-ball left and right hold masks, trajectories, event labels, sample indices and ball identities in `data_ball.mat`. [Dryad specifies CC0 for datasets](https://datadryad.org/help/guides/reuse). The public schema supports a candidate check of held parity by taking the union of the two masks before counting balls. It does not specify how failed leases or deliberate exits are labelled. The listed archive requires a login. Only the documentation was inspected. Verify event coverage and episode boundaries before any frequency estimate. Three balls cannot exhibit the four-prop ambiguity under this model.
 
 ## Q86. What already exists?

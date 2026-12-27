@@ -1,5 +1,7 @@
 # Holding Topology and Grip Algebra from state to timing
 
+[Interactive research atlas](atlas/index.html) · [Verification scope and database](atlas/README.md)
+
 [All questions and follow-ups](backlog.md) · [Question register](questions.csv) · [Formal catalogue](catalogue.csv) · [Physical limits](limits/catalogue.md) · [Which results overlap?](overlap.md)
 
 A grip tells us what is held now. The same grip can leave different balls due next, and the same sequence of held counts can leave different room to move a catch. To ask whether several rhythms fit together, specify the collective condition, the changes allowed and the information available before each change.
@@ -18,6 +20,16 @@ A grip tells us what is held now. The same grip can leave different balls due ne
 The [drop study](drop-zero.md) also projects the same inventory onto a changing active set. A retired prop contributes to neither flag of that projection. The [Lean development](../lean/Juggling/DropZero.lean) checks entry to zero and the sharp threshold for recovering the number of failed returns from complete episode signs.
 
 [DropSpread.lean](../lean/Juggling/DropSpread.lean) bounds the difference in drop totals with and without active counts. It also checks held parity and the rule for deliberate exits without live returns. The [constructions and census](drop-spread.md) separate attainability from frequency.
+
+[RescueClock.lean](../lean/Juggling/RescueClock.lean) checks how much a single decision costs when eligibility is fixed. [Subset counts and explicit assignments](rescue-clock.md#verification) independently compute the attainable counts and latest starts.
+
+[RecoveryPhase.lean](../lean/Juggling/RecoveryPhase.lean) checks recurrence and divisibility steps for one periodic gap. [Two censuses and a listening control](recovery-phase.md#verification) distinguish the original events from feedback echoes.
+
+[RestartClock.lean](../lean/Juggling/RestartClock.lean) proves the one-catch prefix bound, the pause rule and the family attaining the synchronization deadline. The [restart study](restart-clock.md) compares residual states, catch calendars and rates.
+
+[ContactRhythm.lean](../lean/Juggling/ContactRhythm.lean) checks cyclic span bounds, timing class separation and two-label contact totals. [Four contacts in sixteen ticks](contact-rhythm.md#verification) compares the movement windows, labelled data and finite optima.
+
+[RestCost.lean](../lean/Juggling/RestCost.lean) checks cycle and rounding inequalities, the phase-five obstruction and an odd-cycle construction step. [The rest study](rest-cost.md#verification) separates these lemmas from the written optimality proofs and independent computations.
 
 These are definitions and model choices. [Lean's dependency check](../lean/Checks.lean) separately permits only propext, Classical.choice and Quot.sound. A proposition declared as a question carries no proof merely because its file compiles.
 

@@ -1,5 +1,7 @@
 # Grip Algebra executable analysis
 
+[Interactive research atlas](studies/atlas/index.html) · [Verification scope and database](studies/atlas/README.md)
+
 [Theory and verification record](studies/verification.md) · [Research backlog](studies/backlog.md)
 
 This companion separates five kinds of result that the article must not collapse:

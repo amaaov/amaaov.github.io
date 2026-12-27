@@ -1,0 +1,14 @@
+{
+  "artifact": "holding-topology-atlas-and-sqlite",
+  "ceiling_bytes": 1572864,
+  "paths": [
+    "index.html",
+    "atlas.css",
+    "app.js",
+    "graph.js",
+    "map.js",
+    "records.js",
+    "atlas.sqlite",
+    "README.md"
+  ]
+}

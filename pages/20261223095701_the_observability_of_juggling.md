@@ -112,6 +112,10 @@ Record five separate takes. Have the player start one beat later on each while t
 
 In a [second experiment](20261223095701_the_observability_of_juggling/weak-signals.html), a simulated disturbance alone could pass for 50505. Repeating the take made that mistake more convincing. The five starting positions removed the repeating part of the disturbance under the stated clock assumptions. With the recording intact, we could even tell the two scores apart from the sum of three faint signals, provided the three balls responded alike. Which ball made which sound remains a question for the separate lines.
 
+A click can also come from the way you listen. Try the [recovery clock](../demo/holding_calculator/index.html#restart). Start ready and take away every thirty-first opportunity, beginning at tick zero. Imagine a click at each tick when the hand is ready and has to wait. With thirty ticks between catches at best, you get a click every thirty-one ticks. Set the minimum to thirty-one and you get just the first click. At thirty-two, the second click comes at tick 961.
+
+Now take the single click and feed it back at full strength with a delay of thirty-one ticks. In the [synthetic recording](20260819100800_grip_algebra/analysis/studies/atlas/index.html#Q89) the samples match the first run exactly. Keep the line going into the delay alongside the one coming out. Only one of the two runs has a second wait.
+
 ## A test for the next rehearsal
 
 Start with two recorded copies of the same signal. Exchange the receiver paths and introduce a known gap. A comparison that declares different rhythms on those copies needs investigation before it can say anything about a juggler. A fixed delay common to all channels disappears when the strips slide. Different delays for a catch and a release can change the length of a note.
