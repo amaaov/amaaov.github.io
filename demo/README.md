@@ -19,6 +19,8 @@ npm test
 
 Covers:
 
+- [Stitch Studio](sewing_patterns/README.md) with knitting charts, seeded embroidery layers, text, tiling layouts, siteswap grids, swatch practice, generative ambient dub and folded booklet printing. Run `npm run test:sewing` for generator, export and delivery checks.
+
 - `trainer`
 - `chord_progressions`
 - `running_entropy`

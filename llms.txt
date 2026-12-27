@@ -74,6 +74,7 @@ Thematic pairs with essays on this site — probabilistic media, inner formation
 - [Stay X Fresh lyrics](https://amaaov.github.io/pages/20250821090000_stay_x_fresh_lyrics.html): Punk/hardcore lyrics, 2008–2010
 - [2024 okaupunki lyrics](https://amaaov.github.io/pages/2024_okaupunki_lyrics.html): Lyrics and experimental music concepts
 - [Suno Multitrack Example](https://amaaov.github.io/pages/20250821113700_suno_multitrack_example.html): Interactive multitrack demo
+- [Stitch Studio](https://amaaov.github.io/demo/sewing_patterns/index.html): Knitting and embroidery charts, layer contrast, text, labyrinths, exact-sum siteswap grids, thread estimates, generative ambient dub and folded booklet printing
 - [Trainer demo](https://amaaov.github.io/demo/trainer/index.html): Training mini-app
 - [Morse channel](https://amaaov.github.io/demo/morse/): Morse translator, open-channel ciphers, CW synth
 - [Chord Progressions demo](https://amaaov.github.io/demo/chord_progressions/index.html): Chord progression tool

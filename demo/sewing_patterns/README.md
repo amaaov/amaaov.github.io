@@ -1,0 +1,542 @@
+# Stitch Studio
+
+Serve the repository root with `python3 -m http.server 8765 --bind 127.0.0.1` and open
+[Stitch Studio](http://127.0.0.1:8765/demo/sewing_patterns/index.html).
+New projects start as rectangular knitting charts. Choose Embroidery under
+Craft for counted hand embroidery. Dimensions specify the intended fabric
+area. Allow separately for borders and finishing. The studio does not design
+garment shaping, increases, decreases, seams or machine commands.
+
+## Make a chart
+
+1. Choose a motif from Library. Enter up to 64 UTF-16 code units as the seed.
+   Keep the same settings to repeat a design. Copy link includes the entire
+   versioned recipe in the URL fragment. Anyone with the link can read the seed.
+2. Add up to seven layers in total. The first is the base. Select a layer to
+   resize, rotate, offset or reorder it. Higher numbers are applied later.
+   Opacity and blend mode apply only above the base. Stencil keeps the base
+   at or above the midpoint of the incoming tone and uses tone zero elsewhere.
+3. Pick a palette or edit the swatches. Each layer has 2 to 12 colors. The final key assigns one symbol per shade.
+   Colors are screen references. Compare physical samples before buying thread.
+4. Choose a stitch, density and size. Zoom into Chart to read the letters.
+   Download chart saves a scalable SVG with numbered ten-cell divisions,
+   stitch instructions and the key. Keep the link for later editing.
+5. Choose a guide level. Practice a corner offers up to 5, 10 or 15 cells per
+   side. Time this sample to set a personal pace. Change the thread reserve
+   manually after checking your swatch.
+
+## Knit a swatch
+
+### Gauge and picture
+
+New designs start with two yarns in flat stockinette. Swatch in the intended
+texture and colorwork, on the same needles, in the same direction. Wash and
+block as for the final piece. Measure both gauges away from the edges.
+[Brooklyn Tweed's swatching guide](https://brooklyntweed.com/pages/swatching-101)
+explains why flat and circular samples can differ.
+
+In Gauge & stitch, enter G stitches and R rows per 10 cm. A stitch occupies
+100/G mm horizontally and 100/R mm vertically in the preview. At 20 by 28,
+a square 10 by 10 chart block spans about 50 by 36 mm. Making R larger fits
+more rows in the same height. A one-row detail then occupies less height.
+The motif sampler scales vertical coordinates by G/R. Text and number boards
+keep their stitch coordinates, so check their proportions in Preview.
+
+For W by H cm, round W G / 10 and H R / 10 to the nearest integer, halves up.
+Mosaic rounds the height to the nearest pair of rows, at least one pair.
+The reported size and preview use the resulting count and measured gauge.
+The letter chart keeps square cells for counting.
+
+Enter the effective width of the yarn bundle in mm. Preview scales stroke
+width with yarn width divided by stitch pitch. Bloom softens the boundaries.
+[Brooklyn Tweed's yarn comparison](https://brooklyntweed.com/pages/woolen-and-worsted-yarn%20)
+discusses stitch definition and how fibers can fill gaps after washing.
+The stroke limits, softening and dominant-yarn emphasis are drawing choices.
+Only the measured gauge changes the grid. Enter it again after changing the
+yarn, number of strands, needle size, tension or stitch structure. The preview
+does not predict elasticity, rib contraction, drape or puckering.
+
+### Work the chart
+
+Start at bottom right. Read flat rows right to left on odd rows and left to
+right on even rows, turning after each row. Read every round right to left.
+See [Knit Picks on chart directions](https://www.knitpicks.com/learning-center/how-to-read-knitting-charts).
+Stockinette, garter, seed stitch and 1×1 rib describe the face. The row
+guide converts that face to actual K and P instructions on the working side.
+For example, `K3 A, P2 B` means knit three in A and purl two in B.
+An odd stitch count interrupts a two-stitch texture at a circular join.
+
+The preview draws [knit legs and purl bumps](https://brooklyntweed.com/pages/reading-your-knitting-101).
+At a purl color change the rendering shows the adjoining shades together.
+The row guide flags these positions because a [color boundary in ribbing](https://tessknits.com/5331/knitting-ribbing-solutions-clean-color-changes/)
+can look different from a solid stripe. Work the letter on the chart.
+
+### Choose colorwork
+
+Colorwork, yarn appearance, dominance, float limit and sample basis stay
+fixed during Generate. Layer colors describe the requested picture. After
+composition, [yarn.mjs](yarn.mjs) builds the work plan. The preview, layer
+comparisons, practice, row guide, SVG and booklet use the resulting chart.
+
+- Stranded carries idle colors behind the stitches. Hold the selected
+  dominant yarn below the other one to emphasize its stitches. Tight floats
+  can draw the fabric in. Check stretch on the swatch as described in
+  [Stranded Colorwork 101](https://brooklyntweed.com/pages/stranded-colorwork-101).
+  The plan follows each color from one use to the next across a turn or
+  into the next round. [Circular work follows a spiral](https://nimble-needles.com/tutorials/knitting-jogless-stripes-in-the-round/).
+  A whole row without that color ends the carry. Rejoin it next time.
+  The first and last uses have no dangling spans. For a gap longer than L,
+  catch at skipped positions L, 2L and so on strictly before its end.
+  The row guide numbers these from the start of each working row. Five is
+  an editable default. [Tin Can Knits describes different catching practices](https://blog.tincanknits.com/2021/09/24/how-to-knit-colourwork/).
+- Intarsia uses [separate supplies per panel](https://nimble-needles.com/tutorials/intarsia-knitting-for-beginners/).
+  A–B–A needs three supplies along that row. At each change, bring the
+  new yarn under the old to [join the blocks](https://blog.tincanknits.com/2013/01/29/intarsia/).
+  Switching between K and P in the same color adds no join. The peak count
+  describes one row. Plan bobbin reuse, splits and tails by hand. This
+  implementation works flat. [Circular intarsia](https://nimble-needles.com/tutorials/how-to-knit-intarsia-in-the-round/)
+  requires a different working sequence.
+- Mosaic uses a flat garter variant of [Heather Storta's paired-row rules](https://heatherstorta.com/2021/10/01/mosaic-knitting/).
+  Use the first two colors of layer 1. Knit the first two rows in A, then
+  alternate pairs in B and A. Work the same needles on both passes. Knit
+  letters and slip dashes purlwise with yarn on the wrong side, behind on
+  odd rows and in front on even rows. Always knit both edges. A slip keeps
+  the other color from below. It cannot repeat at that column on the next
+  pair. The generator permits at most two consecutive slips across a row.
+  Going right to left, it slips only if this reduces the sum of squared RGB
+  differences over both target cells. This is a local choice. Check the
+  changed count and inspect text, paths and number boards after conversion.
+  Their original structure may no longer be readable.
+
+### Estimate yarn and time
+
+Measure one strand in cm per 100 positions in a representative stranded
+sample with floats included, or measure per 100 worked loops without
+carries. Choose the matching sample basis. In the first mode the plan
+uses that average for every shade. In the second it adds 10/G cm per
+skipped position to the yarn carried. Intarsia and mosaic use the second
+mode. Intarsia has no across-block carries. A slipped position consumes
+no new loop and adds one carry width to the working yarn.
+
+Multiply each color's centimetres by the number of strands held together
+and the reserve factor, then divide by 100 for metres. Allow separately
+for tails, catches, slack, casting on and finishing. Time counts every
+position once, including slips. Measure a typical row including joins and
+catches to set the hourly pace. No physical sample was measured for the
+defaults.
+
+For a comparison, start with Snow stars, seed 27491, flat Garter, 24 by
+20 cm, gauges 20 and 28, one strand, plain sample 140 cm and 20% reserve.
+The 48 by 56 chart has a longest stranded gap of eight stitches before
+catching. Intarsia reaches 29 blocks on one row. Mosaic changes the shade
+at 672 of 2,688 positions. Use these numbers to compare plans before
+swatching.
+
+Two-yarn generation draws one shared pair for the chart, ground and inks.
+It starts with one strand. A locked color, palette size, ink or strand count
+takes precedence and can add more colors. Turn off this option to generate
+independent palettes. Manual palette edits remain available in either mode.
+
+## Shapes and layer measurements
+
+Choose Circle, Square, Triangle, Stripe, Diamond or Solid in Library.
+Shape & detail interpolates from the base contour at 0% to the selected
+preset at 100%. Change the fill, repeat count, grain on dye patterns or
+scale and rotation. Cut out low tones leaves the underlying fabric visible
+below the midpoint. The eight new repeats use separate geometry for snow
+stars, honeycomb, Truchet paths, pine trees, fish scales, pinwheels, staggered
+dots and herringbone. The formulas live in [geometry.mjs](geometry.mjs).
+
+Select a layer to compare the final chart against a second render with that
+layer omitted and all pane positions held fixed. [contrast.mjs](contrast.mjs)
+counts differences in final color values, even when palette slot numbers
+change. A fully covered layer can have zero impact. For a grid of W by H
+cells there are (W−1)H + (H−1)W horizontal and vertical pairs. The edge
+percentage counts pairs of different colors. An isolated cell has neighbours
+but none with its own color. A single cell has zero pairs and zero isolation.
+
+Under Arrange & generate, Min. change and Max. isolated apply to automatic
+additions. The starting values of 2% and 12% are editable design choices.
+An exact duplicate with no visible effect is always rejected. Each proposed
+addition must fit and all layers added in this draw must still pass the
+thresholds in the resulting chart. Existing layers and explicit additions
+remain under manual control. A checkerboard can reach full contrast and
+isolation by design. These measurements do not establish aesthetic value,
+perceptual color distance or a universal noise threshold.
+
+## Sewing radio
+
+Press Play below the preview. Pause and Resume hold the position. While
+stopped, the music seed follows the pattern until you type a separate music
+seed or press New music seed. Use pattern seed restores that link. Chart
+edits never interrupt a playing or paused piece. Stop to change seed or mood.
+Play again with the same starting settings to repeat the score. Pattern links
+and history omit the radio controls.
+
+Under Mood & instruments, try these seeds with Wistful selected.
+
+- `pond` opens with ringing handpan over sustained chords.
+- `rain` starts with a low drum against broken chords.
+- `night` brings in sliding bass and djembe.
+- `steel` pairs breathy clarinet with handpan harmonics.
+
+Each instrument has a volume and a technique selector. Auto lets the player
+change approach by section. Select a technique to keep it. The atmosphere can
+swell, pulse or break a chord into individual notes. Bass can sustain, slide
+or pluck. Handpan strikes ring, damp quickly or emphasize harmonics. Djembe
+uses bass, tone, slap and ghost strokes. Clarinet can play breathy, connected
+or tongued phrases. Volume changes apply immediately. Other changes enter
+when the next unscheduled bar is composed, which may take several seconds.
+
+The [score](music.mjs) and [phrases](phrases.mjs) choose an opening duet,
+register, theme rhythm, section lengths, tempo, chord sequence and playing
+styles. Journey moves through major, Dorian and minor with a raised leading
+tone on the dominant. Each piece gives one player a solo before the group
+rejoins. All five take a turn before the next shuffle. Independent clocks
+use irrational ratios and small timing variations. Together returns to a
+shared pulse. The handpan passes a four-bar theme to the clarinet. Free play
+leads to three bars of echoes, one silent bar and a new piece.
+
+[Percussion](percussion.mjs) uses the [Grip Algebra synthesizer](../grip_game/timbre.mjs).
+It generates the steel modes and drum transients locally and reuses the
+resulting buffers. Djembe wetness slows playback by up to 27% and filters
+the attack. This is a sound design control. It does not measure moisture or
+predict how an individual drum responds. Auto wetness chooses a value per
+piece. Moving the slider overrides it.
+
+Experiment increases the range of modulation and effects, especially during
+free passages. In Shape the sound, 100% follows the score. Each trim scales
+its generated value above a minimum. At zero, compression reaches a 1:1
+ratio and cutoff reaches 600 Hz. Other trims can fall to zero. The
+[instruments](instruments.mjs) apply pitch-tracking FM with a decaying
+index. The [mix](mix.mjs) automates filter cutoff and resonance, compression,
+distortion, echo and stereo reverb. Bass stays centered. Delay feedback
+stays below 0.8 even with maximum trims. The master has soft limiting.
+Browser suspension can interrupt playback.
+
+## Generate with locks
+
+Enter a Seed and press Generate. The first draw uses the entered seed.
+Each further press derives the next seed and displays it in the Seed field.
+Typing another seed or using the shuffle icon starts a new sequence.
+The link records whether the current seed has been drawn. Reopening a
+generated pattern resumes its sequence. A new seed can still look similar
+when many settings are locked.
+Generate draws project settings and settings for every layer in one pass.
+It preserves existing layer order and written text. On new projects Generate
+can append up to two layers per draw, trying up to four candidates per slot
+until there are seven layers. A split that cannot fit a previously single
+pane can fall back to Stack when layout is unlocked. Uncheck Let Generate
+add layers or lock Layer count to keep the count fixed. Text styling participates
+when a layer has text. Locked settings
+can hold custom values outside the generator's menu.
+
+Open Generation locks and check a project or selected layer value to keep
+it through generation. Search by label or value. Check the motif and leave
+the colors free to explore palettes on the same pattern. To vary just one
+setting, lock everything and uncheck that setting. Direct edits change the
+value of a lock. Copy link saves the settings and locks.
+
+Generate colors cycles the selected layer only. It keeps the palette length
+and every checked slot, drawing distinct shades from the built-in palettes.
+Lock this palette fixes its length and all its slots. A partial check means
+some slots or the length are fixed. The link stores the local variation
+number. Global generation starts a fresh color sequence.
+
+The size and pace controls each offer eight starting points from
+a 3 × 3 cm mini motif to a 150 × 200 cm bedspread. Select either group
+independently. Selection locks that group and leaves its fields editable.
+The sizes, strand counts, reserves and speeds are examples for planning.
+Use your own fabric and timed practice sample to calibrate them.
+
+### Local pattern history
+
+Generate and Generate colors save the starting design and result, including
+the seed, locks, layer text and selected layer. Open History and select a
+thumbnail to restore a pattern, or use Save current to keep a manual edit.
+The browser keeps up to 24 distinct recipes, newest first. Identical previews
+can have different settings. The history list stays out of shared links.
+
+Earlier embroidery links keep their stitch settings. Automatic additions
+are off for those links. Older recipes exceeding seven layers cannot open.
+Their original links are left intact until an edit, and their saved records
+remain in browser storage until history is cleared.
+
+The studio saves recipes in local storage on this site. Anyone using the
+same browser profile can see them. Clear history removes these saved
+recipes after confirmation and leaves the open pattern in place. If browser
+storage is blocked or full, new entries stay in the current tab until reload.
+Copy a link to keep a particular design elsewhere.
+
+### Counting choices
+
+[choices.mjs](choices.mjs) lists finite generator choices. [domains.mjs](domains.mjs)
+builds branches shared by the draw and count. Independent settings multiply,
+alternatives add, and a checked field contributes one choice. Dependencies
+include the fabric cell limit, enabled overlays, outline and fill, and the
+pair of grid sums. Fixed pane sizes exclude repeats that cannot fit. A free
+frame uses its largest possible extent for that check. The seeded search
+tests up to 48 geometry candidates. If none fit it leaves the design intact.
+
+For a palette with `m` free slots and `n` available built-in colors after
+excluding pinned shades, combinations use `n! / (m! (n-m)!)`. Permutations
+use `n! / (n-m)!`. The count sums over allowed palette lengths and multiplies
+across the existing ordered layers. Locking a slot sets a lower bound on
+palette length. The compact display rounds the ordered count up. Open
+How many settings? to read both integers. With growth enabled, the upper
+bound includes zero through two additional slots up to the cap. Each can
+take eight repeats, four orientations and three scales. The paired knitting
+mode counts its shared pair once.
+
+These are upper bounds for parameter choices. Some layouts or overlays
+will fail the final fit check and different choices can produce identical
+stitches. The seed selects one draw from a 32-bit initial state, so at most
+2³² different parameter draws are reachable by changing only the seed.
+Seed-dependent grain, maze paths and the separate Generate colors sequence
+are outside the count.
+
+## Compose layers
+
+Select a numbered layer before changing its motif, palette, text, maze or
+rhythm. Its size in cells appears beside its name. Width and height are
+percentages of the allocated pane. The position sliders place smaller frames
+inside the pane. Gaps and uncovered cells use the background thread.
+Only text, maze and rhythm leaves the rest of the pane transparent to
+earlier layers.
+
+Choose a Layout and open Arrange & generate. Generate layers appends seeded
+motifs and palettes to the existing stack. The starting layer count and seed
+determine the additions. The layout recalculates as layers move.
+
+- Stack overlaps the panes. Cascade offsets overlapping panes.
+- Tile left and Tile top put the first layer beside a stack of the others.
+- Grid fills rows using the column count. The last row shares out unused space.
+- Spiral splits the remaining rectangle in clockwise order. Seeded split
+  repeatedly divides the largest remaining rectangle.
+- Main pane adjusts the first split, spiral split ratio or cascade size.
+  Gaps separate tiles. If the panes become too small, reduce the gap, switch
+  layouts or increase the fabric size.
+
+Text & outline accepts up to 240 UTF-16 code units, including line breaks.
+Choose the typeface, size in cells, weight, italic, alignment, position,
+fill and outline. The browser samples the glyphs inside the selected pane.
+Text can cover other artwork. Character coverage and metrics depend on device
+fonts. The share link includes the text. Keep a chart SVG or PDF to preserve
+the exact stitches on another device.
+
+## Labyrinth and siteswap
+
+Open Labyrinth & siteswap on a layer. Earlier shared palettes are copied
+to every layer. The earlier global maze and rhythm move to the last layer.
+Choose wall and route colors separately, and choose light and dark inks for
+the rhythm. Match inks to layer colors restores automatic selection.
+
+- Walls draws the maze, Route keeps only its solution and Solved combines
+  them. The generator shares the [game's path algorithm](../siteswap_games/labyrinth.mjs).
+  The seed selects a spanning tree and a longest route through it. Choose
+  2 to 16 rooms per side. The grid needs at least five cells in each direction.
+  Smaller charts reduce the room count to fit. The square maze stretches to
+  the finished rectangle. Strength interpolates between palette indices.
+- Enter an asynchronous siteswap with one digit per beat, up to 16 beats.
+  Try `423`, `531` or `441`. Generate siteswap uses the
+  [shared generator](../../pages/20260819100800_grip_algebra/siteswap_generator.js)
+  to choose a valid sequence for 2 to 7 balls and 2 to 5 beats. Repeated
+  presses cycle through alternatives. Links store the selected sequence.
+- Crossword repeats a solved [game board](../siteswap_games/crossword.mjs).
+  Each interlocking entry is a siteswap. Empty positions reveal the motif.
+- Sudoku uses the [nine-by-nine generator](../siteswap_games/sudoku.mjs).
+  Every row and column is a siteswap of sum 45. Each box contains 1 through 9.
+- Sum grid offers sums 15 on a 5 × 5 grid, 21 or 42 on a 7 × 7 grid, and
+  custom grids with 2 to 9 rows and columns. Edit either total. The other
+  follows from the same mean height. A 6-column, 5-row grid with row sum 18
+  has column sum 15. Both axes require whole means from 1 to 9.
+- Choose Pixel, Wide or Slant numerals and a scale from 1× to 4×. The
+  generator centers complete boards. If one board cannot fit, the editor
+  shows its minimum size. The small number preview shows the original
+  board before subsequent layers cover any stitches.
+- Digits repeats a framed stripe of stitched numerals. Throws draws stylized
+  parabolas from each launch to its landing, with light crossings and dark
+  same-hand arcs. A two is a hold and a zero skips a launch.
+- Holding topology uses the [animator's schedule](../../pages/20260819100800_grip_algebra/schedule.js)
+  at dwell ratio 0.5. Each ball has its own horizontal band. Each column
+  samples the middle of a quarter beat at 1× scale. Light means held and
+  dark means airborne. Read down the bands for the holding state at that time.
+
+Choose a palette with contrasting light and dark shades. The rhythm is applied
+last and can cover maze passages. Use Route alone to keep a path unobstructed.
+All overlays change the actual thread assignments. Grid size and front stroke
+count stay constant, so timing changes only if you change the pace or stitch.
+
+### Exact sums and landing beats
+
+For a line of length n the occupied landing beats are (i + height[i]) modulo n.
+They must be distinct. A cyclic shift preserves this property. The generator
+swaps landing slots while keeping every height between 0 and 9 and preserving
+the total. It tiles rotations of the resulting word along both axes using a
+period that divides both dimensions.
+
+When the dimensions are coprime, the generator searches nonuniform rows by
+varying up to three heights per candidate. It rejects column collisions,
+computes the final row from the remaining totals and checks all resulting
+lines. It tries up to 150,000 candidates per shape and mean. If that search
+has no result, a uniform rhythm still satisfies both sums. The editor labels
+that case. The bound does not establish that no other grid exists.
+
+## Print a folded booklet
+
+Choose Print booklet to preview both sides of each sheet. Chart sections use
+20 × 30, 30 × 40 or 40 × 50 cells per A5 page. Section size changes the
+printed symbols, leaving the intended embroidery dimensions unchanged.
+Embroidery sections run from the top left. Knitting sections start at the
+bottom right. Follow each row across sections before starting the next row,
+reversing direction for flat wrong-side rows. The yarn or thread key ends on the back cover, with up to 12 shades per page. Spare pages hold swatch, row or finishing notes.
+
+1. Choose color or black symbols, binding side, duplex flip edge and paper
+   thickness. The booklet uses the [zine page order](../../assets/zine/pagination.js)
+   and [print styles](../../assets/zine/paper.css). Inner pages shift toward
+   the fold by one paper thickness per nested sheet. A total shift over
+   12 mm requires a more compact layout or thinner stock.
+2. Select Print or save PDF. Use landscape A4, actual size, one page per side,
+   no margins, headers or footers. Enable duplex and match the flip edge.
+   Long-edge printing rotates the backs in the output. The preview stays upright.
+3. Print one test sheet to check the back orientation. Stack front sides up
+   with the first sheet on top. Fold the stack with the cover facing out.
+
+## Calculation contract
+
+Widths and heights are whole centimetres from 2 to 200. Each side is limited
+to 400 cells. Embroidery density is 2 to 8 cells per centimetre. For embroidery
+width W, height H and density D the chart has W D columns,
+H D rows and W H D² cells. The generator samples each centre in row order.
+The seed controls phase, repeat offsets and grain. The spiral combines two
+angular turns per revolution with radial bands, angular ripples and cell noise.
+The same seed may produce different results with different settings, and
+different seeds can collide. Preserve the SVG for exact archival reproduction
+across math libraries or future recipe versions.
+
+[pattern.mjs](pattern.mjs) maps each field to an integer from 0 to 1000.
+Blends operate on these tones before choosing thread. Lighten and Darken take
+the higher and lower palette position respectively, irrespective of RGB.
+For base a, mode target t and opacity p the result is
+`floor((a (100 - p) + t p) / 100)`. A palette of n entries uses index
+`floor(result n / 1001)`. Where different palettes overlap, the generator chooses which thread
+occupies each cell by an ordered opacity mask. Lettering and overlays
+contribute their own colors. The final grid deduplicates shades and counts
+each cell once. The preview adds shading separately.
+
+[estimate.mjs](estimate.mjs) uses these distances in cell widths for one embroidery cell.
+
+- Cross has two diagonal fronts and two unit returns.
+- Half cross has one diagonal front and one unit return.
+- Upright cross has two unit fronts and two half-diagonal transfers.
+- Straight has one unit front and a diagonal return.
+
+A diagonal is √2. Upright crosses require holes halfway along the cell edges.
+For each letter, multiply its count by the combined distance, the number
+of strands and `1 + reserve/100`. Divide by `100 D` for total single-strand
+metres. Divide that length by the number of usable strands in a bundle for
+the corresponding bundle length. Each displayed length rounds up separately
+to a hundredth of a metre. Counts include every cell once. The estimate
+assumes short continuous rows. Isolated colors can need much more thread
+for tails and carries. Fabric thickness, tension, border and finishing are
+unmodelled. Starter values for reserve and pace are adjustable examples.
+
+Minutes equal 60 times the cell count times the number of front strokes per
+cell divided by strokes per hour. Use pace rounds the swatch rate to a whole
+number. The displayed duration rounds up to whole minutes.
+
+## Verification
+
+Run from `demo/sewing_patterns/` with Lean 4.19.0, Julia and Node.
+
+```sh
+lean Stitch.lean
+lean Knitting.lean
+node tests/samples.mjs | julia --startup-file=no check.jl
+cd ..
+npm run test:sewing
+node_modules/.bin/playwright test sewing_patterns
+```
+
+[Stitch.lean](Stitch.lean) proves bounds for eight blend targets, both opacity
+endpoints, bounded composition for arbitrary finite stacks and safe indexing
+for nonempty palettes. It proves cell conservation by partition and across
+all slots, uniform integer cost conservation and monotonic reserve scaling.
+For two lists of before/after colors, the layer proofs bound the difference
+count and characterize zero change and maximum edge contrast. When the rows
+and columns enumerate the same cells, each changed cell can add at most
+four contrasting edges. The threshold proofs reject zero changes and reject
+full isolation for a positive grid and a cap below 100%. The remaining proofs
+cover the seven-layer addition bound and gauge rounding. Replay assumes a pure
+sampling function. These theorems do not verify
+JavaScript execution, trigonometry, floating-point rounding or physical usage.
+
+[Knitting.lean](Knitting.lean) proves reversal is an involution for positions
+inside a row, face inversion is reversible, and splitting positive gaps
+at a positive interval preserves their length and bounds each span.
+For a nonempty intarsia row, the panel count equals one plus the color
+changes. In the two-yarn transition, a slip requires an interior needle,
+the other shade below and a run of less than two prior slips. The next
+pair must work that needle. Two passes count every position twice across
+the worked and slipped sets.
+
+[check.jl](check.jl) independently recomputes 960 blend cases and checks
+histograms, thread and time against 72 JavaScript charts. For four single
+spirals it also regenerates every letter from the seed. Other motifs use
+the JavaScript cells as inputs. Another 24 cases check the siteswap landing
+permutation and ball count, visit every tiled cell once and recount threads.
+Julia also checks the row and column sums and landing permutations for 18
+additional number grids and checks 88 palette counts using binomial coefficients
+and factorials for every palette size and number of locked slots. Eight
+knitting fixtures cross-check gauge, yarn, time, isolation, omitted-layer
+differences and the four-edge bound.
+[check_paths.jl](check_paths.jl) reconstructs 32 flat, circular, intarsia
+and mosaic paths from generated cells and slip masks. It checks catches,
+peak panel counts, pair rules, active yarn and per-color metres.
+Node tests pin a small v1 chart. Browser tests compare printed symbols with
+the generated grid and exercise duplex layouts. The Lean results concern
+the base model. The overlays and print layout have executable checks.
+Score tests cover seed replay, solo rotation, meter and parameter bounds.
+Chromium renders a full piece in an offline audio context to check stereo
+output, peak amplitude, echo decay, silence and return. A separate render
+isolates each voice and checks that muting all five silences the output.
+The audio tests compare the open handpan attack and tail with Grip Algebra,
+measure the shift in djembe resonance and check a full free passage with
+maximum effect trims.
+Delivery checks stage the studio files (188 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
+
+## Sources and rights review
+
+Reviewed 2026-12-27. The motifs, palette values, thread rendering and icons
+are drawn here in code. No chart scans, vendor shade databases, imported
+artwork, external fonts or runtime packages are bundled. The demo follows
+the [repository license](../../LICENSE).
+
+- The Met marks its [Log Cabin, Straight Furrow quilt](https://www.metmuseum.org/art/collection/search/13901)
+  public domain. The demo studies diagonal light and dark strips with its own
+  formula. The other repeats and dye effects are original constructions.
+  The [US Copyright Office, chapter 900](https://www.copyright.gov/comp3/chap900/ch900-visual-art.pdf)
+  distinguishes common shapes from creative arrangements. No blanket public
+  domain claim applies to modern charts or generated arrangements.
+- The Royal School of Needlework describes the [cross stitch return row](https://rsnstitchbank.org/stitch/cross-stitch)
+  and the [vertical reverse of half cross](https://rsnstitchbank.org/stitch/half-cross-stitch).
+  The length and speed assumptions above are specific to this calculator.
+- A limited screen compared claim 1 in each linked publication. This app
+  omits the physical tracing sheet of [US5263862A](https://patents.google.com/patent/US5263862A/en),
+  the bitmap capture workflow of [CN104700349B](https://patents.google.com/patent/CN104700349B/en)
+  (translated text), and the combined-color candidate search in
+  [US20200399804A1](https://patents.google.com/patent/US20200399804A1/en).
+  It has no sewing mechanism as in [US5740748A](https://patents.google.com/patent/US5740748A/en)
+  or actual thread sensor and feedback adjustment as in
+  [US20220106720A1](https://patents.google.com/patent/US20220106720A1/en).
+- The system and method claims in
+  [EP3978673B1](https://patents.google.com/patent/EP3978673B1/en#claims)
+  describe measuring actual needle thread consumption during embroidery
+  and adjusting consumption. The [estimator](estimate.mjs) calculates
+  supplies from the design and settings. It has no thread sensor or machine
+  control loop.
+- [WIPO explains territorial limits](https://www.wipo.int/en/web/patents/faq_patents).
+  This screen leaves other claims, patent families, current legal status and
+  jurisdiction-specific freedom to operate unresolved. Recheck active claims in
+  intended markets before relying on patent clearance.

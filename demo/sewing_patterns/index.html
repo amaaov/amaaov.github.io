@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stitch Studio · Generative knitting and embroidery patterns — amaaov</title>
+  <meta name="description" content="Design knitting and counted embroidery charts with layered tie-dye and geometric patterns. Download a stitch chart and estimate yarn, thread and working time.">
+  <link rel="canonical" href="https://amaaov.github.io/demo/sewing_patterns/index.html">
+  <link rel="icon" href="../../favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="studio.mjs"></script>
+</head>
+<body>
+  <header><nav>
+    <a class="brand" href="../../demos.html" aria-label="Stitch Studio · Back to amaaov demos">
+      <svg viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke-width="6" stroke-linecap="round">
+        <path stroke="#db5037" d="M21 5v32M5 21h32"/><path stroke="#ef9a1f" d="M10 10l22 22"/>
+        <path stroke="#037971" d="M10 32l22-22"/><circle cx="21" cy="21" r="4" fill="#222e32"/>
+      </svg>Stitch Studio</a>
+    <span class="by">by amaaov</span>
+    <button id="share" aria-label="Copy link" data-icon="link">Copy link</button>
+    <button id="booklet" data-icon="print" aria-label="Print booklet" title="Print booklet">Print booklet</button>
+    <button id="download" data-icon="download">Download chart</button>
+  </nav></header>
+  <main>
+    <section class="work" aria-label="Pattern preview">
+      <div class="tools">
+        <div class="switch">
+          <button id="preview" data-icon="cross" aria-pressed="true">Preview</button>
+          <button id="symbols" data-icon="grid" aria-pressed="false">Chart</button>
+        </div>
+        <div class="zoom">
+          <button id="smaller" aria-label="Zoom out" data-icon="minus"></button>
+          <button id="fit" title="Reset zoom">100%</button>
+          <button id="larger" aria-label="Zoom in" data-icon="plus"></button>
+        </div>
+      </div>
+      <div id="viewport" tabindex="0" aria-label="Scrollable fabric">
+        <div id="cloth">
+          <canvas id="fabric" role="img"></canvas>
+          <canvas id="chart" role="img" hidden></canvas>
+        </div>
+      </div>
+      <div class="stats">
+        <div data-icon="size">Canvas size<strong id="size"></strong></div>
+        <div data-icon="cross"><span id="cellLabel">Stitches</span><strong id="total"></strong></div>
+        <div data-icon="spool"><span id="materialLabel">Yarn</span><strong id="length"></strong></div>
+        <div data-icon="clock">Est. time<strong id="time"></strong></div>
+      </div>
+      <section id="music" aria-label="Sewing radio">
+        <div class="transport">
+          <button id="musicPlay">Play</button>
+          <div class="track"><h2>Sewing radio</h2><span id="nowPlaying"></span></div>
+          <label>Volume<input type="range" id="musicVolume" value="50"></label>
+          <button id="musicStop" aria-label="Stop music" disabled>Stop</button>
+        </div>
+        <p id="musicError" role="alert"></p>
+        <details id="musicOptions">
+          <summary>Mood &amp; instruments</summary>
+          <div class="pair">
+            <label>Mood<select id="musicMood"><option>Journey</option></select></label>
+            <label>Music seed<input id="musicSeed" maxlength="64" autocomplete="off"></label>
+          </div>
+          <div class="row"><button id="useSeed">Use pattern seed</button><button id="newMusic">New music seed</button></div>
+          <p id="musicHint"></p>
+          <div id="voices"></div>
+          <div class="pair" id="expression">
+            <label>Experiment <span id="experimentValue"></span><input id="experiment" type="range" value="50"></label>
+            <div><label>Djembe wetness <span id="skinValue"></span><input id="skin" type="range" value="35"></label>
+              <label class="tick"><input id="autoSkin" type="checkbox" checked> Auto wetness</label></div>
+          </div>
+          <p id="effects"></p>
+          <details id="mixOptions">
+            <summary>Shape the sound</summary>
+            <p>100% follows the score. Lower a control to reduce its effect or turn it up to accent the changes.</p>
+            <div id="trims"></div>
+          </details>
+        </details>
+      </section>
+    </section>
+    <aside aria-label="Design settings">
+      <div class="heading"><h1>Pattern</h1><button id="library" data-icon="books">Library</button></div>
+      <div class="row"><label for="craft">Craft</label><select id="craft"><option>Knitting</option><option>Embroidery</option></select></div>
+      <div class="row seed"><label for="seed">Seed</label><input id="seed" maxlength="64" required autocomplete="off">
+        <button id="random" data-icon="shuffle" aria-label="Random seed" title="Random seed"></button></div>
+      <div class="row generate">
+        <button id="generate" data-icon="shuffle">Generate</button>
+        <div>Up to <strong id="possibilities"></strong><span id="unit">settings</span></div>
+      </div>
+      <div class="historyRow">
+        <button id="history" data-icon="clock" aria-haspopup="dialog">History <span id="historyCount">0</span></button>
+        <span id="historyStorage">Saved in this browser</span>
+      </div>
+      <p id="generationStatus" role="status"></p>
+      <details id="rules"><summary>Generation locks <span id="lockCount"></span></summary>
+        <p>Check a value to keep it. Edit it anytime. Generate starts with your seed and advances it on each new draw. Layer order and text stay in place.</p>
+        <div class="row"><button id="lockAll">Lock all layers &amp; project</button><button id="releaseAll">Unlock all</button></div>
+        <details id="numbers"><summary>How many settings?</summary>
+        <p id="totals"></p>
+        <p>These bounds count choices in the generator. Some layers may not fit. Color order includes permutations of the same shades. A seed picks one result. The seed selects at most 2³² different settings for the same starting design and locks.</p>
+        </details>
+        <input type="search" id="lockFilter" aria-label="Filter locks" placeholder="Find a setting">
+        <h3>Project</h3><div id="projectLocks" class="locks"></div>
+        <h3 id="lockLayer"></h3><div id="layerLocks" class="locks"></div>
+      </details>
+      <div class="row"><label for="arrangement">Layout</label><select id="arrangement"></select></div>
+      <label class="tick"><input id="grow" type="checkbox"> Let Generate add layers (up to 7)</label>
+      <label id="twoYarnLabel" class="tick"><input id="twoYarn" type="checkbox"> Generate with two yarns unless locked</label>
+      <details id="arrange"><summary>Arrange &amp; generate</summary>
+        <div class="pair">
+          <label>Gap (cells)<input type="number" id="gap" min="0" max="12"></label>
+          <label>Background<input type="color" id="ground"></label>
+        </div>
+        <label id="ratioLabel">Main pane <output id="ratioValue"></output><input type="range" min="20" max="90" id="ratio"></label>
+        <label id="columnsLabel">Columns<input type="number" min="1" max="8" id="columns"></label>
+        <div class="row"><label for="copies">Add</label><select id="copies" aria-label="Number of new layers"></select>
+          <button id="generateLayers" data-icon="shuffle">Generate layers</button></div>
+        <p>Generate layers adds the requested number directly. Global Generate checks new layers against these limits.</p>
+        <div class="pair">
+          <label>Min. change (%)<input type="number" id="minChange" min="0" max="100"></label>
+          <label>Max. isolated (%)<input type="number" id="maxIsolated" min="0" max="100"></label>
+        </div>
+        <p>A cell is isolated if none of its neighbours above, below, left or right share its color.</p>
+      </details>
+      <div class="heading layerHeading"><h2 id="activeLayer">Layer 1</h2><span id="frameSize"></span></div>
+      <div id="layers" aria-label="Layer order"></div>
+      <select id="motif" aria-label="Pattern motif"></select>
+      <details id="shape"><summary>Shape &amp; detail</summary>
+        <div class="pair"><label>Base shape<select id="basis"></select></label>
+          <label>Repeats<input type="number" id="repeat" min="1" max="12"></label></div>
+        <label>Pattern detail <output id="detailValue"></output><input type="range" id="detail" min="0" max="100"></label>
+        <label>Shape fill <output id="coverageValue"></output><input type="range" id="coverage" min="1" max="100"></label>
+        <label id="grainLabel">Dye grain <output id="grainValue"></output><input type="range" id="grain" min="0" max="100"></label>
+        <label class="tick"><input type="checkbox" id="mask"> Cut out low tones</label>
+        <div class="row"><button id="simple">Use base shape</button><button id="full">Reset detail</button></div>
+        <p>At 0% detail only the base shape remains. Use Solid for one color. At 100% the preset takes over.</p>
+      </details>
+      <p class="hint" id="impact"></p>
+      <div class="row" id="blending"><label for="mode">Blend</label><select id="mode"></select></div>
+      <details id="transform"><summary>Layer size &amp; position</summary>
+        <div class="pair">
+          <label>Width (%)<input type="number" id="layerWidth" min="1" max="100"></label>
+          <label>Height (%)<input type="number" id="layerHeight" min="1" max="100"></label>
+        </div>
+        <label>Left to right<input id="left" type="range" min="0" max="100"></label>
+        <label>Top to bottom<input id="top" type="range" min="0" max="100"></label>
+        <label class="tick"><input id="inkOnly" type="checkbox"> Only text, maze and rhythm</label>
+        <div id="sliders"></div>
+        <div class="row"><button id="lower">Move down</button><button id="raise">Move up</button><button id="remove">Remove</button></div>
+      </details>
+      <button id="add" data-icon="plus">Add layer</button>
+      <details id="lettering"><summary>Text &amp; outline</summary>
+        <label>Layer text<textarea id="caption" rows="2" maxlength="240" placeholder="Enter text or a new line"></textarea></label>
+        <div class="pair">
+          <label>Font<select id="textFont"></select></label>
+          <label>Size (cells)<input type="number" min="4" max="96" id="textSize"></label>
+        </div>
+        <div class="row">
+          <label class="tick"><input id="bold" type="checkbox"> Bold</label>
+          <label class="tick"><input id="italic" type="checkbox"> Italic</label>
+          <label class="tick"><input id="filled" type="checkbox"> Fill</label>
+        </div>
+        <div class="pair">
+          <label>Fill color<input id="fill" type="color"></label>
+          <label>Outline color<input id="outline" type="color"></label>
+          <label>Outline (cells)<input id="stroke" type="number" min="0" max="8"></label>
+          <label>Align<select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+        </div>
+        <label>Horizontal position<input type="range" id="textX" min="0" max="100"></label>
+        <label>Vertical position<input type="range" id="textY" min="0" max="100"></label>
+        <p>Text is clipped to the layer. The link includes your text. Fonts can vary by device.</p>
+      </details>
+      <details id="weaving">
+        <summary>Labyrinth &amp; siteswap</summary>
+        <label>Labyrinth<select id="maze"></select></label>
+        <div id="mazeOptions">
+          <label>Rooms per side <output id="roomCount"></output><input id="rooms" type="range" min="2" max="16"></label>
+          <label>Maze strength <output id="amount"></output><input id="strength" type="range" min="0" max="100"></label>
+          <div class="pair"><label>Walls<input type="color" id="wall"></label><label>Route<input type="color" id="route"></label></div>
+          <p>Change the seed for a new maze.</p>
+        </div>
+        <label>Siteswap pattern<select id="rhythm"></select></label>
+        <div id="rhythmOptions">
+          <div class="pair">
+            <label id="wordLabel">Siteswap<input id="word" inputmode="numeric" maxlength="16" spellcheck="false" aria-describedby="rhythmHelp"></label>
+            <label>Scale<select id="span"></select></label>
+          </div>
+          <div id="sumSettings">
+            <label>Target sums<select id="sumPreset"></select></label>
+            <div class="pair">
+              <label>Columns<input type="number" id="boardWidth" min="2" max="9"></label>
+              <label>Rows<input type="number" id="boardHeight" min="2" max="9"></label>
+              <label>Row sum<input type="number" id="sum" min="2" max="81"></label>
+              <label>Column sum<input type="number" id="colSum" min="2" max="81"></label>
+            </div>
+          </div>
+          <div id="digitSettings">
+            <label>Numeral font<select id="face"></select></label>
+            <label class="tick"><input type="checkbox" id="transparent"> Show motif behind digits</label>
+          </div>
+          <div class="pair"><label>Light ink<input type="color" id="foreground"></label>
+            <label>Dark ink<input type="color" id="background"></label></div>
+          <div id="boardInfo"></div>
+          <p id="rhythmHelp"></p>
+          <div id="sequence">
+          <div class="pair">
+            <label>Balls<select id="balls"></select></label>
+            <label>Beats<select id="beats"></select></label>
+          </div>
+          <button id="generateWord" data-icon="shuffle">Generate siteswap</button>
+          <p>Enter a repeating sequence of digits or generate one from the seed. Press again to cycle through alternatives.</p></div>
+        </div>
+        <button id="autoInk">Match inks to layer colors</button>
+        <p id="weaveError" role="alert"></p>
+      </details>
+      <section class="palette">
+        <div class="heading"><h2>Layer colors</h2><select id="palette" aria-label="Color palette"></select></div>
+        <div id="swatches"></div>
+        <div class="row small"><span id="colorCount"></span>
+          <button id="less" aria-label="Remove last color" data-icon="minus"></button>
+          <button id="more" aria-label="Add color" data-icon="plus"></button>
+          <button id="reverse" data-icon="reverse">Reverse</button></div>
+        <label class="tick"><input type="checkbox" id="keepPalette"> Lock this palette</label>
+        <button id="generateColors" data-icon="shuffle">Generate colors</button>
+      </section>
+      <details open><summary id="fabricTitle">Gauge &amp; stitch</summary>
+        <label>Project size<select id="fabricPreset"><option value="" disabled>Custom</option></select></label>
+        <p class="hint">Presets lock these values for generation. Edit any field below. Up to 400 cells per side.</p>
+        <div class="pair"><label>Width (cm)<input type="number" id="width"></label>
+          <label>Height (cm)<input type="number" id="height"></label></div>
+        <div class="pair" id="gauge">
+          <label>Stitches / 10 cm<input type="number" id="gaugeX"></label>
+          <label>Rows / 10 cm<input type="number" id="gaugeY"></label>
+        </div>
+        <div class="pair"><label id="clothCount">Cells per cm<input type="number" id="density"></label>
+          <label id="workLabel">Work<select id="work"><option>Flat</option><option>Round</option></select></label>
+          <label>Stitch<select id="stitch"></select></label></div>
+        <section id="knitControls">
+          <label>Colorwork<select id="technique">
+            <option>Stranded</option><option>Intarsia</option><option>Mosaic</option>
+          </select></label>
+          <p class="hint" id="techniqueHint"></p>
+          <div class="pair" id="stranded">
+            <label>Float limit (sts)<input type="number" id="floatLimit"></label>
+            <label>Dominant yarn<select id="dominant"><option>None</option><option>A</option><option>B</option></select></label>
+          </div>
+          <div class="pair">
+            <label>Yarn width (mm)<input type="number" id="diameter" step="0.1"></label>
+            <label>Definition<select id="finish"><option>Crisp</option><option>Bloom</option></select></label>
+          </div>
+          <p class="hint" id="pitch"></p>
+        </section>
+      </details>
+      <details id="planning"><summary id="planTitle">Yarn &amp; pace</summary>
+        <label>Working pace<select id="threadPreset"><option value="" disabled>Custom</option></select></label>
+        <p class="hint">Presets lock these estimates. Adjust them to your sample.</p>
+        <div class="pair"><label>Strands<input type="number" id="strands"></label>
+          <label>Extra thread (%)<input type="number" id="reserve"></label></div>
+        <label id="basisLabel">Sample for yarn use<select id="basisYarn">
+          <option value="Inclusive">Pattern with floats</option><option value="Plain">Plain loops, add floats</option>
+        </select></label>
+        <label id="yarnLabel"><span id="sampleLabel">Yarn per 100 stitches (cm)</span><input type="number" id="yarn"></label>
+        <label><span id="paceLabel">Stitches per hour</span><input type="number" id="pace"></label>
+        <p id="paceHint">Time a small sample. Count each diagonal of an X separately. Include pauses for changing colors in your pace.</p>
+      </details>
+      <p role="alert" id="error"></p>
+    </aside>
+    <section class="instructions">
+      <div class="heading"><h2>Stitch guide</h2><select id="level" aria-label="Experience level"></select></div>
+      <p id="guide"></p>
+      <section id="rowsGuide">
+        <h2>Work the chart</h2>
+        <div class="row"><button id="prevRow">Previous</button><input id="rowIndex" type="number" min="1" value="1" aria-label="Row or round"><button id="nextRow">Next row</button></div>
+        <p id="rowGuide" aria-live="polite"></p>
+        <p id="colorwork"></p><p id="method"></p>
+      </section>
+      <details id="practice"><summary>Practice a corner</summary>
+        <p id="task"></p>
+        <div id="sample" role="group"></div>
+        <div class="row"><label for="elapsed">Minutes</label><input id="elapsed" type="number" step="any" min="0">
+          <button id="calibrate">Use pace</button></div>
+        <p id="feedback" role="status"></p>
+      </details>
+      <h2 id="keyTitle">Yarn list</h2>
+      <table><thead><tr><th>Key</th><th>Color</th><th id="countLabel">Stitches</th><th id="metresLabel">Yarn metres</th></tr></thead><tbody></tbody></table>
+      <p id="assumptions"></p>
+      <p id="estimateNote">These are estimates. Allow for tension, starts, ends and long jumps. Match screen colors to thread in daylight.</p>
+      <a href="README.md">Methods, verification &amp; sources</a>
+    </section>
+  </main>
+  <dialog aria-labelledby="title"><div class="heading"><h2 id="title">Pattern library</h2>
+    <button id="close" aria-label="Close library" data-icon="close"></button></div>
+    <p>Choose a base shape or preset for the selected layer. Adjust the result in Shape &amp; detail.</p>
+    <h3>Base shapes</h3><div id="basics"></div>
+    <h3>Pattern presets</h3><div id="tiles"></div>
+    <p>Original formulas include a study of the <a href="https://www.metmuseum.org/art/collection/search/13901">public domain Log Cabin quilt</a>.</p>
+  </dialog>
+  <dialog id="historyDialog" aria-labelledby="historyTitle">
+    <div class="heading"><h2 id="historyTitle">Pattern history</h2>
+      <button id="closeHistory" aria-label="Close history" data-icon="close"></button>
+    </div>
+    <p id="historyNotice"></p>
+    <div class="row"><button id="saveCurrent">Save current</button><button id="clearHistory">Clear history</button></div>
+    <div id="historyList"></div>
+    <div class="row"><button id="newer">Newer</button><span id="historyPage"></span><button id="older">Older</button></div>
+  </dialog>
+  <output id="message" role="status"></output>
+  <noscript>Enable JavaScript to generate a chart locally.</noscript>
+</body>
+</html>

@@ -1,0 +1,38 @@
+body,h1,h2,p { margin:0 }
+.zine-controls { font:15px/1.45 "Helvetica Neue",Arial,sans-serif; color:#242c2b; padding:24px; background:#fffcf6; border-radius:16px }
+.zine-controls h1 { font:32px Georgia,serif; margin-top:22px }
+.zine-controls p { margin:10px 0 }
+.zine-controls label { display:block; margin-top:12px; font-size:14px }
+.zine-controls a,summary { color:#08665d }
+.zine-controls :is(select,input,button) { font:inherit; width:100%; padding:10px; margin-top:4px; background:white; border:1px solid #dcdcd3; border-radius:8px; box-sizing:border-box }
+.zine-controls button { cursor:pointer; background:#08665d; color:white; padding:12px; font-weight:bold }
+.zine-controls button:disabled { background:#707972; cursor:default }
+.zine-controls .note { font-size:13px }
+#status { font-weight:600; color:#08665d }
+#status[data-error=true] { color:#9c381d }
+.zine-flow { font:11pt/1.35 Arial,sans-serif; print-color-adjust:exact; -webkit-print-color-adjust:exact }
+.zine-flow h1,.zine-flow h2 { font:23pt/1.2 Georgia,serif; margin:2mm 0 3mm }
+.zine-flow h2 { font-size:17pt }
+.zine-flow p { margin:2mm 0 }
+.zine-flow .eyebrow { font-weight:600; color:#12645b; font-size:10pt; letter-spacing:.45mm; text-transform:uppercase }
+.zine-flow canvas { display:block; max-width:100%; max-height:92mm; margin:5mm auto; image-rendering:pixelated }
+.zine-flow svg { display:block; margin:2mm auto }
+.zine-flow table { width:100%; text-align:left; font-size:10pt; border-collapse:collapse; font-variant-numeric:tabular-nums }
+.zine-flow th,.zine-flow td { padding:1.55mm .5mm; border-bottom:.2mm solid #bbb }
+.zine-flow :is(td,th):nth-child(n+3) { text-align:right }
+.zine-flow i { width:4mm; height:4mm; display:inline-block; border:.2mm solid #aaa; margin-right:2mm; vertical-align:middle }
+.lines { border-bottom:.2mm solid #bbb; height:9mm }
+.mono :is(canvas,i) { filter:grayscale(1) }
+.mono .eyebrow { color:black }
+@media screen {
+  body { background:#eeebe1 }
+  main { display:grid; grid-template-columns:315px minmax(0,1fr); gap:28px; max-width:1540px; margin:auto; padding:24px; align-items:start }
+  .zine-controls { position:sticky; top:12px; max-height:calc(100vh - 80px); overflow:auto }
+  .zine-side { margin-bottom:22px }
+  .zine-side-label { color:#515650; font:14px Arial,sans-serif; margin:0 0 9px }
+  .zine-sheet { zoom:var(--scale,1); box-shadow:0 2px 6px #39250d26 }
+  @media(max-width:780px) {
+    main { grid-template-columns:100%; padding:12px; gap:20px }
+    .zine-controls { position:static; max-height:none; padding:18px }
+  }
+}
