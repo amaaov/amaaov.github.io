@@ -3,10 +3,12 @@ import { seedNumber } from "./layout.mjs";
 import { phrase } from "./phrases.mjs";
 
 export const voices=["Atmosphere","Dub bass","Handpan","Djembe","Clarinet"];
-export const techniques=[
+const extendedReed=["Clicks","Whistle","Multiphonics","Voiced"];
+const regular=[
   ["Cloud","Pulse","Broken"],["Round","Glide","Pluck"],["Open","Muted","Harmonics"],
   ["Bass","Tone","Slap","Ghost"],["Breathy","Legato","Tongued"]
 ];
+export const techniques=regular.map((list,i)=>i===4?[...list,...extendedReed]:list);
 export const moods=["Joyful","Wistful","Sad"];
 // Scale degrees start at zero. Each cadence leads back to the tonic.
 const modes={
@@ -45,7 +47,7 @@ export function score(seed,choice="Journey") {
     register=pick([0,-12,-12]);
     skin=random()*.9;
     character=random();
-    style=techniques.map(pick);
+    style=regular.map(pick);
   }
   function cast(phase) {
     if(phase==="Echoes" || phase==="Rest") return voices.map(()=>"Rest");
@@ -66,7 +68,7 @@ export function score(seed,choice="Journey") {
       tap=60/bpm*(free?pick([Math.SQRT1_2,Math.sqrt(2),.75]):pick([.5,.75,1.5]));
     if(!bar || phase==="Free play" || phase==="Theme" && bar===4) {
       roles=cast(phase);
-      touch=techniques.map((list,i)=>random()<.58?style[i]:pick(list));
+      touch=regular.map((list,i)=>random()<.58?style[i]:pick(list));
     }
     const root=phase==="Free play"||phase==="Drift"?0:changes[bar%4];
     const scale=mode.scale.slice();
@@ -89,6 +91,11 @@ export function score(seed,choice="Journey") {
     const playing=touch.map((name,i)=>overrides[i]||name);
     const events=phrase({phase,bar,free,roles,root,pitch,theme,random,pick,width:fx.width,
       playing,groove,register,drum:overrides[3]});
+    // Reuse touch so an ornament never shifts the following notes.
+    if(phase==="Free play" && roles[4]==="Solo" && !overrides[4]) {
+      const reed=events.findLast(e=>e.voice===4 && e.length>=.4);
+      if(reed?.touch>.5) reed.technique=extendedReed[Math.floor((reed.touch-.5)*2*extendedReed.length)];
+    }
     const duration=(phase==="Rest"?60:240)/bpm;
     const result={mood,phase,bar,bpm,duration,roles,fx,events,tonic:key};
     if(++bar===lengths[section]) {bar=0;section=(section+1)%phases.length;}

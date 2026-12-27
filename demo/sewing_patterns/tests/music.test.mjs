@@ -116,7 +116,7 @@ test("the bass stays centered while the chord spans the handpan and clarinet",()
 });
 
 test("seeded breath replays in tune at both ends of the clarinet part",()=>{
-  for(const [hz,touch] of [[261.63,.25],[698.46,1]]) {
+  for(const [hz,touch] of [[130.81,.25],[261.63,.25],[349.23,1],[698.46,1]]) {
     const render=seed=>clarinet(hz,.6,{technique:"Breathy",touch,level:1},seed,2);
     const samples=render(42);
     assert.deepEqual(samples,render(42));

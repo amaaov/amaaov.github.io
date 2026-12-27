@@ -1,6 +1,6 @@
 {
   "artifact": "stitch-studio",
-  "ceiling_bytes": 194560,
+  "ceiling_bytes": 196608,
   "paths": [
     "index.html",
     "style.css",

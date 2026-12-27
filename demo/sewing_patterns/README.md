@@ -195,8 +195,18 @@ Each instrument has a volume and a technique selector. Auto lets the player
 change approach by section. Select a technique to keep it. The atmosphere can
 swell, pulse or break a chord into individual notes. Bass can sustain, slide
 or pluck. Handpan strikes ring, damp quickly or emphasize harmonics. Djembe
-uses bass, tone, slap and ghost strokes. Clarinet can play breathy, connected
-or tongued phrases. Volume changes apply immediately. Other changes enter
+uses bass, tone, slap and ghost strokes. Clarinet plays the theme an octave
+below its original register. Auto uses Breathy, Legato and Tongued for
+ordinary phrases and occasionally adds one extended gesture to a solo bar
+in Free play. Choose a technique to apply it to every clarinet note.
+
+- Clicks pairs a tongue release with a sharper mouthpiece tap.
+- Whistle slides into a high tone over the low reed.
+- Multiphonics sustains two resonances together.
+- Voiced adds a synthesized hum to the player's breath pressure. It uses
+  no microphone.
+
+Volume changes apply immediately. Other changes enter
 when the next unscheduled bar is composed, which may take several seconds.
 
 The [score](music.mjs) and [phrases](phrases.mjs) choose an opening duet,
@@ -221,6 +231,10 @@ airflow through the reed. The pressure difference moves the reed, changing
 the opening for the next sample. Seeded turbulence enters with the flow.
 Breathy increases turbulence, Legato sustains the pressure and Tongued
 starts and releases it quickly. Vibrato varies pressure and pitch together.
+Reed motion shapes a separate contact noise, and a broad resonance brings
+out the low register's upper partials. For Whistle and Multiphonics the
+main pressure wave drives a second, shorter simulated air column. This
+approximates the split tone without modelling a particular fingering.
 
 Experiment increases the range of modulation and effects, especially during
 free passages. In Shape the sound, 100% follows the score. Each trim scales
@@ -530,7 +544,7 @@ and check that muting all six silences the output.
 The audio tests compare the open handpan attack and tail with Grip Algebra,
 measure the shift in djembe resonance and check a full free passage with
 maximum effect trims.
-Delivery checks stage the studio files (190 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+Delivery checks stage the studio files (192 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
 percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
 
 ## Sources and rights review

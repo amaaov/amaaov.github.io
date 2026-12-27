@@ -64,7 +64,7 @@ export function phrase({phase,bar,free,roles,root,pitch,theme,random,pick,width,
           if(hook&&lead&&bar%4===3&&i===3) step=0;
           let n=tone(step+14);
           if(n>77) n-=12;
-          if(!reed) n+=register;
+          n+=reed?-12:register;
           const space=(line[i+1]??4)-t;
           play(t,n,reed?Math.max(.18,Math.min(2,space*.8)):pick([1.2,1.6,2.1]),i===0?1:.8);
         }

@@ -10,6 +10,7 @@ test("sewing radio plays independently of chart edits, pauses, resumes and stops
     await field("musicOptions").locator(":scope > summary").click();
     await field("musicSeed").fill("pond");
     await field("musicMood").selectOption("Wistful");
+    await page.getByLabel("Clarinet technique").selectOption("Multiphonics");
     await field("musicPlay").click();
     await expect(field("musicPlay")).toHaveText("Pause");
     await expect(field("nowPlaying")).toContainText("Wistful");
