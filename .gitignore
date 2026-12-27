@@ -47,3 +47,6 @@ scripts/archive_org.json
 coverage/
 
 *-budget.json
+
+*.sqlite*
+!pages/20260819100800_grip_algebra/analysis/studies/atlas/atlas.sqlite
