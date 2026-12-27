@@ -1,6 +1,5 @@
 import {siteswapIsValid} from '../../pages/20260819100800_grip_algebra/siteswap.js'
 
-const size=8
 export function route(cells,start,exit){
   const queue=[start],parent=new Map([[start,null]])
   for(const i of queue){
@@ -37,8 +36,7 @@ function gate([balls,word,title],at,{shuffle}){
   }
 }
 
-export function labyrinth(random,catalog){
-  const {pick,shuffle}=random
+export function carveLabyrinth(pick,size){
   const cells=Array.from({length:size*size},()=>[])
   const stack=[pick([...cells.keys()])]
   while(stack.length){
@@ -53,11 +51,17 @@ export function labyrinth(random,catalog){
   }
   const start=route(cells,0).at(-1)
   const path=route(cells,start)
+  return {size,cells,start,exit:path.at(-1),path}
+}
+
+export function labyrinth(random,catalog){
+  const {size,cells,start,exit,path}=carveLabyrinth(random.pick,8)
+  const {shuffle}=random
   const gates=[]
   for(const entry of shuffle(catalog)){
     const puzzle=gate(entry,path[Math.floor((gates.length+1)*path.length/5)],random)
     if(puzzle)gates.push(puzzle)
     if(gates.length===4)break
   }
-  return {size,cells,start,exit:path.at(-1),gates}
+  return {size,cells,start,exit,gates}
 }

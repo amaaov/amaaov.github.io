@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Throw, hold, return · Three logic games</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e31;--green:#116658;--rust:#9e3f27;--line:#c5cfbf;--paper:#f6f4ea}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.48 system-ui,sans-serif}
+main{width:min(960px,94%);margin:clamp(16px,4vw,48px) auto}
+header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;border-top:4px solid;padding:12px 0}
+h1,h2{font:normal clamp(32px,5vw,54px)/1.07 Georgia,serif;margin:0}
+h2{font-size:clamp(26px,4vw,36px);margin:10px 0 16px}
+small,.tag{font:bold 12px/1.35 system-ui;letter-spacing:.09em;text-transform:uppercase}
+.tag{color:var(--rust)}
+nav{border-bottom:1px solid var(--ink);padding:10px 0 18px;gap:6px}
+button{color:inherit;font:inherit;font-weight:600;background:#fffdf6;border:1px solid #96aaa3;border-radius:8px;padding:8px 13px;min-height:44px;cursor:pointer}
+button:hover:enabled{border-color:var(--green);box-shadow:0 2px var(--green)}
+:focus-visible{outline:3px solid #bd5028;outline-offset:3px}
+button:disabled{cursor:default;background:transparent;color:#607470;border-color:var(--line)}
+[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}
+section:not([hidden]){display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(18px,5vw,64px);padding:26px 0}
+p{margin:10px 0 16px}
+.card{background:#e5ebe0;border-radius:14px;padding:clamp(12px,2.1vw,24px);align-self:start;min-width:0}
+output{display:block;color:var(--green);font-weight:650;margin-top:12px}
+#choices,#probes,#tiles,#routes{display:grid;gap:6px;margin:10px 0 16px}
+#choices{grid-template-columns:repeat(2,1fr)}
+#choices span{padding:5px 10px;background:#fffdf6;border-radius:5px;font-weight:650}
+#choices del{color:#566a61;padding:5px 10px}
+#choices small{display:block;letter-spacing:.14em;font-size:14px}
+#probes{grid-template-columns:repeat(4,1fr)}
+#probes button{padding:5px}
+#tiles{max-width:340px;margin:12px auto}
+#tiles button{aspect-ratio:1;padding:2px;font-size:26px;line-height:1.1}
+#tiles small{display:block;font-size:13px;font-weight:500;letter-spacing:0}
+#tiles .gap{border:2px dashed #829e96}
+#tiles .held{color:var(--rust);background:#ffdfbd}
+#routes{grid-template-columns:repeat(4,1fr)}
+#routes div{text-align:center;background:#fffdf6;border-radius:6px;padding:12px 0;font-weight:bold}
+#routes small{display:block;margin-bottom:8px;color:var(--rust)}
+#swaps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#swaps button{font-size:15px;padding:6px}
+#word{font-weight:bold;letter-spacing:.05em;overflow-wrap:anywhere}
+#timeline{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;margin:6px 0}
+#timeline span{flex:1;background:#c4d6ca;text-align:center;font-size:13px}
+#timeline .some{background:#196459;color:white}
+#timeline .two{background:var(--rust);color:white}
+details{margin-top:18px;border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600}
+@media(max-width:680px){
+section:not([hidden]){grid-template-columns:1fr;gap:14px;padding:18px 0}
+body{font-size:16px}
+nav button{flex:1;padding:6px;font-size:14px;align-self:stretch}
+#timeline{grid-auto-flow:row;grid-template-columns:repeat(9,1fr)}
+#timeline:has(:nth-child(32)){grid-template-columns:repeat(16,1fr)}
+#choices span,#choices del{padding:4px}
+#choices small{letter-spacing:.06em}
+}
+</style>
+<main>
+<header><h1>Throw, hold, return</h1><small>Siteswap studies &nbsp; / &nbsp; 01–03</small></header>
+<nav aria-label="Choose a study"><button aria-pressed="true">Six Queues</button><button aria-pressed="false">Homecoming</button><button aria-pressed="false">Landing Slide</button></nav>
+<section>
+<div>
+<span class="tag">01 &nbsp; Deduction</span>
+<h2>Which loop is hidden?</h2>
+<p id="setup"></p>
+<p>Ask whether a sequence can start now. Each question resets the same loop. Keep throwing 3–7 without gaps or double landings. A 1 marks a booked beat, starting now.</p>
+<p>Rule out every loop but one. Count every digit you ask about, even if the answer is no.</p>
+<div class="row"><button id="new" class="primary">New secret</button><button id="switch">Try four loops</button></div>
+<details><summary>How to read a question</summary><p>For 34, try a 3, then a 4. After each throw the next three beats must be booked. A gap there can no longer be filled. Only the yes or no for the entire question counts.</p></details>
+</div>
+<div class="card">
+<small>Loop &nbsp; / &nbsp; Bookings</small><div id="choices"></div>
+<small>Can I start with…</small><div id="probes"></div>
+<div id="history"></div><output id="answer"></output>
+</div>
+</section>
+<section hidden>
+<div>
+<span class="tag">02 &nbsp; Permutations</span>
+<h2>Bring all nine balls home.</h2>
+<p>Swap two neighbouring columns. Find a single swap that brings every ball back in 12 beats. First predict which swap will work.</p>
+<p>Each column lists receivers for A, B and C in order. In ACB, A throws to A, B to C and C to B. Throw each ball again three beats later. Repeat the four columns.</p>
+<p>Track the balls first thrown on beat 1 through columns 1, 4, 3, 2. Repeat from beats 2 and 3. Every label must return to its starting player and phase.</p>
+<button id="restart">Start again</button>
+</div>
+<div class="card">
+<small>Receivers in sender order</small>
+<div id="routes"></div>
+<div id="swaps"></div>
+<output id="return"></output>
+<p id="mapping"></p>
+</div>
+</section>
+<section hidden>
+<div>
+<span class="tag">03 &nbsp; Sliding tiles</span>
+<h2>Make every throw equal.</h2>
+<p id="target"></p>
+<p>Slide a numbered tile into the gap. Only neighbours along an edge can move. Keep the same number of balls after every slide.</p>
+<p>The large label is the landing beat. The small number is the throw height. Count forward from the cell’s beat to its label, wrapping around. The gap still means destination zero.</p>
+<div class="row"><button id="undo">Undo</button><button id="reset">Reset</button><button id="size">Try 4 × 4</button></div>
+<details><summary>Why does the grip change?</summary><p>A zero is an empty beat. A two keeps the ball in hand through the next beat. All other throws leave the hand and are caught half a beat before the next release. Compare the strip before and after a two moves.</p></details>
+</div>
+<div class="card">
+<small>Landing tiles &nbsp; / &nbsp; Throw heights</small>
+<div id="tiles"></div>
+<small>Current throws</small><div id="word"></div>
+<small>Balls in hand each half beat</small><div id="timeline"></div>
+<output id="status"></output>
+</div>
+</section>
+</main>
+<!--game-->
+</html>

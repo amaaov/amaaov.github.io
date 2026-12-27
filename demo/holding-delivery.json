@@ -1,0 +1,15 @@
+{
+  "artifact": "holding-experiment-pages-and-controls",
+  "ceiling_bytes": 65536,
+  "paths": [
+    "holding_topology_animator/index.html",
+    "holding_topology_animator/ru.html",
+    "holding_topology_animator/animator.css",
+    "holding_topology_animator/rescue.mjs",
+    "holding_topology_animator/rescue-view.mjs",
+    "holding_calculator/index.html",
+    "holding_calculator/calculator.css",
+    "holding_calculator/restart.mjs",
+    "holding_calculator/restart-view.mjs"
+  ]
+}

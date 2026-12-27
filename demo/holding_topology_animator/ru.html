@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="animator.css">
   <script>if (window.parent !== window) document.documentElement.classList.add("is-embedded");</script>
   <script type="module" src="animator.js"></script>
+  <script type="module" src="rescue-view.mjs"></script>
 </head>
 <body>
   <main class="animator">
@@ -21,6 +22,7 @@
       <h1>Аниматор топологии удержания</h1>
       <a href="../../pages/20260819100800_grip_algebra.html#simulator">Статья о топологии удержания</a>
       · <a href="https://amaaov.github.io/juggling.html">Математика жонглирования и симуляторы (на английском)</a>
+      · <a href="#rescue">Какой мяч поймать?</a>
     </header>
       <section class="prose court-block" aria-label="Симулятор сайтсвопа">
         <form id="court-controls" class="is-inspector-collapsed" novalidate>
@@ -189,6 +191,26 @@
           </dl>
         </details>
       </section>
+    <section id="rescue" aria-labelledby="rescue-title">
+      <h2 id="rescue-title">Какой мяч поймать?</h2>
+      <p>Отдельный опыт. На каждом шаге можно поймать один из указанных мячей или пропустить ход. Пойманные мячи остаются в руках. Если последний шанс упущен, мяч выбывает из игры.</p>
+      <label>Условие
+        <select>
+          <option value="triple">Три мяча · начните с A или B</option>
+          <option value="pair">Два мяча · пропустите два хода</option>
+        </select>
+      </label>
+      <ol aria-label="Возможности и решения"></ol>
+      <output aria-live="polite"></output>
+      <button type="button" data-move="A">Поймать A</button>
+      <button type="button" data-move="B">Поймать B</button>
+      <button type="button" data-move="C">Поймать C</button>
+      <button type="button" data-move="">Пропустить</button>
+      <button type="button" data-history>Отменить ход</button>
+      <button type="button" data-history>Сначала</button>
+      <p>В минимум потерь входят и упавшие мячи, и те, которые уже невозможно спасти все вместе. При α руки пусты, а мячи ещё в игре. При ∅ в игре не осталось ни одного мяча.</p>
+      <a href="../../pages/20260819100800_grip_algebra/analysis/studies/atlas/index.html#Q87">Разбор задачи (англ.)</a>
+    </section>
   </main>
 </body>
 </html>

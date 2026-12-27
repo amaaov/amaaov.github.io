@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://amaaov.github.io/demo/holding_calculator/index.html">
   <link rel="stylesheet" href="calculator.css">
   <script type="module" src="controls.mjs"></script>
+  <script type="module" src="restart-view.mjs"></script>
 </head>
 <body>
   <main>
@@ -15,7 +16,7 @@
       <a href="../../demos.html">Demos</a> · <a href="../../juggling.html">Juggling mathematics</a>
       <h1>Holding Calculator</h1>
       <p>Estimate holding states and mechanical demands for a repeating juggling pattern.</p>
-      <div class="chart-jump"><a href="#chart-heading">View holding charts</a> · <a href="#mechanics-heading">Height and force</a></div>
+      <div class="chart-jump"><a href="#chart-heading">View holding charts</a> · <a href="#mechanics-heading">Height and force</a> · <a href="#restart">Restart after a drop</a></div>
     </header>
     <div class="workspace">
       <section aria-labelledby="input-heading">
@@ -49,7 +50,7 @@
           <p><strong>ακ</strong> means some objects are held, <strong>α</strong> means all are unheld, and <strong>κ</strong> means all are held.</p>
           <p>Cycle averages assume a steady repeat and round inferred catch counts. With a start phase, the calculator counts catches after the start through the end. If catches set the length of the window, it ends at the final catch and keeps any simultaneous catches together.</p>
           <p>Dwell time is the usual catch-to-throw interval. Mean held share per object averages the percentage of time spent in a hand across all objects. The model shortens dwell for a <code>1</code> or crossing <code>2</code> when needed to leave at least 5% of a beat for flight. Minimum and maximum counts cover intervals with positive duration.</p>
-          <p>A <code>0</code> is an empty throw slot. A drop changes the set of objects in play. Use the animator for episodes with drops or additions.</p>
+          <p>A <code>0</code> is an empty throw slot. A drop changes the set of objects in play. Try the <a href="../holding_topology_animator/index.html#rescue">catch choices</a> to see how the active set can reach ∅.</p>
           <p>The object count comes from the siteswap. Flight times summarize the throws in one cycle. A blank siteswap field lets the calculator try presets. When timing is open, the default is 150 CPM for a cascade and scales with catches per beat for other patterns. The default dwell is 75%, or 50% for patterns with a <code>1</code>. The display rounds to two decimal places.</p>
         </details>
         <a class="animator-link" href="../holding_topology_animator/index.html">Open Holding Topology Animator</a>
@@ -141,6 +142,24 @@
           </table>
         </details>
       </figure>
+    </section>
+    <section id="restart" aria-labelledby="restart-heading">
+      <h2 id="restart-heading">Does an empty episode reset the hand?</h2>
+      <p>In this separate timing experiment the last catch leaves the hand recovering. Remove all balls (∅), pause, then admit new returns. Compare keeping the remaining recovery with starting ready. Both runs begin at tick 0 on the same clock.</p>
+      <p>One catch is available every tick except 0, 31, 62 and so on. Catch as soon as possible. A wait counts only when the hand is ready and the opportunity is missing. Try spacings of 30, 31 and 32 ticks.</p>
+      <label for="spacing">Catch spacing (ticks)</label>
+      <input id="spacing" type="range" min="1" max="62" value="32">
+      <b>32</b>
+      <label for="pause">Pause after the catch (ticks)</label>
+      <input id="pause" type="range" min="0" max="61" value="0">
+      <b>0</b>
+      <h3>First six catch times</h3>
+      <div aria-live="polite" aria-atomic="true">
+        <div id="carry"><h4 id="residual"></h4><strong></strong><span></span></div>
+        <div id="ready"><h4>Start ready</h4><strong></strong><span></span></div>
+      </div>
+      <p>The spacing is a minimum between catches. After a catch, the next tick starts with one fewer tick to go. A pause of spacing minus one clears all recovery. These ticks describe a model of timing. They do not measure a person’s reaction time or count lost balls.</p>
+      <a href="../../pages/20260819100800_grip_algebra/analysis/studies/atlas/index.html#Q91">Explore the restart study</a>
     </section>
   </main>
 </body>

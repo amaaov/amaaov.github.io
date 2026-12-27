@@ -87,3 +87,33 @@
     overflow: visible;
   }
 }
+
+#rescue {
+  margin: 1.5rem auto;
+  padding: 1rem;
+  font: 1rem/1.5 system-ui, sans-serif;
+  background: var(--paper);
+  border-block: 1px solid currentColor;
+  scroll-margin-top: 1rem;
+}
+
+#rescue h2 { margin: 0; font-size: 1.4rem; }
+#rescue ol { display: flex; padding: 0; list-style: none; gap: .45rem; }
+#rescue li { flex: 1; text-align: center; padding: .5rem 0; border: 1px solid; }
+#rescue strong { display: block; }
+#rescue [aria-current] { color: white; background: #25513d; }
+#rescue output { display: block; margin-block: 1rem; min-height: 3em; }
+#rescue :is(button, select) {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid;
+  border-radius: .35rem;
+  min-height: 44px;
+  padding: .35rem .6rem;
+  margin-bottom: .35rem;
+}
+#rescue select { width: 100%; }
+#rescue button:enabled { cursor: pointer; }
+#rescue button:disabled { opacity: .46; }
+#rescue button:enabled:hover { background: #25513d; color: white; }

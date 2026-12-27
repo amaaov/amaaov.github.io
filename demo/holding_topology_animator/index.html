@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="animator.css">
   <script>if (window.parent !== window) document.documentElement.classList.add("is-embedded");</script>
   <script type="module" src="animator.js"></script>
+  <script type="module" src="rescue-view.mjs"></script>
 </head>
 <body>
   <main class="animator">
@@ -21,6 +22,7 @@
       <h1>Holding Topology Animator</h1>
       <a href="../../pages/20260819100800_grip_algebra_en.html#simulator">Holding Topology article</a>
       · <a href="https://amaaov.github.io/juggling.html">Juggling mathematics and tools</a>
+      · <a href="#rescue">Which ball should you catch?</a>
     </header>
       <section class="prose court-block" aria-label="Siteswap court">
         <form id="court-controls" class="is-inspector-collapsed" novalidate>
@@ -189,6 +191,26 @@
           </dl>
         </details>
       </section>
+    <section id="rescue" aria-labelledby="rescue-title">
+      <h2 id="rescue-title">Which ball should you catch?</h2>
+      <p>Try a separate experiment. At each step catch one of the listed balls or wait. Keep every ball you catch. A free ball drops out of play when its last chance passes.</p>
+      <label>Challenge
+        <select>
+          <option value="triple">Three balls · start with A or B</option>
+          <option value="pair">Two balls · wait twice</option>
+        </select>
+      </label>
+      <ol aria-label="Opportunities and decisions"></ol>
+      <output aria-live="polite"></output>
+      <button type="button" data-move="A">Catch A</button>
+      <button type="button" data-move="B">Catch B</button>
+      <button type="button" data-move="C">Catch C</button>
+      <button type="button" data-move="">Wait</button>
+      <button type="button" data-history>Undo</button>
+      <button type="button" data-history>Start over</button>
+      <p>Minimum final misses counts drops so far plus the fewest further misses possible. At α your hands are empty and balls are still in play. At ∅ the active set is empty.</p>
+      <a href="../../pages/20260819100800_grip_algebra/analysis/studies/atlas/index.html#Q87">Explore the evidence</a>
+    </section>
   </main>
 </body>
 </html>

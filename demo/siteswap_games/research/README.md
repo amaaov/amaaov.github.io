@@ -1,6 +1,6 @@
 # What can a siteswap puzzle tell you?
 
-24 December 2026 · [Play](../index.html) · [New game designs](games.md) · [Measurements](results.json) · [Reproduce](#reproduction)
+24 December 2026 · [Play](../index.html) · [New game designs](games.md) · [Classic puzzles and offline play sheet](classics.md) · [Measurements](results.json) · [Reproduce](#reproduction)
 
 Three jugglers agree to throw twice to themselves and once to each partner over four beats. How long before every ball returns to its starting place in the sequence?
 

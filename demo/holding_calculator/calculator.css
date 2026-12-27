@@ -234,3 +234,11 @@ canvas[hidden] { display: none; }
 @media (max-width: 44rem) {
   .chart-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+#restart { margin-top: 2rem; }
+#restart label { display: block; margin-top: .75rem; }
+#restart input { width: calc(100% - 3rem); vertical-align: middle; accent-color: var(--accent); }
+#restart [aria-live] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: .75rem; }
+#restart [aria-live] > div { background: var(--background); padding: .8rem; line-height: 1.5; }
+#restart h4 { margin: 0; }
+#restart strong { display: block; font-variant-numeric: tabular-nums; margin-block: .4rem; color: var(--accent); }
