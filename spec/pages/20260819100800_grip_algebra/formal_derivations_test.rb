@@ -138,11 +138,26 @@ class FormalDerivationsTest < Minitest::Test
     end
   end
 
+  def test_catch_deadlines
+    rows = GripAnalysis::FormalResults.rows.select { |r| r[:derivation] == "catch_deadline" }
+    assert_equal 9, rows.size
+    assert_equal [332097, 333461, 340684, 381942, 324859, 340473, 346309, 355485],
+      rows.take(8).map { |r| Rational(r[:exact_value]) * 100_000 }
+    assert_equal 0.087405r, Rational(rows.last[:exact_value])
+    model = GripAnalysis::CatchDeadline
+    assert_raises(ArgumentError) { model.path?(:meet, 16, 3.81942, 4.037872r) }
+    assert_raises(ArgumentError) { model.path?(:unknown, 16, 3.81942r, 4.037872r) }
+    assert model.path?(:meet, 16, 3.81942r, 4.037872r)
+    refute model.path?(:meet, 16, 3.81942r, 4.037873r)
+    refute model.path?(:settle, 16, 3.34r, 3.958486r, 0, -0.1r)
+    assert model.path?(:settle, 16, 3.34r, 3.958486r, 0, 0.1r)
+  end
+
   def test_formal_measurement_battery_has_declared_scope
     rows = GripAnalysis::FormalResults.rows
 
-    assert_equal 286, rows.length
-    assert_equal %w[bernoulli_temporal gaussian_correction one_bit_first_passage two_object_phase],
+    assert_equal 295, rows.length
+    assert_equal %w[bernoulli_temporal catch_deadline gaussian_correction one_bit_first_passage two_object_phase],
       rows.map { |row| row.fetch(:derivation) }.uniq.sort
     assert rows.all? { |row| row.fetch(:result_class) == "model consequence" ||
       row.fetch(:result_class) == "theorem" }

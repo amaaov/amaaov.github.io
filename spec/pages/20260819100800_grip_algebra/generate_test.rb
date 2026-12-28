@@ -29,7 +29,7 @@ class GenerateTest < Minitest::Test
         File.join(results_directory, "formal_derivations_ruby.csv"),
         headers: true
       )
-      assert_equal 286, formal_rows.length
+      assert_equal 295, formal_rows.length
       assert_equal "two_object_phase", formal_rows.first.fetch("derivation")
       assert_equal "3/5", formal_rows.first.fetch("exact_value")
     end
