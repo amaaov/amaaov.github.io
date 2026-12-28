@@ -7,13 +7,18 @@ require "open3"
 module MixProof
   module_function
 
-  def check
+  def check(definitions = "")
     @expected = {}
     @program = +"(set-logic QF_NRA)\n(define-fun sq ((x Real)) Real (* x x))\n"
-    time_and_bands
-    contrast
-    dynamics
-    filters
+    if block_given?
+      @program << definitions
+      yield
+    else
+      time_and_bands
+      contrast
+      dynamics
+      filters
+    end
     output, status = Open3.capture2("z3", "-T:20", "-in", stdin_data: @program)
     raise "solver error or timeout" unless status.success?
     results = output.lines.map(&:strip)

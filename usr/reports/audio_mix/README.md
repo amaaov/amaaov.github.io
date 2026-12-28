@@ -134,3 +134,6 @@ renders. The comparisons below concern particular signals and windows.
   amplitude is 1-0.4m, greater than m g for all m in [0,0.95] before the
   shared effects. This statement excludes overlapping echoes and detuned
   partials. The separate one-dit gap check covers one message and preset.
+
+[The Sewing Radio reed model](reed.md) has a separate set of production
+equations, solver queries, counterexamples and audio checks.
