@@ -79,7 +79,7 @@ async function scanVideo(file, source, start, end, settings) {
   if (!scanner && buffered.length) startScan();
   if (!scanner) throw new Error("The selected window has no video frames.");
   const flights = scanner.flights();
-  return { flights, frames: index, evidence: [...scanner.evidence(flights)] };
+  return { flights, filtered: scanner.filtered(), frames: index, evidence: [...scanner.evidence(flights)] };
 }
 
 async function scanRings(file, source, start, end, settings) {
@@ -93,7 +93,7 @@ async function scanRings(file, source, start, end, settings) {
   const complete = once(child, "close").then(([code]) => {
     if (code !== 0) throw new Error("Could not decode the video for ring analysis.");
   });
-  const scan = propScan({ ring: true, hands: settings.hands });
+  const scan = propScan({ ...settings, shape: "ring", ring: true });
   let frames = 0;
   await Promise.all([complete, (async () => {
     for await (const line of createInterface({ input: child.stdout, crlfDelay: Infinity })) {
@@ -103,7 +103,7 @@ async function scanRings(file, source, start, end, settings) {
   })()]);
   if (!frames) throw new Error("The selected window has no video frames.");
   const flights = scan.flights();
-  return { flights, frames, evidence: [...scan.evidence(flights)] };
+  return { flights, filtered: scan.filtered(), frames, evidence: [...scan.evidence(flights)] };
 }
 
 async function main() {
@@ -136,15 +136,15 @@ async function main() {
   }
   const began = performance.now();
   const scan = options.ring ? scanRings : scanVideo;
-  const { flights, frames, evidence } = await scan(file, source, start, end, detectionSettings({ ...reference?.settings, hands }));
-  const observedOnly = Boolean(hands || options.ring);
+  const { flights, frames, filtered, evidence } = await scan(file, source, start, end, detectionSettings({ ...reference?.settings, hands }));
+  const observedOnly = true;
   const summary = summarizeFlights(flights, start, end, objects, { observedOnly });
   const complete = flights.filter(({ release, catchTime }) => release >= start && catchTime <= end);
   const values = { ...studyParameters(complete, objects), ...summary.values };
   const comparisons = compareExpected(values, reference?.values ?? []);
   process.stdout.write(JSON.stringify({
-    source: filename, handGuided: Boolean(hands), observedOnly, window: { start, end }, frames, analysisMilliseconds: Math.round(performance.now() - began),
-    values, comparisons, issue: summary.issue, flights, evidence, holding: summary.segments,
+    source: filename, handGuided: Boolean(hands), observedOnly, window: { start, end }, frames, filtered, analysisMilliseconds: Math.round(performance.now() - began),
+    values, comparisons, issue: summary.issue, bounds: summary.bounds, flights, evidence, holding: summary.segments,
   }, null, 2) + "\n");
 }
 
