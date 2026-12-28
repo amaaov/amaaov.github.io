@@ -136,9 +136,9 @@ export function ensemble(ctx,seed) {
       } else gate.gain.setValueAtTime(1,at);
     }
     const reed=bar.fx.reed;
-    for(const event of bar.events) {
+    for(const [index,event] of bar.events.entries()) {
       const elapsed=event.beat*beat;
-      note(event,at+elapsed,beat,{elapsed,reed,
+      note(event,at+elapsed,beat,{elapsed,reed:reed?.index==null || index===reed.index?reed:undefined,
         pan:m["pan"+event.voice],
         fm:read(m.fm,elapsed),ratio:read(m.ratio,elapsed),skin:read(m.skin,elapsed)});
     }

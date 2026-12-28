@@ -5,7 +5,6 @@ import { stage } from "./stage.mjs";
 import { effects } from "./music-effects.mjs";
 import { passage } from "./trance.mjs";
 import { arrange, blendFor, genre, pattern } from "./blend.mjs";
-import { colours } from "./reed-colour.mjs";
 import { reedPlayer } from "./reed-score.mjs";
 import { phrase } from "./phrases.mjs";
 import { harmony, scales, progressions } from "./harmony.mjs";
@@ -17,7 +16,7 @@ const regular=[
   ["Cloud","Pulse","Broken"],["Round","Glide","Pluck"],["Open","Muted","Harmonics"],
   ["Bass","Tone","Slap","Ghost"],["Breathy","Legato","Tongued"]
 ];
-export const techniques=regular.map((list,i)=>i===4?[...list,...extendedReed,...colours]:list);
+export const techniques=regular.map((list,i)=>i===4?[...list,...extendedReed]:list);
 export const moods=["Joyful","Wistful","Sad"];
 // Scale degrees start at zero. Each cadence leads back to the tonic.
 const modes={

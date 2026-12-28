@@ -143,16 +143,19 @@ export function mixerControls() {
   const nature=layers.map(name=>[name,slider("natureLayers","nature"+name,name,100)]);
   const wind=$("natureWind");
   const depth=slider("reedControls","reedDepth","Colour depth",100);
-  const focus=slider("reedControls","reedPartial","Harmonic focus",5,12,1,"",2);
-  const partial=automatic(focus,"harmonic focus",1);
-  const reflectFocus=()=>{
-    const text=partial.auto.checked?"Auto":focus.value;
-    focus.setAttribute("aria-valuetext",text);
-    focus.previousElementSibling.textContent=text;
-  };
-  partial.auto.onchange=reflectFocus;
-  focus.addEventListener("input",reflectFocus);
-  reflectFocus();
+  const controls={};
+  for(const [key,name] of Object.entries({edge:"Reed edge",spread:"Reed spread",air:"Turbulence",
+    impact:"Impact",damping:"Damping",partial:"Harmonic focus"})) {
+    const focus=key==="partial";
+    const knob=slider("reedControls","reed"+key,name,...(focus?[5,12,.05,"×",2]:[0]));
+    const c=controls[key]=automatic(knob,name.toLowerCase(),focus?1:100);
+    c.auto.onchange=()=>{
+      if(!c.auto.checked) return knob.oninput();
+      knob.setAttribute("aria-valuetext","Auto");
+      knob.previousElementSibling.textContent="Auto";
+    };
+    c.auto.onchange();
+  }
   const channels=voices.map((voice,i)=>{
     const row=document.createElement("div"),label=document.createElement("label");
     const role=document.createElement("span"),level=document.createElement("small");
@@ -189,7 +192,8 @@ export function mixerControls() {
   return {
     channels,nature,
     settings:()=>({...spatial.settings(),faderSpeed:amount(speed),quick:$("quickMoves").checked,
-      reedDepth:amount(depth),partial:partial.value(),wind:amount(wind)*amount($("nature")),
+      reedDepth:amount(depth),reed:Object.fromEntries(Object.entries(controls).map(([k,c])=>[k,c.value()])),
+      wind:amount(wind)*amount($("nature")),
       experiment:amount(experiment),skin:auto.checked?undefined:amount(skin),
       scale:selectors.radioScale.value,progression:selectors.progression.value,rhythm:selectors.radioRhythm.value,
       tranceChance:amount(chance),tranceStyle:selectors.tranceStyle.value,tranceGroup:selectors.tranceGroup.value,
@@ -199,7 +203,10 @@ export function mixerControls() {
       channels.forEach(({role},i)=>{
         const names=new Set(events.filter(e=>e.voice===i).map(e=>e.technique));
         role.textContent=roles[i]+(names.size?" · "+(names.size===1?[...names][0]:"Mixed"):"");
-        if(i===4 && fx.reed?.name) role.textContent+=" → "+fx.reed.name;
+        if(i===4 && fx.reed) {
+          role.textContent+=" · "+Math.round(fx.reed.depth*100)+"% colour";
+          for(const [key,c] of Object.entries(controls)) c.show(fx.reed[key]);
+        }
       });
     },
     monitor(fx) {

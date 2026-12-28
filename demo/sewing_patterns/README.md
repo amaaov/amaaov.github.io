@@ -386,38 +386,41 @@ in Free play. Choose a technique to apply it to every clarinet note.
 - Voiced adds a synthesized hum to the player's breath pressure. It uses
   no microphone.
 
-Open Clarinet colours and choose a technique in the Clarinet row. With the
-radio stopped, Preview A3 plays a dry note at 220 Hz through the clarinet
-and master volume settings. Auto previews Legato. Move Colour depth from
-0% to 100% to blend the reed into one of seven new sounds.
+Open Clarinet colours. With the radio stopped, Preview A3 plays a 220 Hz
+note through the clarinet and master volumes. The preview uses Legato when
+the technique is Auto, a one-second span, fixed touch and neutral room and
+cutoff. It uses pinned genre controls and the wind setting. It bypasses the
+ensemble effects and automatic phrase selection.
 
-- Saxophone couples an octave bore to the reed and emphasizes even partials
-  through asymmetric closure.
-- Accordion opens two slightly detuned reed slots under the same breath.
-- Flute sustains an air-column resonance with a saturating jet.
-- Wind uses turbulence to excite a moving cavity. Noise turns that breath
-  into a short, broad burst.
-- Vargan models a plucked tongue passing a narrow gap. Its mouth resonance
-  sweeps down the harmonic series as the vibration decays.
-- Reed slap excites three damped modes with a single impact.
+Colour depth interpolates from the written reed at 0% to the
+[resonator output](reed-colour.mjs) at 100%. The other controls act together.
+Moving one pins it for every clarinet note. Check its Auto box to release it.
+Try setting the five percentage controls below to zero, then move them slowly.
 
-Harmonic focus selects a resonance from the second through the twelfth
-harmonic. For example, try Vargan on Auto and then at 3 and 7. Check Auto
-to restore the sweep. The focus control can also emphasize partials of
-ordinary reed techniques. These are [acoustic approximations](reed-colour.mjs).
+- Reed edge closes the reed asymmetrically. Even harmonics emerge from a
+  flute-like sustained tone as the edge increases.
+- Reed spread opens a second slot and widens the tuning difference. Listen
+  for a beating sound reminiscent of accordion reeds.
+- Turbulence feeds fluctuating pressure into the cavities. Damping turns
+  a sustained rush into a short noise burst.
+- Impact increases the share of a plucked tongue. Add damping to shorten
+  the vibration until the initial tap dominates.
+- Harmonic focus pins the second cavity at 2 to 12 times the note frequency,
+  including fractional ratios. Compare 3 and 7 with a strong impact.
+  Auto lets the resonance move as the tongue decays or the air fluctuates.
 
-With technique and entry on Auto, the [player](reed-score.mjs) can colour
-one exposed note in Solo, Drift, Free play or Improvisation. The next bar
-rests from these changes. The theme, captured loops and bars with a split
-tone or other extended gesture keep their original articulation. Experiment
-at zero turns off the seven new automatic colours.
+With every box on Auto, the [player](reed-score.mjs) can change the last
+clarinet onset in a solo bar of Solo, Drift, Free play or Improvisation.
+The next bar skips automatic changes. A pinned entry or technique,
+an extended gesture or zero Experiment disables this automatic intervention.
+A pinned sound control instead applies the shape to the whole clarinet part.
+Unpinned values follow the last onset and the musical setting of that bar.
 
-The player looks for a held note before the end of a run or a short gap
-between drum attacks. Swing favors Saxophone, sustain favors Accordion,
-and sharp attacks with breaks favor Noise. Mood, space and the active wind
-level shape the choice. More overlapping notes, a larger space or stronger
-wind reduce the blend to keep more of the written pitch. Manual technique
-choices apply to every clarinet note.
+Swing, attack, filter brightness, sustain, breaks and repetition influence
+the continuous controls. Short notes favor impact. Nearby drum attacks
+suppress automatic impacts. More overlapping parts, a larger space or
+stronger wind reduce automatic depth. The [equations and checks](../../usr/reports/audio_mix/reed.md)
+separate model guarantees from listening hypotheses.
 
 Volume changes apply immediately. Other changes enter
 when the next unscheduled bar is composed, which may take several seconds.
@@ -856,7 +859,7 @@ check slider independence, rhythmic displacement, harmony, form, chart
 themes and replay. Chromium compares two rendered blends at the same tempo.
 Clarinet tests check tuning, harmonic balance, beating, cavity focus, noise
 and transient decay. They compare score events across settings. Chromium
-checks the seven colours in isolation and in the ensemble, compares zero
+checks mixed and extreme settings through the radio graph, compares zero
 depth to Legato and exercises the preview. Chromium renders a full piece
 in an offline audio context to compare side and mid energy and check peak
 amplitude, echo decay, silence with nature muted and return. Separate

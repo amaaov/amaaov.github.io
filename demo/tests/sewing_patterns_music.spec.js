@@ -829,12 +829,18 @@ test("clarinet colours can be auditioned, tuned and returned to Auto",async({pag
   await page.goto("/demo/sewing_patterns/index.html");
   await page.locator("#musicOptions > summary").click();
   const voice=page.getByLabel("Clarinet technique");
-  await voice.selectOption("Vargan");
+  await expect(voice.getByRole("option",{name:"Vargan"})).toHaveCount(0);
+  await voice.selectOption("Legato");
   await page.locator("#reedOptions > summary").click();
   const focus=page.getByRole("slider",{name:"Harmonic focus"});
   const auto=page.getByLabel("Auto harmonic focus");
   await expect(auto).toBeChecked();
-  await focus.fill("7");
+  await focus.fill("7.25");
+  await expect(focus).toHaveValue("7.25");
+  for(const name of ["Reed edge","Reed spread","Impact","Damping","Turbulence"]) {
+    await page.getByRole("slider",{name,exact:true}).fill("45");
+    await expect(page.getByLabel("Auto "+name.toLowerCase(),{exact:true})).not.toBeChecked();
+  }
   await expect(auto).not.toBeChecked();
   await page.getByLabel("Colour depth").fill("85");
   for(const width of [1280,375]) {
@@ -848,7 +854,8 @@ test("clarinet colours can be auditioned, tuned and returned to Auto",async({pag
   await expect(preview).toBeEnabled();
   await expect(page.locator("#musicPlay")).toHaveText("Play");
   await auto.check();
-  await voice.selectOption("Reed slap");
+  await expect(focus).toHaveAttribute("aria-valuetext","Auto");
+  await page.getByRole("slider",{name:"Impact",exact:true}).fill("100");
   await page.locator("#musicPlay").click();
   await expect(preview).toBeDisabled();
   await expect(page.locator("#musicPlay")).toHaveText("Pause");
@@ -857,19 +864,24 @@ test("clarinet colours can be auditioned, tuned and returned to Auto",async({pag
   await expect(page.locator("#musicError")).toBeEmpty();
 });
 
-test("every clarinet colour reaches the radio output, depth zero restores the dry reed",async({page})=>{
+test("continuous clarinet controls reach the radio output, depth zero restores the dry reed",async({page})=>{
   await page.goto("/demo/sewing_patterns/index.html");
-  const levels=await page.evaluate(async()=>{
+  const {levels,selected,unselected}=await page.evaluate(async()=>{
     const {score}=await import("./music.mjs");
     const {ensemble}=await import("./mix.mjs");
     const rate=24000;
-    async function render(technique,reedDepth,solo=true) {
+    async function render(reed,reedDepth,solo=true,target) {
       const next=score("reed","Wistful");
       let bar;
       do {
-        bar=next({techniques:{4:technique},entries:{4:"Unique"},reedDepth,experiment:1,
+        bar=next({reed,techniques:{4:"Legato"},entries:{4:"Unique"},reedDepth,experiment:1,
           tranceChance:0,blend:{tempo:120,sustain:.5,attack:.8,ambience:1}});
       } while(bar.phase!=="Together");
+      if(target!==undefined) {
+        const note=bar.events.find(e=>e.voice===4);
+        bar.events=[note,{...note,level:0}];
+        if(bar.fx.reed) bar.fx.reed.index=target;
+      }
       const ctx=new OfflineAudioContext(2,rate*3,rate);
       const mix=ensemble(ctx,"reed");
       if(solo) mix.channels.forEach((g,i)=>g.gain.value=Number(i===4));
@@ -878,16 +890,25 @@ test("every clarinet colour reaches the radio output, depth zero restores the dr
       return (await ctx.startRendering()).getChannelData(0);
     }
     const rms=data=>Math.sqrt(data.reduce((s,v)=>s+v*v,0)/data.length);
-    const dry=await render("Legato",1);
+    const dry=await render({},0);
     const distance=data=>rms(data.map((x,i)=>x-dry[i]));
     const results=[];
-    for(const name of ["Saxophone","Accordion","Wind","Flute","Vargan","Noise","Reed slap"]) {
-      const wet=await render(name,1),band=await render(name,1,false);
-      results.push({name,level:rms(wet),change:distance(wet),dry:distance(await render(name,0)),
+    for(const shape of [{},{edge:1},{spread:1},{air:1},{air:1,damping:1},{impact:1},{impact:1,damping:1},
+      {impact:.32,damping:.73,spread:.49,air:.12,edge:.64,partial:3.75}]) {
+      const controls={edge:0,spread:0,air:0,impact:0,damping:0,...shape};
+      const wet=await render(controls,1),band=await render(controls,1,false);
+      results.push({name:JSON.stringify(controls),level:rms(wet),change:distance(wet),dry:distance(await render(controls,0)),
         peak:band.reduce((p,x)=>Math.max(p,Math.abs(x)),0),power:rms(band)});
     }
-    return results;
+    const reference=await render({},0,true,0);
+    async function compare(index) {
+      const pair=await render({edge:1},1,true,index);
+      return rms(pair.map((x,i)=>x-reference[i]));
+    }
+    return {levels:results,selected:await compare(0),unselected:await compare(1)};
   });
+  expect(selected).toBeGreaterThan(.0001);
+  expect(unselected).toBeLessThan(.000001);
   for(const {name,level,change,dry,peak,power} of levels) {
     expect(level,name).toBeGreaterThan(.0001);
     expect(change,name).toBeGreaterThan(.001);

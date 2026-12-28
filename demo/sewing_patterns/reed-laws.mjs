@@ -1,0 +1,23 @@
+// Scalar laws checked directly by usr/reports/audio_mix/reed.rb.
+export const unit=x=>x<0 ? 0 : x>1 ? 1 : x;
+export const blend=(x,y,t)=>(1-t)*x+t*y;
+export const contrast=x=>x*x/(x*x+(1-x)*(1-x));
+export const brevity=s=>0.3/(0.3+s);
+export const edgeBias=(a,w,b,t)=>(a+2*w+b+t)/5;
+export const spreadBias=(s,l,r)=>(2*s+1-l+r)/4;
+export const airBias=(r,b,w)=>(r+b)*(1-0.7*w)/2;
+export const impactBias=(l,a,s)=>(2*l+a+1-s)/4;
+export const dampingBias=(a,b,r)=>(2*a+b+1-r)/4;
+export const exposure=(d,e,t,r,w,n)=>d*e*(0.5+0.5*t)/(1+0.3*r+0.2*w+0.12*n);
+export const focus=(h,m)=>2+(h-2)*m;
+export const gap=(t,c)=>1/(1+(16+28*t)*(1-c));
+export const velocity=(x,y,b,r,f)=>(x+b*(f-y))/(1+b*(b+r));
+export const position=(y,b,v)=>y+b*v;
+export const advance=(x,v)=>2*v-x;
+export const coupling=(a,i)=>a+i-a*i;
+export const radiation=(a,i,d)=>1-a*(1-d)*(1-i);
+export const gain=(a,i,d)=>0.65+a+i*(3.8+d);
+export const knee=(x,t)=>x<0.26 ? x : 0.26+0.12*t;
+export const contactFlow=(a,v)=>a*v;
+export const apertureTarget=(p,f)=>1-p+f<0 ? 0 : 1-p+f;
+export const delay=x=>x<2 ? 2 : x;

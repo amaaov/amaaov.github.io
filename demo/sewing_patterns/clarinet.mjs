@@ -1,4 +1,5 @@
 import { seededRandom } from "../../pages/20260819100800_grip_algebra/siteswap_generator.js";
+import { apertureTarget, contactFlow, delay } from "./reed-laws.mjs";
 import { colourReed } from "./reed-colour.mjs";
 
 export const rate=48000;
@@ -6,8 +7,6 @@ const tau=2*Math.PI;
 
 export function clarinet(hz,span,event,seed,fm,colour) {
   const {touch,technique,level}=event;
-  if(colour?.at!=null && colour.at!==event.beat)
-    colour=colour.partial?{partial:colour.partial,depth:colour.depth}:undefined;
   const random=seededRandom(seed^Math.floor(touch*2**32));
   const airy=technique==="Breathy",tongue=technique==="Tongued";
   const clicks=technique==="Clicks",voiced=technique==="Voiced";
@@ -41,15 +40,15 @@ export function clarinet(hz,span,event,seed,fm,colour) {
       if(primary) mouth+=.085*primary[i]*breath;
       // An open end reverses pressure. Interpolate the round trip for lip vibrato.
       const scoop=primary && whistle?.067*Math.exp(-14*t):.006*Math.exp(-32*t);
-      const lag=roundTrip*(1+scoop-(.001+.002*touch+.001*fm)*vibrato)-latency;
+      const lag=delay(roundTrip*(1+scoop-(.001+.002*touch+.001*fm)*vibrato)-latency);
       const j=i-Math.ceil(lag);
       const wave=j<0?0:waves[j]+(i-lag-j)*(waves[j+1]-waves[j]);
       reflected+=.36*(-.966*wave-reflected);
       const delta=mouth-2*reflected;
       const aperture=.42*opening;
       const velocity=(Math.sqrt(aperture*aperture+4*Math.abs(delta))-aperture)*.5;
-      const flow=Math.sign(delta)*aperture*velocity;
-      const motion=.43*(Math.max(0,1-delta+flow)-opening);
+      const flow=Math.sign(delta)*contactFlow(aperture,velocity);
+      const motion=.43*(apertureTarget(delta,flow)-opening);
       opening+=motion;
       const noise=2*random()-1;
       const turbulence=(airy?.15:.073)*noise;
@@ -68,8 +67,7 @@ export function clarinet(hz,span,event,seed,fm,colour) {
 
   const samples=bore(hz);
   // A second air column driven by the first approximates a split resonance.
-  const sax=(colour?.name??technique)==="Saxophone" && colour?.depth!==0;
-  const ratio=sax?2:whistle?4.5:technique==="Multiphonics"?2.59:0;
+  const ratio=whistle?4.5:technique==="Multiphonics"?2.59:0;
   const upper=ratio?bore(hz*ratio,samples):null;
   // Remove steady flow, then colour the reed with a broad mouthpiece resonance.
   const brightness=.055+.35*touch;
@@ -84,8 +82,7 @@ export function clarinet(hz,span,event,seed,fm,colour) {
     let out=sound+.64*band+grit;
     if(upper) {
       upperDC+=.004*(upper[i]-upperDC);
-      if(sax) out+=.34*(colour?.depth??1)*(upper[i]-upperDC);
-      else out=.82*out+(whistle?.36:.52)*(upper[i]-upperDC);
+      out=.82*out+(whistle?.36:.52)*(upper[i]-upperDC);
     }
     samples[i]=out*.24*level*Math.min(1,(size-i-1)/960);
   }

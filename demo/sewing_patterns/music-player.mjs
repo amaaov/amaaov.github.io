@@ -3,6 +3,7 @@ import { chartSeed } from "./chart-music.mjs";
 import { genreControls, mixerControls } from "./music-controls.mjs";
 import { score, moods } from "./music.mjs";
 import { ensemble } from "./mix.mjs";
+import { reedShape } from "./reed-score.mjs";
 import { reedSource } from "./instruments.mjs";
 import { seedNumber } from "./layout.mjs";
 
@@ -43,7 +44,7 @@ export function musicPlayer() {
   preview.onclick=async()=>{
     preview.disabled=true;
     let audio;
-    const {techniques,reedDepth,partial}=panel.settings();
+    const {techniques,reedDepth,reed,wind}=panel.settings();
     const technique=techniques[4]||"Legato";
     reading.textContent=technique;
     try {
@@ -51,7 +52,7 @@ export function musicPlayer() {
       await audio.resume();
       if(audio!==audition) return;
       const tone=reedSource(audio,220,1,{technique,touch:.65,level:1},seedNumber(key.value),
-        {fm:0,reed:{depth:reedDepth,partial}});
+        {fm:0,reed:{...reedShape({touch:.65,seconds:1},{},genres.settings(),wind,reed),depth:reedDepth}});
       const gain=audio.createGain();
       gain.gain.value=master()*channels[4].slider.valueAsNumber/100;
       tone.connect(gain).connect(audio.destination);

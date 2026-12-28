@@ -1,48 +1,46 @@
-import { colours } from "./reed-colour.mjs";
+import { unit, contrast, brevity, edgeBias, spreadBias, airBias, impactBias, dampingBias, exposure } from "./reed-laws.mjs";
 
-// Reserve changes of instrument for the end of an exposed phrase. Read
-// existing accents and room settings without advancing the score's clocks.
+// A pin applies to every note. Other dimensions still follow the phrase.
+export function reedShape({touch,seconds},{space=.5,cutoff=4800},blend={},wind=0,pins={},clear=1) {
+  const {attack=touch,breaks=0,swing=0,repeat=0,sustain=0,ambience=space}=blend;
+  const room=unit((space+ambience)/2),short=brevity(seconds);
+  const axis=(key,x)=>Number.isFinite(pins[key])?unit(pins[key]):contrast(unit(x));
+  return {
+    edge:axis("edge",edgeBias(attack,swing,unit(cutoff/9600),touch)),
+    spread:axis("spread",spreadBias(sustain,short,repeat)),
+    air:axis("air",airBias(room,breaks,unit(wind))),
+    impact:axis("impact",impactBias(short,attack,sustain))*clear,
+    damping:axis("damping",dampingBias(attack,breaks,repeat)),
+    partial:pins.partial
+  };
+}
+
 export function reedPlayer() {
   let rest=false;
   return (bar,options)=>{
-    const {events,phase,roles,mood,fx,blend}=bar;
-    const {experiment=.5,reedDepth=1,partial,wind=0}=options;
-    const last=events.findLast(e=>e.voice===4);
+    const {events,phase,roles,fx,blend}=bar;
+    const {experiment=.5,reedDepth=1,reed={},wind=0}=options;
     const wait=rest;
     rest=false;
-    if(!last) return bar;
-    if(colours.includes(last.technique) || partial)
-      fx.reed={depth:reedDepth,partial};
-    if(wait || !experiment || !reedDepth || options.entries?.[4] || options.techniques?.[4]
+    let index=-1;
+    for(const [i,e] of events.entries()) {
+      if(e.voice===4 && (index<0 || e.beat>=events[index].beat)) index=i;
+    }
+    if(index<0 || !reedDepth) return bar;
+    const {touch,length,beat}=events[index],seconds=length*60/bar.bpm;
+    const manual=Object.values(reed).some(Number.isFinite);
+    if(!manual && (wait || !experiment || options.entries?.[4] || options.techniques?.[4]
       || roles[4]!=="Solo" || !["Free play","Solo","Improvisation","Drift"].includes(phase)
-      || events.some(e=>e.voice===4 && !["Legato","Breathy","Tongued"].includes(e.technique))) return bar;
+      || events.some(e=>e.voice===4 && !["Legato","Breathy","Tongued"].includes(e.technique)))) return bar;
 
-    const {attack=last.touch,breaks=0,swing=0,repeat=0,sustain=0,ambience=fx.space}=blend??{};
-    const space=(ambience+fx.space)/2;
-    // A fast run often ends on a pickup too short for a sustained colour.
-    // Let the preceding held note carry it. Keep impacts off drum attacks.
-    const occupied=e=>events.some(d=>d.voice===3 && Math.abs(e.beat-d.beat)*60/bar.bpm<.11);
-    const brief=e=>e.length*60/bar.bpm<(blend ? .29 : .43);
-    const strike=phase!=="Drift" && attack>.64 && sustain<.64;
-    const target=events.findLast(e=>e.voice===4 && brief(e)===strike && (!strike || !occupied(e)))??last;
-    const {touch,beat}=target;
-    const crowded=events.filter(e=>e.voice!==4 && e.beat<=beat+.12 && e.beat+e.length>beat).length;
-    const short=brief(target);
-    if(touch<.64-.42*experiment || (short && occupied(target))) return bar;
-
-    let name;
-    if(short && strike) name=breaks>.55 || space>.67?"Noise":"Reed slap";
-    else if(short || repeat>.7 && attack>.55 && !occupied(target)) name="Vargan";
-    else if(sustain>.64) name="Accordion";
-    else if(swing>.55 || attack>.72 && (mood!=="Sad" || space<.35)) name="Saxophone";
-    else if(space>.58 && wind<.72 && mood!=="Joyful") name="Wind";
-    else name=mood==="Joyful" && space<.55?"Accordion":"Flute";
-
-    // Keep a trace of the written tone in a busy or reverberant passage.
-    const room=1-.18*space-.07*Math.min(4,crowded)-.12*wind;
-    const depth=reedDepth*(.36+.64*experiment)*room;
-    fx.reed={at:beat,name,depth,partial};
-    rest=true;
+    const nearby=events.filter(e=>e.voice!==4 && e.beat<=beat+.12 && e.beat+e.length>beat);
+    const clear=events.reduce((c,e)=>e.voice===3?Math.min(c,Math.abs(beat-e.beat)*60/bar.bpm/.11):c,1);
+    if(!manual && (touch<.64-.42*experiment || seconds<.3 && clear<1)) return bar;
+    const shape=reedShape({touch,seconds},fx,blend,wind,reed,manual?1:clear);
+    const depth=manual?unit(reedDepth):exposure(unit(reedDepth),unit(experiment),unit(touch),
+      unit(fx.space),unit(wind),nearby.length);
+    fx.reed={...shape,depth,index:manual?undefined:index};
+    rest=!manual;
     return bar;
   };
 }

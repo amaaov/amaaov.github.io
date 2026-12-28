@@ -54,6 +54,7 @@
     "clarinet.mjs",
     "reed-colour.mjs",
     "reed-score.mjs",
+    "reed-laws.mjs",
     "percussion.mjs",
     "mix.mjs",
     "nature.mjs",

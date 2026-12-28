@@ -83,44 +83,72 @@ test("Auto reserves the extended techniques for occasional free solo notes",()=>
   assert.equal(heard.size,4);
 });
 
-const colours=["Saxophone","Accordion","Flute","Wind","Noise","Vargan","Reed slap"];
+const render=(shape,depth=1)=>clarinet(220,1,{technique:"Legato",touch:.65,level:1},43,0,{...shape,depth});
 
-test("reed colours have distinct acoustic signatures at the same written A3",()=>{
+test("continuous excitation axes retain distinct acoustic limits at the same written A3",()=>{
   const fundamental=x=>band(x,220);
-  const sax=play("Saxophone"),flute=play("Flute"),plain=play("Legato");
+  const sax=render({edge:1}),flute=render({}),plain=play("Legato");
   assert.ok(band(sax,440)>.15*fundamental(sax),"even partials");
   assert.ok(fundamental(flute)>.04 && band(flute,660)<.15*fundamental(flute),"flute air column");
-  const pair=play("Accordion");
+  const pair=render({spread:1});
   const windows=Array.from({length:14},(_,j)=>rms(pair,.15+.05*j,.19+.05*j));
   assert.ok(Math.max(...windows)>1.3*Math.min(...windows),"beating reeds");
-  const wind=play("Wind"),noise=play("Noise");
+  const wind=render({air:1}),noise=render({air:1,damping:1});
   assert.ok(fundamental(wind)<.3*fundamental(plain) && rms(wind,.25,.75)>.006,"gusts");
   assert.ok(rms(noise,0,.06)>4*rms(noise,.45,.6),"noise burst");
   assert.ok(band(noise,2750,60,0,.06)>band(wind,2750,60,0,.06),"broadband attack");
-  const strike=play("Reed slap");
+  const strike=render({impact:1,damping:1});
   assert.ok(rms(strike,0,.025)>.02 && rms(strike,.2,.4)<.001,"dry impact");
-  const twang=play("Vargan");
+  const twang=render({impact:1});
   assert.ok(rms(twang,.03,.13)>2*rms(twang,.75,.9) && rms(twang,.25,.4)>.004,"plucked tongue");
 });
 
-test("depth returns to the reed, and changing the resonant partial moves energy",()=>{
-  const render=(name,depth,partial)=>clarinet(220,1,{technique:name,touch:.65,level:1},43,0,{depth,partial});
-  for(const name of colours) {
-    assert.ok(techniques[4].includes(name),name);
-    assert.deepEqual(render(name,0,undefined),play("Legato"));
-    assert.deepEqual(render(name,1,7),render(name,1,7));
+// Exercise every corner of the five-dimensional control space.
+const axes=["edge","spread","air","impact","damping"];
+const corners=Array.from({length:32},(_,n)=>Object.fromEntries(axes.map((key,i)=>[key,n>>i&1])));
+
+test("depth is affine with an unchanged dry endpoint, focus moves energy",()=>{
+  const dry=play("Legato");
+  for(const shape of corners) {
+    const wet=render(shape);
+    assert.deepEqual(render(shape,0),dry);
+    assert.deepEqual(render(shape),wet);
+    assert.ok(render(shape,.5).every((x,i)=>Math.abs(x-(dry[i]+wet[i])/2)<3e-8));
   }
-  const low=render("Vargan",1,3),high=render("Vargan",1,7);
+  const low=render({impact:1,partial:3}),high=render({impact:1,partial:7});
   assert.ok(band(low,660)>2*band(high,660));
   assert.ok(band(high,1540)>2*band(low,1540));
 });
 
 test("extreme colours release cleanly across registers, note lengths and pressure",()=>{
-  for(const technique of colours) for(const [hz,span,touch,partial] of [[130.81,.06,.25,2],[220,1,.65,6],[698.46,.4,1,12]]) {
-    const data=clarinet(hz,span,{touch,technique,level:1},43,2,{depth:1,partial});
+  for(const shape of corners) for(const [hz,span,touch,partial] of [[130.81,.06,.25,2],[220,1,.65,6],[698.46,.4,1,12]]) {
+    const data=clarinet(hz,span,{touch,technique:"Legato",level:1},43,2,{...shape,depth:1,partial});
     const peak=data.reduce((p,x)=>Math.max(p,Math.abs(x)),0);
-    assert.ok(peak>.005 && peak<.5,technique+" peak "+peak);
+    assert.ok(peak>.005 && peak<.5,JSON.stringify(shape)+" peak "+peak);
     assert.ok(Math.abs(data.at(-1))===0);
-    assert.ok(rms(data,0,span)<.14,technique);
+    assert.ok(rms(data,0,span)<.14,JSON.stringify(shape));
   }
+});
+
+test("interior controls vary independently, without a preset boundary",()=>{
+  const base=Object.fromEntries(axes.map(key=>[key,.35]));
+  base.partial=5;
+  const a=render(base);
+  for(const key of [...axes,"partial"]) {
+    const start=key==="partial"?5:.35;
+    const distance=step=>rms(render({...base,[key]:start+step}).map((x,i)=>x-a[i]),0,.9);
+    const small=distance(.0001),large=distance(.27);
+    assert.ok(small>0 && small<large*.02 && large>.0001,key);
+  }
+  assert.deepEqual(render({partial:-1,impact:3,edge:NaN},2),render({partial:2,impact:1}));
+});
+
+test("every articulation excites the cavity even without a breath signal",()=>{
+  for(const technique of techniques[4]) for(const shape of corners) {
+    const data=clarinet(220,1,{technique,touch:.65,level:1},43,0,shape);
+    assert.ok(rms(data,0,.1)>.0001,technique+" "+JSON.stringify(shape));
+    assert.ok(data.every(Number.isFinite) && data.at(-1)===0);
+  }
+  const high=clarinet(1479,.2,{technique:"Whistle",touch:.25,level:1},43,2,{partial:12});
+  assert.ok(high.every(Number.isFinite) && rms(high,0,.2)>.001);
 });
