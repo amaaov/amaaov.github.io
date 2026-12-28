@@ -112,6 +112,13 @@
           <label class="tick" id="chartLink"><input type="checkbox" id="linkMusic" autocomplete="off"> Link music to stitches</label>
           <div class="row"><button id="useSeed">Use pattern seed</button><button id="newMusic">New music seed</button></div>
           <p id="musicHint"></p>
+          <details id="performanceOptions">
+            <summary>Ensemble &amp; materials</summary>
+            <p>Evolution lets earlier phrases shape the next one. Listening makes room for a solo where pitches overlap.</p>
+            <div class="radioGrid" id="performanceControls"></div>
+            <p>Move a material slider to hold its value. Auto follows the performance. Experiment sets the strength of the resonances.</p>
+            <p id="ensembleState"></p>
+          </details>
           <details id="genreOptions">
             <summary>Genre blend</summary>
             <fieldset id="blendPanel" aria-label="Genre blend">

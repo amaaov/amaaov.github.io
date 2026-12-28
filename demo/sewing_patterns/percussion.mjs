@@ -34,6 +34,7 @@ export function percussion(ctx) {
         gain.gain.setTargetAtTime(0,start+.045+.08*e.touch,.055);
       }
     }
+    gain.gain.value*=1-.24*(fx.performance?.amount??0);
     input.connect(gain).connect(stereo);
     hit.start(start);
     if(e.technique==="Muted") hit.stop(start+.65);

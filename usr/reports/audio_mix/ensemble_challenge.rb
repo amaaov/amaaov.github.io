@@ -1,0 +1,28 @@
+# frozen_string_literal: true
+
+require_relative "ensemble"
+require "stringio"
+
+# Each valid but incorrect expression must produce a specific counterexample.
+# This changes only the in-memory source passed to the real checker.
+source = File.read(EnsembleProof::SOURCE)
+[
+  ["(3*x+y)/4", "(3*x+y)/3", "memory"],
+  ["1+b*n*n", "1+b*n", "dispersion-law"],
+  ["0.039*s", "0.08*s", "early-reflection"],
+  ["1-t/b", "1+t/b", "pulse-warp"],
+  ["(1-k)*x", "x", "metal-energy"]
+].each do |original, replacement, name|
+  raise "ambiguous mutation" unless source.scan(original).size == 1
+  begin
+    output = $stdout
+    $stdout = StringIO.new
+    EnsembleProof.check(source.sub(original, replacement))
+    raise "mutation undetected: #{name}"
+  rescue RuntimeError => e
+    raise unless e.message == "#{name}: expected unsat, got sat"
+  ensure
+    $stdout = output
+  end
+  puts "#{name} counterexample found"
+end

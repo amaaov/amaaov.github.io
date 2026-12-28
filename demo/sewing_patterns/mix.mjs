@@ -1,3 +1,6 @@
+import { musicClock } from "./chart-music.mjs";
+import { masking } from "./performance.mjs";
+import { wallTime } from "./ensemble-laws.mjs";
 import { read, sweep } from "./faders.mjs";
 import { nature, layers } from "./nature.mjs";
 import { instruments, noise } from "./instruments.mjs";
@@ -19,6 +22,7 @@ function room(ctx,seed,seconds) {
 }
 
 export function ensemble(ctx,seed) {
+  seed=musicClock(seed);
   function gain(level=1) {
     const g=ctx.createGain();
     g.gain.value=level;
@@ -117,8 +121,11 @@ export function ensemble(ctx,seed) {
     sweep(space.gain,m.room,at);
     sweep(rooms[0],m.space,at,x=>Math.cos(x*Math.PI/2));
     sweep(rooms[1],m.space,at,x=>Math.sin(x*Math.PI/2));
-    sweep(reflections[0],m.space,at,x=>.009+.039*x);
-    sweep(reflections[1],m.space,at,x=>.005+.027*x);
+    const performance=bar.fx.performance;
+    const distance=performance?.distance??0;
+    diffuse.frequency.setTargetAtTime(4800-2200*distance,at,.08);
+    sweep(reflections[0],m.space,at,x=>wallTime(x,distance));
+    sweep(reflections[1],m.space,at,x=>.005+.027*x+.006*distance);
     sweep(delay.delayTime,m.delay,at);
     sweep(feedback.gain,m.feedback,at);
     expression.forEach((node,i)=>sweep(node.gain,m["level"+i],at));
@@ -136,9 +143,10 @@ export function ensemble(ctx,seed) {
       } else gate.gain.setValueAtTime(1,at);
     }
     const reed=bar.fx.reed;
+    const cuts=masking(bar.events,bar.roles,performance?.listening);
     for(const [index,event] of bar.events.entries()) {
       const elapsed=event.beat*beat;
-      note(event,at+elapsed,beat,{elapsed,reed:reed?.index==null || index===reed.index?reed:undefined,
+      note(event,at+elapsed,beat,{elapsed,performance,cut:cuts[index],reed:reed?.index==null || index===reed.index?reed:undefined,
         pan:m["pan"+event.voice],
         fm:read(m.fm,elapsed),ratio:read(m.ratio,elapsed),skin:read(m.skin,elapsed)});
     }

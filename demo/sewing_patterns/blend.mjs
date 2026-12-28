@@ -1,4 +1,5 @@
 import { seededRandom } from "../../pages/20260819100800_grip_algebra/siteswap_generator.js";
+import { musicClock } from "./chart-music.mjs";
 import { seedNumber } from "./layout.mjs";
 
 export const axes={
@@ -9,7 +10,7 @@ export const axes={
 
 // Draw every axis even when pinned so one edit leaves the other draws alone.
 export function blendFor(seed,piece,pins) {
-  const random=seededRandom(seedNumber("blend/"+piece+"/"+seed));
+  const random=seededRandom(seedNumber("blend/"+piece+"/"+musicClock(seed)));
   return Object.fromEntries(Object.keys(axes).map(key=>{
     const value=key==="tempo"?60+Math.round(120*random()):Math.round(100*random())/100;
     return [key,pins[key]??value];

@@ -137,3 +137,6 @@ renders. The comparisons below concern particular signals and windows.
 
 [The Sewing Radio reed model](reed.md) has a separate set of production
 equations, solver queries, counterexamples and audio checks.
+
+[The Sewing Radio ensemble](ensemble.md) covers musical memory, automatic
+harmony, material response, timing and spectral overlap.

@@ -1,0 +1,51 @@
+// Normalized controls. See usr/reports/audio_mix/ensemble.rb.
+export const follow=(x,y)=>(3*x+y)/4;
+export const motionCost=(m,t,r,c)=>m*m+2*t*t+r+(1-c);
+export const pressure=(e,t,d)=>0.5*e+0.3*t+0.2*(1-d);
+export const notch=(d,s,v)=>6*d*s*v;
+export const stringRatio=(b,n)=>(1+b*n*n)/(1+b);
+export const dampingRate=(d,n)=>1+5*d+n*n*(0.012+0.15*d);
+export const rolloff=(e,d)=>0.6+1.5*(1-e)+0.8*d;
+export const wallTime=(s,d)=>0.009+0.039*s+0.008*d;
+export const shiftBeat=(t,h,r)=>t+(h-t)*r;
+export const warp=(t,b,a)=>t+a*t*(1-t/b);
+export const climate=(x,y)=>0.5+0.3*x+0.2*y;
+export const transfer=(x,y,k)=>(1-k)*x+k*y;
+memory.domain sat
+memory unsat
+energy-pressure.domain sat
+energy-pressure unsat
+harmonic-cost.domain sat
+harmonic-cost unsat
+prefer-common.domain sat
+prefer-common unsat
+subdivision.domain sat
+subdivision unsat
+pulse-slots.domain sat
+pulse-slots unsat
+pulse-warp.domain sat
+pulse-warp unsat
+fixed-fundamental.domain sat
+fixed-fundamental unsat
+dispersion-law.domain sat
+dispersion-law unsat
+dispersion.domain sat
+dispersion unsat
+decay.domain sat
+decay unsat
+metal-energy.domain sat
+metal-energy unsat
+contact-projection.domain sat
+contact-projection unsat
+mode-normalization.domain sat
+mode-normalization unsat
+spectrum-slope.domain sat
+spectrum-slope unsat
+weather.domain sat
+weather unsat
+early-reflection.domain sat
+early-reflection unsat
+bin-product.domain sat
+bin-product unsat
+spectral-cut.domain sat
+spectral-cut unsat

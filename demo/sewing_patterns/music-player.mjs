@@ -1,5 +1,5 @@
 import { read } from "./faders.mjs";
-import { chartSeed } from "./chart-music.mjs";
+import { chartSeed, musicClock } from "./chart-music.mjs";
 import { genreControls, mixerControls } from "./music-controls.mjs";
 import { score, moods } from "./music.mjs";
 import { ensemble } from "./mix.mjs";
@@ -51,7 +51,7 @@ export function musicPlayer() {
       audio=audition=new AudioContext();
       await audio.resume();
       if(audio!==audition) return;
-      const tone=reedSource(audio,220,1,{technique,touch:.65,level:1},seedNumber(key.value),
+      const tone=reedSource(audio,220,1,{technique,touch:.65,level:1},seedNumber(musicClock(key.value)),
         {fm:0,reed:{...reedShape({touch:.65,seconds:1},{},genres.settings(),wind,reed),depth:reedDepth}});
       const gain=audio.createGain();
       gain.gain.value=master()*channels[4].slider.valueAsNumber/100;
@@ -92,7 +92,7 @@ export function musicPlayer() {
     if(link.checked && ctx && key.value!==linked)
       hint.textContent="Chart changed. Stop and play again to hear the new stitches.";
     else if(ctx) hint.textContent="Volume responds immediately. Stop to change seed or mood.";
-    else if(link.checked) hint.textContent="The finished chart sets the seed. In Theme, four bands from left to right shape the melody. Lighter bands select higher scale degrees.";
+    else if(link.checked) hint.textContent="The finished chart sets the seed. In Theme, four bands from left to right shape the melody. Lightness shapes pitch. Edges and repeated stitches shape attack and duration.";
     else hint.textContent="Music follows the pattern seed until you enter your own. Link music to stitches to hear the finished chart.";
   }
   const master=()=>volume.valueAsNumber/100;
@@ -111,6 +111,7 @@ export function musicPlayer() {
     if(!ctx) {
       for(const {role,level} of channels) role.textContent=level.textContent="";
       meters.replaceChildren();
+      $("ensembleState").textContent="";
     }
   }
 

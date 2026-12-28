@@ -1,6 +1,9 @@
 import { seededRandom } from "../../pages/20260819100800_grip_algebra/siteswap_generator.js";
 import { seedNumber } from "./layout.mjs";
-import { chartTheme } from "./chart-music.mjs";
+import { conductor, route, pulse } from "./conductor.mjs";
+import { performance, weather } from "./performance.mjs";
+import { blend as lerp, unit } from "./reed-laws.mjs";
+import { articulate, chartExpression, chartTheme, musicClock } from "./chart-music.mjs";
 import { stage } from "./stage.mjs";
 import { effects } from "./music-effects.mjs";
 import { passage } from "./trance.mjs";
@@ -28,7 +31,17 @@ const lengths={Drift:[1,2,3],Solo:[2,3,4],Together:[2,4,6],Theme:[8],"Free play"
 const themes=[[0,.75,1.5,2.75],[0,2,2.75,3.5],[.5,1.5,2.25,3],[0,.5,1,3.5],[0,1.25,1.75,2.5],[0,.25,2.5,3.25]];
 
 export function score(seed,choice="Journey") {
-  const contour=chartTheme(seed);
+  const contour=chartTheme(seed),bands=chartExpression(seed);
+  seed=musicClock(seed);
+  const memory=conductor(),climate=seedNumber("nature/"+seed);
+  let seconds=0,lastChord,olderRoot,step=-1;
+  function perform(result,options) {
+    const wind=weather(climate,seconds);
+    const cycle=.5+.5*Math.sin(seconds*.79+result.bar*.27);
+    result.fx.performance=performance(memory.state,wind,options,cycle);
+    seconds+=result.duration;
+    return colour(result,{...options,wind:(options.wind??0)*(.55+.45*wind)});
+  }
   const random=seededRandom(seedNumber("music/"+seed));
   const pick=a=>a[Math.floor(random()*a.length)];
   let journey=pick([0,1,2]);
@@ -93,12 +106,17 @@ export function score(seed,choice="Journey") {
   return (options={})=>{
     const {techniques:overrides=[],entries=[],tranceChance=.5,
       silence=.4,rest=2,fadeIn=1,fadeOut=2}=options;
+    const evolution=unit(options.evolution??.65);
     const start=!form.length && !interlude;
     if(start) begin(options.blend);
     const scale=options.scale||defaults.scale,progression=options.progression||defaults.progression;
-    const rhythm=options.rhythm||defaults.rhythm;
-    if(!interlude && (!plan || scale!==plan.scale || progression!==plan.progression || rhythm!==plan.rhythm)) {
-      plan={...defaults,scale,progression,rhythm};
+    const generated=!options.rhythm && !blend && character<evolution;
+    const rhythm=options.rhythm||(generated?"Straight":defaults.rhythm);
+    const adaptive=!options.progression && evolution>0;
+    if(!interlude && (!plan || scale!==plan.scale || progression!==plan.progression || rhythm!==plan.rhythm || adaptive!==plan.adaptive)) {
+      plan={...defaults,scale,progression,rhythm,adaptive};
+      lastChord=olderRoot=undefined;
+      step=-1;
       players=parts();
     }
     if(options.cue==="enter" && !interlude) requested=true;
@@ -115,7 +133,8 @@ export function score(seed,choice="Journey") {
       const result={...description,...part,mood,bpm,tonic:key,scale:plan.scale,rhythm:plan.rhythm,fx,events,start,duration:part.beats*60/bpm};
       if(reopen) result.fadeIn=Math.min(fadeIn,part.beats);
       reopen=false;
-      return colour(result,options);
+      result.state={...memory.state};
+      return perform(result,options);
     }
     const {phase,count,beats:pause}=form[0];
     const quiet=phase==="Echoes" || phase==="Rest";
@@ -126,17 +145,27 @@ export function score(seed,choice="Journey") {
       roles=cast(phase);
       touch=regular.map((list,i)=>random()<.58?style[i]:pick(list));
     }
-    const grid=meter(plan.rhythm,index);
+    const grid=generated?pulse(memory.state,index):meter(plan.rhythm,index);
     const beats=pause??grid.beats;
     const hold=blend?Math.round(4-3*blend.pace):1;
-    const chord=harmony(plan,Math.floor(index/hold));
+    const tick=Math.floor(index/hold);
+    const {energy,novelty,tension,repetition}=memory.state;
+    const goal=lerp(character,(1-tension+novelty+repetition)/3,evolution);
+    if(step!==tick) {
+      step=tick;
+      const chosen=adaptive?route(plan,lastChord,goal,olderRoot):harmony(plan,step);
+      olderRoot=lastChord?.chord[0];
+      lastChord=chosen;
+    }
+    const chord=lastChord;
     const surge=phase==="Free play" && bar===1 || phase==="Solo" && bar===2 && random()<.45;
-    const fx=effects(random,mode.brightness,character,tap,options.skin??skin,surge,options,blend);
+    const fx=effects(random,mode.brightness,lerp(character,energy,evolution*.6),tap,options.skin??skin,surge,options,blend);
     const playing=touch.map((name,i)=>overrides[i]||name);
     const castRoles=roles.slice();
     const notes=quiet?[]:phrase({phase,bar,roles:castRoles,theme,
       playing,groove,low:register,overrides,entries,parts:players,clocks,
-      blend,pattern:blend && pattern(seed,piece,index,blend),progression,
+      blend,pattern:blend && pattern(seed,piece,index,blend),progression:adaptive?"Adaptive":progression,
+      evolution:options.rhythm?0:evolution,state:memory.state,
       meter:grid,harmony:chord,rhythm:plan.rhythm});
     const events=place(notes,{beats,bpm,fx,phase,roles:castRoles},options);
     // Reuse touch so an ornament never shifts the following notes.
@@ -145,7 +174,9 @@ export function score(seed,choice="Journey") {
       if(reed?.touch>.5) reed.technique=extendedReed[Math.floor((reed.touch-.5)*2*extendedReed.length)];
     }
     const result={...description,mood,phase,bar,bpm,beats,duration:beats*60/bpm,roles:castRoles,fx,events,tonic:key,
-      start,scale,progression,rhythm};
+      start,scale,progression:adaptive?"Adaptive":progression,rhythm:generated?"Generated":rhythm};
+    memory.develop(result,chord,evolution,entries);
+    if(bands && phase==="Theme") articulate(bands,result,entries,evolution);
     if(reopen) result.fadeIn=Math.min(fadeIn,beats);
     if(phase==="Echoes") result.fadeOut=Math.min(fadeOut,beats);
     reopen=phase==="Rest";
@@ -153,6 +184,7 @@ export function score(seed,choice="Journey") {
     if(++bar===count) {
       bar=0;
       form.shift();
+      if(!quiet) memory.next(form,evolution);
       // Let the theme and the full ensemble establish the piece first.
       if(!quiet && automatic<tranceChance && !form.some(s=>s.phase==="Theme" || s.phase==="Together")) {
         interlude=passage(conduct,plan,bpm,options);
@@ -161,6 +193,6 @@ export function score(seed,choice="Journey") {
       if(!form.length && phase!=="Rest" && random()<silence && rest>0)
         form.push({phase:"Echoes",count:1,beats:4},{phase:"Rest",count:1,beats:rest});
     }
-    return colour(result,options);
+    return perform(result,options);
   };
 }

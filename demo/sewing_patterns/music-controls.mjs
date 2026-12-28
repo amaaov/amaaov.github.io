@@ -120,6 +120,11 @@ function spatialControls() {
 
 export function mixerControls() {
   const spatial=spatialControls();
+  const group="performanceControls";
+  const evolution=slider(group,"evolution","Evolution",65);
+  const listening=slider(group,"listening","Listening",75);
+  const material=Object.entries({position:"Strike position",damping:"Material damping",stiffness:"Stiffness"})
+    .map(([key,name])=>[key,automatic(slider(group,"material"+key,name,50),name.toLowerCase())]);
   const selectors={};
   function menu(group,key,name,list) {
     const label=document.createElement("label"),select=choices(name,list);
@@ -192,6 +197,8 @@ export function mixerControls() {
   return {
     channels,nature,
     settings:()=>({...spatial.settings(),faderSpeed:amount(speed),quick:$("quickMoves").checked,
+      evolution:amount(evolution),listening:amount(listening),
+      material:Object.fromEntries(material.map(([key,c])=>[key,c.value()])),
       reedDepth:amount(depth),reed:Object.fromEntries(Object.entries(controls).map(([k,c])=>[k,c.value()])),
       wind:amount(wind)*amount($("nature")),
       experiment:amount(experiment),skin:auto.checked?undefined:amount(skin),
@@ -199,7 +206,12 @@ export function mixerControls() {
       tranceChance:amount(chance),tranceStyle:selectors.tranceStyle.value,tranceGroup:selectors.tranceGroup.value,
       tranceSeconds:Number(selectors.tranceSeconds.value),silence:amount(silence),rest:rest.valueAsNumber,fadeIn:fadeIn.valueAsNumber,fadeOut:fadeOut.valueAsNumber,
       entries:channels.map(c=>c.entry.value),techniques:channels.map(c=>c.technique.value),trims}),
-    display({roles,events,fx}) {
+    display({roles,events,fx,state,answer}) {
+      for(const [key,c] of material) c.show(fx.performance[key]);
+      const readings=["energy","tension","density"].map(k=>
+        k[0].toUpperCase()+k.slice(1)+" "+Math.round(state[k]*100)+"%");
+      if(answer) readings.push(voices[answer.voice]+" answers "+voices[answer.from]);
+      $("ensembleState").textContent=readings.join(" · ");
       channels.forEach(({role},i)=>{
         const names=new Set(events.filter(e=>e.voice===i).map(e=>e.technique));
         role.textContent=roles[i]+(names.size?" · "+(names.size===1?[...names][0]:"Mixed"):"");

@@ -1,3 +1,5 @@
+import { shiftBeat } from "./ensemble-laws.mjs";
+
 // Swing bends the second eighth toward the last triplet, keeping every
 // subdivision in order and the endpoints of each beat fixed.
 function swingTime(t,swing) {
@@ -5,7 +7,7 @@ function swingTime(t,swing) {
   return t+Math.min(fraction,1-fraction)*swing/3;
 }
 
-export function groovePart({blend,pattern,voice,lead,play,override,theme,bar,phase,low,
+export function groovePart({blend,evolution,state,pattern,voice,lead,play,override,theme,bar,phase,low,
   motif,meter:{beats,accents},rhythm,harmony:{pitch,chord,pad,size,drone},progression}) {
   const {swing,syncopation,breaks,half,attack,color,runs,repeat}=blend;
   const {cross,interlock,shift,gaps,sustain}=blend;
@@ -90,7 +92,11 @@ export function groovePart({blend,pattern,voice,lead,play,override,theme,bar,pha
     const t=automatic?i:motif[i];
     const end=automatic?i+1:(motif[i+1]??beats);
     const late=paired?(timing()<syncopation)===lead:automatic && random()<syncopation;
-    const onset=late?t+.5:t;
+    // A returning figure keeps its accents. Between statements move
+    // unpaired free entrances inside their original beat.
+    const free=automatic && !hook && !paired && phase!=="Together";
+    const onset=free?shiftBeat(late?t+.5:t,t+.75*state.space,
+      evolution*(1-repeat)*state.novelty):late?t+.5:t;
     line.push([bend(onset),degree]);
     if(!hook && !paired && end-onset>=.5 && random()<runs) {
       const target=degrees[(i+offset+1)%4];

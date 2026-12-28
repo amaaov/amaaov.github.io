@@ -1,3 +1,4 @@
+import { weather as climate } from "./performance.mjs";
 import { seededRandom } from "../../pages/20260819100800_grip_algebra/siteswap_generator.js";
 
 const rate=12000,seconds=12,overlap=3,tau=2*Math.PI;
@@ -41,7 +42,7 @@ function birds([left,right],random) {
   }
 }
 
-function weather(waves,wind,forest,rain,insects,random,phase,side,storm) {
+function weather(waves,wind,forest,rain,insects,random,phase,side,seed,elapsed) {
   const pitch=3200+random()*700;
   let drop=0,deep=0;
   const air=mode(185,.024),bubble=mode(580,.006);
@@ -49,7 +50,8 @@ function weather(waves,wind,forest,rain,insects,random,phase,side,storm) {
   let sea=0,low=0,leaves=0,burst=0;
   for(let base=0;base<waves.length;base+=24) {
     const t=base/rate;
-    const gust=.48+.31*Math.sin(phase+.98*t)+.18*Math.sin(3*t+.57*side);
+    const storm=climate(seed,elapsed+t);
+    const gust=.48*storm+.32+.15*Math.sin(phase+.98*t)+.05*Math.sin(3*t+.57*side);
     const swell=(.5+.5*Math.sin(phase+1.24*t+.45*side))**3;
     const roll=storm>.7?Math.max(0,1-Math.abs(t-5)/3.5)**2:0;
     const pulse=Math.max(0,Math.sin(phase+2.7*t+side))*Math.max(0,Math.sin(73*t))**2;
@@ -81,11 +83,11 @@ export function nature(ctx,seed,output) {
     if(next+overlap<ctx.currentTime) next=ctx.currentTime;
     while(next<until) {
       const buffers=layers.map(()=>ctx.createBuffer(2,seconds*rate,rate));
-      const phase=random()*tau,storm=random()**2;
+      const phase=random()*tau;
       birds([0,1].map(side=>buffers[0].getChannelData(side)),random);
       for(const side of [0,1]) {
         const channels=buffers.slice(1).map(b=>b.getChannelData(side));
-        weather(...channels,random,phase,side,storm);
+        weather(...channels,random,phase,side,seed,section*(seconds-overlap));
       }
       // Crossfade every layer, including calls that straddle the overlap.
       for(const [i,buffer] of buffers.entries()) {

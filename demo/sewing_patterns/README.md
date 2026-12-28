@@ -171,13 +171,47 @@ change the seed, its source or the mood. The music follows the pattern seed
 by default. Type a separate music seed or press New music seed to play an
 independent score. Use pattern seed restores the default.
 
+### Ensemble & materials
+
+Try music seed `shuttle`, Wistful and Genre blend with tempo at 112 bpm.
+The opening handpan phrase gives the clarinet an interval to answer.
+Open Ensemble & materials to see Energy, Tension and Density at the current
+bar. The readouts describe the score before the volume faders. Stop clears
+them. Changes apply when the player writes the next unscheduled bar.
+
+- Evolution starts at 65%. The [conductor](conductor.mjs) remembers the
+  last melodic call, recent chord roots, rhythmic overlap and activity by
+  section. An answer borrows an interval and touch in the current harmony.
+  A captured part keeps its own written notes. At zero, automatic progression
+  and rhythm return to the piece's seeded choices and new answers stop.
+  Earlier choices already made for this piece stay in place.
+- Listening starts at 75%. When a support note overlaps a solo, the
+  [player](performance.mjs) estimates shared partials from the score. It
+  lowers one band of the support note by at most 6 dB before effect sends.
+  At zero it leaves the band unchanged. The estimate uses scheduled notes
+  and ignores mixer mutes. It needs no microphone.
+- Strike position, Material damping and Stiffness start on Auto. Drag one
+  to hold its value across bars. Check Auto to release it. Try increasing
+  damping on a sparse handpan part, then moving the strike point while a
+  drum pattern repeats. These controls affect new attacks. Experiment at
+  zero removes the added modes and restores the original pad spectrum.
+
+The [material model](materials.mjs) adds up to six damped modes to attacks
+on bass, handpan and drum. A plucked string has progressively stretched
+partials. Adjacent steel modes exchange energy at the strike. The drum
+responds to contact position and wetness. Sustained bass glides retain the
+continuous oscillator. New atmosphere notes use a variable spectral slope.
+The weather trajectory shapes wind, rain, resonance damping and the room.
+These are sound design parameters. See [model assumptions, equations and
+checks](../../usr/reports/audio_mix/ensemble.md).
+
 ### Genre blend
 
 Genre blend starts on. The player previews the first piece's two style
 names. Press Play to hear it. To change the mix, stop playback and open
 Mood & instruments → Genre blend. Move a slider to keep its value across
 pieces. Auto releases one slider. Reset to Auto releases all sixteen.
-Uncheck Generate a blend for each piece to play the original ambient dub
+Uncheck Generate a blend for each piece to play the ambient dub
 score. Stop returns the preview to the opening piece.
 
 Try the seed `warp` with Tempo at 168 bpm and Breaks at 95%. Leave the
@@ -250,9 +284,8 @@ effect if the chart stays the same.
 
 Listen for the handpan and clarinet in Theme with both entries on Auto.
 The radio reads four vertical bands from left to right. Their average
-brightness sets four scale degrees, from the darkest band at the bottom
-of the scale to the lightest at the top. Equally bright bands repeat a
-degree. Charts narrower than four stitches reuse columns. The theme
+brightness sets four scale positions on an absolute dark-to-light scale.
+Equal brightness gives the same position. Charts narrower than four stitches reuse columns. The theme
 answers in reverse and resolves on the root every fourth bar.
 
 Edits leave playing and paused music alone. Stop and play again to hear
@@ -262,10 +295,18 @@ open the same chart and enable the link again, or enter its `chart-` music
 seed directly with the same starting settings. The seed includes the four
 theme values. Different charts can share a seed.
 
+New chart seeds separate the arrangement clock (stitch and dimensions)
+from four bands of local expression. Edges, color diversity, vertical
+contrast and a stitch detail value shape touch. Repetition and mirror
+symmetry lengthen notes. Slipped stitches soften them. The band data
+travels with a copied seed. Editing one band can change its echoes and
+later answers without rerolling the whole arrangement. The older short
+chart seeds still supply their four theme positions.
+
 ### Independent seeds
 
-Open Mood & instruments, choose Wistful, turn off Genre blend and leave
-the other controls on Auto. Earlier versions produced
+Open Mood & instruments, choose Wistful, turn off Genre blend and set
+Evolution to zero. Leave the other controls on Auto. Earlier versions produced
 different arrangements for the same seeds.
 
 - `pond` starts with solo bass and moves in quarter tones.
@@ -276,7 +317,11 @@ different arrangements for the same seeds.
 
 Each piece shuffles Drift, Solo, Together, Theme and Free play. The [score](music.mjs)
 chooses the length of each section, the register, playing styles and tempo.
-Journey rotates through the three moods. Auto often pairs Joyful with major,
+With Evolution above zero, section order and duration respond to earlier
+activity. Auto progression searches the selected scale for common tones,
+small steps and a change of tension. With Genre blend off, Auto rhythm can
+distribute three to seven pulses over sixteen slots. A named progression
+or rhythm takes precedence. Journey rotates through the three moods. Auto often pairs Joyful with major,
 Wistful with Dorian and Sad with minor, and also draws from the full palette.
 The [phrases](phrases.mjs) give each instrument a solo turn before the next
 shuffle. In Theme the handpan passes a four-bar figure to the clarinet.
@@ -331,6 +376,10 @@ entry for that piece. The music seed chooses the texture, players and
 duration on Auto. The [loop](trance.mjs) lasts 10 to 120 seconds. Fixed
 lengths use the closest whole bar count inside that range at the current
 tempo and meter. The display reports time left at each downbeat.
+With Texture on Auto, Evolution bends the interior of successive loop bars
+while preserving each downbeat. Choosing a texture keeps its rhythmic grid.
+The musical memory pauses during the passage. Weather and resonance
+continue to evolve.
 
 Small group keeps two to four players in the loop while handpan or clarinet
 improvises. All players brings the ensemble onto the same cycle. The drum
@@ -878,7 +927,7 @@ merging, moving and resizing, duplicate tiles, touch, drag cancellation,
 recipe replay and printing.
 Fitting tests check depth, seams, panel selection, projected colors, touch
 and keyboard controls, zoom, invalid input and the return to a flat chart.
-Delivery checks stage the studio files (290 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+Delivery checks stage the studio files (310 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
 percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
 
 ## Sources and rights review

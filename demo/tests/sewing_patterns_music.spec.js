@@ -917,3 +917,57 @@ test("continuous clarinet controls reach the radio output, depth zero restores t
     expect(power,name).toBeLessThan(.22);
   }
 });
+
+test("performance controls can be pinned, auditioned in the radio and released",async({page},info)=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  await page.locator("#musicOptions > summary").click();
+  await page.locator("#performanceOptions > summary").click();
+  for(const name of ["Evolution","Listening","Strike position","Material damping","Stiffness"])
+    await page.getByRole("slider",{name,exact:true}).fill("75");
+  const pin=page.getByLabel("Auto strike position");
+  await expect(pin).not.toBeChecked();
+  await page.locator("#musicPlay").click();
+  await expect(page.locator("#ensembleState")).toContainText("Energy");
+  for(const width of [1280,375]) {
+    await page.setViewportSize({width,height:900});
+    await page.locator("#performanceOptions").screenshot({path:info.outputPath("performance-"+width+".png")});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  await pin.check();
+  await expect(pin).toBeChecked();
+  await page.locator("#musicStop").click();
+  await expect(page.locator("#ensembleState")).toBeEmpty();
+});
+
+test("the actual audio path responds to material settings and yields to a competing solo",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const result=await page.evaluate(async()=>{
+    const {ensemble}=await import("./mix.mjs");
+    const {score}=await import("./music.mjs");
+    const rate=24000;
+    async function render(voice,position,listening=0) {
+      const ctx=new OfflineAudioContext(1,rate,rate);
+      const mix=ensemble(ctx,"grain");
+      const b=score("grain")({experiment:1,material:{position,damping:.3,stiffness:.7},listening,
+        trims:{echo:0,room:0,drive:0,compression:0}});
+      const note={voice,technique:["Cloud","Pluck","Open","Tone"][voice],note:55,beat:0,
+        length:1.6,level:.78,pan:0,drift:0,touch:.65};
+      b.events=[note,{...note,voice:4,technique:"Legato"}];
+      b.roles=["Support","Support","Support","Support","Solo"];
+      b.fx.moves["level"+voice]={points:[1],span:1};
+      mix.channels.forEach((g,i)=>g.gain.value=Number(i===voice));
+      mix.out.connect(ctx.destination);
+      mix.play({...b,fadeIn:0},0);
+      return (await ctx.startRendering()).getChannelData(0);
+    }
+    const rms=x=>Math.sqrt(x.reduce((s,v)=>s+v*v,0)/x.length);
+    const changes=[];
+    for(const voice of [1,2,3]) {
+      const a=await render(voice,.1),b=await render(voice,.8);
+      changes.push(rms(a.map((x,i)=>x-b[i]))/rms(a));
+    }
+    return {changes,ratio:rms(await render(0,.1,1))/rms(await render(0,.1))};
+  });
+  for(const change of result.changes) expect(change).toBeGreaterThan(.01);
+  expect(result.ratio).toBeLessThan(.95);
+});

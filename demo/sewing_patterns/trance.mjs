@@ -1,4 +1,5 @@
 import { harmony } from "./harmony.mjs";
+import { warp } from "./ensemble-laws.mjs";
 import { meter } from "./rhythms.mjs";
 
 export const textures=["Trance","Techno","Drone","Glide","Sparse","Scale","Chords"];
@@ -27,7 +28,7 @@ export function passage(random,plan,bpm,{tranceGroup,tranceStyle,tranceSeconds,p
   const motif=Array.from({length:4},()=>pick([0,1,2,3]));
   const soloist=pick(all);
   let index=0;
-  return ({cue,techniques=[]})=>{
+  return ({cue,techniques=[],evolution=.65})=>{
     if(cue==="return") index=Math.max(index,count+soloLength);
     const looping=index<count,solo=!looping && index<count+soloLength;
     const phase=looping?"Trance":solo?"Improvisation":"Reunion";
@@ -121,6 +122,17 @@ export function passage(random,plan,bpm,{tranceGroup,tranceStyle,tranceSeconds,p
         if(i===1) bass(0,chord.chord[0],beats,{sustain:true});
         if(i===3) drum(0,!solo);
         if(i===2 || i===4) sing(i,0,chord.chord[i===2?2:1],beats*.8,solo?.3:.62);
+      }
+    }
+    if(looping && !tranceStyle && evolution) {
+      // Warp time inside the bar only. Sustained endpoints still join.
+      const arc=Math.sin(Math.PI*bar/Math.max(1,count-1));
+      const amount=.32*evolution*arc*Math.sin(bar*(1+motif[0]/4));
+      for(const e of notes) {
+        const end=e.beat+e.length;
+        e.beat=warp(e.beat,beats,amount);
+        e.length=(end>=beats?end:warp(end,beats,amount))-e.beat;
+        e.touch+=amount*.75;
       }
     }
     for(const i of all) if(!notes.some(e=>e.voice===i)) roles[i]="Rest";
