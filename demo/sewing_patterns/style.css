@@ -227,7 +227,7 @@ aside label input[type=color]::-webkit-color-swatch { border-radius:7px }
 #music input[type=range] { display:block; height:18px; margin:4px 0 0 }
 #musicOptions { border:0 }
 #musicOptions summary { font:500 14px/1.5 Arial,sans-serif; padding:14px 0; color:var(--teal); letter-spacing:0 }
-#mixOptions:not([open]) summary:after { transform:rotate(45deg) }
+#musicOptions details:not([open]) summary:after { transform:rotate(45deg) }
 #musicOptions[open] { padding-bottom:16px }
 #music p { margin:8px 0 }
 #music p:empty { display:none }
@@ -238,9 +238,14 @@ aside label input[type=color]::-webkit-color-swatch { border-radius:7px }
 #music .row button { padding:7px 10px }
 #voices select { font-size:13px; padding:7px 3px; margin:4px 0 12px }
 #voices span { min-height:36px }
-#trims { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:14px }
+#voices select + select { margin-top:0 }
+#musicOptions .radioGrid { margin-bottom:12px }
+#stage .tick { margin-top:5px }
+#stage #pans { grid-template-columns:repeat(auto-fit,minmax(130px,1fr)) }
+#musicOptions #harmony { grid-template-columns:repeat(auto-fit,minmax(min(100%,184px),1fr)) }
+#trims,.radioGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:14px }
 #expression { border-top:1px solid #c8d9cc; padding-top:12px; margin-bottom:0 }
-#expression span,#trims span { float:right; color:var(--teal); font-weight:400 }
+#expression span,#trims span,.radioGrid span { float:right; color:var(--teal); font-weight:400 }
 #music #effects { margin-top:14px; font-variant-numeric:tabular-nums }
 @media(max-width:1100px) {
   #music { padding:14px 14px 0 }

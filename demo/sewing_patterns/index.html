@@ -63,7 +63,22 @@
           </div>
           <div class="row"><button id="useSeed">Use pattern seed</button><button id="newMusic">New music seed</button></div>
           <p id="musicHint"></p>
+          <details id="composition">
+            <summary>Harmony, rhythm &amp; pauses</summary>
+            <div class="radioGrid" id="harmony"></div>
+            <p>Auto picks a new combination for each piece. Scale names describe pitch sets. Tunings are approximate.</p>
+            <div class="radioGrid" id="pauses"></div>
+            <p>Silence chance applies between pieces. Fade out shapes the last four beats of echoes. Fade in opens the music at the start and after a pause. Nature continues throughout.</p>
+          </details>
           <div id="voices"></div>
+          <p>Entry per instrument · Loop repeats a bar. Cycle plays two bars and rests for one. Aperiodic comes and goes. Unique varies every bar.</p>
+          <details id="stage">
+            <summary>Pan &amp; space</summary>
+            <p>Drag to fix a position. Auto follows the music, even for loops. Stereo width scales all positions.</p>
+            <div class="radioGrid" id="pans"></div>
+            <div class="radioGrid" id="spatial"></div>
+            <p>Motion sets how far instruments travel. Period sets the pace in bars. Larger spaces give later reflections and longer tails. Adjust Reverb under Shape the sound for the amount.</p>
+          </details>
           <div class="pair" id="expression">
             <div>
               <label>Experiment <span id="experimentValue"></span><input id="experiment" type="range" value="50"></label>
@@ -72,6 +87,10 @@
             <div><label>Djembe wetness <span id="skinValue"></span><input id="skin" type="range" value="35"></label>
               <label class="tick"><input id="autoSkin" type="checkbox" checked> Auto wetness</label></div>
           </div>
+          <details id="landscape">
+            <summary>Nature mix</summary>
+            <div class="radioGrid" id="natureLayers"></div>
+          </details>
           <p id="effects"></p>
           <details id="mixOptions">
             <summary>Shape the sound</summary>

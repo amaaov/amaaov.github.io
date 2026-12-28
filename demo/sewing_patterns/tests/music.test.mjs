@@ -15,7 +15,7 @@ test("a music seed replays the arrangement, including solos and mix automation",
   assert.ok(a.some(b=>b.phase==="Drift" && b.events.some(e=>Math.abs(e.beat*24-Math.round(e.beat*24))>.01)));
   for(const phase of ["Together","Theme"]) {
     const group=a.filter(b=>b.phase===phase);
-    assert.ok(group.every(b=>b.events.every(e=>Number.isInteger(4*e.beat))));
+    assert.ok(group.every(b=>b.events.every(e=>Number.isInteger(4*e.beat) && e.beat<b.beats)));
     assert.ok(group.every(b=>voices.every((_,i)=>b.events.some(e=>e.voice===i))));
   }
   for(const k of ["delay","feedback","cutoff","room","drive","bass","width"])
@@ -37,7 +37,7 @@ test("roles, envelopes, pitch and feedback stay bounded over long sessions",()=>
       for(const [j,role] of b.roles.entries())
         assert.equal(b.events.some(e=>e.voice===j),role!=="Rest");
       for(const e of b.events) {
-        assert.ok(e.beat>=0 && e.beat<4 && e.length>0 && e.length<=6);
+        assert.ok(e.beat>=0 && e.beat<b.beats && e.length>0 && e.length<=6);
         assert.ok(e.note>=28 && e.note<=90);
         assert.ok(Math.abs(e.pan)<=1 && e.level>0 && e.level<=1);
       }
@@ -102,17 +102,44 @@ test("effect trims can isolate a dry take or intensify a solo without changing t
   }
 });
 
-test("the bass stays centered while the chord spans the handpan and clarinet",()=>{
-  for(const bar of bars("stage","Journey",80)) {
-    if(bar.phase!=="Theme") continue;
-    const pads=bar.events.filter(e=>e.voice===0).map(e=>e.pan);
-    assert.ok(Math.max(...pads)-Math.min(...pads)>1);
-    for(const {voice,pan,drift} of bar.events) {
-      if(voice===1) assert.ok(pan===0 && drift===0);
-      if(voice===2) assert.ok(pan<-.45 && pan+drift<0);
-      if(voice===4) assert.ok(pan>.45 && pan+drift>0);
+test("all five instruments travel in stereo, even over repeating bars",()=>{
+  const next=score("stage"),positions=voices.map(()=>[]),spaces=new Set();
+  for(let i=0;i<80;i++) {
+    const {events,fx}=next({entries:voices.map(()=>"Loop"),silence:0});
+    assert.ok(fx.space>=0 && fx.space<=1);
+    spaces.add(fx.space);
+    for(const [voice,line] of positions.entries()) {
+      const notes=events.filter(e=>e.voice===voice);
+      line.push(notes[0].pan);
+      for(const {pan,drift} of notes) assert.ok(Math.abs(pan+drift)<=1);
     }
   }
+  assert.ok(spaces.size>4);
+  for(const [i,line] of positions.entries()) {
+    assert.ok(Math.min(...line)<0 && Math.max(...line)>0,voices[i]);
+    assert.ok(new Set(line.slice(0,12)).size>6,voices[i]);
+  }
+});
+
+test("pan locks, spread, motion and space leave the performance intact",()=>{
+  const auto=score("stage"),manual=score("stage"),still=score("stage"),mono=score("stage");
+  const pans=[-.8,1,0,-1,.4];
+  const notes=b=>b.events.map(({pan,drift,...note})=>note);
+  const fixed=voices.map(()=>new Set());
+  for(let i=0;i<90;i++) {
+    const a=auto(),m=manual({pans,space:0}),s=still({motion:0,space:1}),c=mono({width:0});
+    assert.equal(m.fx.space,0);
+    assert.equal(s.fx.space,1);
+    for(const b of [m,s,c]) assert.deepEqual(notes(b),notes(a));
+    assert.ok(m.events.every(e=>e.pan===pans[e.voice] && e.drift===0));
+    assert.ok(c.events.every(e=>e.pan===0 && e.drift===0));
+    for(const e of s.events) {
+      fixed[e.voice].add(e.pan);
+      assert.equal(e.drift,0);
+    }
+  }
+  for(const set of fixed.slice(1)) assert.equal(set.size,1);
+  assert.ok(Math.max(...fixed[0])-Math.min(...fixed[0])>1);
 });
 
 test("seeded breath replays in tune at both ends of the clarinet part",()=>{
@@ -136,18 +163,51 @@ test("seeded breath replays in tune at both ends of the clarinet part",()=>{
   }
 });
 
-test("the next piece follows four beats of echoes and one beat of rest",()=>{
-  for(const mood of moods) {
-    const next=score("steel",mood);
-    let bar=next(),beats=0;
-    while(bar.events.length) bar=next();
-    const bpm=bar.bpm;
-    while(!bar.events.length) {
-      beats+=bar.duration*bpm/60;
-      bar=next();
+test("the form changes without requiring a silent ending",()=>{
+  const next=score("steel");
+  const starts=new Set(),ends=new Set();
+  for(let i=0,previous;i<400;i++) {
+    const b=next({silence:0});
+    assert.ok(b.events.length);
+    if(b.start) {
+      starts.add(b.phase);
+      if(previous) ends.add(previous);
     }
-    assert.equal(bar.phase,"Drift");
-    assert.ok(Math.abs(beats-5)<1e-8,"beats without new notes: "+beats);
-    assert.equal(bar.duration,240/bar.bpm);
+    previous=b.phase;
+  }
+  assert.ok(starts.size>=4 && ends.size>=4);
+});
+
+test("a chosen rest follows four beats of echoes and reopens with a fade in any phase",()=>{
+  const next=score("steel"),options={silence:1,rest:3.5,fadeIn:1.5,fadeOut:3};
+  let rests=0,prev;
+  for(let i=0;i<180;i++) {
+    const b=next(options);
+    if(b.phase==="Echoes") {
+      assert.equal(b.duration,240/b.bpm);
+      assert.equal(b.fadeOut,3);
+    }
+    if(b.phase==="Rest") {
+      assert.equal(prev.phase,"Echoes");
+      assert.equal(b.duration,210/b.bpm);
+      rests++;
+    }
+    if(!prev || prev.phase==="Rest") {
+      assert.ok(b.events.length);
+      assert.equal(b.fadeIn,1.5);
+    }
+    prev=b;
+  }
+  assert.ok(rests>=6);
+});
+
+test("width scales manual and moving positions, and period changes the speed of travel",()=>{
+  const fast=score("speed"),slow=score("speed"),half=score("speed");
+  const options={pans:{1:-.8},entries:voices.map(()=>"Loop"),period:4};
+  for(let i=0;i<8;i++) {
+    const a=fast(options),b=slow({...options,period:12}),c=half({...options,width:.5});
+    assert.notDeepEqual(a.events.filter(e=>e.voice===2),b.events.filter(e=>e.voice===2));
+    assert.deepEqual(c.events,a.events.map(e=>({...e,pan:e.pan/2,drift:e.drift/2})));
+    assert.ok(c.events.filter(e=>e.voice===1).every(e=>e.pan===-.4));
   }
 });

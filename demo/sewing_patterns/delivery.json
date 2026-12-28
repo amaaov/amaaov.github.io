@@ -1,6 +1,6 @@
 {
   "artifact": "stitch-studio",
-  "ceiling_bytes": 196608,
+  "ceiling_bytes": 212992,
   "paths": [
     "index.html",
     "style.css",
@@ -33,6 +33,9 @@
     "music-controls.mjs",
     "music.mjs",
     "phrases.mjs",
+    "stage.mjs",
+    "harmony.mjs",
+    "rhythms.mjs",
     "instruments.mjs",
     "clarinet.mjs",
     "percussion.mjs",

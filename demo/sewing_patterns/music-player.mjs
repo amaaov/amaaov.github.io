@@ -21,6 +21,9 @@ export function musicPlayer(seed) {
       if(mix) ramp(mix.channels[i],slider.valueAsNumber/100);
     };
   });
+  for(const [name,slider] of panel.nature) {
+    slider.oninput=()=>{ if(mix) ramp(mix.layers[name],slider.valueAsNumber/100); };
+  }
   key.oninput=()=>{ follow=false; };
   $("useSeed").onclick=()=>{ follow=true; key.value=seed; };
   $("newMusic").onclick=()=>{
@@ -47,12 +50,12 @@ export function musicPlayer(seed) {
   }
 
   function display(bar) {
-    const {mood,phase,bpm,fx,tonic}=bar;
+    const {mood,phase,bpm,fx,tonic,scale,progression,rhythm}=bar;
     const key=["C","C♯","D","D♯","E","F","F♯","G"][tonic-36];
     status.textContent=mood+" · "+phase+" · "+bpm+" bpm";
     panel.display(bar);
-    $("effects").textContent=key+" "+({Joyful:"major",Wistful:"Dorian",Sad:"minor"})[mood]+
-      " · Delay "+Math.round(fx.delay*1000)+" ms · Reverb "+Math.round(fx.room*100)+
+    $("effects").textContent=key+" "+scale+" · "+progression+" · "+rhythm+
+      " · Space "+Math.round(fx.space*100)+"% · Delay "+Math.round(fx.delay*1000)+" ms · Reverb "+Math.round(fx.room*100)+
       "% · Drive "+Math.round(fx.drive*100)+"% · FM "+fx.fm.toFixed(2)+
       " · Filter "+Math.round(fx.cutoff)+" Hz · Resonance "+fx.resonance.toFixed(1)+
       " dB · Compression "+fx.compression.toFixed(1)+"∶1";
@@ -93,6 +96,7 @@ export function musicPlayer(seed) {
         mix=ensemble(ctx,key.value);
         mix.out.gain.value=master();
         faders.forEach((slider,i)=>mix.channels[i].gain.value=slider.valueAsNumber/100);
+        for(const [name,slider] of panel.nature) mix.layers[name].gain.value=slider.valueAsNumber/100;
         mix.out.connect(ctx.destination);
         compose=score(key.value,mood.value);
         queue=[];

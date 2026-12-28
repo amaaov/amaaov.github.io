@@ -173,23 +173,73 @@ edits never interrupt a playing or paused piece. Stop to change seed or mood.
 Play again with the same starting settings to repeat the score. Pattern links
 and history omit the radio controls.
 
-Under Mood & instruments, try these seeds with Wistful selected.
+Open Mood & instruments, choose Wistful and leave the other controls on Auto.
+Try these music seeds with the updated generator. Earlier versions produced
+different arrangements for the same seeds.
 
-- `pond` opens with ringing handpan over sustained chords.
-- `rain` starts with a low drum against broken chords.
-- `night` brings in sliding bass and djembe.
-- `steel` pairs breathy clarinet with handpan harmonics.
+- `pond` starts with solo bass and moves in quarter tones.
+- `rain` opens with all five players on a two-bar son clave.
+- `canopy` starts in just major and moves by fifths in 7/8.
+
+### Harmony, rhythm & pauses
+
+Each piece shuffles Drift, Solo, Together, Theme and Free play. The [score](music.mjs)
+chooses the length of each section, the register, playing styles and tempo.
+Journey rotates through the three moods. Auto often pairs Joyful with major,
+Wistful with Dorian and Sad with minor, and also draws from the full palette.
+The [phrases](phrases.mjs) give each instrument a solo turn before the next
+shuffle. In Theme the handpan passes a four-bar figure to the clarinet.
+Drift, Solo and Free play use independent clocks that meet at the bar line.
+
+Silence chance defaults to 40%. At 0% the next piece starts on the next
+downbeat. At 100% each piece ends with four beats of echoes followed by
+a musical rest of 0.5 to 12 beats. The outgoing tempo sets these durations.
+Fade out covers the last 0 to 4 beats of echoes. Fade in covers 0 to 4 beats
+at startup and after a rest, up to the length of the opening bar. Set either
+fade to zero for a direct cut. Pause and Stop keep their own short ramps.
+
+The [harmony controls](harmony.mjs) separate the pitch set from root motion.
+Try Rast or Bayati with Drone to hear half-semitone inflections above a
+fixed bass, or Stepwise to move the chords through a chosen tuning. The
+five- and seven-way equal divisions and just major also use fractional
+pitches. The named scales are pitch sketches. They leave out the melodic
+grammar, ornamentation and tuning variations of individual traditions.
+
+Fifths and Fourths move the root by seven and five semitones respectively.
+The Coltrane circle option is an interpretation. It visits three roots a
+major third apart, then moves the starting point up a fourth to the other
+whole-tone collection. Quarter tones shifts the root by half a semitone per
+bar. Neo-Riemannian PLR changes one voice of a major or minor triad at a
+time while the pad holds the other two. In PLR the scale guides the melody
+and the transformations determine the accompaniment.
+
+The [rhythms](rhythms.mjs) use quarter-note tempo. Try Aksak (2+2+3 eighth
+notes), Karşılama (2+2+2+3), the 12/8 bell or alternating groups of two and
+three in 6/8. Euclidean 5/8 places five attacks in eight eighth-note slots.
+Under each instrument's technique selector, Auto entry follows the section.
+Loop repeats a captured bar. Cycle plays two captured bars and sits out the
+third. Aperiodic skips bars independently and uses flexible timing. Unique
+generates new onsets every bar. An explicit entry choice can bring a player
+into a sparse section. Captured parts keep their original notes over changing
+chords. They reset at a new piece or a change of scale, progression or rhythm.
+Changing entry or technique resets the affected instrument alone.
+
+### Nature mix
 
 Nature sounds starts 1.2 seconds before the first notes and continues
-between pieces. Adjust it under Mood & instruments. Set it to zero before
-Play to skip the introduction. To hear the shore alone, lower all five
-instrument volumes. Master volume, Pause and Stop affect the whole mix.
+between pieces. Set it to zero before Play to skip the introduction and
+hear complete silence during rests. Lower all five instrument volumes to
+hear the landscape alone. Master volume, Pause and Stop affect the whole mix.
 
-The [soundscape](nature.mjs) filters seeded stereo noise into wind, breaking
-waves, rain and occasional distant thunder. Short insect pulses give way to
-sliding bird calls as the night turns to dawn. These are synthesized sounds
-with no field recordings or species identification. The player crossfades
-successive 12-second passages over three seconds, outside the delay loop.
+The [soundscape](nature.mjs) has six independent levels. Bird calls use
+frequency modulation with sliding pitch. Turbulence drives a damped air
+resonance that follows wind speed. Swells excite short bubble resonances
+above filtered surf. Leaf rustle and impacts on two wood resonances form
+the forest. Rain includes occasional low rolls of thunder. A separate
+level controls pulsed insect sounds. These are synthetic approximations. The player crossfades
+successive 12-second stereo passages over three seconds, outside the delay loop.
+
+### Instruments and effects
 
 Each instrument has a volume and a technique selector. Auto lets the player
 change approach by section. Select a technique to keep it. The atmosphere can
@@ -208,15 +258,6 @@ in Free play. Choose a technique to apply it to every clarinet note.
 
 Volume changes apply immediately. Other changes enter
 when the next unscheduled bar is composed, which may take several seconds.
-
-The [score](music.mjs) and [phrases](phrases.mjs) choose an opening duet,
-register, theme rhythm, section lengths, tempo, chord sequence and playing
-styles. Journey moves through major, Dorian and minor with a raised leading
-tone on the dominant. Each piece gives one player a solo before the group
-rejoins. All five take a turn before the next shuffle. Independent clocks
-use irrational ratios and small timing variations. Together returns to a
-shared pulse. The handpan passes a four-bar theme to the clarinet. Free play
-leads to one bar of echoes and one beat of rest before the next piece.
 
 [Percussion](percussion.mjs) uses the [Grip Algebra synthesizer](../grip_game/timbre.mjs).
 It generates the steel modes and drum transients locally and reuses the
@@ -243,9 +284,27 @@ ratio and cutoff reaches 600 Hz. Other trims can fall to zero. The
 [instruments](instruments.mjs) apply pitch-tracking FM with a decaying
 index to oscillator tones. On clarinet the FM control changes vibrato depth.
 
-The [mix](mix.mjs) spreads chord tones across the stereo field, with handpan
-on the left, clarinet on the right and bass in the center. Reverb adds short,
-filtered reflections on the opposite side before the room tail builds.
+### Pan & space
+
+The [stereo positions](stage.mjs) follow separate paths for the five
+instruments. A music seed repeats the paths. Even a captured loop keeps
+moving. Auto shows the center of each part at the start of the bar, before
+width scaling. Chord tones fan out around that center. Bass travels over a
+narrower range. Drag a pan slider to lock the entire part from L 100 through
+Center to R 100. Check Auto to follow the score again.
+
+Stereo width scales both fixed and moving positions. At zero the direct
+instruments meet in the center. The room and nature can still sound in
+stereo. Pan motion controls the range of automatic travel. Pan period sets
+a reference cycle of 2 to 16 bars. Each player takes a slightly different
+time to complete it. Like other score controls these changes apply to the
+next unscheduled bar.
+
+Space size varies automatically until you move its slider. The [mix](mix.mjs)
+changes the timing of the first reflections and blends a short room response
+with a longer hall response. Reverb under Shape the sound controls how much
+of the room you hear. Set it to zero to remove the reflections and tail.
+
 The output is two-channel stereo without Dolby Atmos encoding. The score
 automates filter cutoff and resonance, compression, distortion, echo and
 reverb. The reflections stay outside the delay loop. Delay feedback
@@ -534,17 +593,18 @@ peak panel counts, pair rules, active yarn and per-color metres.
 Node tests pin a small v1 chart. Browser tests compare printed symbols with
 the generated grid and exercise duplex layouts. The Lean results concern
 the base model. The overlays and print layout have executable checks.
-Score tests cover seed replay, solo rotation, meter, placement and parameter
-bounds. Clarinet tests check tuning, changes in harmonic balance with touch
+Score tests cover seed replay, solo rotation, meter, entry patterns, pitch
+sets, moving roots, common tones, pauses and parameter bounds. Clarinet tests check tuning, changes in harmonic balance with touch
 and the attack and release of tongued notes. Chromium renders a full piece
 in an offline audio context to compare side and mid energy and check peak
 amplitude, echo decay, silence with nature muted and return. Separate
-renders check the background across transitions, isolate each channel
-and check that muting all six silences the output.
+renders check pan locks, reflection timing, room decay and fades. They also
+isolate the six nature layers and check the background across transitions.
+Muting the five instruments and the nature bus silences the output.
 The audio tests compare the open handpan attack and tail with Grip Algebra,
 measure the shift in djembe resonance and check a full free passage with
 maximum effect trims.
-Delivery checks stage the studio files (192 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+Delivery checks stage the studio files (208 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
 percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
 
 ## Sources and rights review

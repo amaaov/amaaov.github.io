@@ -48,7 +48,7 @@ test("the actual stereo graph produces soft phrases, decaying echoes, silence wi
     const next=score("water","Joyful"),bars=[];
     let time=.04;
     do {
-      const bar=next();
+      const bar=next({silence:1,rest:1,fadeOut:2});
       bars.push({bar,time});
       time+=bar.duration;
     } while(bars.at(-1).bar.phase!=="Rest");
@@ -234,7 +234,7 @@ test("the full ensemble stays bounded during an experimental free passage",async
     mix.play({...bar,events:[]},0);
     while(bar.phase!=="Free play") bar=next(options);
     for(let i=0;i<3;i++) {
-      mix.play(bar,.1+i*240/bar.bpm);
+      mix.play(bar,.1+i*bar.duration);
       bar=next(options);
     }
     const audio=await ctx.startRendering();
@@ -328,4 +328,164 @@ test("quiet stereo nature sounds precede the music and continue across gaps unti
   expect(levels.peak).toBeLessThan(.09);
   expect(levels.side).toBeGreaterThan(.001);
   expect(levels.windows.at(-1)).toBeLessThan(.00001);
+});
+
+test("the radio shows the selected tuning, progression and pulse and keeps nature layers independent",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const field=id=>page.locator("#"+id);
+  await field("musicOptions").locator(":scope > summary").click();
+  await field("composition").locator("summary").click();
+  await field("radioScale").selectOption("Rast");
+  await field("progression").selectOption("Fourths");
+  await field("radioRhythm").selectOption("Aksak");
+  await field("silence").fill("0");
+  await field("fadeIn").fill("0");
+  await field("fadeOut").fill("3");
+  await field("rest").fill("4.5");
+  await page.getByLabel("Djembe entry").selectOption("Loop");
+  await field("landscape").locator("summary").click();
+  await page.getByLabel("Birds").fill("0");
+  await field("musicPlay").click();
+  await expect(field("effects")).toContainText("Rast · Fourths · Aksak");
+  await expect(field("composition")).toContainText("4.5 beats");
+  await expect(field("landscape")).toContainText("0%");
+  await expect(field("musicPlay")).toHaveText("Pause");
+  for(const width of [1280,375]) {
+    await page.setViewportSize({width,height:900});
+    expect(await field("music").evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0);
+    await field("music").screenshot({path:"../tmp/sewing-research/composition-"+width+".png"});
+  }
+  await field("musicStop").click();
+});
+
+test("birds, surf, wind, foliage, rain and insects each produce a distinct seeded stereo signal",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const levels=await page.evaluate(async()=>{
+    const {ensemble}=await import("./mix.mjs");
+    const {score}=await import("./music.mjs");
+    const reports=[];
+    for(const layer of ["Birds","Waves","Wind","Forest","Rain","Insects","Birds"]) {
+      const rate=24000,ctx=new OfflineAudioContext(2,rate*12,rate);
+      const mix=ensemble(ctx,"canopy");
+      mix.out.connect(ctx.destination);
+      for(const [name,node] of Object.entries(mix.layers)) node.gain.value=Number(name===layer);
+      mix.play({...score("canopy")(),events:[],duration:12},0);
+      const buffer=await ctx.startRendering();
+      const l=buffer.getChannelData(0),r=buffer.getChannelData(1);
+      let energy=0,side=0,high=0,peak=0;
+      for(let i=1;i<l.length;i++) {
+        energy+=l[i]**2+r[i]**2;
+        side+=(l[i]-r[i])**2;
+        high+=(l[i]-l[i-1])**2+(r[i]-r[i-1])**2;
+        peak=Math.max(peak,Math.abs(l[i]),Math.abs(r[i]));
+      }
+      reports.push({rms:Math.sqrt(energy/(2*l.length)),side:side/energy,high:high/energy,peak});
+    }
+    return reports;
+  });
+  expect(levels.pop()).toEqual(levels[0]);
+  for(const {rms,side,peak} of levels) {
+    expect(rms).toBeGreaterThan(.0005);
+    expect(side).toBeGreaterThan(.01);
+    expect(peak).toBeLessThan(.09);
+  }
+  expect(levels[0].high).toBeGreaterThan(levels[2].high);
+  expect(levels[3].high).toBeGreaterThan(levels[1].high);
+});
+
+test("zero and gradual fades control the musical bus independently of nature",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const levels=await page.evaluate(async()=>{
+    const {ensemble}=await import("./mix.mjs");
+    const {score}=await import("./music.mjs");
+    const rate=24000;
+    async function render(fade) {
+      const ctx=new OfflineAudioContext(2,rate*6,rate);
+      const mix=ensemble(ctx,"gate");
+      mix.channels.at(-1).gain.value=0;
+      mix.out.connect(ctx.destination);
+      const first=score("gate")({fadeIn:fade});
+      const bar={...first,bpm:60,duration:4,events:[]};
+      // A sustained reference makes the bus envelope directly measurable.
+      const tone=ctx.createOscillator();
+      tone.connect(mix.channels[1]);
+      tone.start();
+      mix.play(bar,0);
+      mix.play({...bar,fadeIn:undefined,fadeOut:fade,duration:2},4);
+      const data=(await ctx.startRendering()).getChannelData(0);
+      return [.25,3,5.75].map(t=>data.slice(t*rate,(t+.05)*rate).reduce((s,v)=>s+v*v,0));
+    }
+    return {cut:await render(0),smooth:await render(2)};
+  });
+  const {cut,smooth}=levels;
+  for(const n of cut) expect(n).toBeGreaterThan(.1);
+  expect(smooth[1]).toBeCloseTo(cut[1],3);
+  for(const i of [0,2]) {
+    expect(smooth[i]).toBeGreaterThan(.005*cut[i]);
+    expect(smooth[i]).toBeLessThan(.04*cut[i]);
+  }
+});
+
+test("pan locks steer the dry instrument and larger spaces delay reflections and lengthen decay",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const result=await page.evaluate(async()=>{
+    const {ensemble}=await import("./mix.mjs");
+    const {score}=await import("./music.mjs");
+    const rate=24000;
+    async function render(pan,space,wet) {
+      const ctx=new OfflineAudioContext(2,rate*3,rate);
+      const mix=ensemble(ctx,"stage");
+      mix.out.connect(ctx.destination);
+      mix.channels.at(-1).gain.value=0;
+      const bar=score("stage")({entries:{2:"Loop"},pans:{2:pan},space,fadeIn:0,
+        techniques:{2:"Muted"},trims:{room:wet?2:0,echo:0}});
+      const strike=bar.events.find(e=>e.voice===2);
+      mix.play({...bar,events:[{...strike,beat:0}]},0);
+      const audio=await ctx.startRendering();
+      const energy=(side,start,end)=>audio.getChannelData(side).slice(start*rate,end*rate).reduce((s,v)=>s+v*v,0);
+      return {left:energy(0,0,.4),right:energy(1,0,.4),late:energy(0,1.2,2.4),
+        reflection:audio.getChannelData(1).findIndex(x=>Math.abs(x)>.0001)/rate};
+    }
+    return {left:await render(-1,0,false),right:await render(1,0,false),
+      small:await render(-1,0,true),large:await render(-1,1,true)};
+  });
+  expect(result.left.left).toBeGreaterThan(.01);
+  expect(result.right.right).toBeGreaterThan(.01);
+  expect(result.left.right).toBeLessThan(.000001);
+  expect(result.right.left).toBeLessThan(.000001);
+  expect(result.small.reflection).toBeGreaterThan(0);
+  expect(result.large.reflection-result.small.reflection).toBeGreaterThan(.015);
+  expect(result.large.late).toBeGreaterThan(Math.max(.00001,10*result.small.late));
+});
+
+test("pan and space can follow the score or stay locked while the radio plays",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  await page.locator("#musicOptions > summary").click();
+  await page.locator("#stage > summary").click();
+  const control=name=>page.getByLabel(name,{exact:true});
+  const bass=control("Dub bass pan"),auto=control("Auto Dub bass pan");
+  await expect(auto).toBeChecked();
+  await bass.fill("-65");
+  await expect(auto).not.toBeChecked();
+  await expect(bass).toHaveAttribute("aria-valuetext","L 65");
+  await control("Space size").fill("85");
+  await expect(control("Auto space size")).not.toBeChecked();
+  await control("Pan motion").fill("75");
+  await control("Pan period").fill("4");
+  await control("Stereo width").fill("80");
+  await page.locator("#musicPlay").click();
+  await expect(page.locator("#effects")).toContainText("Space 85%");
+  await expect(bass).toHaveValue("-65");
+  await control("Clarinet pan").fill("100");
+  await expect(control("Auto Clarinet pan")).not.toBeChecked();
+  for(const width of [1280,375]) {
+    await page.setViewportSize({width,height:900});
+    const panel=page.locator("#stage");
+    expect(await panel.evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0);
+    await panel.screenshot({path:"../tmp/sewing-research/stage-"+width+".png"});
+  }
+  await auto.check();
+  await control("Auto space size").check();
+  await expect(auto).toBeChecked();
+  await page.locator("#musicStop").click();
 });
