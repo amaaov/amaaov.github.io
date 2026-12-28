@@ -94,7 +94,7 @@ function render(event,index=0) {
   $("weaveError").textContent=$("weaving").open?error:"";
   $("share").disabled=$("download").disabled=$("booklet").disabled=!!error;
   if(error) return;
-  followMusic(design.seed);
+  followMusic(rendered,grid);
   plan = estimate(design,grid);
   draw();
   $("size").textContent = knitting(design)?sizeLabel(design,grid):design.width+" × "+design.height+" cm";
@@ -141,7 +141,7 @@ $("share").onclick = async () => {
 };
 $("booklet").onclick = () => location.assign("print.html"+encode(rendered));
 prepare(design);
-const followMusic=musicPlayer(design.seed);
+const followMusic=musicPlayer();
 controls(design,render);
 keepOriginalLink=false;
 window.addEventListener("hashchange",() => location.reload());

@@ -166,12 +166,35 @@ perceptual color distance or a universal noise threshold.
 
 ## Sewing radio
 
-Press Play below the preview. Pause and Resume hold the position. While
-stopped, the music seed follows the pattern until you type a separate music
-seed or press New music seed. Use pattern seed restores that link. Chart
-edits never interrupt a playing or paused piece. Stop to change seed or mood.
-Play again with the same starting settings to repeat the score. Pattern links
-and history omit the radio controls.
+Press Play below the preview. Pause and Resume hold the position. Stop to
+change the seed, its source or the mood. The music follows the pattern seed
+by default. Type a separate music seed or press New music seed to play an
+independent score. Use pattern seed restores the default.
+
+### Link music to stitches
+
+With playback stopped, open Mood & instruments and check Link music to
+stitches. The [chart seed](chart-music.mjs) comes from the stitch type,
+grid dimensions, final colors in cell order and mosaic slips. Changing
+a motif or recoloring a thread can change the score even when the pattern
+seed stays the same. Zoom, pace, unused colors and hidden layers have no
+effect if the chart stays the same.
+
+Listen for the handpan and clarinet in Theme with both entries on Auto.
+The radio reads four vertical bands from left to right. Their average
+brightness sets four scale degrees, from the darkest band at the bottom
+of the scale to the lightest at the top. Equally bright bands repeat a
+degree. Charts narrower than four stitches reuse columns. The theme
+answers in reverse and resolves on the root every fourth bar.
+
+Edits leave playing and paused music alone. Stop and play again to hear
+the latest valid chart. Unchecking the link restores the previous seed
+choice. Pattern links and history omit radio settings. To replay a score,
+open the same chart and enable the link again, or enter its `chart-` music
+seed directly with the same starting settings. The seed includes the four
+theme values. Different charts can share a seed.
+
+### Independent seeds
 
 Open Mood & instruments, choose Wistful and leave the other controls on Auto.
 Try these music seeds with the updated generator. Earlier versions produced
@@ -604,7 +627,7 @@ Muting the five instruments and the nature bus silences the output.
 The audio tests compare the open handpan attack and tail with Grip Algebra,
 measure the shift in djembe resonance and check a full free passage with
 maximum effect trims.
-Delivery checks stage the studio files (208 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+Delivery checks stage the studio files (210 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
 percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
 
 ## Sources and rights review

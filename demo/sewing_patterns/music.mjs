@@ -1,5 +1,6 @@
 import { seededRandom } from "../../pages/20260819100800_grip_algebra/siteswap_generator.js";
 import { seedNumber } from "./layout.mjs";
+import { chartTheme } from "./chart-music.mjs";
 import { stage } from "./stage.mjs";
 import { phrase } from "./phrases.mjs";
 import { harmony, scales, progressions } from "./harmony.mjs";
@@ -27,6 +28,7 @@ const bounds={fm:[0,2],echo:[0,.75],room:[0,.84],drive:[0,.85],compression:[1,10
   cutoff:[600,9600],resonance:[0,10]};
 
 export function score(seed,choice="Journey") {
+  const contour=chartTheme(seed);
   const random=seededRandom(seedNumber("music/"+seed));
   const pick=a=>a[Math.floor(random()*a.length)];
   let journey=pick([0,1,2]);
@@ -55,7 +57,7 @@ export function score(seed,choice="Journey") {
     // A shuffled bag gives each instrument a turn before the next round.
     if(!bag.length) bag=voices.map((_,i)=>i);
     solo=bag.splice(Math.floor(random()*bag.length),1)[0];
-    theme=Array.from({length:4},()=>random());
+    theme=contour??Array.from({length:4},()=>random());
     duet=pick([[2,0],[4,1],[1,3],[3,0],[0,4],[2,1],[4,2],[3,2]]);
     groove=pick(themes);
     register=pick([0,-12,-12]);

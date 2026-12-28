@@ -1,6 +1,6 @@
 {
   "artifact": "stitch-studio",
-  "ceiling_bytes": 212992,
+  "ceiling_bytes": 215040,
   "paths": [
     "index.html",
     "style.css",
@@ -30,6 +30,7 @@
     "generator-ui.mjs",
     "history.mjs",
     "music-player.mjs",
+    "chart-music.mjs",
     "music-controls.mjs",
     "music.mjs",
     "phrases.mjs",

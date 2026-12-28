@@ -234,6 +234,9 @@ aside label input[type=color]::-webkit-color-swatch { border-radius:7px }
 #music #musicError { color:#8d3b20 }
 #voices { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:16px; border-top:1px solid #c8d9cc; padding-top:14px }
 #voices span { display:block; font-size:12px; color:var(--teal) }
+#chartLink { display:flex; align-items:center; gap:7px; cursor:pointer }
+#musicSeed:read-only { color:var(--teal) }
+@media(max-width:500px) { #musicOptions > .pair:first-of-type { grid-template-columns:1fr } }
 #music .row { flex-wrap:wrap }
 #music .row button { padding:7px 10px }
 #voices select { font-size:13px; padding:7px 3px; margin:4px 0 12px }

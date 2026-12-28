@@ -90,7 +90,7 @@ export function blend(a,b,mode,opacity) {
 }
 
 // Stateless 32-bit mixing keeps a layer independent of evaluation order.
-function mix(v) {
+export function mix(v) {
   v = Math.imul(v ^ (v >>> 16), 0x7feb352d);
   v = Math.imul(v ^ (v >>> 15), 0x846ca68b);
   return (v ^ (v >>> 16)) >>> 0;

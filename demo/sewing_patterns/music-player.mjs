@@ -1,3 +1,4 @@
+import { chartSeed } from "./chart-music.mjs";
 import { mixerControls } from "./music-controls.mjs";
 import { score, moods } from "./music.mjs";
 import { ensemble } from "./mix.mjs";
@@ -5,13 +6,13 @@ import { ensemble } from "./mix.mjs";
 const $=id=>document.getElementById(id);
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
-export function musicPlayer(seed) {
+export function musicPlayer() {
   const button=$("musicPlay"),stop=$("musicStop"),volume=$("musicVolume");
   const mood=$("musicMood"),key=$("musicSeed"),status=$("nowPlaying");
   let ctx,mix,timer,compose,next,queue,paused=false;
-  key.value=seed;
+  const link=$("linkMusic");
   for(const name of moods) mood.add(new Option(name,name));
-  let follow=true;
+  let design,grid,manual,linked;
   const panel=mixerControls();
   const {channels}=panel;
   const faders=[...channels.map(c=>c.slider),$("nature")];
@@ -24,12 +25,26 @@ export function musicPlayer(seed) {
   for(const [name,slider] of panel.nature) {
     slider.oninput=()=>{ if(mix) ramp(mix.layers[name],slider.valueAsNumber/100); };
   }
-  key.oninput=()=>{ follow=false; };
-  $("useSeed").onclick=()=>{ follow=true; key.value=seed; };
+  key.oninput=()=>{ manual=key.value; };
+  $("useSeed").onclick=()=>{ manual=undefined; syncSeed(); };
   $("newMusic").onclick=()=>{
-    follow=false;
-    key.value=crypto.getRandomValues(new Uint32Array(1))[0];
+    manual=String(crypto.getRandomValues(new Uint32Array(1))[0]);
+    syncSeed();
   };
+  link.onchange=syncSeed;
+  function syncSeed() {
+    link.disabled=!!ctx || !grid;
+    key.readOnly=link.checked;
+    $("newMusic").disabled=$("useSeed").disabled=!!ctx || link.checked;
+    if(link.checked && grid) linked??=chartSeed(design.stitch,grid);
+    if(!ctx) key.value=link.checked?linked:manual??design?.seed??"";
+    const hint=$("musicHint");
+    if(link.checked && ctx && key.value!==linked)
+      hint.textContent="Chart changed. Stop and play again to hear the new stitches.";
+    else if(ctx) hint.textContent="Volume responds immediately. Other changes apply to upcoming bars. Stop to change seed or mood.";
+    else if(link.checked) hint.textContent="The finished chart sets the seed. In Theme, four bands from left to right shape the melody. Lighter bands select higher scale degrees.";
+    else hint.textContent="Music follows the pattern seed until you enter your own. Link music to stitches to hear the finished chart.";
+  }
   const master=()=>volume.valueAsNumber/100;
   const ramp=(node,level)=>node.gain.setTargetAtTime(level,ctx.currentTime,.018);
   volume.oninput=()=>{ if(mix && !paused) ramp(mix.out,master()); };
@@ -38,10 +53,8 @@ export function musicPlayer(seed) {
     button.textContent=!ctx?"Play":paused?"Resume":"Pause";
     button.setAttribute("aria-label",button.textContent+" music");
     stop.disabled=!ctx;
-    $("newMusic").disabled=$("useSeed").disabled=key.disabled=mood.disabled=!!ctx;
-    if(!ctx && follow) key.value=seed;
-    $("musicHint").textContent=ctx?"Volume responds immediately. Other changes apply to upcoming bars. Stop to change seed or mood.":
-      "Music follows the pattern seed until you set a music seed. Choose Auto to let playing techniques change.";
+    key.disabled=mood.disabled=!!ctx;
+    syncSeed();
     if(!ctx) {
       status.textContent="Ambient dub · Generative music";
       for(const {role} of channels) role.textContent="";
@@ -126,8 +139,10 @@ export function musicPlayer(seed) {
   button.onclick=()=>transport("toggle");
   stop.onclick=()=>transport("stop");
   update();
-  return value=>{
-    seed=value;
-    if(!ctx && follow) key.value=seed;
+  return (rendered,chart)=>{
+    design=rendered;
+    grid=chart;
+    linked=undefined;
+    syncSeed();
   };
 }

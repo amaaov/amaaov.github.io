@@ -489,3 +489,64 @@ test("pan and space can follow the score or stay locked while the radio plays",a
   await expect(auto).toBeChecked();
   await page.locator("#musicStop").click();
 });
+
+test("linking music reads the last valid stitch chart and preserves an independent seed",async({page})=>{
+  const field=id=>page.locator("#"+id);
+  await page.goto("/demo/sewing_patterns/index.html");
+  await page.locator("#musicOptions > summary").click();
+  const link=page.getByRole("checkbox",{name:"Link music to stitches"});
+  const music=field("musicSeed"),pattern=await field("seed").inputValue(),url=page.url();
+  await expect(link).not.toBeChecked();
+  await music.fill("independent");
+  await link.check();
+  const original=await music.inputValue();
+  expect(original).not.toBe(pattern);
+  expect(original).not.toBe("independent");
+  await expect(music).not.toBeEditable();
+  await expect(field("newMusic")).toBeDisabled();
+  expect(page.url()).toBe(url);
+  await field("motif").selectOption("Diamonds");
+  await expect(field("seed")).toHaveValue(pattern);
+  await expect(music).not.toHaveValue(original);
+  const diamonds=await music.inputValue();
+  const opening=await page.evaluate(async seed=>{
+    const {score}=await import("./music.mjs");
+    const {mood,phase,bpm}=score(seed)();
+    return mood+" · "+phase+" · "+bpm+" bpm";
+  },diamonds);
+  await field("larger").click();
+  await field("seed").fill("");
+  await expect(field("download")).toBeDisabled();
+  await expect(music).toHaveValue(diamonds);
+  await field("seed").fill(pattern);
+  await field("musicPlay").click();
+  await expect(field("musicPlay")).toHaveText("Pause");
+  await expect(field("nowPlaying")).toHaveText(opening);
+  await field("craft").selectOption("Embroidery");
+  await expect(music).toHaveValue(diamonds);
+  await expect(field("musicHint")).toContainText("Chart changed");
+  await field("musicPlay").click();
+  await expect(field("musicPlay")).toHaveText("Resume");
+  await field("motif").selectOption("Checks");
+  await expect(music).toHaveValue(diamonds);
+  await field("musicStop").click();
+  await expect(music).not.toHaveValue(diamonds);
+  const embroidery=await music.inputValue();
+  for(const width of [1280,375]) {
+    await page.setViewportSize({width,height:900});
+    expect(await field("music").evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0);
+    await field("music").screenshot({path:"../tmp/sewing-research/chart-music-"+width+".png"});
+  }
+  await link.uncheck();
+  await expect(music).toHaveValue("independent");
+  await expect(music).toBeEditable();
+  await field("useSeed").click();
+  await link.check();
+  await expect(music).toHaveValue(embroidery);
+  await link.uncheck();
+  await expect(music).toHaveValue(pattern);
+  await page.reload();
+  await page.locator("#musicOptions > summary").click();
+  await link.check();
+  await expect(music).toHaveValue(embroidery);
+});
