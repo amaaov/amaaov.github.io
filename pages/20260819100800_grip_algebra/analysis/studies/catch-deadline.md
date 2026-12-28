@@ -56,9 +56,9 @@ An excluded start also excludes later starts because waiting from rest is permit
 
 Fix the comparison time at 3.34 s and vary the direction of a planar velocity d of magnitude 0.10 m/s. Starting from H at rest at 3.30 s, accelerate at −25d per second for 20 ms, then at 75d per second for 20 ms. The two mean velocities are −d/4 and d/4. The hand returns to H with velocity d. Its speed never exceeds 0.10 m/s, so even a 4 mm bound on the excursion keeps it within reach. Its depth is constant and separated from C.
 
-For the flexible stop, the ninth row gives a sufficient vertical speed of 0.087405 m/s. Ruby certifies the four corners of the velocity rectangle [−0.10, 0.10] × [0.087405, 0.10] with the same meeting time, final velocity and brake. Convex combinations preserve the workspace, acceleration bounds and strict depth separation before the meeting. Julia excludes every initial vertical speed at or below 0.087400 m/s, allowing arbitrary initial horizontal velocity. The interval between remains unresolved.
+For the flexible stop, the ninth row gives a sufficient vertical speed of 0.087405 m/s. Ruby certifies the four corners of the velocity rectangle [−0.10, 0.10] × [0.087405, 0.10] with the same meeting time, final velocity and brake. Convex combinations preserve the workspace, acceleration bounds and strict depth separation before the meeting. Julia excludes every initial vertical speed at or below 0.087400 m/s, allowing arbitrary initial horizontal velocity. The [shared preparation study](choice.md) subsequently verified the vertical example at 0.087402 m/s. The full rectangle checked here uses the earlier sufficient threshold.
 
-On either semicircle, vertical speed parametrizes direction. The infimum of feasible speeds is in the closed interval [0.087400, 0.087405]. There are feasible and infeasible speeds arbitrarily close to it. This argument makes no uniqueness claim.
+On either semicircle, vertical speed parametrizes direction. The infimum of feasible speeds is in the closed interval [0.087400, 0.087405]. There are feasible and infeasible speeds arbitrarily close to it. Excluding the lower endpoint as a feasible speed does not exclude it as the infimum. This argument makes no uniqueness claim.
 
 ## Proof scope and reproduction
 

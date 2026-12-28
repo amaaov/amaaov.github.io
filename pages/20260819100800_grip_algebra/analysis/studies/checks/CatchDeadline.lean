@@ -135,6 +135,45 @@ theorem boundary (can : ℝ → Prop) (yes : can 0.087405)
   intro hq
   linarith [csInf_le bound hq]
 
+-- Reflect the vertical coordinate. Returning to the starting point requires
+-- zero displacement and zero terminal velocity despite initial speed -u.
+theorem returnBound {u d : ℝ} (pos : 0 < d) (speed : |u| ≤ 16*d)
+    (bounds : ∀ f : ℝ, 0 ≤ f → f ≤ 1 → 0 ≤ area 16 (-u) 0 d f) :
+    u^2 + 32*d*u ≤ (16*d)^2 := by
+  let f := (16*d+u)/(32*d)
+  have dp : 0 < 32*d := by linarith
+  rw [abs_le] at speed
+  have nonneg : 0 ≤ f := (le_div_iff₀ dp).mpr (by linarith)
+  have small : f ≤ 1 := (div_le_iff₀ dp).mpr (by linarith)
+  have split : 2*16*d*f = 16*d+0-(-u) := by
+    rw [show (2:ℝ)*16*d = 32*d by ring]
+    unfold f
+    rw [mul_div_cancel₀ _ dp.ne']
+    ring
+  linarith only [envelope split, bounds f nonneg small]
+
+-- An arbitrary shared preparation cannot meet both requests at short notice.
+theorem noCommonChoice {s u d : ℝ} (pos : 0 < d) (short : d ≤ 0.013187)
+    (hi : s < 0.75848611) (catchable : matchBound s 0.14 u)
+    (speed : |u| ≤ 16*d)
+    (bounds : ∀ f : ℝ, 0 ≤ f → f ≤ 1 → 0 ≤ area 16 (-u) 0 d f) : False := by
+  have fast : 0.0874 < u := lt_of_not_ge (fun slow => slowPreparation hi slow catchable)
+  have park := returnBound pos speed bounds
+  linarith only [park, fast, pos, short, sq_nonneg (u-0.0874),
+    mul_nonneg pos.le (sub_nonneg.mpr short), mul_nonneg pos.le (sub_nonneg.mpr fast.le)]
+
+-- Finite observation experiment. Units are micrometres per second and microseconds.
+def cueSpeed (i : Fin 5) : Int := [-100000, 0, 87400, 87402, 100000][i.val]!
+def replies (i : Fin 5) (d : Nat) : Bool × Bool :=
+  let v := (cueSpeed i).natAbs
+  (decide (cueSpeed i ≥ 87402), decide (v^2 + 32*d*v ≤ (16*d)^2))
+
+-- Each budget alone merges at least two modes. Together they separate every pair.
+theorem separateModes : ∀ i j : Fin 5,
+    replies i 13187 = replies j 13187 →
+    replies i 13188 = replies j 13188 →
+    replies i 15089 = replies j 15089 → i = j := by decide
+
 end
 end Gravilator.CatchDeadline
 #print axioms Gravilator.CatchDeadline.splitBound
@@ -148,3 +187,6 @@ end Gravilator.CatchDeadline
 #print axioms Gravilator.CatchDeadline.straightStop
 #print axioms Gravilator.CatchDeadline.preparation
 #print axioms Gravilator.CatchDeadline.boundary
+#print axioms Gravilator.CatchDeadline.returnBound
+#print axioms Gravilator.CatchDeadline.noCommonChoice
+#print axioms Gravilator.CatchDeadline.separateModes

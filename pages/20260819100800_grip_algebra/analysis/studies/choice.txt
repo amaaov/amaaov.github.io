@@ -1,0 +1,25 @@
+SMT conflict match_velocity + return_to_rest + stop_in_reach. All three group deletions pass.
+delay_us=13187 states=37 edges=51 classes=3 common=[]
+  -100000 match
+  0 match rest
+  87400 match
+  87402 match stop
+  100000 match stop
+delay_us=13188 states=37 edges=51 classes=4 common=[87402]
+  -100000 match
+  0 match rest
+  87400 match rest
+  87402 match stop rest
+  100000 match stop
+delay_us=15088 states=37 edges=51 classes=4 common=[87402]
+  -100000 match
+  0 match rest
+  87400 match rest
+  87402 match stop rest
+  100000 match stop
+delay_us=15089 states=37 edges=51 classes=2 common=[87402, 100000]
+  -100000 match rest
+  0 match rest
+  87400 match rest
+  87402 match stop rest
+  100000 match stop rest

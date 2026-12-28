@@ -95,6 +95,14 @@ The [weak-signal test](../../../20261223095701_the_observability_of_juggling/wea
 
 Positions from 68 tracking files produced different candidate contact counts at three distance thresholds. They do not supply independent contact labels. The human analysis has no observations. Fatigue, perceived harmony, actual recovery, and all seven experimental siteswap predictions remain unmeasured here.
 
+## Rethrow verification, 28 December 2026
+
+[The rethrow study](rethrow.md) adds four named Lean results, bringing the extended audit to 205. Three pairs of trajectories attain the bound. The rational checks cover continuous position, velocity, acceleration, jerk limits and the prescribed workspace. The Lean reduction assumes integrated velocity bounds. The measured examples are simulated, and the receiving hand is outside scope.
+
+## Shared preparation verification, 28 December 2026
+
+[Choosing after preparation](choice.md) adds three Lean results. The extended audit now checks 201 named results. The [replay](choice.txt) compares every labelled transition at four budgets and records the three-group SMT conflict. The continuous upper and lower bounds apply to the point model. The number of response classes applies only to the five listed preparations.
+
 ## Catch deadline verification, 28 December 2026
 
 The [catch study](catch-deadline.md) adds five core theorems and eleven results in the extended Lean audit. The build checked dependencies of 1,362 imported theorem declarations. The extended audit checked 125 catalogue results and 73 additional named results. All 295 [formal comparisons](../results/formal_derivation_crosscheck.csv) matched, including nine exact catch measurements. The analysis suites passed 61 Ruby tests with 2,943 assertions and 768 Julia checks. The score check compared the original flight at 101 ticks. The alternative paths and proof assumptions are specified in the study.

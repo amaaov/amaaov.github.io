@@ -6,6 +6,10 @@
 
 [Results across the 99 questions](open-results.md) · [Proofs and experiments on deadlines, phases and return order](frontier.md)
 
+[The last choice while holding C](rethrow.md) gives a sharp time for choosing between retaining and rethrowing the same ball under three jerk limits.
+
+[How late can the performer choose?](choice.md) tests whether the same preparation supports two different responses to a cue. It combines a TLA+ state graph, SMT-LIB constraints, rational paths and Lean proofs.
+
 [A deadline inside one grip state](catch-deadline.md) separates reaching the ball, matching its velocity and stopping within reach. The same grip, hand position and speed can leave different continuations open.
 
 [When the last return is lost](drop-zero.md) follows the active set through a drop, separates empty hands from an empty episode and finds the first number of props for which complete sign observations can hide a difference in drop count.

@@ -1,0 +1,35 @@
+; Upper bounds on vertical velocity separation. At time zero both branches
+; share acceleration, and at r both have zero acceleration.
+(set-logic QF_NRA)
+(declare-const j Real)
+(declare-const h Real)
+(declare-const r Real)
+(assert (and (>= j 1200) (= (* h j) 36) (>= r 0)))
+(define-fun t () Real (ite (< r (* 2 h)) (/ r 2) h))
+(define-fun limit () Real (+ (* 2 j t t) (* 72 (- r (* 2 t)))))
+(push)
+(assert (>= limit 3.924))
+(assert (< r (+ 0.0545 h)))
+(check-sat)
+(pop)
+; Check equality at the proposed cut for every allowed j.
+(push)
+(assert (= r (+ 0.0545 h)))
+(assert (not (= limit 3.924)))
+(check-sat)
+(pop)
+; Even allowing unequal final accelerations, shared starting acceleration
+; alone incurs a ramp penalty. Integrate min(2*j*t,72) forward.
+(push)
+(define-fun b () Real (ite (< r h) r h))
+(assert (>= (+ (* j b b) (* 72 (- r b))) 3.924))
+(assert (< r (+ 0.0545 (/ h 2))))
+(check-sat)
+(pop)
+; At 16 m/s^2 even an arbitrary dwell cannot fit the backward launch.
+(declare-const y Real)
+(declare-const z Real)
+(assert (<= z (- 0.24)))
+(assert (<= y (- 1.18 (/ (* 3.924 3.924) 32))))
+(assert (<= (+ (* (- y 1.465) (- y 1.465)) (* z z)) 0.49))
+(check-sat)
