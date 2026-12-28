@@ -276,6 +276,15 @@ one_bit_first_passage,n=12;q=8,expected_steps,2278.4,11392/5,theorem,one uniform
 one_bit_first_passage,n=12;q=9,expected_steps,2267.8,11339/5,theorem,one uniformly selected bit flips per event; boundaries are absorbing for the clock
 one_bit_first_passage,n=12;q=10,expected_steps,2232,2232,theorem,one uniformly selected bit flips per event; boundaries are absorbing for the clock
 one_bit_first_passage,n=12;q=11,expected_steps,2047,2047,theorem,one uniformly selected bit flips per event; boundaries are absorbing for the clock
+catch_deadline,straight;a=16,departure_s,3.32097,332097/100000,model consequence,C on descent; fixed shoulder; per-axis acceleration bound; depth and reach limits
+catch_deadline,settle;a=16,departure_s,3.33461,333461/100000,model consequence,C on descent; fixed shoulder; per-axis acceleration bound; depth and reach limits
+catch_deadline,match;a=16,departure_s,3.40684,85171/25000,model consequence,C on descent; fixed shoulder; per-axis acceleration bound; depth and reach limits
+catch_deadline,meet;a=16,departure_s,3.81942,190971/50000,model consequence,C on descent; fixed shoulder; per-axis acceleration bound; depth and reach limits
+catch_deadline,settle;a=14,departure_s,3.24859,324859/100000,model consequence,C on descent; fixed shoulder; per-axis acceleration bound; depth and reach limits
+catch_deadline,settle;a=18,departure_s,3.40473,340473/100000,model consequence,C on descent; fixed shoulder; per-axis acceleration bound; depth and reach limits
+catch_deadline,settle;a=20,departure_s,3.46309,346309/100000,model consequence,C on descent; fixed shoulder; per-axis acceleration bound; depth and reach limits
+catch_deadline,settle;a=24,departure_s,3.55485,71097/20000,model consequence,C on descent; fixed shoulder; per-axis acceleration bound; depth and reach limits
+catch_deadline,settle;a=16;t=3.34,upward_m_s,0.087405,17481/200000,model consequence,C on descent; fixed shoulder; per-axis acceleration bound; depth and reach limits
 gaussian_correction,inner=1/4,sigma_over_radius_at_maximum,0.581490885748,"",model consequence,one-dimensional centered Gaussian error; correction band cR < |X| <= R
 gaussian_correction,inner=1/4,maximum_correction_probability,0.581763211314,"",model consequence,one-dimensional centered Gaussian error; correction band cR < |X| <= R
 gaussian_correction,inner=1/4,derivative_at_maximum,3.2834046264e-16,"",model consequence,one-dimensional centered Gaussian error; correction band cR < |X| <= R

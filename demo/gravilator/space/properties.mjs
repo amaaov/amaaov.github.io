@@ -14,11 +14,12 @@ const transforms=['rotation','scale']
 const surface=['shape','radius','color','roughness','metallic','visible','spin',...transforms]
 export const cameraFields=['yaw','pitch','distance','target','lens','projection','near','far']
 export const fields={
-  scene:['duration','gravity','turn','steps','begin','span','facing','angular_drag','contacts','tangles','light','power','key_color','shadows','ambient','ambient_color','background','trail',...cameraFields],
-  hand:['at','release','sway','cycle','orbit','circle',...timing],
+  scene:['duration','gravity','recovery','floor','drive','approach','fold','raised','turn','steps','begin','span','facing','angular_drag','contacts','tangles','light','power','key_color','shadows','ambient','ambient_color','background','trail',...cameraFields],
+  grip:['at','position'],
+  hand:['at','release','sway','cycle','orbit','circle','radii','wave',...timing],
   ball:['hand','offset',...surface],
   toss:['from','to','at','flight','turns','launch','tilt','extra','depth'],
-  poi:['hand','length','mass','style',...timing,'omega','azimuth','sideways','drag',...surface],
+  poi:['hand','max_drive','length','mass','style',...timing,'omega','azimuth','sideways','drag',...surface],
   light:['type','color','intensity','visible','position','direction','cone'],
   source:['type','position','direction','speed','spread','life','count','color','intensity','length','radius','focus','visible'],
   mesh:['position',...surface],
@@ -34,6 +35,7 @@ for(const kind of ['mesh','ball','poi',...Object.keys(equipment)]){
   if(['ring','pipe','poi'].includes(kind)) keys.push('thickness')
   if(kind==='mesh') continue
   if(['club','ring','pipe','ball'].includes(kind)){
+    if(kind!=='ball') keys.push('angle')
     if(kind==='ball') keys.push('turns')
     keys.push('style','plane','angular_drag')
   }
@@ -43,15 +45,15 @@ for(const kind of ['mesh','ball','poi',...Object.keys(equipment)]){
   if(['ball','ring','pipe'].includes(kind)) keys.push('parent')
 }
 export const vectors=['direction','release','sway','orbit','offset','light','target','position','spin',...transforms]
-export const choices={turn:['pirouette','frontflip','backflip'],style:['spin','no_beat','flat','flat_front'],plane:['front','side','horizontal'],type:['point','spot','directional','ambient'],projection:['perspective','orthographic'],shape:shapes}
+export const choices={recovery:['stand','rise','foot'],floor:['mat','spring','viscous'],approach:['prepared','late'],drive:['body','arm'],turn:['still','pirouette','frontflip','backflip'],style:['spin','no_beat','flat','flat_front'],plane:['front','side','horizontal'],type:['point','spot','directional','ambient'],projection:['perspective','orthographic'],shape:shapes}
 export const defaults={near:0.01,trail:0.18,key_color:'ffffff',ambient_color:'ffffff',shadows:1,
   yaw:23,pitch:14,lens:32,projection:'perspective',light:[-3,6,4],power:1,
   ambient:0.28,background:'122630',rotation:[0,0,0],scale:[1,1,1],spin:[0,0,0],position:[0,0,0],
   shape:'sphere',radius:0.078,roughness:0.38,metallic:0.08,visible:1}
 export const lampDefaults={type:'point',intensity:1,color:'ffffff',visible:1,position:[0,2,1],direction:[0,-1,0],cone:30}
 export const isColor=k=>['color','background','key_color','ambient_color'].includes(k)
-export const toggles=['contacts','tangles','collide','visible','shadows']
-export const ranges={steps:[1,4],begin:[0,60],span:[0.01,60],diameter:[0.01,10],height:[0.005,10],mass:[0.001,100],weight:[0.00001,3000],thickness:[0.001,5],
+export const toggles=['fold','raised','contacts','tangles','collide','visible','shadows']
+export const ranges={wave:[-0.15,0.15],fold:[0,1],raised:[0,1],max_drive:[0.01,10000],steps:[1,4],begin:[0,60],span:[0.01,60],diameter:[0.01,10],height:[0.005,10],mass:[0.001,100],weight:[0.00001,3000],thickness:[0.001,5],
   viscosity:[0,10],flexibility:[0,1],restitution:[0,1],contacts:[0,1],tangles:[0,1],collide:[0,1],
   speed:[0.01,20],spread:[0,2],life:[0.05,5],count:[1,80],focus:[0.01,50],
   depth:[-1,1],facing:[-180,180],launch:[-180,180],tilt:[-180,180],extra:[0,8],turns:[-20,20],after:[-20,20],angle:[-360,360],circle:[0.001,5],angular_drag:[0,20],stop:[0,60],resume:[0,60],travel:[0,0.98],flutter:[0,1],drag:[0,10],near:[0.001,100],far:[0.01,1000000],trail:[0,3],shadows:[0,1],
@@ -72,6 +74,9 @@ export function validateFields(kind,o,line){
     if(['turns','after'].includes(key)&&!Number.isInteger(value*2)) fail(line,'Use whole or half turns. Negative turns reverse direction.')
     if(key==='extra'&&!Number.isInteger(value)) fail(line,'Use whole extra turns in hand.')
     if(key==='count'&&!Number.isInteger(value)) fail(line,'Use a whole particle count.')
+    if(key==='radii'&&(!Array.isArray(value)||value.length<2||value.length>8||
+       !value.every(r=>Number.isFinite(r)&&r>=0.01&&r<=0.3)))
+      fail(line,'Use 2 to 8 radii in metres, each between 0.01 and 0.3.')
     if(!ranges[key]) continue
     const [min,max]=ranges[key]
     const ok=n=>Number.isFinite(n)&&n>=min&&n<=max

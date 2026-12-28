@@ -30,6 +30,8 @@ export function fit(view,w){
     const extent=Math.max((Math.abs(dot(rel,right))+radius)/aspect,Math.abs(dot(rel,up))+radius)
     distance=Math.max(distance,z+radius+0.12,extent*factor+(view.projection==='perspective'?z+radius:0))
   }
+  // Keep the apex below the two status lines in compact hand studies.
+  if(w.scene?.grips?.size&&view.width<440)distance*=1.14
   view.distance=Math.min(100000,distance)
 }
 export const farClip=view=>view.far??Math.max(1000,view.distance*20+Math.hypot(...view.target)*2)

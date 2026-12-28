@@ -68,8 +68,8 @@ end
         @test summary.tempo_dwell_rows == 9
         @test summary.noise_ablation_rows == 9
         @test summary.dimensionless_collapse_rows == 4
-        @test summary.formal_rows == 286
-        @test summary.formal_crosscheck_rows == 286
+        @test summary.formal_rows == 295
+        @test summary.formal_crosscheck_rows == 295
         @test summary.formal_crosscheck_status == "match"
         @test summary.viability_diagnostic_rows == 31
         @test occursin("model consequence", read(joinpath(result_directory, "mechanics.csv"), String))

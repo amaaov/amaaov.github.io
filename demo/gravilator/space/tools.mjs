@@ -7,7 +7,7 @@ const round=value=>Number(value.toFixed(5))
 export function manipulator(rows,index,axis,value,scene,tick){
   const [kind,id,options]=rows[index]
   const mode=document.getElementById('transformMode').value
-  const key=mode!=='move'?mode:kind==='hand'?'at':['mesh','key','light','source'].includes(kind)?'position':'offset'
+  const key=mode!=='move'?mode:kind==='hand'?'at':['mesh','key','grip','light','source'].includes(kind)?'position':'offset'
   const mesh=scene.meshes.find(m=>m.id===id)
   const base=(kind==='key'?mesh.options[key]:kind==='light'?lampDefaults[key]:
     kind==='source'?scene.sources.find(s=>s.id===id)[key]:scene.props.find(p=>p.kind===kind&&p.id===id)?.options[key])??defaults[key]??[0,0,0]
@@ -22,7 +22,7 @@ export function manipulator(rows,index,axis,value,scene,tick){
     if(type==='key'&&name===id&&k[key]) changes.push([i,[type,id,{...k,[key]:change(k[key])}]])
   })
   function preview(items){
-    const type=kind==='key'?'mesh':kind
+    const type=kind==='key'?'mesh':kind==='grip'?'hand':kind
     const item=items.find(i=>i.type===type&&i.id===id)
     if(!item) return
     if(mode==='move') item.position=change(item.position)

@@ -112,7 +112,7 @@ test('the two butterflies mirror each other in front view',()=>{
 })
 
 test('the number of radial maxima agrees with the flower label',()=>{
-  for(const [name,n] of [['Inspin flower',3],['Antispin flower',4]]){
+  for(const [name,n] of [['Inspin · uniform geometry',3],['Antispin · uniform geometry',4]]){
     const s=compile(examples[name]),p=s.props[0]
     const radii=Array.from({length:s.period},(_,t)=>{
       const [x,y,z]=pose(s,p,t).position

@@ -1,3 +1,6 @@
+import {recoveryScore} from '../recovery-examples.mjs'
+import {choices} from '../space/properties.mjs'
+import {flower} from './petals.mjs'
 import {prime,reduction} from '../../holding_numerology/src/engine.mjs'
 import {compile} from '../compiler.mjs'
 import {fromJSON} from '../language.mjs'
@@ -7,7 +10,8 @@ import {patternPlan,throwable} from './pattern.mjs'
 import {dimensions,layouts,writeProps} from './props.mjs'
 import {temper} from './movement.mjs'
 import {bodyTurns} from '../turn-examples.mjs'
-import {poiDraw,poiChoices,assignment} from '../cascades.mjs'
+import {handStudy,gestures} from '../hand-examples.mjs'
+import {cascadeDraw,poiDraw,poiChoices,assignment} from '../cascades.mjs'
 import {sampler} from './domain.mjs'
 import {types,slots,prop,set} from './catalog.mjs'
 
@@ -72,14 +76,26 @@ export function exactMix(mix,mode){
 }
 
 export function generate({seed='',mode='free',size=0,mix,pool=types,
-  pattern='free',temperature=100,beats=0,hold='auto',manipulate=false,route,spins}={}){
+  pattern='free',temperature=100,beats=0,hold='auto',manipulate=false,route,spins,...details}={}){
+  if(pattern==='recovery'){
+    const roll=sampler(seed)
+    return recoveryScore(route||choices.recovery[roll(choices.recovery.length)],details.floor||choices.floor[roll(choices.floor.length)])
+  }
+  if(pattern==='petals')return flower(details,sampler(seed),compile)
+  if(pattern==='cascade')return cascadeDraw(route,details.timing,sampler(seed))
+  if(pattern==='hands'){
+    const roll=sampler(seed)
+    return handStudy(route||[...gestures.keys()][roll(gestures.size)],38+2*roll(5),Boolean(roll(2)),details.approach)
+  }
   if(pattern==='turn'){
-    const template=bodyTurns.find(t=>t.name===route)
-    if(!template)throw Error('Choose a body turn.')
-    const {slots,variations}=poiChoices('3',spins)
-    const values=assignment(slots,variations,seed,sampler(seed))
-    const {code}=template.make(values)
-    const motion=route.replace('backward to forward','4 stages')+' · A, B, C · '+values.join(', ')
+    const {slots,variations:count}=poiChoices('3',spins)
+    const routes=route==='any'?bodyTurns:bodyTurns.filter(t=>t.name===route)
+    if(!routes.length)throw Error('Choose a body turn.')
+    const variations=count*routes.length
+    const values=assignment([...slots,routes],variations,seed,sampler(seed))
+    const template=values.pop()
+    const {code}=template.make(values,details.approach)
+    const motion=template.name.replace('backward to forward','4 stages')+' · A, B, C · '+values.join(', ')
     return {code,kinds:Array(3).fill(template.prop.toLowerCase()),spins:values,motion,variations}
   }
   if(pattern==='poi')return poiDraw(route,spins,seed,sampler(seed))

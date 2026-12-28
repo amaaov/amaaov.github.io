@@ -39,8 +39,17 @@ function compare(){
 }
 
 function render(){
+  // Evaluate moving hands and props at the same sub-tick time. Keep
+  // schedule signs, stepping and the score cursor on the 100 Hz grid.
   const t=Math.floor(tick)
-  if(scene.performer){
+  const time=scene.recovery||scene.approaches&&!scene.options.contacts?tick:t
+  if(scene.recovery){
+    const {stages,floor}=scene.recovery
+    const active=stages.findLastIndex(([at])=>at<=t)
+    $('turnStatus').textContent=stages[active][1]+' · '+floor
+    for(const [i,b] of [...$('turnSteps').children].entries())b.setAttribute('aria-current',i===active)
+  }
+  if(scene.performer&&scene.options.turn!=='still'){
     const {heading,pitch}=scene.performer(t)
     const flip=scene.options.turn!=='pirouette'
     const angle=Math.round(flip?Math.abs(pitch):heading)
@@ -49,7 +58,7 @@ function render(){
     const active=Math.floor(t*steps.length/scene.period)
     for(const [i,button] of [...steps].entries())button.setAttribute('aria-current',i===active)
   }
-  const objects=scene.props.map(p=>pose(scene,p,t))
+  const objects=scene.props.map(p=>pose(scene,p,time))
   const sign=trace.signs[t]
   $('sign').textContent=sign+'  ·  '+labels[sign]
   $('time').value=t
@@ -61,15 +70,15 @@ function render(){
   }
   if(!$('objects').hidden) objects.forEach(({held},i)=>{
     const {taut,tension,speed,entangled}=objects[i]
-    const force=taut===undefined ? '' : ' · '+(tension>0?tension.toFixed(2)+' N':'Slack')+' · '+speed.toFixed(2)+' m/s'
+    const force=scene.motor?' · '+speed.toFixed(2)+' m/s':taut===undefined ? '' : ' · '+(tension>0?tension.toFixed(2)+' N':'Slack')+' · '+speed.toFixed(2)+' m/s'
     const spin=spinLabel(scene,scene.props[i],t)
-    const label=scene.props[i].id+' · '+(held ?? 'free')+force+(spin?' · '+spin:'')+(entangled?' · Cord contact':'')
+    const label=scene.props[i].id+' · '+(held ?? objects[i].support ?? 'free')+force+(spin?' · '+spin:'')+(entangled?' · Cord contact':'')
     const item=$('objects').children[i]
     if(item.textContent!==label) item.textContent=label
   })
   const pair=nearest(scene,t,objects)
   if(pair) $('distance').textContent=pair.pair+' · '+pair.distance.toFixed(3)+' m'
-  space.draw(t,objects,weather)
+  space.draw(time,objects,weather)
   if(document.body.classList.contains('patching'))bay?.update(t)
   else scores?.update(t)
 }
@@ -106,9 +115,19 @@ $('toggleObjects').onclick=()=>{
 
 function turnSteps(){
   const root=$('turnSteps')
-  root.hidden=!scene.performer
   root.replaceChildren()
-  if(!scene.performer)return
+  root.setAttribute('aria-label',scene.recovery?'Jump to recovery stage':'Jump to turn')
+  root.hidden=!scene.performer||scene.options.turn==='still'&&!scene.recovery
+  if(scene.recovery){
+    for(const [at,label,jump=at] of scene.recovery.stages){
+      const button=document.createElement('button')
+      button.textContent=label
+      button.onclick=()=>seek(jump)
+      root.append(button)
+    }
+    return
+  }
+  if(root.hidden)return
   const {steps=1,turn,begin=0,span}=scene.options
   const yaw=turn==='pirouette'
   const interval=scene.period/steps
@@ -129,7 +148,7 @@ function show(next,reset,start=10){
   turnSteps()
   $('turnStatus').textContent=finite?'Replay resets the initial state':''
   if(reset){
-    tick=finite?0:start
+    tick=finite||scene.motor?0:start
     $('phase').value=0
   }
   $('impact').hidden=!scene.options.contacts

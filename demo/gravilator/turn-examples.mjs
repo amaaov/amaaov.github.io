@@ -17,7 +17,7 @@ const linkedGrips={
   backflip:{Poi:[0.42,45],Club:[0.45,45],Ring:[0.35,115],Ball:[0.35,0]}
 }
 
-function makeTurn(prop,turn,steps,spins,flash){
+function makeTurn(prop,turn,steps,spins,flash,approach){
   const half=steps===2&&turn==='pirouette'
   const stages=!flash&&steps===4
   const linked=!flash&&turn!=='pirouette'
@@ -36,7 +36,7 @@ function makeTurn(prop,turn,steps,spins,flash){
   const word=linked?'33333355500':flash?'55500':'3'
   const {events,cycleLength}=scheduleEvents(word,true,100)
   const loop=events.filter(e=>e.beat>=0&&e.beat<cycleLength)
-  const rows=[['scene',null,{duration:period/100,turn,steps,begin:begin*beat/100,span:span*beat/100,
+  const rows=[['scene',null,{duration:period/100,turn,steps,approach,begin:begin*beat/100,span:span*beat/100,
     projection:'orthographic',ambient:0.64,light:[3,5,-4],yaw:turn==='pirouette'?146:115,pitch:9,trail:0.15}]]
   for(const [i,id] of [...hands].entries()){
     const side=2*i-1
@@ -78,7 +78,7 @@ function makeTurn(prop,turn,steps,spins,flash){
 }
 
 function score(prop,turn,steps,spins,flash=false){
-  const make=values=>makeTurn(prop,turn,steps,values,flash)
+  const make=(values,approach)=>makeTurn(prop,turn,steps,values,flash,approach)
   bodyTurns.push({...make(spins),make,prop})
 }
 score('Poi','pirouette',4,[-0.5,-0.5,-0.5])

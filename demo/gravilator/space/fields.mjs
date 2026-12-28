@@ -1,7 +1,7 @@
 import {equipment,emitters,sourceDefaults,sourceFields} from '../equipment.mjs'
 import {fields,toggles,vectors,defaults,choices,colors,lampDefaults,isColor} from './properties.mjs'
 
-const labels={turn:'Body turn',steps:'Steps per loop',begin:'Start in step (s)',span:'Turn time (s)',depth:'Grip depth (m)',facing:'Body yaw (°)',launch:'Launch (°)',tilt:'Plane tilt (°)',extra:'Extra turns in hand',style:'Turn style',plane:'Plane',circle:'Circle (m)',stop:'Stop (s)',resume:'Resume (s)',after:'Turns after',
+const labels={recovery:'Cascade restart',floor:'Landing surface',approach:'Catch preparation',wave:'Depth wave (m)',radii:'Petal radii (m)',fold:'Bend through legs',drive:'Flower drive',raised:'Lift knee for throw',max_drive:'Drive limit (m/s²)',turn:'Body turn',steps:'Steps per loop',begin:'Start in step (s)',span:'Turn time (s)',depth:'Grip depth (m)',facing:'Body yaw (°)',launch:'Launch (°)',tilt:'Plane tilt (°)',extra:'Extra turns in hand',style:'Turn style',plane:'Plane',circle:'Circle (m)',stop:'Stop (s)',resume:'Resume (s)',after:'Turns after',
   turns:'Turns',angular_drag:'Angular drag (1/s)',weight:'Weight (N)',diameter:'Diameter (m)',height:'Height (m)',thickness:'Thickness (m)',parent:'Attach to',
   contacts:'Collisions',collide:'Solid',tangles:'Cord contact',restitution:'Bounce (0–1)',flexibility:'Flex (0–1)',
   viscosity:'Viscosity (0–10)',speed:'Speed (m/s)',life:'Lifetime (s)',focus:'Focus (m)',flutter:'Flutter (m)',other:'Other hand',
@@ -12,7 +12,7 @@ const labels={turn:'Body turn',steps:'Steps per loop',begin:'Start in step (s)',
   distance:'Distance (m)',gravity:'Gravity (m/s²)',azimuth:'Azimuth (°)',angle:'Angle (°)'}
 const title=k=>k[0].toUpperCase()+k.slice(1)
 export function description([kind,id,o]){
-  return kind==='scene'?'Scene':title(kind)+' '+id+(['key','toss'].includes(kind)?' · '+o.at+' s':'')
+  return kind==='scene'?'Scene':title(kind)+' '+id+(['key','grip','toss'].includes(kind)?' · '+o.at+' s':'')
 }
 
 export function buildFields(root,row,scene){
@@ -47,7 +47,7 @@ function controlsFor(root,[kind,id,o],scene){
   settings.weight=scaled(o.mass??settings.mass,scene.gravity)
   if(kind==='ring'||kind==='pipe') settings.thickness=scaled(o.radius??settings.radius,kind==='ring'?0.16:0.18)
   if(kind==='poi') settings.thickness=0.01
-  Object.assign(settings,{contacts:0,tangles:0,collide:1,viscosity:0,restitution:0.65,
+  Object.assign(settings,{floor:'mat',approach:'prepared',fold:0,raised:0,contacts:0,tangles:0,collide:1,viscosity:0,restitution:0.65,
     flexibility:['cotton','scarf','poi'].includes(kind)?0.8:0})
   let keys=kind==='source'?sourceFields(o.type):fields[kind]
   const motion=['style','turns','plane','angle','circle','stop','resume','after','angular_drag']
@@ -61,6 +61,12 @@ function controlsFor(root,[kind,id,o],scene){
     headings[keys[1+spin.length]]='Properties'
   }
   for(const key of keys){
+    if((key==='recovery'||key==='floor')&&!scene.recovery)continue
+    if(key==='approach'&&!scene.approaches)continue
+    if(scene.recovery){
+      if(kind==='scene'&&['turn','steps','begin','span','drive','raised','fold','facing','contacts','tangles','duration'].includes(key))continue
+      if(kind==='hand'&&key!=='at'||kind==='ball'&&!['color','roughness','metallic','visible'].includes(key))continue
+    }
     const section=headings[key]
     if(section){
       const h=document.createElement('h3')
@@ -74,10 +80,10 @@ function controlsFor(root,[kind,id,o],scene){
     const toggle=toggles.includes(key)
     const parents=key==='parent'?scene.props.slice(0,scene.props.findIndex(p=>p.id===id)).filter(p=>
       p.hand===o.hand&&['ring','ball','pipe'].includes(p.kind)).map(p=>p.id):null
-    const optional=['style','plane','turn'].includes(key)
+    const optional=['style','plane','turn','drive'].includes(key)
     const list=optional?['',...choices[key]]:parents?['',...parents]:kind==='source'&&key==='type'?Object.keys(emitters):toggle?[1,0]:choices[key]??(['from','to','hand','other'].includes(key)?hands:null)
     const name=kind==='hand'&&key==='at'?'Position':key==='turns'&&['club','ring','pipe','ball'].includes(kind)
-      ?'Turns per throw':labels[key]??title(key)
+      ?scene.props.find(p=>p.id===id)?.flights.length?'Turns per throw':'Turns per loop':labels[key]??title(key)
     const label=document.createElement(vector?'span':'label')
     label.textContent=name
     row.append(label)
@@ -87,7 +93,14 @@ function controlsFor(root,[kind,id,o],scene){
     const controls=(vector?['x','y','z']:['']).map((axis,i)=>{
       const input=document.createElement(list?'select':'input')
       input.id='prop-'+key+(axis?'-'+axis:'')
-      if(list) for(const option of list) input.add(new Option(optional?(option?title(option.replace('_',' ')):key==='turn'?'None':'Auto'):toggle?(option?'On':'Off'):key==='type'?title(option):option||'None',option))
+      if(key==='floor'||key==='recovery'){
+        const names=key==='floor'?['Absorbing mat','Spring floor','Viscous layer']:['After standing','While rising','Foot lift']
+        list.forEach((v,i)=>input.add(new Option(names[i],v)))
+      }else if(key==='approach'){
+        input.add(new Option('Prepared','prepared'))
+        input.add(new Option('Late (advanced)','late'))
+      }else if(list) for(const option of list) input.add(new Option(optional?(option?title(option.replace('_',' ')):key==='turn'?'None':'Auto'):toggle?(option?'On':'Off'):key==='type'?title(option):option||'None',option))
+      else if(key==='radii')input.placeholder='0.12, 0.08, …'
       else if(color) input.type='color'
       else Object.assign(input,{type:'number',step: key==='extra'?'1':['turns','after'].includes(key)?'0.5':'any',placeholder:'—'})
       if(axis){
@@ -108,6 +121,7 @@ function controlsFor(root,[kind,id,o],scene){
       if(row.hidden) return
       if(controls.every((el,i)=>el.value===initial[i])) return
       if(controls.every(el=>el.value==='')) delete out[key]
+      else if(key==='radii')out[key]=controls[0].value.trim().split(/[,\s]+/).map(Number)
       else if(vector) out[key]=controls.map(el=>el.value===''?(key==='scale'?1:0):el.valueAsNumber)
       else if(color) out[key]=controls[0].value.slice(1)
       else out[key]=toggle?Number(controls[0].value):list?controls[0].value:controls[0].valueAsNumber

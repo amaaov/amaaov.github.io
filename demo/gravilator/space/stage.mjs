@@ -52,8 +52,8 @@ export function stage(redraw,pause){
   }
   function load(scene,reset){
     const changed=cameraFields.some(key=>JSON.stringify(w?.scene.options[key])!==JSON.stringify(scene.options[key]))
-    if(reset&&Boolean(scene.performer)!==Boolean(w?.scene.performer))
-      $('paths3d').checked=!scene.performer
+    if(reset&&Boolean(scene.performer&&!scene.motor)!==Boolean(w?.scene.performer&&!w?.scene.motor))
+      $('paths3d').checked=!scene.performer||Boolean(scene.motor)
     if(reset) $('labels3d').checked=scene.hands.size+scene.props.length+scene.meshes.length<=14&&
       !(scene.meshes.length&&scene.props.some(p=>p.lever))
     w=world(scene)
@@ -74,10 +74,14 @@ export function stage(redraw,pause){
       if(p.options.visible===0) return
       const points=[]
       const length=Math.round(100*(w.scene.options.trail??defaults.trail))
-      for(let j=Math.min(length,w.scene.period);j>=0;j--){
-        const tick=w.scene.finite?Math.max(0,t-j):((t-j)%w.scene.period+w.scene.period)%w.scene.period
+      // Keep history on the fixed sample grid while the tip follows
+      // the live pose. Fractional playback can reuse cached poi frames.
+      for(let j=Math.min(length,w.scene.period);j>0;j--){
+        const past=Math.ceil(t)-j
+        const tick=w.scene.finite?Math.max(0,past):(past+w.scene.period)%w.scene.period
         points.push(...pose(w.scene,p,tick).position)
       }
+      points.push(...objects[i].position)
       const color=items.find(o=>o.type===p.kind&&o.id===p.id).color
       strokes.push({data:new Float32Array(points),color,alpha:0.9})
     })

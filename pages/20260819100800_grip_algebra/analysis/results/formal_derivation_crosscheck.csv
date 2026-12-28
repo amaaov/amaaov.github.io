@@ -276,6 +276,15 @@ one_bit_first_passage,n=12;q=8,expected_steps,2278.4,2278.4,0.0,exact,match,theo
 one_bit_first_passage,n=12;q=9,expected_steps,2267.8,2267.8,0.0,exact,match,theorem
 one_bit_first_passage,n=12;q=10,expected_steps,2232.0,2232.0,0.0,exact,match,theorem
 one_bit_first_passage,n=12;q=11,expected_steps,2047.0,2047.0,0.0,exact,match,theorem
+catch_deadline,straight;a=16,departure_s,3.32097,3.32097,0.0,exact,match,model consequence
+catch_deadline,settle;a=16,departure_s,3.33461,3.33461,0.0,exact,match,model consequence
+catch_deadline,match;a=16,departure_s,3.40684,3.40684,0.0,exact,match,model consequence
+catch_deadline,meet;a=16,departure_s,3.81942,3.81942,0.0,exact,match,model consequence
+catch_deadline,settle;a=14,departure_s,3.24859,3.24859,0.0,exact,match,model consequence
+catch_deadline,settle;a=18,departure_s,3.40473,3.40473,0.0,exact,match,model consequence
+catch_deadline,settle;a=20,departure_s,3.46309,3.46309,0.0,exact,match,model consequence
+catch_deadline,settle;a=24,departure_s,3.55485,3.55485,0.0,exact,match,model consequence
+catch_deadline,settle;a=16;t=3.34,upward_m_s,0.087405,0.087405,0.0,exact,match,model consequence
 gaussian_correction,inner=1/4,sigma_over_radius_at_maximum,0.581490885748,0.5814908857483071,3.070876886113183e-13,numeric,match,model consequence
 gaussian_correction,inner=1/4,maximum_correction_probability,0.581763211314,0.5817632113141249,1.249000902703301e-13,numeric,match,model consequence
 gaussian_correction,inner=1/4,derivative_at_maximum,3.2834046264e-16,3.283404626396425e-16,3.575019014848473e-28,numeric,match,model consequence

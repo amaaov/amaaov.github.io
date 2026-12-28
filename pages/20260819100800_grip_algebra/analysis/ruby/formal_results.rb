@@ -1,3 +1,4 @@
+require_relative "catch_deadline"
 require_relative "formal_derivations"
 require_relative "one_bit_flip_null"
 
@@ -13,7 +14,15 @@ module GripAnalysis
     INNER_RADIUS_FRACTIONS = [Rational(1, 4), Rational(1, 2), Rational(3, 4)].freeze
 
     def rows
-      phase_rows + bernoulli_rows + first_passage_rows + gaussian_rows
+      phase_rows + bernoulli_rows + first_passage_rows + catch_rows + gaussian_rows
+    end
+
+    def catch_rows
+      CatchDeadline.rows.map do |id, metric, value|
+        measurement("catch_deadline", id, metric, value,
+          "C on descent; fixed shoulder; per-axis acceleration bound; depth and reach limits",
+          "model consequence")
+      end
     end
 
     def phase_rows

@@ -86,3 +86,7 @@ export function rotate([x,y,z,w],v){
   const cross=([a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a]
   return add(v,cross(add(cross(v),v,w)),2)
 }
+
+export function multiply([x,y,z,w],[a,b,c,d]){
+  return [w*a+x*d+y*c-z*b,w*b+y*d+z*a-x*c,w*c+z*d+x*b-y*a,w*d-x*a-y*b-z*c]
+}

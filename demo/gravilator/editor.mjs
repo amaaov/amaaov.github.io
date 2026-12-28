@@ -121,12 +121,12 @@ export function editor(show,pause,seek){
     }
     display(target)
   }
-  function add(source,note,group='Patches'){
+  function add(source,note,group='Patches',kind){
     if(group==='Generated'&&lang==='elixir') source=convert(source,lang)
     const name=({Generated:'Generated',Imports:'Import',Scenes:'Scene',Patches:'Patch'})[group]+' '+(++imported)
     examples[name]=drafts[name]=source
-    descriptions[name]={group,note}
-    collection('All')
+    descriptions[name]={group,note,family:kind}
+    collection(kind??'All')
     load(name)
   }
   scoreMenus(code,(source,file)=>add(source,'Opened '+file,'Imports'),view)

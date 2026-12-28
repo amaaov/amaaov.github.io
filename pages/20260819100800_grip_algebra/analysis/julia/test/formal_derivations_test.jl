@@ -53,10 +53,10 @@
     @test abs(numerical_scale - half.sigma_over_radius) <= step(grid)
 
     rows = formal_derivation_rows()
-    @test length(rows) == 286
+    @test length(rows) == 295
     @test Set(row.derivation for row in rows) == Set([
         "two_object_phase", "bernoulli_temporal", "one_bit_first_passage",
-        "gaussian_correction",
+        "gaussian_correction", "catch_deadline",
     ])
     @test all(!isempty(row.assumption) for row in rows)
 
@@ -118,4 +118,19 @@ end
                 one_bit_first_passage_steps(n)[count(x)+1]
         end
     end
+end
+
+@testset "continuous catch exclusions" begin
+    rows = filter(r -> r.derivation == "catch_deadline", formal_derivation_rows())
+    @test length(rows) == 9
+    @test [r.value for r in rows] == [
+        3.32097, 3.33461, 3.40684, 3.81942, 3.24859, 3.40473, 3.46309, 3.55485, 0.087405,
+    ]
+    @test_throws ArgumentError GripAnalysis.meeting_candidate(:settle, 16, 3.34)
+    @test_throws ArgumentError GripAnalysis.meeting_candidate(:unknown, 16, 334//100)
+    @test !GripAnalysis.meeting_candidate(:settle, 12, 16//5)
+    @test !GripAnalysis.meeting_candidate(:settle, 16, 334//100, 874//10000)
+    @test GripAnalysis.meeting_candidate(:settle, 16, 334//100, 87405//1000000)
+    @test !GripAnalysis.meeting_candidate(:settle, 16, 333462//100000)
+    @test GripAnalysis.meeting_candidate(:match, 16, 334//100)
 end

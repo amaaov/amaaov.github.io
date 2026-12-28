@@ -2,11 +2,7 @@ import {planePose,attitude} from '../launch.mjs'
 import {turnAt} from '../spin.mjs'
 import {defaults} from './properties.mjs'
 import {add} from './camera.mjs'
-import {quaternion} from './geometry.mjs'
-
-function multiply([x,y,z,w],[a,b,c,d]){
-  return [w*a+x*d+y*c-z*b,w*b+y*d+z*a-x*c,w*c+z*d+x*b-y*a,w*d-x*a-y*b-z*c]
-}
+import {multiply,quaternion} from './geometry.mjs'
 
 export function transform(mesh,t,period){
   const {keys=[],options}=mesh
@@ -31,7 +27,9 @@ export function solid(item,type,t,period,color,at,u=0,parent){
     rotation[1]+=o.flutter*420*Math.sin(u*6*Math.PI)
     rotation[2]+=o.flutter*260*Math.sin(u*4*Math.PI)
   }
-  const local=item.lever&&!item.controlled?attitude(item,t,period,turns):o.plane&&!item.controlled
+  const local=item.retained?planePose(o.plane,o.angle+180+360*(turns%1))
+    :item.lever&&!item.controlled?attitude(item,t,period,turns)
+    :o.plane&&!item.controlled
     ?planePose(o.plane,360*(turns%1)+(o.style==='flat'?-90:0))
     :quaternion(add(rotation,o.spin,t/100))
   const orientation=parent?multiply(parent,local):local

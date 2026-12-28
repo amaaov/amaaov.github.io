@@ -2,7 +2,7 @@
 
 These conclusions apply to the declared scenarios in `scenarios.csv`. They do not calibrate the model against a performer. The assumptions and proofs for the formal battery are recorded in [`../FORMAL_DERIVATIONS.md`](../FORMAL_DERIVATIONS.md).
 
-Ruby and Julia each calculate a 286-row formal battery: 147 phase measurements, 64 Bernoulli snapshot measurements, 66 one-bit first-passage expectations, and 9 Gaussian correction-band measurements. All 277 rational rows matched exactly across the two implementations, and all nine Gaussian rows matched within tolerance `1e-10`. This is an implementation check under shared assumptions, not independent evidence for those assumptions.
+The [formal comparison](formal_derivation_crosscheck.csv) matched all 295 rows. The [nine catch measurements](../studies/catch-deadline.md) bring the exact comparisons to 286. The nine Gaussian comparisons use a tolerance of `1e-10`. All results depend on the stated model assumptions.
 
 ## Exact algebra
 

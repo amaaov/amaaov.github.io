@@ -75,14 +75,14 @@ The [inverse](checks/flight_inverse.py) reports guaranteed and possible location
 
 ## Q74. What can one camera frame recover?
 
-Change the observation model. In [Gravilator](../../../../demo/gravilator/index.html) compare the 448 supplied examples at 239,063 simulated ticks. Give the observer the period, prop count, a marked start and a consistent index for each prop in declaration order. This partitions the examples into 189 groups before sampling. The task is to preserve every distinction available from the full record of the chosen kind within each group. A single fixed set of ticks must work for every candidate in the group. The holder test uses the identifiers as written, so a change of spelling alone can distinguish two records. The chosen set may differ between groups.
+Change the observation model. In [Gravilator](../../../../demo/gravilator/index.html) compare the 469 supplied examples at 247,171 simulated ticks. Give the observer the period, prop count, a marked start and a consistent index for each prop in declaration order. This partitions the examples into 193 groups before sampling. The task is to preserve every distinction available from the full record of the chosen kind within each group. A single fixed set of ticks must work for every candidate in the group. The holder test uses the identifiers as written, so a change of spelling alone can distinguish two records. The chosen set may differ between groups.
 
 | Reading at each tick | Classes across groups | Examples alone in their class | Largest minimum sample count |
 |---|---:|---:|---:|
-| Occupancy sign | 320 | 286 | 5 |
-| Number held | 328 | 300 | 3 |
-| Held bit for each prop | 330 | 304 | 2 |
-| Holder identifier or free for each prop | 335 | 313 | 2 |
+| Occupancy sign | 327 | 291 | 5 |
+| Number held | 335 | 305 | 3 |
+| Held bit for each prop | 337 | 309 | 2 |
+| Holder identifier or free for each prop | 342 | 318 | 2 |
 
 Consider the 19 examples with six props and a 600-tick period. The sign gives 18 classes, even after watching the whole loop. Ticks 20, 45, 60, 125 and 292 preserve all 18. The count at ticks 60, 142 and 174 distinguishes all 19. Two labelled snapshots at 63 and 198 suffice. A single holder reading at tick 143 distinguishes all 19 when the simulator's holder names are available. Each tick lasts 0.01 seconds. These sample counts are minimal in this group.
 

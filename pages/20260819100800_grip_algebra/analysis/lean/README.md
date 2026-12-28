@@ -1,10 +1,12 @@
 # Siteswap and Holding Topology in Lean
 
-This library formalizes periodic schedules, labelled retention, and deadlines for returning to contact. It accompanies [Holding Topology](../../../20260819100800_grip_algebra.md) and [the analytic derivations](../FORMAL_DERIVATIONS.md). Its scope is the finite model described below.
+This library formalizes periodic schedules, labelled retention, and deadlines for returning to contact. It accompanies [Holding Topology](../../../20260819100800_grip_algebra.md) and [the analytic derivations](../FORMAL_DERIVATIONS.md). The core library covers the finite model below and general statements about admissible histories.
 
 [Coordination](Juggling/Coordination.lean) connects a three-object edit to the times when the other two disagree. For any positive inventory the independent-choice test for the mixed sign requires a persistent label of each kind. The remaining theorems use integer counts and durations. They include the pooled margin bound with its equality case, the two-slot reduction and the budget inequalities for a cascade, release displacement and cyclic runs. The [theory map](../studies/verification.md) distinguishes those proofs from the continuous-time arguments and [remaining work](../studies/backlog.md).
 
 [CatchAge](Juggling/CatchAge.lean) represents one exchange by adding a release of age zero, removing one interval and incrementing all survivors. It proves finite identities for the mean, the second moment and the entire tail distribution, including the boundary corrections when ages do not close. [The study](../studies/return-order.md) gives the release-to-catch interpretation, the counting argument and the separate limits of finite evidence.
+
+[CatchDeadline](Juggling/CatchDeadline.lean) proves persistence of impossibility under prefix extension, the observation criterion, relational composition and invariance under an independent passive holder. The [separate Mathlib checks](../studies/checks/CatchDeadline.lean) cover the real inequalities and a boundary in vertical speed. See the [proof scope and commands](../studies/catch-deadline.md#proof-scope-and-reproduction).
 
 ## Check the proofs
 

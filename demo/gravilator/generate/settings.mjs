@@ -1,3 +1,5 @@
+import {recoveries} from '../recovery-examples.mjs'
+import {gestures} from '../hand-examples.mjs'
 import {types,sizes,counts,orders,exactMix} from './score.mjs'
 import {bodyTurns} from '../turn-examples.mjs'
 import {poiRoutes,poiChoices,turns} from '../cascades.mjs'
@@ -19,10 +21,25 @@ function choices(){
   return {}
 }
 
+function petalSizes(id){
+  const text=$(id).value.trim()
+  if(text)return text.split(/[,\s]+/).map(x=>Number(x)/100)
+}
+
 export function settings(shuffle){
   const pattern=$('drawPattern').value
+  const seed=$('seed').value
+  if(pattern==='petals')return {pattern,seed,drive:$('flowerDrive').value,kind:$('flowerKind').value,spin:$('flowerSpin').value,
+    petals:Number($('petals').value)||undefined,plane:$('flowerPlane').value,
+    radii:petalSizes('flowerSizes'),wave:$('flowerWave').valueAsNumber/100,
+    left:$('leftKind').value==='off'?undefined:{kind:$('leftKind').value,spin:$('leftSpin').value,
+      petals:Number($('leftPetals').value)||undefined,radii:petalSizes('leftSizes')}}
+  const approach=$('approach').value
+  if(pattern==='recovery')return {pattern,seed,route:$('restartRoute').value,floor:$('landingSurface').value}
+  if(pattern==='hands')return {pattern,seed,approach,route:$('handRoute').value}
+  if(pattern==='cascade')return {pattern,seed,route:$('cascadeRoute').value,timing:$('catchTime').value}
   if(pattern==='poi'||pattern==='turn')return {pattern,seed:$('seed').value,
-    route:$(pattern==='turn'?'turnRoute':'poiRoute').value,
+    approach,route:$(pattern==='turn'?'turnRoute':'poiRoute').value,
     spins:[...$('spinChoices').querySelectorAll('select')].map(el=>el.value)}
   return {
     pattern,temperature:Number($('temperature').value),hold:$('drawHold').value,
@@ -75,21 +92,38 @@ function spinInputs(){
   }))
 }
 
-function spinSettings(active){
+export const collections={petals:'Spins',cascade:'Cascades',turn:'Body turns',hands:'Hands',recovery:'Recovery'}
+const prompts={
+  petals:'Try 4 petals against 3. Enter one hand radius or a list in petal order. Leave blank for a random radius. Depth moves the orbit out of its plane.',
+  recovery:'Drop three balls. Choose how to restart and what catches the fall. Any uses the seed to choose.',
+  hands:'Vary the tempo and leading hand. Grip keys set the path between catches and throws.',
+  cascade:'Early adds time in hand. Late catches lower with less time to drive. The drive limit screens the prescribed swing.'
+}
+
+function spinSettings(active,pattern){
+  const custom=Object.hasOwn(prompts,pattern)
+  const special=custom||active
+  for(const label of document.querySelectorAll('[data-draw]'))label.hidden=label.dataset.draw!==pattern||label.hasAttribute('data-left')&&$('leftKind').value==='off'
+  $('totals').hidden=custom
+  $('generate').textContent=({petals:'Draw petals',hands:'Draw hands',recovery:'Draw recovery',cascade:'Draw poi',turn:'Draw turn'})[pattern]??'Generate'
   const body=$('drawPattern').value==='turn'
   $('turnChoice').hidden=!body
+  $('approachChoice').hidden=!body&&(pattern!=='hands'||$('handRoute').value==='Three-beat poi weave')
   $('routeChoice').hidden=!active||body
-  $('drawPattern').closest('.drawInputs').classList.toggle('poi',active)
+  $('drawPattern').closest('.drawInputs').classList.toggle('poi',special)
   for(const id of ['drawBeats','drawHold','size','propMode','temperature','numerology'])
-    $(id).parentElement.hidden=active
-  for(const id of ['drawHint','shuffle','typeCounts'])$(id).hidden=active
+    $(id).parentElement.hidden=special
+  for(const id of ['drawHint','shuffle','typeCounts'])$(id).hidden=special
   for(const id of ['spinChoices','spinCounts'])$(id).hidden=!active
-  if(!active)return
+  if(!special)return
   $('propChoices').hidden=$('carryOption').hidden=$('recipes').hidden=true
+  if(custom){$('patternHint').textContent=prompts[pattern];return}
   const {route,spins}=settings()
   const {side,height,variations}=poiChoices(body?'3':route,spins)
+  const anyTurn=body&&route==='any'
   $('totals').querySelector('summary').textContent=number(variations)+' spin assignment'+(variations===1?'':'s')+
     (variations===1?' · fixed':' · seeds 1–'+number(variations))
+  if(anyTurn)$('totals').querySelector('summary').textContent=bodyTurns.length+' sequences × '+number(variations)+' spin assignments'
   $('patternHint').textContent=body?'Each prop keeps its signed flight turns in the room. Any spin offers ±0.5, ±1, ±1.5 or ±2. Check clearance after changing spins.':height?'Wallplane half turns. Up and Down follow the head relative to the handle.':
     (side?'Side plane. Positive turns go forward.':'Wallplane. Positive turns go anticlockwise in front view.')+
     ' Each poi keeps its turns per flight. Any spin includes both signs of 0.5, 1, 1.5 and 2.'
@@ -99,8 +133,8 @@ function update(){
   const pattern=$('drawPattern').value,mode=$('propMode').value
   $('drawError').textContent=''
   const spins=pattern==='poi'||pattern==='turn'
-  spinSettings(spins)
-  if(spins)return
+  spinSettings(spins,pattern)
+  if(spins||Object.hasOwn(prompts,pattern))return
   $('size').hidden=mode==='exact'
   $('mixTotal').hidden=mode!=='exact'
   $('sizeLabel').htmlFor=mode==='exact'?'mixTotal':'size'
@@ -124,10 +158,34 @@ function update(){
 }
 
 export function setup(){
+  for(let n=2;n<=8;n++)$('petals').add(new Option(n,n))
+  for(const [a,b] of [['flowerKind','leftKind'],['flowerSpin','leftSpin'],['petals','leftPetals']])
+    for(const option of $(a).options)$(b).add(option.cloneNode(true))
+  $('leftKind').oninput=update
+  for(const id of ['flowerSizes','leftSizes','flowerWave','petals','leftPetals'])
+    $(id).oninput=()=>$('drawError').textContent=''
+  for(const [id,name] of recoveries)$('restartRoute').add(new Option(name,id))
+  for(const name of gestures.keys())$('handRoute').add(new Option(name,name))
+  const patterns=Object.keys(collections)
+  for(const button of document.querySelectorAll('[data-family]'))button.addEventListener('click',()=>{
+    const pattern=patterns.find(k=>collections[k]===button.dataset.family)
+    if(!pattern&&!patterns.includes($('drawPattern').value))return
+    $('drawPattern').value=pattern??'free'
+    $('drawPattern').dispatchEvent(new Event('input'))
+  })
   for(const [route,title] of poiRoutes)$('poiRoute').add(new Option(title,route))
+  $('turnRoute').add(new Option('Any sequence','any'))
   for(const {name} of bodyTurns)$('turnRoute').add(new Option(name.replace('backward to forward','4 stages'),name))
   $('drawPattern').addEventListener('input',spinInputs)
-  $('turnRoute').oninput=update
+  $('turnRoute').oninput=$('handRoute').oninput=update
+  $('example').addEventListener('change',()=>{
+    const name=$('example').value
+    if(gestures.has(name))$('handRoute').value=name
+    if(bodyTurns.some(t=>t.name===name))$('turnRoute').value=name
+    if(name.startsWith('Poi 4 · wallplane 53 ·'))$('cascadeRoute').value='53h'
+    else if(name.startsWith('Poi 3 ·'))$('cascadeRoute').value='3'
+    update()
+  })
   spinInputs()
   $('poiRoute').oninput=()=>{spinInputs();update()}
   $('spinChoices').oninput=update

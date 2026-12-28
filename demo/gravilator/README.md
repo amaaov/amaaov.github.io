@@ -39,6 +39,244 @@ shuffle, then uses the selected motion settings with Free numerology. A shuffle 
 return the original order. To replay a seeded shuffle, start from the
 same input order.
 
+### Draw within a collection
+
+Choose a collection and use the button at the top. Open the arrow beside it
+to lock parameters or enter a seed. Each draw opens a separate editable
+score in that collection. Select an earlier draft to go back.
+
+- Spins → Draw petals combines one hand orbit with a rotating poi, club,
+  ring or pipe. Choose 2–8 petals, inspin or antispin and a plane.
+  With hand direction D = ±1 and petal count N, the prop turns
+  D × (1 + N) for inspin or D × (1 − N) for antispin. Edit the hand's
+  `circle` in metres and the two `angle` values in degrees to reshape
+  and rotate the trace. Paths shows both curves. Trails follows the poi
+  head or the centre of the rigid prop. For a held club, ring or pipe,
+  specify `angle`, a plane and nonzero turns to spin around the grip.
+  The grip is on the club handle, the ring rim or the end of the pipe.
+- Cascades → Draw poi offers a three-poi cascade and two versions of
+  `53`. Continuous assigns a direction to each poi. Reverse in hand
+  assigns +0.5 to the three and −0.5 to the five. Watch the braking
+  and return labels as the signed angular speed passes through zero.
+  Keep the same seed and switch Catch between Early, Standard and Late.
+  The release grid stays fixed. Early shortens the flight by 0.03 s for
+  `3` or 0.02 s for `53`. Late adds the same amount, lowering the catch
+  and shortening the dwell. See [Drive, support and limits](#drive-support-and-limits).
+- Body turns → Draw turn samples a sequence and signed spins. Choose a
+  specific sequence to vary the spins alone.
+- Hands → Draw hands varies the tempo and leading hand of a chosen
+  sequence or picks one of the [hand studies](#hand-paths).
+
+### Driven flowers
+
+In Spins, open Inspin flower or Antispin flower. Each loop starts
+from rest, reaches a steady angular rate and brakes to rest. Draw
+petals with the same seed to compare Arm and torso (`drive: :body`)
+and Lock torso (`drive: :arm`). The first leans the upper body with the
+wrist. The second keeps the shoulders in place. Both preserve the
+prop path. The two uniform geometry examples retain the constant-rate
+construction for comparison.
+
+The two rotating radii specify the target centre. The [drive](drive.mjs)
+differentiates this path in seconds. With centre acceleration a and
+downward gravity vector g, the required applied force is F = m(a − g).
+A poi cord can only pull. Its grip is one length from the head along F,
+so the actual hand path can leave the nominal circle and even its plane.
+Forces shows weight and tension. A rigid grip stays on the hand circle.
+With r from grip to centre, its couple is Iα + r × F, using a thin hoop
+for a ring and a uniform rod for a pipe or club. The grip readout gives
+the signed component along the spin axis.
+
+Shoulder load is the magnitude of the grip couple plus the moment of F
+about the shoulder. It excludes the arm's own weight and inertia.
+This inverse calculation estimates the effort required by the chosen
+path. It does not predict muscle forces, fatigue or whether an edited
+path is achievable. Use a pendulum scene to let the poi swing freely.
+
+### Two hands, unequal radii and depth
+
+Open Spins → Draw petals. Set Right prop to Poi, Right petals to 4
+and Right spin to Antispin. Pick Ring, 3 and Inspin for the left hand.
+Try Front, seed 23, right radii `13, 7, 11, 8`, left radius `9` and
+depth wave `3.5`. The draw panel uses centimetres. Turn on Paths and
+Forces, then orbit the view to see the motion normal to the plane.
+
+Each hand completes one orbit during the same start, cruise and brake.
+Four alignments against three make a 4:3 rhythm in loop phase. Varying
+radius alone changes the shape, not the clock. Each side can have 2–8
+petals. Leave Left prop off for a solo. One number sets all radii. A
+list sets them in order and chooses the count when it is unspecified.
+
+Scores use metres. Each hand has a `circle` and may have a `radii` list
+starting at that value. List entries give the nominal hand radius at
+each alignment. The projected centre then lies one additional lever
+or cord length outward. A seventh-degree blend joins adjacent radii
+with zero first, second and third derivatives at the joins. A signed
+`wave` adds sinusoidal displacement normal to the plane. Its velocity
+and acceleration enter the same force calculation as the radial change.
+A flexible grip can move away from the nominal radius.
+
+The generator searches a short list of lateral and vertical placements.
+If none passes, the editor keeps the previous score. Reduce the sizes,
+change the plane or choose closer rhythms. Manual edits never move
+anchors automatically. Both paths use the same [clearance check](clearance.mjs).
+The model allows a shoulder-to-grip distance of 0.10–0.695 m and
+limits wrist and elbow displacement to 6 m/s between ticks, with a
+rounding allowance. These are simulation settings, not measured human
+limits. One retained prop occupies each active hand.
+
+The check requires a separating projection for the swept capsules
+between adjacent 0.01 s samples. It tests opposite arms and equipment,
+cords, wrists and forearms against the body, and props against the
+floor and body. A ring also has a thin bounding slab. A prop can touch
+its own grip. The nearest 10.5 cm of that forearm is excluded for the
+handle and cord, but the poi head is tested against the full forearm.
+The test can refuse a near miss. It covers the linear sweep of these
+proxies, not the exact curved mesh motion between samples, attached
+decorations or all anatomical joint limits.
+
+From `demo`, run `npm run verify:flowers` with Z3 on PATH. The
+[solver checks](../../pages/20260819100800_grip_algebra/analysis/studies/checks/flowers.mjs)
+prove real-arithmetic properties of timing, interpolation, 3D acceleration,
+force balance, two-link reach, quantization and swept separation.
+The file separately enumerates all count and spin pairs for a fixed
+club/ring fixture. The [runtime tests](tests/duet.test.mjs) compare
+rendered grips and numerical accelerations and exercise rejected scores.
+The proofs concern the mathematical model. They do not establish full
+equivalence of JavaScript floating-point execution, UI or rendering.
+
+For related work see [VisualSpinner3D](https://infiniteperplexity.github.io/visual-spinner-3d/)
+for multi-prop hybrids and DrexFactor on
+[polyrhythm hybrids](https://drexfactor.com/weirdscience/2013/04/25/linear_extension_companion)
+and [toroids](https://drexfactor.com/weirdscience/2014/05/13/mathematical_approach_classifying_poi_patterns_using_trigonometry_model_toro).
+The depth wave translates a fixed plane. A toroid with a continuously
+rotating plane would require a different orientation law.
+
+### Catch preparation
+
+Open Hands → Backcrosses. Select ⅒× speed. In Scene choose Scene →
+Catch preparation. Compare Prepared with Late (advanced) five ticks
+before the first catch, at 0.37 s. The same choice is available when
+drawing a hand study or body turn. It has no effect on a retained weave.
+
+Prepared is the default. The wrist starts matching the predicted grip
+velocity up to 0.21 s before contact in keyed throws and 0.19 s in
+body turns. The under-leg path reserves room for the lifted knee.
+Late (`approach: :late`) leaves at most 0.09 s for the final approach.
+This changes preparation, not the scheduled catch time. The Early and
+Late options in Cascades change flight duration instead.
+
+The planner shortens the transition where the neighbouring key, guided
+poi stroke or sampled shoulder reach leaves less room. It aims to stay
+within 0.675 m of the shoulder. This is a soft target. Positions specified
+by the score remain fixed even when an edited route exceeds reach.
+Both modes follow the same ballistic flight. No random tremor is added.
+During playback the figure and the moving props use the same fractional
+tick for these throws when collision response is off. Step and the
+holding strip retain the 0.01 s clock.
+
+The [approach checks](../../pages/20260819100800_grip_algebra/analysis/studies/checks/approach.mjs)
+cover the contact and key joins, the jerk cost of an isolated velocity
+correction and a bounded comparison of the two modes. From `demo`, run
+`npm run verify:approach` with Z3 available. The [motion tests](tests/approach.test.mjs)
+measure the third difference of wrist and elbow positions across a loop.
+This is a kinematic measure of smoothness. The model does not estimate
+muscle recruitment or joint stress.
+
+### Full drop and recovery
+
+Open Recovery and press Play. Jump to Drop, Floor, Pick up or Restart.
+In Foot lift to cascade, Roll, Lift and Kick show the transfer at the
+feet. Try ¼× speed and orbit the view to see the clearance. Draw recovery
+chooses a restart and surface from the seed. Pick either or both in
+Generation settings, or edit the current score in Scene → Scene.
+
+- Stand then cascade collects A, B and C, straightens and throws A.
+- Cascade while rising throws A from lower down while the torso is
+  still moving. Both routes use the same release and pickup times.
+- Foot lift to cascade collects A and B by hand. The left shoe rolls C
+  to the right shoe. The toe scoops C up and the knee lifts. At 8 s the
+  right foot releases C towards the left hand. A launches at 8.4 s,
+  C arrives at 8.8 s and leaves the left hand again at 9.2 s.
+
+Use `recovery: :stand`, `:rise` or `:foot` with the supplied 12 s
+three-ball rig. The compiler builds the repeated crossing throws, three
+misses and pickup events. The ground is y = 0. A ball on the floor,
+bouncing or rolling against a shoe counts as free. A ball carried on the
+foot counts as held from 7.75 s to 8 s. The three balls remain active
+throughout, so the floor interval reads α. The scheduled arrivals include
+the time on the ground. The two-ball hand uses separate ball centres.
+
+The following floor choices apply to these missed throws only. They are
+illustrative parameters. The prescribed hand and shoe paths take over
+at pickup. General collision response is disabled for this score.
+
+- `floor: :mat` stops each ball on impact.
+- `floor: :spring` rebounds vertically at 36% of the incoming speed per
+  impact. Rebound speeds at or below 0.04 m/s are discarded.
+- `floor: :viscous` slows the descent over the last 0.15 m with linear
+  drag at 48/s and a rigid base. Horizontal travel ends at the planned
+  impact location. There is no buoyancy or fluid simulation.
+
+For a future water, liquid or gas study, specify the volume occupied by
+the medium separately from the contact surface. Measure sinking or
+floating, drag on entry and exit, drift before pickup and whether the
+planned grip can still reach the ball. A drifting target requires
+replanning the pickup.
+
+The [recovery checks](../../pages/20260819100800_grip_algebra/analysis/studies/checks/recovery.mjs)
+cover ballistic endpoints, bounce and drag bounds, the double grip and
+the overlapping foot and hand throws. Run `npm run verify:recovery` from
+`demo`. The reach and full-loop distance tests sample the motion.
+The model prescribes balance and foot contact. It does not solve friction,
+ground reaction forces or every possible body collision.
+
+### Hand paths
+
+In Hands, try Mills Mess and step through the six beats. The hands
+exchange levels while the three balls keep their identities. Compare
+the steady cross in Cross-hand cascade with the opposing levels in
+Under hand and Over hand. The three-beat weave moves both hands across
+the body with two retained poi. Factory carries a ball across the top
+and drops it from rest. Under leg times the knee lift to the release. Compare Behind the back
+and Behind the head with Back under shoulder, where the hand sweeps
+around the side before throwing from behind the torso.
+
+For Froggy cascade (`fold: 1`), press 3 in the viewport. The torso
+folds forward about the hips. The wrists pass between the bent legs
+and throw on the rear side (+Z). Press 1 to look along the throws'
+depth axis. Draw hands can mirror this sequence and change its tempo.
+The named paths are motion studies. In particular, Seb’s Mess study
+reverses and vertically reflects the Mills sequence as an approximation.
+
+In Scene select a plain hand, seek past zero and choose Keyframe.
+Edit the new grip's position and apply. Add more keys to combine
+levels and crossings. A hand's initial position supplies the key at
+zero and closes the loop. Each later time must be distinct for that
+hand, in hundredths of a second and inside the loop.
+
+```ruby
+Gravilator.scene(duration: 2, turn: :still) do
+  hand :L, at: [-0.3,1.3,-0.3]
+  hand :R, at: [0.3,1.3,-0.3]
+  grip :L, at: 1, position: [0.2,1.5,-0.4]
+  grip :R, at: 1, position: [-0.2,1.2,-0.3]
+  ball :A, hand: :L
+  ball :B, hand: :R
+end
+```
+
+Grip keys use quintic interpolation in body coordinates. Adjacent spans
+share position, velocity and acceleration. For ball throws
+the wrist matches the incoming and outgoing ballistic velocities in
+room coordinates. A local correction on either side of contact preserves
+the keyed positions, including at the seam. The elbow follows the
+shoulder and wrist with two 0.35 m segments within reach.
+Grip keys exclude release points, circle drives, simulated pendulums
+and diabolo sticks on the same hand. Use `turn: :still` for a standing
+figure with L and R hands. Add `raised: 1` for knee lifts.
+The paths do not enforce joint limits or full body clearance.
+
 ### Direct a draw
 
 Try Siteswap sequence, 8 beats, Exact mix, 2 balls and 1 club. Set
@@ -529,7 +767,7 @@ The [checks](tests/siteswaps.test.mjs) compare schedules up to rotation,
 hand exchange and repetition, verify catches and compare time in hand
 against Holding Calculator at 25% dwell.
 
-The 448 scores include [33 body turns](turn-examples.mjs), [66 cascade studies](cascades.mjs), [17 spin studies](spin-examples.mjs), 59 new siteswap scores, [nine equipment scenes](equipment-examples.mjs),
+The 469 scores include [three recoveries](recovery-examples.mjs), [16 hand studies](hand-examples.mjs), [33 body turns](turn-examples.mjs), [66 cascade studies](cascades.mjs), [19 spin studies](spin-examples.mjs), 59 new siteswap scores, [nine equipment scenes](equipment-examples.mjs),
 [five material studies](material-examples.mjs),
 seven starting examples, [24 poi experiments](poi-examples.mjs),
 [216 passing studies](studies.mjs) and [12 extreme ensembles](extremes.mjs).
@@ -1005,6 +1243,7 @@ rates. Each of three ramps blends rates a and b with
 integrates to `u³(1 − u/2)` before scaling by the rate difference.
 The angular acceleration vanishes on the hold side of each endpoint.
 Flight with angular drag can have a different acceleration there. The two interior rates are 0.8 and 1.2 times a common rate
+(0.95 and 1.05 for reversals)
 determined by this integral. These factors shape the example. They are
 not measurements. The hand follows a corrected circle. At each event
 the grip velocity equals ballistic centre velocity minus the rotational
@@ -1021,6 +1260,20 @@ or a measurement of wrist effort. See OpenStax on
 [circular motion](https://openstax.org/books/university-physics-volume-1/pages/4-4-uniform-and-nonuniform-circular-motion)
 and [torque](https://openstax.org/books/college-physics-2e/pages/10-section-summary).
 
+The standard poi cascades advance the hand phase by 18° so the grip
+catches below its release height. The controlled cascade and `53`
+scores set `max_drive: 150` on half-turn poi. This is an editable
+study limit in m/s², chosen to admit the generator's timing range.
+It is not a measured human capability. For a fixed vertical plane,
+the compiler samples at least 64 intervals per hold, at most 5 ms
+apart. The required tangential hand acceleration is
+`−g sin(θ) − Lα`. A taut cord can only pull, so radial hand acceleration
+cannot exceed `g cos(θ) + Lω²`. The peak magnitude using the tangential
+component and the negative part of this radial bound is a lower bound.
+The compiler rejects scores above the specified limit. A pass cannot
+establish that the animated hand supplies that acceleration throughout
+the hold. The guide also requires release before another guided catch.
+
 [Local support](stroke.mjs) prescribes a positive pull `m L ω₀²` using
 the angular speed at the nearest release or catch. With cord vector C
 from grip to head, the required head acceleration is `g − ω₀² C`.
@@ -1028,7 +1281,8 @@ Five-point quadrature integrates it twice from the boundary. Subtract C
 to recover the hand position. The interval lasts at most 60 ms, limited
 also by angular speed, the ramp and adjacent hand events. Pull appears
 only there. Quintic Hermite corrections join the orbit over at most
-34 ticks per end. The corrections match the position and numerical
+34 ticks per end. A reversal reserves up to one twelfth of the dwell for
+local support at each end and limits the orbit correction to 18 ticks. The corrections match the position and numerical
 estimates of slope and curvature at the edge of local support.
 A smoother acceleration profile can require a higher peak hand speed.
 That middle interval and the airborne midpoint remain kinematic models.

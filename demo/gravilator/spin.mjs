@@ -1,6 +1,7 @@
+import {shoulderLoad} from './drive.mjs'
 import {fail} from './language.mjs'
 import {rotate} from './space/geometry.mjs'
-import {planePose,prepareLaunch,segment} from './launch.mjs'
+import {planePose,prepareLaunch,segment,gripRadius} from './launch.mjs'
 
 export const radiusAt=(o,turns,length)=>
   rotate(planePose(o.plane,(o.angle??0)+360*turns),[0,-length,0])
@@ -27,6 +28,8 @@ export function orbitTurns(o,t,period){
 
 export function prepareSpin(scene,p){
   const o=p.options, flights=p.flights
+  if(o.max_drive!==undefined&&(!flights.length||o.style!=='no_beat'))
+    fail(p.line,'Set a drive limit on a thrown no-beat poi.')
   if(!['ball','club','pipe','ring'].includes(p.kind)&&!p.controlled){
     for(const f of flights) if([f.turns,f.launch,f.tilt,f.extra,f.depth].some(x=>x!==undefined)) fail(f.line,'Use spin and flutter on soft props.')
     return
@@ -48,7 +51,15 @@ export function prepareSpin(scene,p){
     timing(o,scene.period,p.line)
     if(flights.length&&o.stop!==undefined) fail(p.line,'Use stop on a retained poi or its hand.')
   }
+  if(!p.controlled&&o.angle!==undefined&&(flights.length||!o.plane||!o.turns||p.offset?.some(Boolean)))
+    fail(p.line,'Use angle for a retained spinning grip with a plane, turns and no offset.')
   if(!flights.length){
+    if(!p.controlled&&o.angle!==undefined){
+      p.retained=true
+      p.lever=gripRadius(p.kind,o)
+      p.netTurns=o.turns
+      if(!Number.isInteger(o.turns))scene.finite=true
+    }
     if(p.controlled&&!Number.isInteger(orbitTurns(o,scene.period,scene.period))) scene.finite=true
     return
   }
@@ -68,7 +79,8 @@ export function prepareSpin(scene,p){
 // One signed phase, including catch and carry. Before the first release,
 // use the preceding cycle. This also covers a flight crossing tick zero.
 export function turnAt(p,t,period){
-  if(!p.flights.length) return p.controlled?orbitTurns(p.options,t,period):0
+  if(p.driven)return p.driven(t).phase
+  if(!p.flights.length) return p.controlled||p.retained?orbitTurns(p.options,t,period):0
   const current=p.flights.findLast(f=>f.at<=t)
   const f=current??p.flights.at(-1)
   const elapsed=t-f.at+(current?0:period)
@@ -86,7 +98,7 @@ export function spinLabel(scene,p,t){
   const plane=o.plane??'front'
   let label=''
   if(o.style==='flat'||o.style==='flat_front') return o.style.replace('_',' ')
-  if(p.lever){
+  if(p.lever&&!p.retained){
     const {f,u}=segment(p,t,scene.period)
     const held=u>0||t===(f.at+f.duration)%scene.period
     label=(o.style==='no_beat'?'no-beat':'guided')+' · '
@@ -102,28 +114,35 @@ export function spinLabel(scene,p,t){
       const late=(1-u)*f.carry<=(f.driveTicks??f.ramp)
       const early=u*f.carry<=(f.catchTicks??0)
       const force=late?f.driveForce:early?f.catchForce:undefined
+      if(f.reversal)label+='reversal · '+(speed*f.turns>0?'incoming':'return')+' '+speed.toFixed(1)+' rad/s · '
       label+=late?'drive':early?'catch':f.steer?'steering':'carry'
       const radius=p.controlled?p.length:p.lever
       label+=' · rω² '+(radius*speed**2).toFixed(1)+' m/s² · dω/dt '+alpha.toFixed(1)+' rad/s²'
       if(p.controlled&&!f.steer) label+=' · τeff '+(p.mass*radius**2*alpha).toFixed(2)+' N·m'
+      if(f.demand!==undefined)label+=' · min peak drive '+f.demand.toFixed(1)+' m/s²'
       if(force!==undefined) label+=' · pull '+force.toFixed(2)+' N'
     }
   }
-  if(p.controlled&&!p.flights.length){
+  if((p.controlled||p.retained)&&!p.flights.length){
     const paused=x=>x?.stop!==undefined&&t>=tick(x.stop)&&t<tick(x.resume??Infinity)
     if(paused(h)) label='hand stopped'
     if(paused(o)) label+=(label?', ':'')+'cord stopped'
     if(h&&!h.stop&&!o.stop&&(h.plane??'front')===plane){
       if(o.turns===h.turns && o.turns && h.circle*2===p.length &&
           Math.abs((o.angle??0)-(h.angle??0))%360===180) label='midpoint isolation'
-      if(Math.abs(h.turns)===1 && Number.isInteger(o.turns) && Math.abs(o.turns)>1){
+      if(Math.abs(h.turns)===1 && Number.isInteger(o.turns) && o.turns!==0&&o.turns!==h.turns){
         const n=Math.abs(o.turns-h.turns)
         label=(o.turns*h.turns>0?'inspin':'antispin')+' · '+n+(n===1?' petal':' petals')
       }
     }
-    if(!label) label=h&&(h.turns||h.after&&t>tick(h.resume))?'moving hand':'fixed hand'
+    if(!label)label=scene.grips.has(p.hand)||h&&(h.turns||h.after&&t>tick(h.resume))?'moving hand':'fixed hand'
   }
   if(!label&&o.turns===undefined&&!p.flights.some(f=>f.turns)) return ''
+  if(p.driven){
+    const frame=p.driven(t)
+    const load=p.controlled?'pull '+frame.tension.toFixed(2)+' N':'grip torque '+frame.torque.toFixed(2)+' N·m'
+    return [label,plane,frame.stage,load,'shoulder load '+shoulderLoad(scene,p,t,frame).toFixed(2)+' N·m'].join(' · ')
+  }
   const origin=p.lever?turnAt(p,0,scene.period):0
   const n=Number((turnAt(p,t,scene.period)-origin).toFixed(2))
   let view=o.plane??(p.controlled?'front':'')

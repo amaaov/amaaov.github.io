@@ -100,6 +100,6 @@ end
 function formal_derivation_rows()
     return vcat(
         formal_phase_rows(), formal_bernoulli_rows(),
-        formal_first_passage_rows(), formal_gaussian_rows(),
+        formal_first_passage_rows(), formal_catch_rows(), formal_gaussian_rows(),
     )
 end

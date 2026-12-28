@@ -4,6 +4,7 @@ import {handAt} from '../model.mjs'
 import {parse,rewrite} from '../language.mjs'
 import {compile} from '../compiler.mjs'
 import {manipulator} from './tools.mjs'
+import {pivot} from '../pendulum.mjs'
 import {transform} from './world.mjs'
 import {description,buildFields} from './fields.mjs'
 
@@ -33,7 +34,7 @@ export function inspector(space,render,pause,scene,time,seek){
     $('toolHint').textContent=({scene:'Select an object in the view',hand:'Move the grip along an axis',
       source:'Move the emitter or edit the source fields',diabolo:'Move either stick by selecting its hand',
       light:'Direction follows the light rays',poi:'Move the hand or rotate and scale the head',toss:'Edit flight and release times below'})[row[0]]??'Drag a coloured axis or edit the fields'
-    $('insertKey').hidden=!['mesh','key'].includes(row[0])
+    $('insertKey').hidden=!['mesh','key','grip','hand'].includes(row[0])
     $('removeObject').disabled=!index
     read=buildFields($('fields'),row,scene())
     $('sceneStatus').textContent='Apply writes this selection to your score.'
@@ -49,7 +50,7 @@ export function inspector(space,render,pause,scene,time,seek){
     const keys=$('keys')
     keys.replaceChildren()
     rows.forEach(([kind,id,o],i)=>{
-      if(kind!=='key') return
+      if(!['key','grip'].includes(kind)) return
       const btn=document.createElement('button')
       btn.textContent='◆ '+id+' · '+o.at+' s'
       btn.setAttribute('aria-label',id+' key at '+o.at+' s')
@@ -112,7 +113,7 @@ export function inspector(space,render,pause,scene,time,seek){
   picker.onchange=()=>{
     select(Number(picker.value))
     const [kind,,o]=rows[index]
-    if(kind==='key'||kind==='toss') seek(Math.round(o.at*100))
+    if(['key','grip','toss'].includes(kind)) seek(Math.round(o.at*100))
     else render()
   }
   $('applyObject').onclick=()=>edit([[index,read()]])
@@ -123,7 +124,7 @@ export function inspector(space,render,pause,scene,time,seek){
   }
   $('removeObject').onclick=()=>{
     const [kind,id]=rows[index]
-    const dep=kind==='mesh'?'key':scene().props.some(p=>p.kind===kind&&p.id===id)?'toss':null, changes=[[index,null]]
+    const dep=kind==='mesh'?'key':kind==='hand'?'grip':scene().props.some(p=>p.kind===kind&&p.id===id)?'toss':null, changes=[[index,null]]
     rows.forEach(([k,name],i)=>{if(dep===k&&id===name) changes.push([i,null])})
     edit(changes,[],0)
   }
@@ -169,16 +170,23 @@ export function inspector(space,render,pause,scene,time,seek){
     edit([],[...additions,[kind,id,options]],rows.length+additions.length)
   }
   $('insertKey').onclick=()=>{
-    const id=rows[index][1],m=scene().meshes.find(m=>m.id===id)
-    const t=time(),existing=rows.findIndex(([k,name,o])=>k==='key'&&name===id&&o.at===t/100)
+    const [kind,id]=rows[index],s=scene()
+    const hand=kind==='grip'||kind==='hand',key=hand?'grip':'key'
+    const t=time(),existing=rows.findIndex(([k,name,o])=>k===key&&name===id&&o.at===t/100)
     if(existing>=0){select(existing);render();return}
-    const o=transform(m,t,scene().period)
+    if(hand){
+      if(!t)return message('Edit the hand position at zero. Choose a later time to add a grip key.')
+      const position=pivot({...s,performer:null},id,t/100).map(round)
+      edit([],[['grip',id,{at:t/100,position}]],rows.length)
+      return
+    }
+    const o=transform(s.meshes.find(m=>m.id===id),t,s.period)
     for(const k in o) o[k]=o[k].map(round)
     edit([],[['key',id,{at:t/100,...o}]],rows.length)
   }
   const matches=item=>{
     const [kind,id]=rows[index]
-    return (kind==='key'?'mesh':kind)===item.type&&id===item.id
+    return (kind==='key'?'mesh':kind==='grip'?'hand':kind)===item.type&&id===item.id
   }
   return {
     lighting:s=>lamps.draft??s,

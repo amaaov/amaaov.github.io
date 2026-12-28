@@ -142,8 +142,8 @@ test('saved programs and JSON open as editable scores in the selected format',()
     }
   }
   const ex=convert(source,'elixir')
-  assert.equal(readScore(script(source,'ruby').replace('key light club ring scarf cotton paper bubble diabolo source pipe]', 'key]'),'ruby'),source)
-  assert.equal(readScore(script(ex,'elixir').replace(':key, :light, :club, :ring, :scarf, :cotton, :paper, :bubble, :diabolo, :source, :pipe]', ':key]'),'elixir'),ex)
+  assert.equal(readScore(script(source,'ruby').replace('key light club ring scarf cotton paper bubble diabolo source pipe grip]', 'key]'),'ruby'),source)
+  assert.equal(readScore(script(ex,'elixir').replace(':key, :light, :club, :ring, :scarf, :cotton, :paper, :bubble, :diabolo, :source, :pipe, :grip]', ':key]'),'elixir'),ex)
   assert.equal(readScore(ex,'elixir'),ex)
   assert.equal(readScore(source,'ruby'),source)
   assert.equal(readScore(scoreFile(ex,'ruby').replaceAll('\n','\r\n'),'ruby'),source)

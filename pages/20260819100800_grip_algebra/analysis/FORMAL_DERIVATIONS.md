@@ -215,16 +215,21 @@ C_{1/2}(u_*)\approx0.3226745688.
 
 This maximum concerns a deliberately uncalibrated geometric band. The ratio \(\sigma/R\) is not a dwell ratio, and its optimum is not an optimum juggling dwell. The Gaussian calculation remains analysis-only unless landing-error geometry and correction behavior are calibrated independently.
 
+## Catch deadlines
+
+[The catch study](studies/catch-deadline.md) gives the score, kinematic hypotheses and proof of the displacement and braking bounds. Eight `departure_s` rows compare the feasible end of a 10 µs bracket. The `upward_m_s` row compares the sufficient end of a 0.000005 m/s bracket for vertical speed at the same hand position and time. The two programs check complementary implications. Ruby supplies paths and Julia excludes the opposite end of each bracket over all descending meeting times.
+
 ## Executable measurement contract
 
-Ruby and Julia each construct the same 286-row formal battery:
+Ruby and Julia each construct the same 295-row formal battery.
 
-- 147 phase measurements: 21 offsets times seven metrics;
-- 64 Bernoulli measurements: fifteen shared-probability cases and one heterogeneous case, each with four metrics;
-- 66 first-passage measurements: every interior occupancy for \(n=2,\ldots,12\);
-- 9 Gaussian measurements: three inner-radius fractions times three metrics.
+- 147 phase measurements for 21 offsets and seven metrics
+- 64 Bernoulli measurements for 16 cases and four metrics
+- 66 first-passage measurements for every interior occupancy from two through twelve objects
+- 9 catch measurements for eight departures and one velocity threshold
+- 9 Gaussian measurements for three inner-radius fractions and three metrics
 
-The first 277 rows use rational arithmetic and carry canonical fraction strings. Their cross-language comparison is exact. The nine Gaussian rows are compared numerically with tolerance \(10^{-10}\). `formal_derivation_crosscheck.csv` keys every comparison by derivation, case, and metric; missing, duplicate, or altered cases cannot silently count as agreement.
+The first 286 rows use rational arithmetic and carry canonical fraction strings. Their cross-language comparison is exact. The nine Gaussian rows are compared numerically with tolerance \(10^{-10}\). `formal_derivation_crosscheck.csv` keys every comparison by derivation, case, and metric; missing, duplicate, or altered cases cannot silently count as agreement.
 
 The three generated artifacts are:
 
@@ -232,9 +237,9 @@ The three generated artifacts are:
 - `results/formal_derivations_julia.csv`;
 - `results/formal_derivation_crosscheck.csv`.
 
-An integrated run is acceptable only when both language outputs contain 286 rows and all 286 cross-check rows report `match`. This is an implementation criterion, not empirical validation.
+An integrated run is acceptable only when both language outputs contain 295 rows and all 295 cross-check rows report `match`. This is an implementation criterion, not empirical validation.
 
-The integrated run on 2026-08-23 met that criterion. `ruby run_all.rb` completed 36 Ruby tests with 2,400 assertions and 21 Julia test sets with 434 passing checks, regenerated both 286-row formal outputs, and reported 286 matching formal cross-check rows. The Julia Gaussian test also compared the half-radius analytic maximum with a 200,000-point numerical grid and located it within one grid step.
+The earlier run on 2026-08-23 covered the original four families. `ruby run_all.rb` completed 36 Ruby tests with 2,400 assertions and 21 Julia test sets with 434 passing checks, regenerated both 286-row formal outputs, and reported 286 matching formal cross-check rows. The Julia Gaussian test also compared the half-radius analytic maximum with a 200,000-point numerical grid and located it within one grid step.
 
 ## Publication boundary
 

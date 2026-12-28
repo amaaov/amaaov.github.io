@@ -1,3 +1,5 @@
+import {recoveries,recoveryScore} from './recovery-examples.mjs'
+import {gestures,handStudy} from './hand-examples.mjs'
 import {bodyTurns} from './turn-examples.mjs'
 import {cascades} from './cascades.mjs'
 import {spinExamples} from './spin-examples.mjs'
@@ -112,6 +114,17 @@ for(const {name,code,note,group,prop} of bodyTurns){
 for(const {name,code,note,mixed} of spinExamples){
   examples[name]=code
   descriptions[name]={family:'Spins',group:'Spins and poi',note,mixed}
+}
+
+for(const [mode,name,note] of recoveries){
+  examples[name]=recoveryScore(mode).code
+  descriptions[name]={family:'Recovery',group:'Full drop',note:note+' Change the landing surface in Scene.'}
+}
+
+for(const name of gestures.keys()){
+  const {code,motion}=handStudy(name)
+  examples[name]=code
+  descriptions[name]={family:'Hands',group:'Hand paths',note:motion+' · Study the grip keys in Scene.'}
 }
 
 for(const [count,word,title] of siteswaps){

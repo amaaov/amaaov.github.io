@@ -33,6 +33,36 @@
         <label>Pattern<select id="drawPattern">
           <option value="free">Free movement</option><option value="loop">Siteswap loop</option>
           <option value="sequence">Siteswap sequence</option><option value="poi">Poi spins</option><option value="turn">Body turns</option>
+          <option value="petals">Petals</option><option value="cascade">No-beat poi</option><option value="hands">Hand paths</option><option value="recovery">Drop and recover</option>
+        </select></label>
+        <label data-draw="petals" hidden>Right prop<select id="flowerKind"><option value="">Any</option>
+          <option value="poi">Poi</option><option value="club">Club</option><option value="ring">Ring</option><option value="pipe">Pipe</option>
+        </select></label>
+        <label data-draw="petals" hidden>Right petals<select id="petals"><option value="">2–8</option></select></label>
+        <label data-draw="petals" hidden>Right spin<select id="flowerSpin"><option value="">Either</option>
+          <option value="inspin">Inspin</option><option value="antispin">Antispin</option></select></label>
+        <label data-draw="petals" hidden>Right radii (cm)<input id="flowerSizes" placeholder="12 or 12, 7, 12, 7"></label>
+        <label data-draw="petals" hidden>Left prop<select id="leftKind"><option value="off">Off</option></select></label>
+        <label data-draw="petals" data-left hidden>Left petals<select id="leftPetals"></select></label>
+        <label data-draw="petals" data-left hidden>Left spin<select id="leftSpin"></select></label>
+        <label data-draw="petals" data-left hidden>Left radii (cm)<input id="leftSizes" placeholder="10 or 10, 6, 9"></label>
+        <label data-draw="petals" hidden>Depth wave (cm)<input type="number" id="flowerWave" min="0" max="15" step="0.5" value="0"></label>
+        <label data-draw="petals" hidden>Drive<select id="flowerDrive">
+          <option value="body">Arm and torso</option><option value="arm">Lock torso</option></select></label>
+        <label data-draw="petals" hidden>Plane<select id="flowerPlane"><option value="">Any</option>
+          <option value="front">Front</option><option value="side">Side</option><option value="horizontal">Horizontal</option></select></label>
+        <label data-draw="recovery" hidden>Restart<select id="restartRoute"><option value="">Any</option></select></label>
+        <label data-draw="recovery" hidden>Landing surface<select id="landingSurface">
+          <option value="">Any</option><option value="mat">Absorbing mat</option><option value="spring">Spring floor</option><option value="viscous">Viscous layer</option>
+        </select></label>
+        <label data-draw="hands" hidden>Sequence<select id="handRoute"><option value="">Any</option></select></label>
+        <label data-draw="cascade" hidden>Route<select id="cascadeRoute">
+          <option value="3">3 · Cascade</option><option value="53">53 · Continuous</option><option value="53h">53 · Reverse in hand</option>
+        </select></label>
+        <label data-draw="cascade" hidden>Catch<select id="catchTime"><option value="">Any</option>
+          <option value="early">Early</option><option value="normal">Standard</option><option value="late">Late</option></select></label>
+        <label id="approachChoice" hidden>Catch preparation<select id="approach">
+          <option value="prepared">Prepared</option><option value="late">Late (advanced)</option>
         </select></label>
         <label id="turnChoice" hidden>Sequence<select id="turnRoute"></select></label>
         <label id="routeChoice" hidden>Route<select id="poiRoute"></select></label>
@@ -95,8 +125,10 @@
     <button data-family="Siteswaps" aria-pressed="false">Siteswaps</button>
     <button data-family="Studio" aria-pressed="false" title="Props and sources">Studio</button>
     <button data-family="Spins" aria-pressed="false">Spins</button>
-    <button data-family="Cascades" aria-pressed="false">Cascades</button>
+    <button data-family="Hands" aria-pressed="false">Hands</button>
     <button data-family="Body turns" aria-pressed="false">Body turns</button>
+    <button data-family="Cascades" aria-pressed="false">Cascades</button>
+    <button data-family="Recovery" aria-pressed="false">Recovery</button>
     <button data-family="Extreme" aria-pressed="false">Extreme</button>
     <button data-family="Mixed" aria-pressed="false" title="Throws with poi">Mixed</button>
     <button data-family="Studies" aria-pressed="false">Passes</button>
@@ -141,7 +173,7 @@
         <button id="next" aria-label="Next tick">+</button>
         <output id="stamp" for="time"></output>
         <select id="rate" aria-label="Playback speed">
-          <option value=".25">¼×</option><option value=".5">½×</option>
+          <option value=".1">⅒×</option><option value=".25">¼×</option><option value=".5">½×</option>
           <option value="1" selected>1×</option><option value="2">2×</option>
         </select>
       </div>
@@ -277,7 +309,7 @@
         <p>Choose Lighting to set the key direction toward the source, fill and shadows. Add a light to adjust its color and intensity. Point and spot lights have movable markers. Direction points along the rays of a spot or directional light. Apply changes before switching selections.</p>
         <p>Scene also controls gravity, duration, trail length and camera clipping. The lens uses a 24 mm vertical sensor. Spin uses degrees per second, poi angular speed uses radians per second. Forces shows weight and cord tension on simulated pendulums. Arrow lengths use the same scale within each frame.</p>
         <p>In Studio, try Diabolo traverse for the two-stick string or Laser focus for a lens. Choose Source and + Add, select its type and apply changes. Visible switches both the emitter and its effects on or off. Select a throwable prop before adding a Toss. Use Attach to on a ball, pipe or ring to follow an earlier prop on the same hand. Throw the parent to move the whole assembly.</p>
-        <p>Meshes are scenery. Set the time, select a mesh and add a keyframe to animate position, rotation and scale. Shape affects contact geometry. The score determines grips.</p>
+        <p>At a time after zero, select a plain hand and choose Keyframe to add a grip position. Mesh keys also control rotation and scale. Shape affects contact geometry. The score determines grips.</p>
         <p>Export 3D saves visible objects, motion, camera and active directional, point and spot lights. Import the GLB in Blender to continue editing. Guides and annotations stay in this viewport.</p>
       </details>
     </section>
@@ -322,8 +354,10 @@
         <p>Declare up to 64 hands and 64 props. Each hand can serve as a passing station. A hand’s three coordinates give its catch point. Add a release point for a moving hand. Alternate its catches and throws with time between them.</p>
         <p>Give each ball its first throwing hand. Use <code>at:</code> for release time and <code>flight:</code> for flight duration. A ball’s optional <code>offset:</code> gives its displacement from either hand. Return to the starting hand by the next cycle’s first throw. A flight may cross the loop boundary.</p>
         <p>Choose <a href="README.md#cascades">Cascades</a> for poi, clubs and rings. Search for sprung to follow the gold prop across the low pass. Compare simultaneous crossings (4x,4x) with alternating returns 4. In mixed patterns, F and B give the forward or backward direction for A, B and C in order. For poi, open Generate settings and choose Poi spins to set direction by throw height or by label. Grip depth offsets a toss in metres.</p>
+        <p>Open Spins and choose Draw petals. Choose Arm and torso or Lock torso. Watch the shoulder load as the prop starts and brakes. Forces shows weight and cord pull for poi. In Hands, try Froggy cascade and press 3 in the viewport for a side view. Edit a grip key to change where a ball lands. In Cascades, compare Early and Late with the same seed. The drive limit checks a lower bound on required hand acceleration.</p>
         <p>Choose Spins to compare signed turns, flats, no-beats, flowers and isolation. In Scene set Turns per throw on a prop or override a single toss. Use <code>turns: -1.5</code> for a reverse one-and-a-half. A flat stays horizontal and a flat front stays in the vertical front plane.</p>
-        <p>Choose Body turns for a pirouette or a flip. In Scene, set the number of steps and the start and duration within each step. A pirouette divides 360° equally among the steps. Each flip makes a full turn. The figure follows the hand paths. Flight stays in the room. These are kinematic studies. The model does not enforce human joint limits or body clearance.</p>
+        <p>Open Recovery to drop all three balls. Jump to Floor or Pick up, then compare standing before the restart with throwing on the way up. Foot lift to cascade adds Roll, Lift and Kick. In Scene choose Scene to compare an absorbing mat, a spring floor and a viscous layer. On the floor the balls are free of the body. A foot counts as a holder once it carries the ball.</p>
+        <p>In Hands or Body turns, compare Prepared and Late (advanced) at ⅒× speed. The hand starts following the catch sooner with Prepared. The throw and catch times stay fixed. Choose Body turns for a pirouette or a flip. In Scene, set the number of steps and the start and duration within each step. A pirouette divides 360° equally among the steps. Each flip makes a full turn. The figure follows the hand paths. Flight stays in the room. These are kinematic studies. The model does not enforce human joint limits or body clearance.</p>
         <p>For a controlled poi, set Turns on the poi and Circle on its hand. A fixed grip needs no Circle. Set Stop and Resume independently on either one. Turns after sets the signed turns after the pause. The light dot is the handle. For a no-beat, give the hand a Circle. On Toss, set Launch in degrees, Plane tilt and Extra turns in hand. Body yaw zero faces −Z. During a hold, rω² and dω/dt describe in-plane acceleration. For a fixed plane, τeff is the effective turning moment of a point head relative to the moving hand. Pull is the modelled cord force near a guided release or catch. The rest of the controlled path has no tension estimate. For a simulated pendulum use Angle and Speed without Turns. See the <a href="README.md#spins-and-controlled-poi">score conventions</a>.</p>
         <p>A <code>scarf</code>, <code>paper</code>, <code>cotton</code> tuft or <code>bubble</code> responds to air currents. A <code>diabolo</code> needs two fixed stick tips named by <code>hand:</code> and <code>other:</code> and a <code>length:</code> greater than their spacing.</p>
         <p>Try <code>source :Fan, type: :wind, position: [-1, 1, 0]</code>. Choose a Studio example for gas, steam, water, rain, a shower, light, a laser, a lens, radiation or a radiator. Sources and particles stay outside the grip count.</p>

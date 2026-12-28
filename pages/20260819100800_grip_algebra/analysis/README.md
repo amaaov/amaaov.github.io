@@ -14,7 +14,7 @@ This companion separates five kinds of result that the article must not collapse
 
 The browser court is not an input to this analysis. It is an illustration with normalized geometry and visual timing accommodations, whereas these calculations use physical seconds, fixed gravity, and explicit event intervals.
 
-[`FORMAL_DERIVATIONS.md`](FORMAL_DERIVATIONS.md) gives the assumptions and calculus for the two-object phase law, Bernoulli stationary snapshot, uniform one-bit first passage, and Gaussian correction-band maximum. It also defines the independent Ruby–Julia measurement contract.
+[`FORMAL_DERIVATIONS.md`](FORMAL_DERIVATIONS.md) gives the assumptions and calculus for the two-object phase law, Bernoulli stationary snapshot, uniform one-bit first passage, Gaussian correction-band maximum and catch deadlines. It also defines the independent Ruby–Julia measurement contract.
 
 [The Lean companion](lean/README.md) formalizes schedule balance, retention paths and return deadlines. Its separate checks compare labelled occupancy distributions with the saved Ruby and Julia outputs.
 
@@ -65,7 +65,7 @@ The one-bit null process chooses one of `n` bits uniformly at each event and fli
 
 The independent-retention null treats each object's retention indicator at one stationary sample as a mutually independent Bernoulli variable. The shared-`p` sweep emits the exact three-macrostate distribution and expected occupancy for three, five, and ten objects across five values of `p`, together with the microstate entropy, macrostate entropy, and conditional information discarded by the macrostate projection. A heterogeneous case checks the general product law with object-specific probabilities. Stationarity identifies an expected time share; convergence of a realized long-run share additionally requires ergodicity or another justified law of large numbers. The snapshot law alone identifies no entry rate, bout distribution, or first-passage time. Coordination and phase should be read as departures from this null, not absorbed into it.
 
-The formal battery implements these three exact laws and the Gaussian correction maximum independently in Ruby and Julia. Each language emits 286 measurements: 147 phase, 64 Bernoulli, 66 first-passage, and 9 Gaussian rows. The cross-check compares 277 rational rows by canonical fraction and the nine Gaussian rows numerically with tolerance `1e-10`. Agreement verifies implementations under the declared assumptions; it does not validate the models against a performer.
+Ruby and Julia compare 295 measurements. The 147 phase, 64 Bernoulli, 66 first-passage and nine [catch deadline](studies/catch-deadline.md) measurements use canonical fractions. The nine Gaussian rows use tolerance `1e-10`. For the deadlines Ruby constructs paths and Julia excludes later starts or slower preparation. The results apply to the specified models.
 
 The Ruby siteswap comparison uses the transparent periodic action protocol in `siteswap_protocols.csv`. It covers `3`, `55500`, `441`, `531`, `2[22]`, `([44],4)(0,0)([22],2)`, and `5(2,4)1` at a shared `0.40 s` beat and dwell ratio `1/4`. For every non-hold action, flight is exactly `(height - 2r)` beats; declared same-hand hold-2 actions remain retained. The fixture records object identity, source and target hand, multiplex socket, explicit empty actions, and the compiled prop-and-hand routing cycle stored as `protocol_cycle_beats`. The Ruby loader rejects broken height sums, object cycles, hand continuity, or duplicate sockets before calculating any result.
 
@@ -89,8 +89,8 @@ The Julia batteries use these controls:
 - `phase_sweep.csv`: exact full-macrostate, fragmentation, correlation, and identity-turnover metrics across phase.
 - `one_bit_null.csv`: exact one-bit null-process boundary and first-passage quantities.
 - `independent_retention_null.csv`: exact stationary independent-retention macrostate probabilities and entropy comparison.
-- `formal_derivations_ruby.csv`: Ruby's 286-row formal phase, Bernoulli, first-passage, and Gaussian battery.
-- `formal_derivations_julia.csv`: Julia's independent form of the same 286 measurements.
+- `formal_derivations_ruby.csv`: Ruby's 295 measurements including the catch witnesses.
+- `formal_derivations_julia.csv`: Julia's independent form of the same 295 measurements.
 - `formal_derivation_crosscheck.csv`: keyed exact-rational and tolerance-declared comparisons between the two formal batteries.
 - `siteswap_hypotheses_ruby.csv`: exact cross-pattern packet, occupancy, alpha-bout, and airborne-pair metrics under the declared Ruby interval protocol, with empirical questions kept explicitly untested.
 - `siteswap_hypotheses_julia.csv`: the independently calculated Julia form of the same exact protocol metrics and separately labelled empirical questions.

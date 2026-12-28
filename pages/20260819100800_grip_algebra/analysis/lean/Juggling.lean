@@ -36,3 +36,4 @@ import Juggling.RecoveryPhase
 import Juggling.RestartClock
 import Juggling.ContactRhythm
 import Juggling.RestCost
+import Juggling.CatchDeadline

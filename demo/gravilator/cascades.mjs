@@ -8,13 +8,14 @@ function pattern(...args){
   cascades.push(makeScore(...args))
 }
 
-function makeScore(kind,n,title,word,mix,byHeight){
+function makeScore(kind,n,title,word,mix,byHeight,catchOffset=0,radius=0.14){
   const ring=kind==='ring',wall=title.startsWith('wallplane')
   const sync=word.startsWith('('),half=title.endsWith('halfshower')||word==='53'
   const {events,cycleLength}=scheduleEvents(word,true,100)
   const loop=events.filter(e=>e.beat>=0&&e.beat<cycleLength)
   const beat=word==='534'||word==='53'||n===5?26:n===4?30:36
   const lead=Math.floor(beat/2),period=cycleLength*beat
+  const limited=kind==='poi'&&['3','5','(4x,4x)','53'].includes(word)&&!title.endsWith('halfshower')
   const rows=[['scene',null,{duration:period/100,projection:'orthographic',yaw:wall?0:-26,
     pitch:wall?0:8,trail:0.22}]]
   for(const [i,id] of [...hands].entries()){
@@ -22,8 +23,9 @@ function makeScore(kind,n,title,word,mix,byHeight){
     const direction=half?(n===4?1:-1):-side
     const first=loop.find(e=>e.fromHand===i)
     const lift=half&&n!==4?(i?-21:21):0
-    const phase=90+lift-180*(first.beat+lead/beat)
-    rows.push(['hand',id,{at:[0.43*side,1.22,0],plane:'front',circle:0.14,
+    const lower=limited&&!half?18:0
+    const phase=90+lift+lower-180*(first.beat+lead/beat)
+    rows.push(['hand',id,{at:[0.43*side,1.22,0],plane:'front',circle:radius,
       turns:direction*cycleLength/2,angle:direction*phase}])
   }
   for(let i=0;i<n;i++){
@@ -31,14 +33,15 @@ function makeScore(kind,n,title,word,mix,byHeight){
     const sign=(mix?.[i]??(title.startsWith('backward')?'B':'F'))==='B'?-1:1
     const turns=typeof mix?.[i]==='number'?mix[i]:ring?1:half&&!byHeight?-0.5:sign/2
     const body=ring?{radius:0.14,thickness:0.016}:kind==='poi'?{length:0.36,radius:0.042}:{radius:0.105}
+    if(limited&&Math.abs(turns)===0.5)body.max_drive=150
     rows.push([kind,ids[i],{hand,...body,plane:wall?'front':'side',
-      style:Math.abs(turns)===0.5?'no_beat':'spin',turns}])
+      style:Math.abs(turns)===0.5?'no_beat':'spin',...byHeight?{}:{turns}}])
   }
   for(const e of loop){
     const from=hands[e.fromHand],to=hands[e.toHand]
     // Unequal dwell separates the upper and lower paths of odd halfshowers.
     const skew=half&&n!==4?(e.fromHand?-1:1)*Math.round(beat*0.23):0
-    const toss={from,to,at:(e.beat*beat+lead)/100,flight:((e.height-1)*beat+skew)/100}
+    const toss={from,to,at:(e.beat*beat+lead)/100,flight:((e.height-1)*beat+skew+catchOffset)/100}
     if(wall) toss.depth=Math.round((e.ball-(n-1)/2)*(ring?35:110))/1000
     else if(sync) toss.depth=e.fromHand?0.24:-0.24
     if(byHeight){
@@ -52,7 +55,7 @@ function makeScore(kind,n,title,word,mix,byHeight){
     rows.push(['toss',ids[e.ball],toss])
   }
   const prop={ring:'Ring',club:'Club',poi:'Poi'}[kind]
-  const note=byHeight?[...word].map(h=>h+(byHeight[h]>0?' up':' down')).join(' · '):
+  const note=word==='53'&&byHeight?'3 up · 5 down · Reverse in hand. For continuous spin choose 53 by poi.':byHeight?[...word].map(h=>h+(byHeight[h]>0?' up':' down')).join(' · '):
     word==='(4,4)'?'Both hands throw together and catch their own poi.':sync?'Both hands cross together.':word==='4'?'Alternating returns to the same hand.':
     word==='534'?'Five and three cross. Four returns to the throwing hand.':
     half?'One hand sends each throw over the lower return.':
@@ -118,7 +121,6 @@ export function poiChoices(route,spins){
   return {side,height,word,n,labels,slots,variations}
 }
 
-// Mixed radix indexing visits every assignment once before cycling.
 export function poiDraw(route,spins,seed,roll){
   const {side,height,word,n,labels,slots,variations}=poiChoices(route,spins)
   const values=assignment(slots,variations,seed,roll)
@@ -128,6 +130,7 @@ export function poiDraw(route,spins,seed,roll){
   return {code,kinds:Array(n).fill('poi'),words:[word],spins:values,motion:(side?'Side':'Wallplane')+' · '+motion,variations}
 }
 
+// Mixed radix indexing visits every assignment once before cycling.
 export function assignment(slots,variations,seed,roll){
   let index=seed===''?roll(variations):(Number(seed)-1)%variations
   return slots.map(slot=>{
@@ -135,4 +138,18 @@ export function assignment(slots,variations,seed,roll){
     index=Math.floor(index/slot.length)
     return value
   })
+}
+
+export function cascadeDraw(route,timing,roll){
+  if(!['3','53','53h'].includes(route))throw Error('Choose a cascade or halfshower.')
+  if(!timing)timing=['early','normal','late'][roll(3)]
+  const shift=route==='3'?3:2
+  const offset=new Map([['early',-shift],['normal',0],['late',shift]]).get(timing)
+  if(offset===undefined)throw Error('Choose a catch time.')
+  const half=route!=='3',n=half?4:3,word=half?'53':'3'
+  const heights=route==='53h'?{3:0.5,5:-0.5}:null
+  const spins=heights?null:Array.from({length:n},()=>roll(2)?0.5:-0.5)
+  const {code}=makeScore('poi',n,half?'wallplane':'side',word,spins,heights,offset,(12+roll(6))/100)
+  const motion=heights?'3 up · 5 down · reverse in hand':spins.join(', ')+' · continuous'
+  return {code,kinds:Array(n).fill('poi'),words:[word],motion:timing+' catch · '+motion}
 }

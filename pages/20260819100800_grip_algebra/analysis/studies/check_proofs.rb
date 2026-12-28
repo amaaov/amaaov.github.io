@@ -49,6 +49,8 @@ end
                 .map { |name| "Gravilator.Launch.#{name}" },
   "Spin" => %w[quarterTurns flats reach flower petals butterfly half isolation flyingLength paused restart noBeat
                reversal closes endpoints increasing].map { |name| "Gravilator.Spin.#{name}" },
+  "CatchDeadline" => %w[splitBound envelope latestReach lateMeeting lateMatch latestBrake lateStop
+                        slowPreparation straightStop preparation boundary].map { |name| "Gravilator.CatchDeadline.#{name}" },
   "Windows" => %w[Windows.five Windows.gap]
 }.each do |file, names|
   source = File.join(__dir__, "checks", "#{file}.lean")

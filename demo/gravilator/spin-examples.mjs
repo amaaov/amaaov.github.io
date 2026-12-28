@@ -1,3 +1,5 @@
+import {flower} from './generate/petals.mjs'
+
 const hand='hand :H, at: [0,1.3,0]'
 const poi='poi :P, hand: :H, length: 0.6, radius: 0.052'
 const toss='toss :P, from: :H, to: :H, at: 0, flight: 1'
@@ -57,9 +59,9 @@ const library=[
   hand :R, at: [0.12,1,-0.12]
   poi :A, hand: :L, length: 0.63, turns: 2, radius: 0.05
   poi :B, hand: :R, length: 0.63, turns: -2, radius: 0.05`,front,3],
-  ['Inspin flower','One hand circle and four cord rotations in the same direction give three petals.',
+  ['Inspin · uniform geometry','One hand circle and four cord rotations in the same direction give three petals.',
     grip(circle,'turns: 4'),front,4],
-  ['Antispin flower','One hand circle and three opposing cord rotations give four petals.',
+  ['Antispin · uniform geometry','One hand circle and three opposing cord rotations give four petals.',
     grip(circle,'turns: -3'),front,4],
   ['Poi isolation','The midpoint stays fixed. The hand and head exchange sides around it.',
     grip(', circle: 0.3, turns: 2','angle: 180, turns: 2'),front,3],
@@ -74,3 +76,9 @@ export const spinExamples=library.map(([name,note,body,options,duration=2])=>({
   ${body}
 end`,mixed:body.includes('poi ')&&body.includes('toss ')
 }))
+
+for(const [name,spin,petals] of [['Inspin flower','inspin',3],['Antispin flower','antispin',4]]){
+  const {code}=flower({kind:'poi',spin,petals,plane:'front'},()=>0)
+  spinExamples.push({name,code,
+    note:'Follow the wrist through the start, steady turns and brake. Try Lock torso in Draw settings.'})
+}

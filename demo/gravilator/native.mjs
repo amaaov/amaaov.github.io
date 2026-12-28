@@ -79,7 +79,7 @@ export function readScore(text,format){
   let code=source
   // Match the exact builder envelopes previously included with saved scores.
   const sep=format==='ruby'?' ':', :'
-  const prefix=[commands.length,15,7,6].map(n=>builder.replace(commands.join(sep),commands.slice(0,n).join(sep)))
+  const prefix=[commands.length,16,15,7,6].map(n=>builder.replace(commands.join(sep),commands.slice(0,n).join(sep)))
     .find(b=>source.startsWith(b+start))
   if(prefix && source.trimEnd().endsWith(end)){
     code=source.trimEnd().slice(prefix.length+start.length,-end.length)

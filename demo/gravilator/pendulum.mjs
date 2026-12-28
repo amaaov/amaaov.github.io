@@ -12,12 +12,25 @@ function offset(d,t){
 }
 
 export function pivot(scene,id,t){
-  const d=scene.drives.get(id), base=scene.hands.get(id)
+  const motor=scene.motors?.get(id)
+  if(motor)return motor.driven(t*100).handle
+  const d=scene.drives.get(id),path=scene.grips?.get(id)
+  let base=scene.hands.get(id)
+  if(path){
+    const tick=((t*100%scene.period)+scene.period)%scene.period
+    const i=path.findLastIndex(k=>k.at<=tick)
+    const a=path[i],b=path[(i+1)%path.length]
+    const span=(b.at||scene.period)-a.at,u=(tick-a.at)/span
+    base=add(a.position,add(b.position,a.position,-1),u*u*(3-2*u))
+    base=add(add(base,a.velocity,span*u*(1-u)**2),b.velocity,-span*u*u*(1-u))
+    const weight=(span*u*(1-u))**2
+    base=add(add(base,a.outgoing,weight*(1-u)),b.incoming,weight*u)
+  }
   const o=scene.circles?.get(id)
   if(d) return add(base,offset(d,t))
   const local=o?add(base,radiusAt(o,orbitTurns(o,t*100,scene.period),o.circle)):base
   const point=scene.performer?scene.performer(t*100).place(local):local
-  return o?stroke(o,t*100,scene.period,point):point
+  return o||path?stroke(o??path,t*100,scene.period,point):point
 }
 
 function initial(p){

@@ -10,6 +10,7 @@ import { occupancyState } from '../../pages/20260819100800_grip_algebra/holding.
 // Gravilator juggle-schedule.ts, ballisticVelocity, evaluated at fraction u
 // of the flight. The catch position fixes all three velocity components.
 export function flightPoint(scene, f, u, tick) {
+  if(scene.recovery)return f.position(f.at+f.duration*u)
   const at=tick===scene.period&&f.at===0?tick:f.at
   const start = scene.releases.get(f.from) ?? pivot(scene,f.from,at/100)
   const landing=at+f.duration
@@ -28,6 +29,7 @@ function booking(scene, prop, tick) {
 }
 
 export function handAt(scene,id,tick) {
+  if(scene.recovery)return scene.recovery.hand(id,tick)
   const path = scene.paths.get(id)
   if (!path) return pivot(scene,id,tick/100)
   const i = path.findLastIndex(e=>e.at<=tick)
@@ -54,6 +56,7 @@ export function controlledPoi(scene,p,t){
 }
 
 export function pose(scene, prop, tick) {
+  if(scene.recovery)return scene.recovery.pose(prop,tick,booking(scene,prop,tick))
   if(prop.parent){
     const p=prop.parent,base=pose(scene,p,tick)
     const {rotation}=solid(p,p.kind,tick,scene.period,null,base.position,base.u,base.parentRotation)
@@ -61,9 +64,15 @@ export function pose(scene, prop, tick) {
   }
   if(prop.track) return prop.track[Math.min(scene.period,Math.max(0,Math.round(tick)))]
   if(prop.other) return diabolo(scene,prop,tick)
+  if(prop.driven)return prop.frames?.[tick]??prop.driven(tick)
   if(prop.controlled) return prop.frames?.[tick]??controlledPoi(scene,prop,tick)
   if(prop.frames) return prop.frames[Math.min(scene.period,Math.max(0,Math.round(tick)))]
   const {held,f,u} = booking(scene,prop,tick)
+  if(prop.retained){
+    const handle=handAt(scene,held,tick)
+    const offset=radiusAt(prop.options,turnAt(prop,tick,scene.period),prop.lever)
+    return {held,handle,position:add(handle,offset)}
+  }
   if(prop.lever){
     const q=attitude(prop,tick,scene.period,turnAt(prop,tick,scene.period))
     const offset=rotate(q,[0,prop.lever,0])

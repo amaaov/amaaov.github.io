@@ -34,17 +34,18 @@ export function world(scene){
   const emissions=sources(scene,include)
   if(scene.performer){
     for(let t=0;t<=scene.period;t++){
-      const {place}=scene.performer(t)
-      include(place([0,1.66,0]),0.16)
-      for(const x of [-0.16,0.16]) include(place([x,0.1,0]),0.14)
+      const {place,upper,fold}=scene.performer(t)
+      include(upper([0,1.66,0]),0.16)
+      for(const x of [-0.16,0.16]) include(place([fold?x*3:x,0.1,0]),0.14)
     }
   }
   for(const id of hands){
     include(scene.hands.get(id))
     if(scene.releases.has(id)) include(scene.releases.get(id))
-    if(scene.performer||scene.drives.has(id)||scene.circles.has(id)){
+    if(scene.performer||scene.grips.has(id)||scene.drives.has(id)||scene.circles.has(id)){
       const orbit=Array.from({length:scene.period+1},(_,t)=>handAt(scene,id,t))
       for(const point of orbit) include(point)
+      if(scene.grips.has(id))paths.set(scene.grips.get(id),orbit)
       if(scene.circles.has(id)) paths.set(scene.circles.get(id),orbit)
     }
   }
@@ -71,7 +72,7 @@ export function world(scene){
       paths.set(p.id,p.frames.filter((_,i)=>!(i%stride)).map(f=>f.position))
     }
     if(p.controlled&&!p.track) continue
-    if(p.parent||p.track||p.lever){
+    if(p.parent||p.track||p.lever||scene.grips.size||scene.recovery){
       const path=Array.from({length:scene.period+1},(_,t)=>pose(scene,p,t).position)
       paths.set(p.id,path)
       for(const point of path) include(point,pad)
@@ -97,7 +98,7 @@ export function world(scene){
     const body=scene.performer?.(t)
     const items=hands.map(id=>{
       const grip=handAt(scene,id,t)
-      const marker=pivots.has(id)||scene.circles.get(id)?.knots
+      const marker=scene.motor||pivots.has(id)||scene.circles.has(id)||scene.grips.has(id)
         ?{shape:'cylinder',position:grip,rotation:body?quaternion([body.pitch,body.heading,90]):quaternion([0,0,90]),scale:[0.022,0.09,0.022]}
         :{shape:'ring',position:add(grip,[0,-0.078,0]),rotation:quaternion([90,0,0]),scale:[0.092,0.092,0.092]}
       return {id,type:'hand',color:'bed9e5',visible:1,metallic:0.3,roughness:0.4,...marker}
@@ -107,7 +108,7 @@ export function world(scene){
       if(fabrics.has(p)) obj.surface=fabrics.get(p)(t)
       if(surfaces.has(p)) obj.surface=surfaces.get(p)
       items.push(obj)
-      if(body&&['ball','ring'].includes(p.kind)){
+      if((body||p.retained)&&['ball','ring'].includes(p.kind)){
         const ring=p.kind==='ring'
         items.push({...obj,type:'mark',effect:true,color:'183446',shape:'sphere',surface:undefined,
           position:add(obj.position,rotate(obj.rotation,[0,obj.scale[1]*0.92,0])),
@@ -135,5 +136,5 @@ export function world(scene){
     if(body)items.push(...figure(body,items.filter(o=>o.type==='hand')))
     return items.concat(emissions(t))
   }
-  return {scene,center,bounds,samples,paths:[...paths.values()],floor:lo[1]-0.08,frame}
+  return {scene,center,bounds,samples,paths:[...paths.values()],floor:scene.recovery?0:lo[1]-0.08,frame}
 }

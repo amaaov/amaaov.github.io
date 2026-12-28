@@ -28,10 +28,12 @@ function transition(f,next){
   const reverse=sign*next.turns<0&&!f.extra&&forward>0.5
   const delta=sign*(forward+f.extra-(reverse?1:0))
   const a=rate(f,1)*f.carry,b=rate(next,0)*f.carry
-  const w=delta===0?0.25:Math.min(0.25,Math.abs(delta)/(Math.abs(a)+Math.abs(b)))
+  f.reversal=sign*next.turns<0
+  // Spread braking over more of the dwell instead of snapping through zero.
+  const w=f.reversal?0.4:delta===0?0.25:Math.min(0.25,Math.abs(delta)/(Math.abs(a)+Math.abs(b)))
   f.ramp=w*f.carry
   const middle=(delta-w*(a+b)/2)/(1-w)
-  const m=0.8*middle,n=1.2*middle
+  const m=(f.reversal?0.95:0.8)*middle,n=2*middle-m
   f.drive=u=>{
     const [v,z,d,t]=u<w?[a,m,w,u]:u>1-w?[n,b,w,u+w-1]:[m,n,1-2*w,u-w]
     const scale=100/f.carry
@@ -46,6 +48,28 @@ function transition(f,next){
   return delta
 }
 
+export function gripRadius(kind,o){
+  const grip=kind==='ring'?(o.height??2*o.radius)*(1-(o.thickness??0.16*o.radius)/(2*o.radius))/2:
+    kind==='pipe'?(o.height??2*o.radius)/2:1.55*(o.height?o.height/4:o.radius)
+  return grip*(o.scale?.[1]??1)
+}
+
+// In the hand frame a taut point mass has tangential acceleration Lα.
+// Along the radius the cord may pull but never push. Project gravity
+// onto both axes to bound the required hand acceleration from below.
+function driveDemand(p,f,g){
+  let peak=0
+  const steps=Math.max(64,f.carry*2)
+  for(let i=0;i<=steps;i++){
+    const u=i/steps,{speed,alpha}=f.drive(u)
+    const a=(f.launch+360*(f.turns+f.sweep(u)))*radians
+    const tangent=-g*Math.sin(a)-p.length*alpha
+    const radial=Math.min(0,g*Math.cos(a)+p.length*speed**2)
+    peak=Math.max(peak,Math.hypot(tangent,radial))
+  }
+  return peak
+}
+
 export function prepareLaunch(scene,p){
   const flights=p.flights,o=p.options
   const centered=p.kind==='ball'
@@ -53,9 +77,7 @@ export function prepareLaunch(scene,p){
     fail(p.line,'Use Grip depth alone for a centred ball.')
   if((!centered&&!['poi','club','ring'].includes(p.kind))||p.offset?.some(Boolean))
     fail(p.line,'Use an unshifted ball, club, ring or poi for a guided throw.')
-  const grip=p.kind==='ring'?(o.height??2*o.radius)*(1-(o.thickness??0.16*o.radius)/(2*o.radius))/2:
-    1.55*(o.height?o.height/4:o.radius)
-  p.lever=centered?0:p.controlled?p.length/2:grip*(o.scale?.[1]??1)
+  p.lever=centered?0:p.controlled?p.length/2:gripRadius(p.kind,o)
   for(const [i,f] of flights.entries()){
     for(const id of [f.from,f.to]){
       const h=scene.circles.get(id)
@@ -96,6 +118,11 @@ export function prepareLaunch(scene,p){
     f.startTurns=net
     f.steer=wrap(next.tilt-f.tilt+180,360)-180
     net+=f.turns+transition(f,next)
+    if(o.max_drive!==undefined){
+      if(f.steer||o.plane==='horizontal')fail(f.line,'Use a fixed vertical plane for the drive limit.')
+      f.demand=driveDemand(p,f,scene.gravity)
+      if(f.demand>o.max_drive)fail(f.line,'Drive needs at least '+f.demand.toFixed(1)+' m/s². Adjust dwell, length or drive limit.')
+    }
   }
   p.netTurns=Math.round(net)
 }

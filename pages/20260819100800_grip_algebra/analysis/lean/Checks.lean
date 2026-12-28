@@ -326,3 +326,9 @@ end
 #print axioms HoldingTopology.RestCost.roundDown
 #print axioms HoldingTopology.RestCost.phaseFive
 #print axioms HoldingTopology.RestCost.oddCapacity
+
+#print axioms Continuation.prefixLoss
+#print axioms Continuation.observation
+#print axioms Continuation.compose
+#print axioms Continuation.hiddenLoss
+#print axioms Continuation.passive

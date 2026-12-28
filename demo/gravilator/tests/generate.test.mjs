@@ -56,6 +56,13 @@ test('generated motions compile, vary, close at the seam and reach every field f
   assert.equal(origins.size,11)
   const turn=generate({pattern:'turn',route:'Poi 3 · pirouette · backward to forward',seed:'8'})
   for(const key of Object.keys(compile(turn.code).options))seen.add('scene.'+key)
+  for(const options of [{pattern:'petals',plane:'front',kind:'club',petals:3,radii:[0.1,0.08,0.12],wave:0.03},
+    {pattern:'recovery'},{pattern:'hands',route:'Froggy cascade',approach:'late'},{pattern:'hands',route:'Under leg'},{pattern:'cascade',route:'3'},
+    ...['club','ring','pipe'].map(kind=>({pattern:'petals',kind}))]){
+    const {code}=generate({...options,seed:'1'})
+    compile(code)
+    for(const [kind,,opts] of parse(code).rows)for(const key of Object.keys(opts))seen.add(kind+'.'+key)
+  }
   for(const [kind,keys] of Object.entries(fields))
     for(const key of keys) assert.ok(seen.has(kind+'.'+key),kind+'.'+key)
 })

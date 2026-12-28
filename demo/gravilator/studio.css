@@ -40,7 +40,8 @@ section{min-width:0}
 #repeat{width:17px;height:17px;margin:0;accent-color:var(--mint)}
 #time{min-width:0;margin:0}
 #turnStatus{font-size:.84rem;text-align:center;color:var(--mint)}
-#turnSteps:not([hidden]){display:flex;gap:4px}
+#turnSteps:not([hidden]){display:flex;flex-wrap:wrap;gap:4px}
+#turnSteps[aria-label="Jump to recovery stage"] button{min-width:60px}
 #turnSteps button{padding:0 6px;flex:1;font-size:.81rem;min-height:34px}
 #turnSteps [aria-current=true]{background:var(--mint);color:var(--ink)}
 .transport button{min-width:40px}
@@ -169,7 +170,9 @@ button:disabled{opacity:.55;cursor:default}
 }
 @media(max-width:360px){
   .file svg{display:none}
-  #collections button{font-size:.77rem}
+  #collections button{font-size:.76rem;padding:0 1px;letter-spacing:-.02em}
+  #collections [data-family="Body turns"]{flex-basis:45px;line-height:1.05}
+  #collections{gap:2px}
   #stamp{flex:1 1 0;min-width:0;margin:0;text-align:center;line-height:1.15}
 }
 
@@ -180,18 +183,18 @@ button:disabled{opacity:.55;cursor:default}
 #generate{border-radius:8px 0 0 8px}
 #drawSettings{border-radius:0 8px 8px 0;border-left:1px solid #ffffff47;font-size:1.2rem;padding-bottom:5px}
 #drawPanel{display:contents}
-header button,header select,#seed{min-height:32px;font-size:.84rem;padding-inline:8px}
+header button,header select,#seed,[data-draw=petals] input{min-height:32px;font-size:.84rem;padding-inline:8px}
 .selectors{gap:14px;margin:0 auto 0 6px}
 .drawOptions{display:none;order:5;width:100%;padding:8px 0 12px}
 header.open .drawOptions{display:block}
-#seed{border:1px solid var(--line);border-radius:8px;background:#fffcf6;width:8.5rem;color:inherit}
+#seed,[data-draw=petals] input{border:1px solid var(--line);border-radius:8px;background:#fffcf6;width:8.5rem;color:inherit}
 #drawError{color:#a52d14}
 #drawError:empty{display:none}
 #totals{padding-top:6px;margin-top:8px;color:#176759}
 #recipeCount{overflow-wrap:anywhere;display:block;max-height:9em;overflow:auto;color:var(--ink)}
 @media(max-width:880px){
   header{gap:4px;font-size:.8rem}
-  header button,header select,#seed{min-height:44px}
+  header button,header select,#seed,[data-draw=petals] input{min-height:44px}
   header a span,header:not(.open) .selectors{display:none}
   .draw{margin:auto}
   #drawSettings{min-width:44px}
@@ -199,7 +202,7 @@ header.open .drawOptions{display:block}
   .selectors label:not([hidden]){display:grid;flex:1}
   .selectors select{margin:0}
   #totals summary{min-height:44px}
-  #seed{font-size:1rem}
+  #seed,[data-draw=petals] input{font-size:1rem}
   #shuffle{flex:auto}
 }
 @media(max-width:360px) and (max-height:720px){
@@ -210,7 +213,7 @@ header.open .drawOptions{display:block}
 /* Score generation */
 .drawInputs,#propChoices:not([hidden]){display:grid;grid-template-columns:1.55fr .72fr 1fr .72fr 1.15fr 1fr;gap:10px}
 .drawInputs>label:not([hidden]),.quantity:not([hidden]){display:grid;gap:4px;min-width:0;font-weight:600}
-.drawInputs select,.drawInputs #seed{margin:0;width:100%;min-width:0}
+.drawInputs select,.drawInputs input:not([type=checkbox]){margin:0;width:100%;min-width:0}
 #propChoices:not([hidden]){grid-template-columns:repeat(5,1fr);margin:12px 0}
 #mixTotal{align-self:center;font-size:1rem}
 #propChoices label:not([hidden]),#carryOption:not([hidden]),.drawActions,.heat{display:flex;align-items:center;gap:8px}
@@ -224,6 +227,7 @@ header.open .drawOptions{display:block}
 #turnRoute{min-width:0;width:100%}
 #spinChoices select{margin:0;width:100%}
 .drawInputs.poi{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
+@media(max-width:540px){.drawInputs.poi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .drawActions .heat[hidden]{display:none}
 .drawActions{flex-wrap:wrap;margin:12px 0}
 .heat{flex:auto}

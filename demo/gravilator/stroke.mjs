@@ -1,3 +1,4 @@
+import {matchKeys} from './grip.mjs'
 import {fail} from './language.mjs'
 import {add} from './space/camera.mjs'
 import {rotate} from './space/geometry.mjs'
@@ -22,6 +23,7 @@ function supported({head,speed,gravity,omega,radius},dt){
 export function matchHands(scene,pivot){
   const {period,gravity,circles}=scene
   const events=new Map()
+  const late=scene.options.approach==='late'
   for(const p of scene.props) if(p.lever!==undefined) for(const [index,f] of p.flights.entries()){
     const point=(id,t)=>pivot(scene,id,t/100)
     const land=(f.at+f.duration)%period
@@ -47,9 +49,11 @@ export function matchHands(scene,pivot){
         :rotate(axis,[h.circle*2*Math.PI*h.turns/period,0,0])
       const dv=add(velocity,speedAtGrip,-1)
       if(!events.has(h)) events.set(h,[])
-      const k={id,t,dv,line:f.line,depth:depth(t),width:scene.performer?9:34}
+      const k={id,t,dv,line:f.line,depth:depth(t),width:scene.performer?19:34,catching:Boolean(u)}
       if(p.controlled){
         const hold=u?f:p.flights.at(index-1)
+        // Allow the grip to return toward its orbit during a short brake.
+        if(hold.reversal)k.width=Math.min(k.width,18)
         const omega=2*Math.PI*rate(f,u)
         const cord=add(u?f.end:f.start,u?f.end:f.start)
         const head=add(point(id,t),cord)
@@ -67,18 +71,30 @@ export function matchHands(scene,pivot){
       events.get(h).push(k)
     }
   }
+  matchKeys(scene,pivot,events)
+  scene.approaches=Boolean(scene.performer&&events.size)
   for(const [h,knots] of events){
     knots.sort((a,b)=>a.t-b.t)
     for(const [i,k] of knots.entries()){
       const left=k.t-(knots[i-1]?.t??knots.at(-1).t-period)
       const right=(knots[i+1]?.t??knots[0].t+period)-k.t
       if(!left) fail(k.line,'Separate guided events at one hand.')
+      if(scene.approaches)k.lead=late&&k.catching?Math.min(k.width,9):k.width
+      // The wrist must clear the shin before the knee starts to drop.
+      if(scene.options.raised&&!k.catching){
+        k.lead=8
+        k.width=10
+      }
       k.before=Math.min(left/2,24)
       k.after=Math.min(right/2,24)
       const a=k.pull
       if(a){
+        // The entire catch-to-release stroke belongs to this one poi.
+        const next=knots[(i+1)%knots.length]
+        if(a.side===1&&next.pull?.hold!==a.hold)
+          fail(k.line,'Release the guided poi before the next catch at this hand.')
         const width=a.side<0?k.before:k.after
-        a.drive=Math.min(width/3,a.ramp*0.9,scene.performer?2:6,0.7/Math.abs(a.omega))
+        a.drive=Math.min(width/3,a.ramp*0.9,scene.performer?2:6,a.hold.reversal?a.hold.carry/12:Infinity,0.7/Math.abs(a.omega))
         const flight=a.side<0?'driveTicks':'catchTicks'
         a.hold[flight]=a.drive
         a.hold[a.side<0?'driveForce':'catchForce']=a.force
@@ -90,7 +106,35 @@ export function matchHands(scene,pivot){
         a.curve=add(add(plus,minus),a.shift,-2).map(v=>v/eps**2)
       }
     }
+    if(scene.performer)fitReach(scene,pivot,knots)
     h.knots=knots
+  }
+}
+
+// Choose one support interval for each side of the movement at compile
+// time. A per-frame clamp would introduce a new jerk at full extension.
+function fitReach(scene,pivot,knots){
+  for(const [i,a] of knots.entries()){
+    const b=knots[(i+1)%knots.length]
+    const span=wrap(b.t-a.t,scene.period)||scene.period
+    const samples=[]
+    for(let d=1;d<span;d++){
+      if(d>a.width+2&&span-d>b.lead+2)continue
+      const t=(a.t+d)%scene.period
+      samples.push([d,pivot(scene,a.id,t/100),scene.performer(t).shoulder(a.id)])
+    }
+    for(;;){
+      let out=false,into=false
+      for(const [d,base,shoulder] of samples){
+        const point=bridge(a,b,span,d,base)
+        if(Math.hypot(...add(point,shoulder,-1))<=0.675)continue
+        if(d<=a.width+2&&a.width>9)out=true
+        if(span-d<=b.lead+2&&b.lead>9)into=true
+      }
+      if(!out&&!into)break
+      if(out)a.width=Math.max(9,a.width-2)
+      if(into)b.lead=Math.max(9,b.lead-2)
+    }
   }
 }
 
@@ -119,7 +163,7 @@ function bridge(a,b,span,dt,base){
   if(dt<left) return add(supported(a.pull,dt),a.depth)
   if(span-dt<right) return add(supported(b.pull,dt-span),b.depth)
   const shift=add(a.depth,add(b.depth,a.depth,-1),steer((dt-left)/(span-left-right)))
-  const width=Math.min(span-left-right,a.width)
-  const path=correction(base,a,1,dt-left,width)
-  return add(correction(path,b,-1,span-dt-right,width),shift)
+  const gap=span-left-right
+  const path=correction(base,a,1,dt-left,Math.min(gap,a.width))
+  return add(correction(path,b,-1,span-dt-right,Math.min(gap,b.lead??a.width)),shift)
 }

@@ -1,3 +1,7 @@
+import {prepareRecovery} from './recovery.mjs'
+import {gripCurve} from './grip.mjs'
+import {checkClearance} from './clearance.mjs'
+import {prepareDrive} from './drive.mjs'
 import {performer} from './turn.mjs'
 import {prepareSpin,timing,orbitTurns} from './spin.mjs'
 import {controlledPoi} from './model.mjs'
@@ -67,7 +71,7 @@ function handPaths(scene) {
 export function compile(source){
   const {rows,lines,lang}=parse(source)
   const hands=new Map(), releases=new Map(), props=new Map(), drives=new Map(), circles=new Map()
-  const meshes=new Map(),lights=new Map(),sources=new Map()
+  const grips=new Map(),meshes=new Map(),lights=new Map(),sources=new Map()
   let period,gravity
   for(const [index,[kind,id,o]] of rows.entries()){
     const line=lines[index]
@@ -88,6 +92,8 @@ export function compile(source){
     } else if(kind==='hand'){
       if(hands.has(id)||hands.size>=64) fail(line,'Use up to 64 distinct hands.')
       hands.set(id,point(o.at,line))
+      if((o.radii||o.wave!==undefined)&&(!rows[0][2].drive||o.circle===undefined))
+        fail(line,'Set a flower drive and hand circle before adding radii or a depth wave.')
       if(o.circle!==undefined){
         if(['sway','orbit','cycle','release'].some(k=>o[k]!==undefined))
           fail(line,'Choose a circle, release point or pendulum drive.')
@@ -101,6 +107,14 @@ export function compile(source){
         drives.set(id,{sway:point(o.sway,line,1),orbit:point(o.orbit ?? [0,0,0],line,1),
           frequency:2*Math.PI/check(o.cycle,0.4,60,line,'cycle')})
       }
+    } else if(kind==='grip'){
+      hand(id)
+      const at=ticks(o.at,line)
+      if(circles.has(id)||drives.has(id)||releases.has(id)) fail(line,'Use grip keys on a plain hand.')
+      if(!grips.has(id)) grips.set(id,[{at:0,position:hands.get(id)}])
+      const path=grips.get(id)
+      if(at>=period||path.some(k=>k.at===at)) fail(line,'Set each grip at a distinct time after zero inside the loop.')
+      path.push({at,position:point(o.position,line)})
     } else if(kind==='source'){
       if(sources.has(id)||sources.size>=8) fail(line,'Use up to 8 distinct sources.')
       if(o.type==='laser') check(o.length??3,0.01,100,line,'length')
@@ -166,8 +180,11 @@ export function compile(source){
     m.keys.sort((a,b)=>a.at-b.at)
     if(m.keys.length&&m.keys[0].at>0) m.keys.unshift({at:0})
   }
-  const scene={lang,gravity,period,hands,releases,drives,circles,options:rows[0][2],lights:[...lights.values()],sources:[...sources.values()],meshes:[...meshes.values()],props:[...props.values()]}
+  for(const path of grips.values())gripCurve(path,period)
+  const scene={lang,grips,gravity,period,hands,releases,drives,circles,options:rows[0][2],lights:[...lights.values()],sources:[...sources.values()],meshes:[...meshes.values()],props:[...props.values()]}
   if(scene.sources.reduce((n,s)=>n+(s.count??0),0)>256) fail(1,'Use up to 256 particles across sources.')
+  for(const p of scene.props)if((p.other||p.tether&&!p.controlled)&&(grips.has(p.hand)||grips.has(p.other)))
+    fail(p.line,'Use grip keys with controlled props.')
   scene.performer=performer(scene,lines[0])
   scene.finite=scene.props.some(p=>p.tether&&!p.controlled)||[...circles.values()].some(o=>!Number.isInteger(orbitTurns(o,period,period)))
   for(const p of scene.props){
@@ -183,11 +200,15 @@ export function compile(source){
     if((!p.tether||p.controlled) && (drives.has(p.hand)||p.flights.some(f=>drives.has(f.to))))
       fail(p.line,'Reserve a driven hand for poi.')
   }
+  prepareDrive(scene,lines[0])
   scene.paths=handPaths(scene)
   matchHands(scene,pivot)
   for(const p of scene.props) if(p.tether) p.frames=p.controlled
-    ?Array.from({length:period+1},(_,t)=>controlledPoi(scene,p,t)):simulate(scene,p)
+    ?Array.from({length:period+1},(_,t)=>p.driven?p.driven(t):controlledPoi(scene,p,t)):simulate(scene,p)
+  if(scene.motor)checkClearance(scene,lines[0])
   if(scene.options.tangles) couple(scene)
   scene.impacts=scene.options.contacts?contacts(scene):[]
+  if(scene.options.recovery)prepareRecovery(scene,lines[0])
+  else if(scene.options.floor)fail(lines[0],'Choose a recovery before setting the floor.')
   return scene
 }

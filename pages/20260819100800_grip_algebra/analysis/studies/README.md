@@ -6,6 +6,8 @@
 
 [Results across the 99 questions](open-results.md) · [Proofs and experiments on deadlines, phases and return order](frontier.md)
 
+[A deadline inside one grip state](catch-deadline.md) separates reaching the ball, matching its velocity and stopping within reach. The same grip, hand position and speed can leave different continuations open.
+
 [When the last return is lost](drop-zero.md) follows the active set through a drop, separates empty hands from an empty episode and finds the first number of props for which complete sign observations can hide a difference in drop count.
 
 [How many drops can the same signs hide?](drop-spread.md) gives sharp bounds, compares two sampling laws and links scoring rules, experiments and empty landing schedules to the measurement problem.
@@ -191,6 +193,7 @@ diff -u trade_overlap.csv /tmp/trade-overlap.csv
 python3 -B checks/verify.py > /tmp/grip-results.json
 diff -u results.json /tmp/grip-results.json
 node checks/grip-clocks.mjs --test
+node --test checks/catch-deadline.test.mjs
 python3 -B checks/transition_check.py
 (cd ../lean && lake build && ruby check_protocols.rb)
 bundle exec ruby check_proofs.rb /path/to/mathlib

@@ -3,7 +3,7 @@ export function fail(line, message) {
   throw new Error(`Line ${line} · ${message}`)
 }
 
-export const commands=['hand','ball','toss','poi','mesh','key','light','club','ring','scarf','cotton','paper','bubble','diabolo','source','pipe']
+export const commands=['hand','ball','toss','poi','mesh','key','light','club','ring','scarf','cotton','paper','bubble','diabolo','source','pipe','grip']
 const name=/^(?:"(\w+)"|:([a-zA-Z_]\w*))$/
 function literal(raw,line){
   const id=raw.match(name)
@@ -77,7 +77,7 @@ export function parse(source){
       const match=lang==='ruby'
         ? text.match(/^(\w+)(?:\s+(.+)|\((.+)\))$/)
         : text.match(/^\|>\s*(?:Gravilator\.)?(\w+)\((.+)\)$/)
-      if(closed || !match || !commands.includes(match[1])) fail(line,'Expected a hand, prop, toss, mesh, key, light or source in the current language.')
+      if(closed || !match || !commands.includes(match[1])) fail(line,'Expected a hand, grip, prop, toss, mesh, key, light or source in the current language.')
       command=match[1]
       args=match[2] ?? match[3]
     }
