@@ -1,3 +1,4 @@
+import { read, sweep } from "./faders.mjs";
 import { nature, layers } from "./nature.mjs";
 import { instruments, noise } from "./instruments.mjs";
 import { voices } from "./music.mjs";
@@ -37,11 +38,12 @@ export function ensemble(ctx,seed) {
     return shaper;
   }
   const bus=gain(),send=gain(),out=gain(),gate=gain(0);
+  const expression=voices.map(()=>gain());
   const channels=voices.map((_,i)=>{
     const channel=gain();
-    channel.connect(bus);
+    channel.connect(expression[i]).connect(bus);
     // Send less bass into the long feedback path.
-    channel.connect(gain([.74,.085,.54,.24,.81][i])).connect(send);
+    expression[i].connect(gain([.74,.085,.54,.24,.81][i])).connect(send);
     return channel;
   });
   const note=instruments(ctx,channels,seedNumber(seed));
@@ -95,29 +97,25 @@ export function ensemble(ctx,seed) {
     return [name,level];
   }));
   const shore=nature(ctx,seedNumber("nature/"+seed),landscape);
-  let first=true;
   function play(bar,at) {
     shore(at+bar.duration);
-    const {fx,bpm}=bar;
-    const beat=60/bpm;
-    const smooth=(param,target,seconds=.36)=>first?param.setValueAtTime(target,at):
-      param.setTargetAtTime(target,at,seconds);
-    smooth(cutoff.frequency,fx.cutoff);
-    smooth(cutoff.Q,fx.resonance);
-    smooth(compressor.ratio,fx.compression);
-    smooth(compressor.threshold,-12-fx.compression*1.35);
-    smooth(repeat.frequency,fx.repeat);
-    smooth(echo.gain,fx.echo);
-    smooth(bass.gain,fx.bass);
-    smooth(drive.gain,fx.drive);
-    smooth(space.gain,fx.room);
-    smooth(rooms[0],Math.cos(fx.space*Math.PI/2));
-    smooth(rooms[1],Math.sin(fx.space*Math.PI/2));
-    smooth(reflections[0],.009+.039*fx.space);
-    smooth(reflections[1],.005+.027*fx.space);
-    smooth(delay.delayTime,fx.delay,.22);
-    smooth(feedback.gain,fx.feedback,.14);
-    first=false;
+    const beat=60/bar.bpm,m=bar.fx.moves;
+    sweep(cutoff.frequency,m.cutoff,at);
+    sweep(cutoff.Q,m.resonance,at);
+    sweep(compressor.ratio,m.compression,at);
+    sweep(compressor.threshold,m.compression,at,x=>-12-x*1.35);
+    sweep(repeat.frequency,m.repeat,at);
+    sweep(echo.gain,m.echo,at);
+    sweep(bass.gain,m.bass,at);
+    sweep(drive.gain,m.drive,at);
+    sweep(space.gain,m.room,at);
+    sweep(rooms[0],m.space,at,x=>Math.cos(x*Math.PI/2));
+    sweep(rooms[1],m.space,at,x=>Math.sin(x*Math.PI/2));
+    sweep(reflections[0],m.space,at,x=>.009+.039*x);
+    sweep(reflections[1],m.space,at,x=>.005+.027*x);
+    sweep(delay.delayTime,m.delay,at);
+    sweep(feedback.gain,m.feedback,at);
+    expression.forEach((node,i)=>sweep(node.gain,m["level"+i],at));
     if(bar.fadeOut!==undefined) {
       const end=at+bar.duration;
       if(bar.fadeOut) {
@@ -131,7 +129,11 @@ export function ensemble(ctx,seed) {
         gate.gain.linearRampToValueAtTime(1,at+bar.fadeIn*beat);
       } else gate.gain.setValueAtTime(1,at);
     }
-    for(const event of bar.events) note(event,at+event.beat*beat,beat,fx);
+    for(const event of bar.events) {
+      const elapsed=event.beat*beat;
+      note(event,at+elapsed,beat,{elapsed,pan:m["pan"+event.voice],
+        fm:read(m.fm,elapsed),ratio:read(m.ratio,elapsed),skin:read(m.skin,elapsed)});
+    }
   }
   return {out,layers:landscape,channels:[...channels,background],play};
 }

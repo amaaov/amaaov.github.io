@@ -1,3 +1,4 @@
+import { fittingRoom } from "./fitting.mjs";
 import { LayerLimitError, prepare, decode, defaults, encode, generate, limits } from "./pattern.mjs";
 import { knitting, sizeLabel } from "./knitting.mjs";
 import { knitGuide, techniqueControls } from "./craft.mjs";
@@ -8,6 +9,7 @@ import { practice } from "./practice.mjs";
 import { musicPlayer } from "./music-player.mjs";
 import { $, controls } from "./controls.mjs";
 
+const hit={},fitting=fittingRoom();
 let design, rendered, grid, plan, timer;
 let zoom = 1, symbols = false, keepOriginalLink=false;
 function message(text) {
@@ -24,6 +26,7 @@ try {
 }
 
 function layout() {
+  if($("flat").hidden) return;
   const {clientWidth:w,clientHeight:h} = $("viewport");
   const ratio=knitting(rendered)&&!symbols?grid.cols*rendered.gaugeY/(grid.rows*rendered.gaugeX):grid.cols/grid.rows;
   const width=Math.round(Math.min(w-66,(h-66)*ratio)*zoom);
@@ -34,18 +37,38 @@ function layout() {
   $("larger").disabled = zoom>=8;
 }
 
-function view(chart) {
+function view(chart,model=false) {
+  const resume=$("flat").hidden && chart===symbols;
+  $("flat").hidden=model;
+  $("fitting").hidden=!model;
+  $("view3d").setAttribute("aria-pressed",model);
+  if(model) {
+    $("symbols").setAttribute("aria-pressed",false);
+    $("preview").setAttribute("aria-pressed",false);
+    return draw();
+  }
   symbols = chart;
   $("symbols").setAttribute("aria-pressed",symbols);
   $("preview").setAttribute("aria-pressed",!symbols);
   $("fabric").hidden = symbols;
   $("chart").hidden = !symbols;
-  zoom = symbols ? Math.max(2,Math.min(8,Math.ceil(grid.cols*15/$("viewport").clientWidth))) : 1;
+  if(!resume) zoom = symbols ? Math.max(2,Math.min(8,Math.ceil(grid.cols*15/$("viewport").clientWidth))) : 1;
   draw();
 }
 function draw() {
+  if($("flat").hidden) return fitting.update(rendered,grid);
   paint($(symbols?"chart":"fabric"),rendered,grid,symbols);
   layout();
+}
+
+// Preview only the stitch grid while dragging. Commit estimates, history,
+// music and the share link together on release.
+function preview(index,settings) {
+  if(!settings) return draw();
+  const layers=rendered.layers.slice();
+  layers[index]={...layers[index],...settings};
+  const draft={...rendered,layers};
+  paint($(symbols?"chart":"fabric"),draft,generate(draft),symbols);
 }
 
 function guide(reset) {
@@ -85,7 +108,7 @@ function render(event,index=0) {
     if(design.seed!==$("seed").value) delete design.drawn;
     for(const k of ["seed","level","stitch","work","technique","dominant","finish","basisYarn"]) design[k]=$(k).value;
     try {
-      grid=generate(design);
+      grid=generate(design,-1,hit);
       rendered=structuredClone(design);
     } catch (reason) { error=reason.message; }
   }
@@ -121,9 +144,16 @@ function saveLink() {
 
 $("preview").onclick = () => view(false);
 $("symbols").onclick = () => view(true);
-$("larger").onclick = () => { zoom = Math.min(8,zoom+1); layout(); };
-$("smaller").onclick = () => { zoom = Math.max(1,zoom-1); layout(); };
-$("fit").onclick = () => { zoom = 1; layout(); };
+$("view3d").onclick = () => view(symbols,true);
+$("toCanvas").addEventListener("click",()=>{ if($("flat").hidden) view(symbols); });
+function resize(step) {
+  if($("flat").hidden) return fitting.resize(step?1.25**step:0);
+  zoom=step?Math.max(1,Math.min(8,zoom+step)):1;
+  layout();
+}
+$("larger").onclick = () => resize(1);
+$("smaller").onclick = () => resize(-1);
+$("fit").onclick = () => resize(0);
 $("download").onclick = () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([chartSVG(rendered,grid,plan)],{type:"image/svg+xml"}));
@@ -142,7 +172,7 @@ $("share").onclick = async () => {
 $("booklet").onclick = () => location.assign("print.html"+encode(rendered));
 prepare(design);
 const followMusic=musicPlayer();
-controls(design,render);
+controls(design,render,hit,preview);
 keepOriginalLink=false;
 window.addEventListener("hashchange",() => location.reload());
 new ResizeObserver(layout).observe($("viewport"));

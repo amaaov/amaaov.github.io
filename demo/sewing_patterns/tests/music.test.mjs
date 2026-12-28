@@ -5,11 +5,11 @@ import { clarinet, rate } from "../clarinet.mjs";
 
 const bars=(seed,mood,n)=>Array.from({length:n},score(seed,mood));
 test("a music seed replays the arrangement, including solos and mix automation",()=>{
-  const a=bars("linen","Journey",120);
-  assert.deepEqual(a,bars("linen","Journey",120));
-  assert.notDeepEqual(a,bars("flax","Journey",120));
+  const a=bars("linen","Journey",320);
+  assert.deepEqual(a,bars("linen","Journey",320));
+  assert.notDeepEqual(a,bars("flax","Journey",320));
   assert.deepEqual(new Set(a.map(b=>b.mood)),new Set(moods));
-  assert.deepEqual(new Set(a.map(b=>b.phase)),new Set(["Drift","Solo","Together","Theme","Free play","Echoes","Rest"]));
+  assert.deepEqual(new Set(a.map(b=>b.phase)),new Set(["Drift","Solo","Together","Theme","Free play","Trance","Improvisation","Reunion","Echoes","Rest"]));
   assert.deepEqual(new Set(a.filter(b=>b.phase==="Solo").map(b=>b.roles.indexOf("Solo"))),
     new Set(voices.map((_,i)=>i)));
   assert.ok(a.some(b=>b.phase==="Drift" && b.events.some(e=>Math.abs(e.beat*24-Math.round(e.beat*24))>.01)));
@@ -70,7 +70,7 @@ test("seeds change the opening, form, themes and playing techniques within one m
 test("timbre controls preserve score timing and use bounded seeded automation",()=>{
   const dry=score("reed"),wild=score("reed"),auto=score("reed");
   const observed=new Set();
-  for(let i=0;i<80;i++) {
+  for(let i=0;i<320;i++) {
     const a=dry({experiment:0,skin:0}),b=wild({experiment:1,skin:1}),c=auto();
     assert.equal(a.fx.fm,0);
     assert.equal(b.fx.skin,1);
@@ -181,7 +181,7 @@ test("the form changes without requiring a silent ending",()=>{
 test("a chosen rest follows four beats of echoes and reopens with a fade in any phase",()=>{
   const next=score("steel"),options={silence:1,rest:3.5,fadeIn:1.5,fadeOut:3};
   let rests=0,prev;
-  for(let i=0;i<180;i++) {
+  for(let i=0;i<480;i++) {
     const b=next(options);
     if(b.phase==="Echoes") {
       assert.equal(b.duration,240/b.bpm);

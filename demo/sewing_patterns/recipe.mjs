@@ -1,3 +1,5 @@
+import { merges } from "./ink.mjs";
+import { templates } from "./garments.mjs";
 import { defaultLayout, frame, arrange } from "./layout.mjs";
 import { lettering, fonts } from "./lettering.mjs";
 import { defaultWeave, validWeave, fitError } from "./weave.mjs";
@@ -18,6 +20,7 @@ export function prepare(d) {
   d.minChange??=2;
   d.maxIsolated??=12;
   d.layout ??= defaultLayout();
+  if(d.layout.template===undefined) d.layout.template="Rectangle";
   d.layers=d.layers.map((l,i)=>({
     ...frame(),...shape,colors:[...d.colors],...l,
     weave:{...defaultWeave(),...(l.weave ?? (i===d.layers.length-1?d.weave:{}))},
@@ -28,7 +31,7 @@ export function prepare(d) {
 
 function validText(t) {
   return typeof t.text==="string" && t.text.length<=240 && typeof t.font==="string" &&
-    Object.hasOwn(fonts,t.font) && ["left","center","right"].includes(t.align) &&
+    merges.includes(t.merge) && Object.hasOwn(fonts,t.font) && ["left","center","right"].includes(t.align) &&
     [t.bold,t.italic,t.filled].every(v=>typeof v==="boolean") && isColor(t.fill) && isColor(t.outline) &&
     between(t.size,4,96) && between(t.stroke,0,8) && between(t.x,0,100) && between(t.y,0,100);
 }
@@ -62,6 +65,7 @@ export function checkedFrames(d) {
        new Set(obj.locks).size!==obj.locks.length || obj.locks.some(k=>!validLock(obj,k))))
       throw Error("Invalid generation locks.");
   }
+  if(!templates.includes(d.layout.template)) throw Error("Choose a canvas template.");
   if(!isColor(d.layout.ground)) throw Error("Pick a background color.");
   const boxes=arrange(d,cols,rows);
   for(const [i,l] of d.layers.entries()) {
@@ -70,8 +74,9 @@ export function checkedFrames(d) {
     if(!primitives.includes(l.basis)||!between(l.repeat,1,12)||!between(l.detail,0,100)||
        !between(l.coverage,1,100)||!between(l.grain,0,100)||typeof l.mask!=="boolean") fail("Check shape settings.");
     if(!paletteOK(l.colors)) fail("Choose distinct colors for this layer.");
-    if(!between(l.width,1,100)||!between(l.height,1,100)||!between(l.left,0,100)||
-       !between(l.top,0,100)||typeof l.inkOnly!=="boolean") fail("Check the layer frame.");
+    if(!templates.includes(l.garment) || typeof l.free!=="boolean") fail("Check the element template.");
+    if(![l.width,l.height,l.left,l.top].every((v,i)=>Number.isFinite(v) && v>=(i<2?1:0) && v<=100) ||
+       typeof l.inkOnly!=="boolean") fail("Check the layer frame.");
     if(!validText(l.caption) || (l.caption.text && !l.caption.filled && !l.caption.stroke)) fail("Choose text fill or outline.");
     if(!validWeave(l.weave)) fail("Check the maze or siteswap settings.");
     const error=fitError(l.weave,boxes[i].w,boxes[i].h);

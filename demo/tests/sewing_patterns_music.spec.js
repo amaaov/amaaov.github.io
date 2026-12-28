@@ -550,3 +550,203 @@ test("linking music reads the last valid stitch chart and preserves an independe
   await link.check();
   await expect(music).toHaveValue(embroidery);
 });
+
+test("a sustained bass bridges the bar line and glides between written pitches",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const levels=await page.evaluate(async()=>{
+    const {instruments}=await import("./instruments.mjs");
+    const rate=24000,ctx=new OfflineAudioContext(1,rate*5,rate);
+    const play=instruments(ctx,[null,ctx.destination],43);
+    for(const [start,from,note] of [[0,33,45],[2,45,33]]) {
+      play({voice:1,technique:"Glide",pan:0,drift:0,note,from,length:2,sustain:true,
+        touch:.7,level:1},start,1,{fm:0});
+    }
+    const a=(await ctx.startRendering()).getChannelData(0);
+    const rms=(t,len)=>Math.sqrt(a.slice(rate*t,rate*(t+len)).reduce((s,v)=>s+v*v,0)/(rate*len));
+    const pitch=t=>{
+      let n=0;
+      for(let j=t*rate;j<(t+.2)*rate;j++) if(a[j]<0 && a[j+1]>=0) n++;
+      return n*5;
+    };
+    return {start:pitch(.2),high:pitch(1.7),end:pitch(3.7),middle:rms(1.98,.04),tail:rms(4.5,.4)};
+  });
+  expect(levels.high).toBeGreaterThan(95);
+  expect(levels.start).toBeLessThan(75);
+  expect(levels.end).toBeLessThan(75);
+  expect(levels.middle).toBeGreaterThan(.04);
+  expect(levels.tail).toBeLessThan(.0001);
+});
+
+test("start a collective passage, cue the return and stop without resetting the chart",async({page})=>{
+  const field=id=>page.locator("#"+id);
+  await page.goto("/demo/sewing_patterns/index.html");
+  const url=page.url();
+  await page.locator("#musicOptions > summary").click();
+  await page.locator("#trance > summary").click();
+  await field("tranceGroup").selectOption("Group");
+  await field("tranceStyle").selectOption("Techno");
+  await field("tranceSeconds").selectOption("30");
+  await field("tranceChance").fill("0");
+  await field("tranceCue").click();
+  await expect(field("nowPlaying")).toContainText("Trance");
+  await expect(field("tranceStatus")).toContainText("Techno");
+  await expect(field("voices")).toContainText("Loop");
+  await expect(field("voices")).toContainText("Solo");
+  await expect(field("tranceCue")).toHaveText("Return together");
+  for(const width of [1280,375]) {
+    await page.setViewportSize({width,height:900});
+    expect(await field("music").evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0);
+    await field("trance").screenshot({path:"../tmp/sewing-research/trance-"+width+".png"});
+  }
+  await field("tranceCue").click();
+  await expect(field("nowPlaying")).toContainText("Reunion",{timeout:12000});
+  await field("musicStop").click();
+  await expect(field("tranceCue")).toHaveText("Play trance");
+  await expect(field("tranceStatus")).toBeEmpty();
+  expect(page.url()).toBe(url);
+});
+
+test("every collective texture renders across bar lines within the mix limits",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const results=await page.evaluate(async()=>{
+    const {score}=await import("./music.mjs");
+    const {textures}=await import("./trance.mjs");
+    const {ensemble}=await import("./mix.mjs");
+    const results=[];
+    for(const style of textures) {
+      const rate=24000,ctx=new OfflineAudioContext(2,rate*12,rate);
+      const mix=ensemble(ctx,"choir");
+      mix.out.connect(ctx.destination);
+      mix.channels.at(-1).gain.value=0;
+      const next=score("choir","Joyful");
+      let time=0;
+      while(time<12) {
+        const bar=next({tranceGroup:"All",tranceStyle:style,tranceSeconds:30,
+          rhythm:"Dub",cue:time===0?"enter":"",experiment:1});
+        mix.play(bar,time);
+        time+=bar.duration;
+      }
+      const audio=await ctx.startRendering();
+      let peak=0,power=0,min=Infinity;
+      for(let i=rate;i<audio.length;i+=rate) {
+        let sum=0;
+        for(const channel of [0,1]) {
+          const data=audio.getChannelData(channel);
+          for(let j=i;j<i+rate;j++) {
+            sum+=data[j]**2;
+            peak=Math.max(peak,Math.abs(data[j]));
+          }
+        }
+        min=Math.min(min,Math.sqrt(sum/(2*rate)));
+        power+=sum;
+      }
+      results.push({style,peak,min,rms:Math.sqrt(power/(2*11*rate))});
+    }
+    return results;
+  });
+  for(const {style,peak,rms,min} of results) {
+    expect(min,style).toBeGreaterThan(.0001);
+    expect(peak,style).toBeLessThan(.95);
+    expect(rms,style).toBeLessThan(.22);
+  }
+});
+
+test("generated faders shape a sounding voice and respect its manual volume",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const levels=await page.evaluate(async()=>{
+    const {ensemble}=await import("./mix.mjs");
+    const {score}=await import("./music.mjs");
+    const rate=24000;
+    // Compare matching instants so the compressor settles identically.
+    async function render(points) {
+      const ctx=new OfflineAudioContext(2,rate*3,rate);
+      const mix=ensemble(ctx,"level");
+      mix.channels.at(-1).gain.value=0;
+      mix.out.connect(ctx.destination);
+      const bar=score("level")({fadeIn:0,trims:{room:0,echo:0,drive:0,compression:0}});
+      bar.fx.moves.level1={span:2,points};
+      const tone=ctx.createOscillator();
+      mix.channels[1].gain.value=.02;
+      mix.channels[1].gain.setValueAtTime(0,2.5);
+      tone.connect(mix.channels[1]);
+      tone.start();
+      mix.play({...bar,events:[]},0);
+      const data=(await ctx.startRendering()).getChannelData(0);
+      return [.1,1,2.1,2.8].map(t=>Math.sqrt(data.slice(t*rate,(t+.05)*rate).reduce((s,v)=>s+v*v,0)));
+    }
+    const flat=await render([1]),moving=await render([1,.8,.25]);
+    return [moving[0],moving[1]/flat[1],moving[2]/flat[2],moving[3]];
+  });
+  expect(levels[0]).toBeGreaterThan(.1);
+  expect(levels[1]).toBeCloseTo(.8,1);
+  expect(levels[2]).toBeCloseTo(.25,1);
+  expect(levels[3]).toBeLessThan(.0001);
+});
+
+test("fader readouts glide within a bar, freeze on pause and leave manual controls alone",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const field=id=>page.locator("#"+id);
+  for(const id of ["musicOptions","stage","mixOptions"]) await page.locator("#"+id+" > summary").click();
+  await field("musicSeed").fill("silk");
+  await field("nature").fill("0");
+  await field("faderSpeed").fill("155",{timeout:1500});
+  await field("quickMoves").uncheck();
+  await field("panPeriod").fill("2");
+  await field("pan1").fill("-55");
+  const volume=page.getByLabel("Dub bass volume",{exact:true});
+  await volume.fill("32");
+  await field("musicPlay").click();
+  await expect(field("effects")).toContainText("Feedback");
+  const samples=await page.evaluate(async()=>{
+    const values=[];
+    for(let i=0;i<12;i++) {
+      values.push(document.querySelector("#pan0").value);
+      await new Promise(resolve=>setTimeout(resolve,65));
+    }
+    return values;
+  });
+  expect(new Set(samples).size).toBeGreaterThan(3);
+  await expect(field("pan1")).toHaveValue("-55");
+  await expect(volume).toHaveValue("32");
+  await expect(page.locator("#voices small").first()).toContainText("Auto");
+  await field("musicPlay").click();
+  await expect(field("musicPlay")).toHaveText("Resume");
+  const frozen=await field("effects").textContent(),pan=await field("pan0").inputValue();
+  for(const width of [1280,375]) {
+    await page.setViewportSize({width,height:900});
+    const panel=field("music");
+    expect(await panel.evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0);
+    await panel.screenshot({path:"../tmp/sewing-research/faders-"+width+".png"});
+  }
+  await expect(field("effects")).toHaveText(frozen);
+  await expect(field("pan0")).toHaveValue(pan);
+  await field("musicPlay").click();
+  await expect(field("pan0")).not.toHaveValue(pan);
+  await field("musicStop").click();
+  await expect(field("effects")).toBeEmpty();
+  await expect(page.locator("#voices small").first()).toBeEmpty();
+});
+
+test("every pitch in a moving drone keeps its phase across the bar line",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const error=await page.evaluate(async()=>{
+    const {score}=await import("./music.mjs");
+    const {instruments}=await import("./instruments.mjs");
+    const rate=24000;
+    async function render(bars) {
+      const next=score("drone"),ctx=new OfflineAudioContext(2,rate*2,rate);
+      const play=instruments(ctx,[ctx.destination],43);
+      for(let i=0;i<bars;i++) {
+        const bar=next({cue:"enter",tranceStyle:"Drone",tranceGroup:"All"});
+        for(const e of bar.events.filter(e=>e.voice===0)) {
+          play({...e,pan:i-1,drift:2/bars,length:2/bars},i,1,{fm:0});
+        }
+      }
+      return (await ctx.startRendering()).getChannelData(1);
+    }
+    const whole=await render(1),split=await render(2);
+    // Compare the end of the pan, after the brief join between positions.
+    return whole.slice(-rate/10).reduce((max,x,i)=>Math.max(max,Math.abs(x-split[i+rate*1.9])),0);
+  });
+  expect(error).toBeLessThan(.001);
+});

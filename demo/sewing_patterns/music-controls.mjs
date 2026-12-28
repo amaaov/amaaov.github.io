@@ -1,20 +1,21 @@
 import { voices, techniques } from "./music.mjs";
 import { scales, progressions } from "./harmony.mjs";
 import { rhythms, entries } from "./rhythms.mjs";
+import { textures } from "./trance.mjs";
 import { layers } from "./nature.mjs";
 
 const $=id=>document.getElementById(id);
 const amount=el=>el.valueAsNumber/100;
 
 const title={"Euclidean 5/8":"Euclidean 5 in 8",Fifths:"Circle of fifths",Fourths:"Circle of fourths",Coltrane:"Coltrane circle",
-  PLR:"Neo-Riemannian PLR",Aksak:"Aksak 7/8",Karsilama:"Karşılama 9/8","Sama’i":"Sama’i 10/8"};
+  All:"All players",Group:"Small group",PLR:"Neo-Riemannian PLR",Aksak:"Aksak 7/8",Karsilama:"Karşılama 9/8","Sama’i":"Sama’i 10/8"};
 
 function choices(name,options) {
   const select=document.createElement("select");
   select.setAttribute("aria-label",name);
   select.add(new Option("Auto",""));
   for(const item of options) {
-    select.add(new Option(title[item]||item,item));
+    select.add(new Option(typeof item==="number"?item+" s":title[item]||item,item));
   }
   return select;
 }
@@ -50,6 +51,7 @@ function spatialControls() {
       value:()=>auto.checked?undefined:amount(input),
       show(n) {
         if(!auto.checked || n===undefined) return;
+        if(input.valueAsNumber===Math.round(n*100)) return;
         input.value=Math.round(n*100);
         input.oninput();
       }
@@ -68,7 +70,7 @@ function spatialControls() {
     settings:()=>({pans:pans.map(p=>p.value()),width:amount(width),motion:amount(motion),
       period:period.valueAsNumber,space:space.value()}),
     display(fx) {
-      pans.forEach((pan,i)=>pan.show(fx.pans[i]));
+      pans.forEach((pan,i)=>pan.show(fx["pan"+i]));
       space.show(fx.space);
     }
   };
@@ -77,15 +79,20 @@ function spatialControls() {
 export function mixerControls() {
   const spatial=spatialControls();
   const selectors={};
-  for(const [key,name,list] of [["radioScale","Scale",Object.keys(scales)],
-    ["progression","Progression",progressions],["radioRhythm","Rhythm",Object.keys(rhythms)]]) {
-    const label=document.createElement("label");
-    const select=choices(name,list);
+  function menu(group,key,name,list) {
+    const label=document.createElement("label"),select=choices(name,list);
     select.id=key;
     selectors[key]=select;
     label.append(name,select);
-    $("harmony").append(label);
+    $(group).append(label);
   }
+  menu("harmony","radioScale","Scale",Object.keys(scales));
+  menu("harmony","progression","Progression",progressions);
+  menu("harmony","radioRhythm","Rhythm",Object.keys(rhythms));
+  menu("tranceOptions","tranceStyle","Texture",textures);
+  menu("tranceOptions","tranceGroup","Players",["All","Group"]);
+  menu("tranceOptions","tranceSeconds","Loop length",[10,20,30,45,60,90,120]);
+  const chance=slider("tranceOptions","tranceChance","Loop chance",50);
   const silence=slider("pauses","silence","Silence chance",40);
   const rest=slider("pauses","rest","Silence length",2,12,.5," beats");
   rest.min=.5;
@@ -94,18 +101,19 @@ export function mixerControls() {
   const nature=layers.map(name=>[name,slider("natureLayers","nature"+name,name,100)]);
   const channels=voices.map((voice,i)=>{
     const row=document.createElement("div"),label=document.createElement("label");
-    const role=document.createElement("span");
+    const role=document.createElement("span"),level=document.createElement("small");
     const slider=Object.assign(document.createElement("input"),{type:"range",value:"85"});
     slider.setAttribute("aria-label",voice+" volume");
-    label.append(voice,role,slider);
+    label.append(voice,role,slider,level);
     const technique=choices(voice+" technique",techniques[i]);
     const entry=choices(voice+" entry",entries);
     entry.options[0].textContent="Auto entry";
     row.append(label,technique,entry);
     $("voices").append(row);
-    return {slider,role,technique,entry};
+    return {slider,role,level,technique,entry};
   });
 
+  const speed=slider("trims","faderSpeed","Fader speed",100,200,5,"%",50);
   const trims={};
   for(const [key,name] of Object.entries({
     fm:"FM depth",echo:"Delay return",room:"Reverb",drive:"Distortion",
@@ -126,17 +134,25 @@ export function mixerControls() {
   reflect();
   return {
     channels,nature,
-    settings:()=>({...spatial.settings(),experiment:amount(experiment),skin:auto.checked?undefined:amount(skin),
+    settings:()=>({...spatial.settings(),faderSpeed:amount(speed),quick:$("quickMoves").checked,
+      experiment:amount(experiment),skin:auto.checked?undefined:amount(skin),
       scale:selectors.radioScale.value,progression:selectors.progression.value,rhythm:selectors.radioRhythm.value,
-      silence:amount(silence),rest:rest.valueAsNumber,fadeIn:fadeIn.valueAsNumber,fadeOut:fadeOut.valueAsNumber,
+      tranceChance:amount(chance),tranceStyle:selectors.tranceStyle.value,tranceGroup:selectors.tranceGroup.value,
+      tranceSeconds:Number(selectors.tranceSeconds.value),silence:amount(silence),rest:rest.valueAsNumber,fadeIn:fadeIn.valueAsNumber,fadeOut:fadeOut.valueAsNumber,
       entries:channels.map(c=>c.entry.value),techniques:channels.map(c=>c.technique.value),trims}),
-    display({roles,events,fx}) {
-      spatial.display(fx);
+    display({roles,events}) {
       channels.forEach(({role},i)=>{
         const names=new Set(events.filter(e=>e.voice===i).map(e=>e.technique));
         role.textContent=roles[i]+(names.size?" · "+(names.size===1?[...names][0]:"Mixed"):"");
       });
-      if(auto.checked) {
+    },
+    monitor(fx) {
+      spatial.display(fx);
+      channels.forEach(({level},i)=>{
+        const value="Auto "+Math.round(fx["level"+i]*100)+"%";
+        if(level.textContent!==value) level.textContent=value;
+      });
+      if(auto.checked && $("skinValue").textContent!=="Auto "+Math.round(fx.skin*100)+"%") {
         skin.value=Math.round(fx.skin*100);
         $("skinValue").textContent="Auto "+skin.value+"%";
       }

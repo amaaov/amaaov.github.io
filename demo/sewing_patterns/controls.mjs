@@ -1,3 +1,4 @@
+import { canvasTools, elementName } from "./canvas-tools.mjs";
 import { generatorUI } from "./generator-ui.mjs";
 import { initSettings, selectSettings, bind, reflect } from "./settings.mjs";
 import { arrange, frame } from "./layout.mjs";
@@ -12,6 +13,8 @@ import { library } from "./library.mjs";
 
 export const $ = id => document.getElementById(id);
 const icons = {
+  copy:"M8 8h12v12H8zM4 16V4h12",
+  hand:"M7 12V6a1.5 1.5 0 013 0v5-7a1.5 1.5 0 013 0v7-6a1.5 1.5 0 013 0v7-4a1.5 1.5 0 013 0v8a6 6 0 01-6 6h-1c-3 0-5-3-9-9q0-3 4 0z",
   print:"M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1",
   link:"M10 14l4-4M7 11l-2 2a4 4 0 005 6l3-3M11 8l3-3a4 4 0 016 5l-3 3",
   download:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
@@ -30,9 +33,9 @@ function options(id,values) {
   for (const v of values) $(id).add(new Option(v,v));
 }
 
-export function controls(d,update) {
+export function controls(d,update,hit,preview) {
   let index=d.layers.length-1;
-  function render(event) {
+  function render(event,added=false) {
     update(event,index);
     const {cols,rows}=dimensions(d);
     let box;
@@ -41,11 +44,12 @@ export function controls(d,update) {
     reflect(d,d.layers[index],box);
     const current=$("layers").children[index];
     const l=d.layers[index];
-    if(current) current.textContent=(index+1)+" · "+(l.detail===0?l.basis:l.name);
+    if(current) current.textContent=(index+1)+" · "+elementName(l);
     updateGenerator();
+    tools(index,box,added);
   }
   initSettings();
-  const layout=()=>bind(d.layout,["arrangement:type","ratio","gap","columns","ground"],render);
+  const layout=()=>bind(d.layout,["template","arrangement:type","ratio","gap","columns","ground"],render);
   layout();
   document.querySelectorAll("[data-icon]").forEach(el => el.insertAdjacentHTML("afterbegin",
     `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[el.dataset.icon]}"/></svg>`));
@@ -81,7 +85,7 @@ export function controls(d,update) {
     swatches();
     $("layers").replaceChildren(...d.layers.map((item,k) => {
       const btn = document.createElement("button");
-      btn.textContent = (k+1)+" · "+(item.detail===0?item.basis:item.name);
+      btn.textContent = (k+1)+" · "+elementName(item);
       btn.setAttribute("aria-pressed",k === i);
       btn.onclick = () => { select(k); render(); };
       return btn;
@@ -133,7 +137,14 @@ export function controls(d,update) {
   $("random").onclick = () => {
     $("seed").value = crypto.getRandomValues(new Uint32Array(1))[0]; render();
   };
-  library(d,()=>d.layers[index],()=>{select(index);render();});
+  function insert(item) {
+    if(d.layers.length>=maxLayers) return;
+    d.layers.push(item);
+    select(d.layers.length-1);
+    render(undefined,true);
+  }
+  const tools=canvasTools(d,hit,i=>{select(i);render();},insert,preview);
+  library(d,()=>d.layers[index],()=>{select(index);render();},insert);
   function paletteName() {
     $("palette").value = Object.keys(palettes).find(k => palettes[k].join()===d.layers[index].colors.join()) || "Custom";
   }

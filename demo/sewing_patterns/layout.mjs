@@ -1,8 +1,8 @@
 import { seededRandom } from "../../pages/20260819100800_grip_algebra/siteswap_generator.js";
 
 export const layouts = ["Stack","Tile left","Tile top","Grid","Spiral","Cascade","Seeded split"];
-export const defaultLayout = () => ({type:"Stack",ratio:55,gap:0,columns:2,ground:"#fff0cc"});
-export const frame = () => ({width:100,height:100,left:50,top:50,inkOnly:false});
+export const defaultLayout = () => ({type:"Stack",template:"Rectangle",ratio:55,gap:0,columns:2,ground:"#fff0cc"});
+export const frame = () => ({free:false,garment:"Rectangle",width:100,height:100,left:50,top:50,inkOnly:false});
 export function seedNumber(seed) {
   return Array.from(seed).reduce((a,c)=>Math.imul(a,31)+c.codePointAt(0),0);
 }
@@ -63,12 +63,20 @@ function slots(d,box) {
   return [...result,box];
 }
 
-export function arrange(d,cols,rows) {
+export function panes(d,cols,rows) {
   const {type,gap,columns,ratio}=d.layout;
   if(!layouts.includes(type) || ![gap,columns,ratio].every(Number.isInteger) ||
      gap<0 || gap>12 || columns<1 || columns>8 || ratio<20 || ratio>90)
     throw Error("Choose 1–8 columns, a gap of 0–12 cells and a main pane of 20–90%.");
-  return slots(d,{x:0,y:0,w:cols,h:rows}).map((box,i)=>{
+  const canvas={x:0,y:0,w:cols,h:rows};
+  const layers=d.layers.filter(l=>!l.free);
+  const boxes=layers.length?slots({...d,layers},canvas):[];
+  let i=0;
+  return d.layers.map(l=>l.free?canvas:boxes[i++]);
+}
+
+export function arrange(d,cols,rows) {
+  return panes(d,cols,rows).map((box,i)=>{
     if(box.w<1 || box.h<1) throw RangeError("Layers do not fit. Reduce gaps or choose a larger canvas or a grid.");
     const l=d.layers[i];
     const w=Math.max(1,Math.round(box.w*l.width/100)), h=Math.max(1,Math.round(box.h*l.height/100));

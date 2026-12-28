@@ -2,6 +2,8 @@ import { seededRandom } from "../../pages/20260819100800_grip_algebra/siteswap_g
 import { seedNumber } from "./layout.mjs";
 import { chartTheme } from "./chart-music.mjs";
 import { stage } from "./stage.mjs";
+import { effects } from "./music-effects.mjs";
+import { passage } from "./trance.mjs";
 import { phrase } from "./phrases.mjs";
 import { harmony, scales, progressions } from "./harmony.mjs";
 import { meter, parts, rhythms } from "./rhythms.mjs";
@@ -23,10 +25,6 @@ const modes={
 const lengths={Drift:[1,2,3],Solo:[2,3,4],Together:[2,4,6],Theme:[8],"Free play":[3,4]};
 const themes=[[0,.75,1.5,2.75],[0,2,2.75,3.5],[.5,1.5,2.25,3],[0,.5,1,3.5],[0,1.25,1.75,2.5],[0,.25,2.5,3.25]];
 
-// A trim scales a generated value above its minimum. Feedback stays independent.
-const bounds={fm:[0,2],echo:[0,.75],room:[0,.84],drive:[0,.85],compression:[1,10],
-  cutoff:[600,9600],resonance:[0,10]};
-
 export function score(seed,choice="Journey") {
   const contour=chartTheme(seed);
   const random=seededRandom(seedNumber("music/"+seed));
@@ -35,6 +33,9 @@ export function score(seed,choice="Journey") {
   const direction=pick([-1,1]);
   const clocks=voices.map(name=>seededRandom(seedNumber(name+"/"+seed)));
   const place=stage(seed),form=[];
+  // An inserted loop suspends the phrase and leaves its clocks untouched.
+  const conduct=seededRandom(seedNumber("trance/"+seed));
+  let interlude,automatic,requested=false;
   let bar=0,index,bag=[],solo,roles,mood,mode,bpm,key,theme,tap;
   let plan,players,defaults,reopen=true;
   let duet,groove,register,style,touch,skin,character;
@@ -45,6 +46,7 @@ export function score(seed,choice="Journey") {
     bpm=mode.bpm+pick([-4,-2,0,2,4]);
     key=pick([36,38,40,41,43]);
     index=0;
+    automatic=conduct();
     plan=null;
     const scale=pick([mode.scale,mode.scale,pick(Object.keys(scales))]);
     const progression=pick(progressions),rhythm=pick(Object.keys(rhythms));
@@ -77,15 +79,31 @@ export function score(seed,choice="Journey") {
     return voices.map((_,i)=>i===lead?"Solo":"Support");
   }
   return (options={})=>{
-    const {experiment=.5,skin:moisture,techniques:overrides=[],trims={},entries=[],
+    const {techniques:overrides=[],entries=[],tranceChance=.5,
       silence=.4,rest=2,fadeIn=1,fadeOut=2}=options;
-    const start=!form.length;
+    const start=!form.length && !interlude;
     if(start) begin();
     const scale=options.scale||defaults.scale,progression=options.progression||defaults.progression;
     const rhythm=options.rhythm||defaults.rhythm;
-    if(!plan || scale!==plan.scale || progression!==plan.progression || rhythm!==plan.rhythm) {
+    if(!interlude && (!plan || scale!==plan.scale || progression!==plan.progression || rhythm!==plan.rhythm)) {
       plan={...defaults,scale,progression,rhythm};
       players=parts();
+    }
+    if(options.cue==="enter" && !interlude) requested=true;
+    if(requested && !["Echoes","Rest"].includes(form[0]?.phase)) {
+      interlude=passage(conduct,plan,bpm,options);
+      requested=false;
+      automatic=1;
+    }
+    if(interlude) {
+      const {notes,done,...part}=interlude(options);
+      if(done) interlude=null;
+      const fx=effects(conduct,mode.brightness,character,45/bpm,options.skin??skin,false,options);
+      const events=place(notes,{...part,bpm,fx,style:part.trance.style},options);
+      const result={...part,mood,bpm,tonic:key,scale:plan.scale,rhythm:plan.rhythm,fx,events,start,duration:part.beats*60/bpm};
+      if(reopen) result.fadeIn=Math.min(fadeIn,part.beats);
+      reopen=false;
+      return result;
     }
     const {phase,count,beats:pause}=form[0];
     const quiet=phase==="Echoes" || phase==="Rest";
@@ -100,25 +118,13 @@ export function score(seed,choice="Journey") {
     const beats=pause??grid.beats;
     const chord=harmony(plan,index);
     const surge=phase==="Free play" && bar===1 || phase==="Solo" && bar===2 && random()<.45;
-    // Keep effect choices on the same random clock even when a knob is pinned.
-    const heat=experiment*(surge?1:.13+.48*character+.32*random());
-    const fx={
-      delay:tap,feedback:surge?.54+.23*experiment:.21+random()*.21+.21*heat,
-      cutoff:Math.min(9400,mode.brightness*(.52+.46*character+.35*random()+heat*.68)),
-      bass:1+random()*2.5,room:.13+.15*random()+.47*heat,
-      drive:.02+heat*.66,width:surge?.95:.33+random()*.4,
-      fm:2*heat**2,ratio:1+character*1.98,resonance:.25+heat*8.6,
-      compression:1.6+1.6*random()+5*heat,skin:moisture??skin,
-      echo:.16+random()*.16+heat*.31,repeat:1050+character*2600+heat*1300
-    };
-    for(const [k,[min,max]] of Object.entries(bounds))
-      fx[k]=Math.min(max,min+(fx[k]-min)*(trims[k]??1));
+    const fx=effects(random,mode.brightness,character,tap,options.skin??skin,surge,options);
     const playing=touch.map((name,i)=>overrides[i]||name);
     const castRoles=roles.slice();
     const notes=quiet?[]:phrase({phase,bar,roles:castRoles,theme,
       playing,groove,low:register,overrides,entries,parts:players,clocks,
       meter:grid,harmony:chord,rhythm:plan.rhythm});
-    const events=place(notes,beats,fx,options);
+    const events=place(notes,{beats,bpm,fx,phase,roles:castRoles},options);
     // Reuse touch so an ornament never shifts the following notes.
     if(phase==="Free play" && roles[4]==="Solo" && !overrides[4] && !entries[4]) {
       const reed=events.findLast(e=>e.voice===4 && e.length>=.4);
@@ -133,6 +139,11 @@ export function score(seed,choice="Journey") {
     if(++bar===count) {
       bar=0;
       form.shift();
+      // Let the theme and the full ensemble establish the piece first.
+      if(!quiet && automatic<tranceChance && !form.some(s=>s.phase==="Theme" || s.phase==="Together")) {
+        interlude=passage(conduct,plan,bpm,options);
+        automatic=1;
+      }
       if(!form.length && phase!=="Rest" && random()<silence && rest>0)
         form.push({phase:"Echoes",count:1,beats:4},{phase:"Rest",count:1,beats:rest});
     }

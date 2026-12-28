@@ -28,6 +28,7 @@
         <div class="switch">
           <button id="preview" data-icon="cross" aria-pressed="true">Preview</button>
           <button id="symbols" data-icon="grid" aria-pressed="false">Chart</button>
+          <button id="view3d" aria-controls="fitting" aria-pressed="false">3D</button>
         </div>
         <div class="zoom">
           <button id="smaller" aria-label="Zoom out" data-icon="minus"></button>
@@ -35,12 +36,59 @@
           <button id="larger" aria-label="Zoom in" data-icon="plus"></button>
         </div>
       </div>
-      <div id="viewport" tabindex="0" aria-label="Scrollable fabric">
-        <div id="cloth">
+      <div id="flat">
+      <div id="canvasTools" role="group" aria-label="Canvas tools">
+        <label>2D mask<select id="template" aria-label="Canvas template"></select></label>
+        <button id="insert" data-icon="plus" aria-haspopup="dialog">Add element</button>
+        <select id="elementList" aria-label="Selected element"></select>
+        <button id="editElement">Edit</button>
+        <button id="duplicate" title="Duplicate element" aria-label="Duplicate element" data-icon="copy"></button>
+        <button id="panCanvas" aria-pressed="false" title="Pan canvas" aria-label="Pan canvas" data-icon="hand"></button>
+      </div>
+      <p id="canvasHint">Select a stitch to edit its layer. Drag to move or pull the corner to resize.</p>
+      <p id="templateNote" hidden>Garment outline on a rectangular chart. Counts include the background. Sizing and shaping are separate.</p>
+      <div id="viewport" tabindex="0" aria-label="Scrollable fabric" aria-describedby="canvasHint">
+        <div id="cloth"><div id="surface">
           <canvas id="fabric" role="img"></canvas>
           <canvas id="chart" role="img" hidden></canvas>
-        </div>
+          <div id="selection" hidden>
+            <button id="resizeElement" aria-label="Resize element with arrow keys" title="Drag or use arrow keys to resize"></button>
+          </div>
+        </div></div>
       </div>
+      </div>
+      <section id="fitting" hidden aria-label="3D garment preview">
+        <div class="modelBar">
+          <label>Garment<select id="modelName"></select></label>
+          <label>Pattern<select id="placement">
+            <option value="Repeat">Repeat</option>
+            <option value="Single">Single motif</option>
+            <option value="Wrap">Wrap once</option>
+          </select></label>
+          <label>Apply to<select id="modelArea"></select></label>
+        </div>
+        <div class="modelStage">
+          <canvas id="model" role="img" tabindex="0" aria-describedby="turnHint"></canvas>
+        </div>
+        <div class="modelNav">
+          <span id="turnHint">Drag or use arrow keys to turn</span>
+          <div class="angles">
+            <button id="modelFront">Front</button><button id="modelBack">Back</button>
+            <button id="modelPan" aria-pressed="false" aria-label="Pan garment" title="Pan garment" data-icon="hand"></button>
+            <button id="modelReset">Reset view</button>
+          </div>
+        </div>
+        <div class="placement">
+          <label>Scale <output id="patternScaleValue">100%</output>
+            <input id="patternScale" type="range" min="25" max="300" step="5" value="100"></label>
+          <label>Across <output id="patternAcrossValue">0%</output>
+            <input id="patternAcross" type="range" min="-50" max="50" value="0"></label>
+          <label>Down <output id="patternDownValue">0%</output>
+            <input id="patternDown" type="range" min="-50" max="50" value="0"></label>
+        </div>
+        <p id="placementHint"></p>
+        <p>Approximate fit using the full pattern without the 2D mask. Exports and estimates use the flat chart.</p>
+      </section>
       <div class="stats">
         <div data-icon="size">Canvas size<strong id="size"></strong></div>
         <div data-icon="cross"><span id="cellLabel">Stitches</span><strong id="total"></strong></div>
@@ -71,7 +119,15 @@
             <div class="radioGrid" id="pauses"></div>
             <p>Silence chance applies between pieces. Fade out shapes the last four beats of echoes. Fade in opens the music at the start and after a pause. Nature continues throughout.</p>
           </details>
+          <details id="trance">
+            <summary>Collective trance</summary>
+            <div class="radioGrid" id="tranceOptions"></div>
+            <p>Loop chance applies once per piece. Auto chooses 10–120 seconds in whole bars. A small group leaves room for a solo. After the loop, one player improvises and everyone returns on the same downbeat.</p>
+            <p>The passage takes over instrument entries and keeps its meter and harmony until the group returns. Cues take effect on the next available bar.</p>
+            <div class="row"><button id="tranceCue">Play trance</button><span id="tranceStatus"></span></div>
+          </details>
           <div id="voices"></div>
+          <p>Auto shows how much of each volume setting the music uses.</p>
           <p>Entry per instrument · Loop repeats a bar. Cycle plays two bars and rests for one. Aperiodic comes and goes. Unique varies every bar.</p>
           <details id="stage">
             <summary>Pan &amp; space</summary>
@@ -95,7 +151,9 @@
           <p id="effects"></p>
           <details id="mixOptions">
             <summary>Shape the sound</summary>
-            <p>100% follows the score. Lower a control to reduce its effect or turn it up to accent the changes.</p>
+            <p>Fader speed sets how quickly the mix moves. At 100% the music sets the pace. Faster delay changes soften the repeats.</p>
+            <label class="tick"><input id="quickMoves" type="checkbox" checked> Occasional quick drops</label>
+            <p>Other controls scale the effect amounts. Set them to 100% to follow the score.</p>
             <div id="trims"></div>
           </details>
         </details>
@@ -145,8 +203,9 @@
         </div>
         <p>A cell is isolated if none of its neighbours above, below, left or right share its color.</p>
       </details>
-      <div class="heading layerHeading"><h2 id="activeLayer">Layer 1</h2><span id="frameSize"></span></div>
+      <div class="heading layerHeading"><h2 id="activeLayer">Layer 1</h2><span id="frameSize"></span><button id="toCanvas">Canvas</button></div>
       <div id="layers" aria-label="Layer order"></div>
+      <label id="garmentLabel">Element outline<select id="garment"></select></label>
       <select id="motif" aria-label="Pattern motif"></select>
       <details id="shape"><summary>Shape &amp; detail</summary>
         <div class="pair"><label>Base shape<select id="basis"></select></label>
@@ -162,11 +221,12 @@
       <div class="row" id="blending"><label for="mode">Blend</label><select id="mode"></select></div>
       <details id="transform"><summary>Layer size &amp; position</summary>
         <div class="pair">
-          <label>Width (%)<input type="number" id="layerWidth" min="1" max="100"></label>
-          <label>Height (%)<input type="number" id="layerHeight" min="1" max="100"></label>
+          <label>Width (%)<input type="number" id="layerWidth" step="any" min="1" max="100"></label>
+          <label>Height (%)<input type="number" id="layerHeight" step="any" min="1" max="100"></label>
         </div>
-        <label>Left to right<input id="left" type="range" min="0" max="100"></label>
-        <label>Top to bottom<input id="top" type="range" min="0" max="100"></label>
+        <label class="tick"><input id="free" type="checkbox"> Place across the whole canvas</label>
+        <label>Left to right<input id="left" step="any" type="range" min="0" max="100"></label>
+        <label>Top to bottom<input id="top" step="any" type="range" min="0" max="100"></label>
         <label class="tick"><input id="inkOnly" type="checkbox"> Only text, maze and rhythm</label>
         <div id="sliders"></div>
         <div class="row"><button id="lower">Move down</button><button id="raise">Move up</button><button id="remove">Remove</button></div>
@@ -189,9 +249,10 @@
           <label>Outline (cells)<input id="stroke" type="number" min="0" max="8"></label>
           <label>Align<select id="align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
         </div>
+        <label>Text color merge<select id="textMerge"></select></label>
         <label>Horizontal position<input type="range" id="textX" min="0" max="100"></label>
         <label>Vertical position<input type="range" id="textY" min="0" max="100"></label>
-        <p>Text is clipped to the layer. The link includes your text. Fonts can vary by device.</p>
+        <p>Merge applies to fill and outline. Contrast picks the most distinct available shade. Text is clipped to the layer. The link includes your text. Fonts can vary by device.</p>
       </details>
       <details id="weaving">
         <summary>Labyrinth &amp; siteswap</summary>
@@ -219,6 +280,7 @@
           </div>
           <div id="digitSettings">
             <label>Numeral font<select id="face"></select></label>
+            <label>Numeral color merge<select id="digitMerge"></select></label>
             <label class="tick"><input type="checkbox" id="transparent"> Show motif behind digits</label>
           </div>
           <div class="pair"><label>Light ink<input type="color" id="foreground"></label>
@@ -313,7 +375,11 @@
   </main>
   <dialog aria-labelledby="title"><div class="heading"><h2 id="title">Pattern library</h2>
     <button id="close" aria-label="Close library" data-icon="close"></button></div>
-    <p>Choose a base shape or preset for the selected layer. Adjust the result in Shape &amp; detail.</p>
+    <p id="libraryHint"></p>
+    <div id="objects" hidden>
+      <div id="annotations"></div>
+      <h3>Clothing</h3><div id="clothes"></div>
+    </div>
     <h3>Base shapes</h3><div id="basics"></div>
     <h3>Pattern presets</h3><div id="tiles"></div>
     <p>Original formulas include a study of the <a href="https://www.metmuseum.org/art/collection/search/13901">public domain Log Cabin quilt</a>.</p>

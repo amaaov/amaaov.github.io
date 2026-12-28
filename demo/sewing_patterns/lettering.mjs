@@ -1,6 +1,6 @@
 export const fonts = {Sans:"Arial, sans-serif",Serif:"Georgia, serif",Rounded:"'Trebuchet MS', sans-serif",Heavy:"Impact, 'Arial Black', sans-serif"};
 export const lettering = () => ({
-  text:"",font:"Sans",size:18,bold:true,italic:false,filled:true,fill:"#fff0cc",
+  text:"",merge:"Normal",font:"Sans",size:18,bold:true,italic:false,filled:true,fill:"#fff0cc",
   outline:"#202955",stroke:1,x:50,y:50,align:"center"
 });
 

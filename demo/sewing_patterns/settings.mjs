@@ -1,3 +1,5 @@
+import { templates } from "./garments.mjs";
+import { merges } from "./ink.mjs";
 import { primitives } from "./geometry.mjs";
 import { maxLayers } from "./recipe.mjs";
 import { rhythmHints, roomCount, mazes, rhythms, nextWord, validWord, inkPair } from "./weave.mjs";
@@ -11,6 +13,7 @@ const $=id=>document.getElementById(id);
 export function initSettings() {
   for(const [id,values] of Object.entries({
     maze:mazes,rhythm:rhythms,span:[1,2,3,4],balls:[2,3,4,5,6,7],beats:[2,3,4,5],
+    template:templates,garment:templates,textMerge:merges,digitMerge:merges,
     face:faces,textFont:Object.keys(fonts),arrangement:layouts,basis:primitives,copies:Array.from({length:maxLayers-1},(_,i)=>i+1)
   })) for(const v of values) $(id).add(new Option(id==="span"?v+"×":v,v));
   $("copies").value=3;
@@ -46,9 +49,9 @@ export function selectSettings(l,change) {
     $("mask").checked=l.mask=false;
     change();
   };
-  bind(l,["layerWidth:width","layerHeight:height","left","top","inkOnly"],change);
-  bind(l.caption,["caption:text","textFont:font","textSize:size","bold","italic","filled","fill","outline","stroke","textX:x","textY:y","align"],change);
-  bind(w,["maze","rooms","strength","word","span","face","transparent","balls","beats"],change);
+  bind(l,["free","garment","layerWidth:width","layerHeight:height","left","top","inkOnly"],change);
+  bind(l.caption,["textMerge:merge","caption:text","textFont:font","textSize:size","bold","italic","filled","fill","outline","stroke","textX:x","textY:y","align"],change);
+  bind(w,["digitMerge:merge","maze","rooms","strength","word","span","face","transparent","balls","beats"],change);
   bind(w,["rhythm"],e=>{
     if(!validWord(w.word)) $("word").value=w.word="531";
     if(boardTypes.includes(w.rhythm)) $("span").value=w.span=1;

@@ -122,3 +122,91 @@ test("invalid layout bounds are rejected before arranging tiles",()=>{
   assert.throws(()=>arrange(d,20,20),/columns/);
   assert.throws(()=>decode(encode(d)),/columns/);
 });
+
+test("clothing templates clip the chart and individual layers, including their hit areas",()=>{
+  const d=prepare(defaults()),a=d.layers[0];
+  Object.assign(a,{basis:"Solid",detail:0,colors:["#000000","#228855"]});
+  d.layout.ground="#ffffff";
+  const designs=new Set();
+  for(const name of ["Hat","Shirt","Jacket","Hoodie","Pants","Socks"]) {
+    d.layout.template=name;
+    const hit={},g=generate(d,-1,hit);
+    assert.equal(g.colors[g.cells[0]],d.layout.ground);
+    assert.equal(hit.layers[0],-1);
+    assert.ok(g.cells.some((v,i)=>g.colors[v]===a.colors[1] && hit.layers[i]===0));
+    assert.deepEqual(generate(decode(encode(d))),g);
+    designs.add(g.cells.join());
+  }
+  assert.equal(designs.size,6);
+  d.layout.template="Rectangle";
+  const b={...structuredClone(a),garment:"Pants",colors:["#112233","#cc3333"]};
+  d.layers.push(b);
+  const hit={},g=generate(d,-1,hit);
+  const at=x=>Math.floor(g.rows*.85)*g.cols+Math.floor(x*g.cols);
+  assert.equal(hit.layers[at(.5)],0);
+  assert.equal(hit.layers[at(.32)],1);
+  assert.throws(()=>decode(encode({...d,layers:[{...b,garment:"Unknown"}]})));
+  d.layout.template="Unknown";
+  assert.throws(()=>decode(encode(d)));
+});
+
+test("free elements leave tiled panes in place and pick through transparent areas",()=>{
+  const d=prepare(defaults());
+  d.layout.type="Tile left";
+  const l=d.layers[0];
+  d.layers.push(structuredClone(l));
+  const before=arrange(d,120,100);
+  d.layers.push({...structuredClone(l),free:true,width:50,height:50,left:75,top:25,
+    basis:"Circle",detail:0,mask:true});
+  const boxes=arrange(d,120,100);
+  assert.deepEqual(boxes.slice(0,2),before);
+  assert.deepEqual(boxes[2],{x:45,y:13,w:60,h:50});
+  const hit={};
+  generate(d,-1,hit);
+  assert.equal(hit.layers[13*120+45],0);
+  assert.equal(hit.layers[38*120+75],2);
+  d.layers[2].opacity=0;
+  generate(d,-1,hit);
+  assert.equal(hit.layers[38*120+75],1);
+});
+
+test("all numeral fonts merge colors against the fabric and reject unknown merge settings",()=>{
+  const d=prepare(defaults());
+  const l=d.layers[0];
+  Object.assign(l,{basis:"Solid",detail:0,colors:["#000000","#ffffff"]});
+  Object.assign(l.weave,{rhythm:"Digits",transparent:true,foreground:"#ffffff"});
+  for(const face of ["Pixel","Wide","Slant"]) {
+    Object.assign(l.weave,{face,merge:"Normal"});
+    const plain=generate(d);
+    l.weave.merge="Difference";
+    const g=generate(d);
+    assert.notDeepEqual(g.cells,plain.cells);
+    assert.deepEqual(g,generate(decode(encode(d))));
+    assert.deepEqual(g.colors,l.colors);
+  }
+  l.weave.merge="Unknown";
+  assert.throws(()=>decode(encode(d)));
+  l.weave.merge="Normal";
+  l.caption.merge="Unknown";
+  assert.throws(()=>decode(encode(d)));
+});
+
+test("pre-editor links keep rectangular panes, normal ink and the same stitched result",()=>{
+  const d=prepare(defaults());
+  Object.assign(d.layers[0].weave,{rhythm:"Digits",maze:"Solved",strength:40});
+  const first=generate(d),l=d.layers[0];
+  delete d.layout.template;
+  delete l.garment;
+  delete l.free;
+  delete l.caption.merge;
+  delete l.weave.merge;
+  const restored=decode(encode(d));
+  assert.deepEqual(generate(restored),first);
+  assert.equal(restored.layers[0].caption.merge,"Normal");
+  assert.equal(restored.layers[0].weave.merge,"Normal");
+  assert.equal(restored.layout.template,"Rectangle");
+  for(const free of ["true",null,1]) {
+    restored.layers[0].free=free;
+    assert.throws(()=>decode(encode(restored)));
+  }
+});

@@ -1,3 +1,4 @@
+import { read } from "./faders.mjs";
 import { chartSeed } from "./chart-music.mjs";
 import { mixerControls } from "./music-controls.mjs";
 import { score, moods } from "./music.mjs";
@@ -13,6 +14,20 @@ export function musicPlayer() {
   const link=$("linkMusic");
   for(const name of moods) mood.add(new Option(name,name));
   let design,grid,manual,linked;
+  const cue=$("tranceCue"),progress=$("tranceStatus");
+  let request,current,began,frame,lastUpdate,heading;
+  const meters=$("effects");
+  function showCue() {
+    const returning=current?.phase==="Reunion";
+    const queued=request || (!current?.trance && queue?.some(x=>x.bar.trance));
+    cue.disabled=button.disabled || paused || !!queued || returning;
+    cue.textContent=queued?"Queued…":!ctx?"Play trance":returning?"Rejoining…":
+      current?.trance?"Return together":"Enter trance";
+    const trip=current?.trance;
+    const group=trip?.group==="All"?"Ensemble":"Small group";
+    progress.textContent=!trip?"":group+" · "+trip.style+" · "+(current.phase==="Trance"?
+      Math.ceil(trip.remaining)+" s left":current.phase);
+  }
   const panel=mixerControls();
   const {channels}=panel;
   const faders=[...channels.map(c=>c.slider),$("nature")];
@@ -41,7 +56,7 @@ export function musicPlayer() {
     const hint=$("musicHint");
     if(link.checked && ctx && key.value!==linked)
       hint.textContent="Chart changed. Stop and play again to hear the new stitches.";
-    else if(ctx) hint.textContent="Volume responds immediately. Other changes apply to upcoming bars. Stop to change seed or mood.";
+    else if(ctx) hint.textContent="Volume responds immediately. Stop to change seed or mood.";
     else if(link.checked) hint.textContent="The finished chart sets the seed. In Theme, four bands from left to right shape the melody. Lighter bands select higher scale degrees.";
     else hint.textContent="Music follows the pattern seed until you enter your own. Link music to stitches to hear the finished chart.";
   }
@@ -55,23 +70,47 @@ export function musicPlayer() {
     stop.disabled=!ctx;
     key.disabled=mood.disabled=!!ctx;
     syncSeed();
+    showCue();
     if(!ctx) {
       status.textContent="Ambient dub · Generative music";
-      for(const {role} of channels) role.textContent="";
-      $("effects").textContent="";
+      for(const {role,level} of channels) role.textContent=level.textContent="";
+      meters.replaceChildren();
     }
   }
 
-  function display(bar) {
-    const {mood,phase,bpm,fx,tonic,scale,progression,rhythm}=bar;
+  function display({bar,at}) {
+    current=bar;
+    began=at;
+    lastUpdate=-Infinity;
+    showCue();
+    const {mood,phase,bpm,tonic,scale,progression,rhythm}=bar;
     const key=["C","C♯","D","D♯","E","F","F♯","G"][tonic-36];
     status.textContent=mood+" · "+phase+" · "+bpm+" bpm";
     panel.display(bar);
-    $("effects").textContent=key+" "+scale+" · "+progression+" · "+rhythm+
-      " · Space "+Math.round(fx.space*100)+"% · Delay "+Math.round(fx.delay*1000)+" ms · Reverb "+Math.round(fx.room*100)+
-      "% · Drive "+Math.round(fx.drive*100)+"% · FM "+fx.fm.toFixed(2)+
-      " · Filter "+Math.round(fx.cutoff)+" Hz · Resonance "+fx.resonance.toFixed(1)+
-      " dB · Compression "+fx.compression.toFixed(1)+"∶1";
+    heading=key+" "+scale+" · "+progression+" · "+rhythm;
+  }
+
+  function monitor() {
+    const now=ctx.currentTime;
+    while(queue.length && queue[0].at<=now) display(queue.shift());
+    if(!current || now-lastUpdate<1/30) return;
+    lastUpdate=now;
+    const fx={};
+    for(const [name,line] of Object.entries(current.fx.moves)) fx[name]=read(line,now-began);
+    panel.monitor(fx);
+    const values=[heading,"Space "+Math.round(fx.space*100)+"%","Delay "+Math.round(fx.delay*1000)+" ms",
+      "Feedback "+Math.round(fx.feedback*100)+"%","Delay return "+Math.round(fx.echo*100)+"%",
+      "Reverb "+Math.round(fx.room*100)+"%",
+      "Drive "+Math.round(fx.drive*100)+"%","FM "+fx.fm.toFixed(2),"Filter "+Math.round(fx.cutoff)+" Hz",
+      "Resonance "+fx.resonance.toFixed(1)+" dB","Compression "+fx.compression.toFixed(1)+"∶1"];
+    values.forEach((value,i)=>{
+      const meter=meters.children[i]??meters.appendChild(document.createElement("span"));
+      if(meter.textContent!==value) meter.textContent=value;
+    });
+  }
+  function animate() {
+    monitor();
+    frame=requestAnimationFrame(animate);
   }
 
   // AudioContext time freezes on pause. Queue complete bars ahead of the UI
@@ -80,26 +119,34 @@ export function musicPlayer() {
     const now=ctx.currentTime;
     if(next<now) next=now+.06;
     while(next<now+2.5) {
-      const bar=compose(panel.settings());
+      const bar=compose({...panel.settings(),cue:request});
+      request=undefined;
       mix.play(bar,next);
       queue.push({bar,at:next});
       next+=bar.duration;
     }
-    while(queue.length && queue[0].at<=now+.075) display(queue.shift().bar);
+    monitor();
   }
   function tick() {
     try { schedule(); }
     catch { reset(); $("musicError").textContent="Playback stopped. Press Play to start again."; }
   }
+  function run() {
+    schedule();
+    timer=setInterval(tick,180);
+    animate();
+  }
   function reset() {
     clearInterval(timer);
+    cancelAnimationFrame(frame);
     ctx?.close().catch(()=>{});
-    ctx=mix=null;
+    ctx=mix=queue=null;
+    current=request=undefined;
     paused=false;
     update();
   }
   async function transport(action) {
-    button.disabled=stop.disabled=true;
+    button.disabled=stop.disabled=cue.disabled=true;
     $("musicError").textContent="";
     try {
       if(!ctx) {
@@ -114,19 +161,18 @@ export function musicPlayer() {
         compose=score(key.value,mood.value);
         queue=[];
         next=ctx.currentTime+($("nature").valueAsNumber?1.2:.06);
-        schedule();
-        timer=setInterval(tick,180);
+        run();
       } else if(action==="stop" || !paused) {
         clearInterval(timer);
         if(!paused) {ramp(mix.out,0);await wait(88);}
+        cancelAnimationFrame(frame);
         if(action==="stop") reset();
         else {await ctx.suspend();paused=true;}
       } else {
         await ctx.resume();
         paused=false;
         ramp(mix.out,master());
-        schedule();
-        timer=setInterval(tick,180);
+        run();
       }
     } catch {
       reset();
@@ -136,6 +182,11 @@ export function musicPlayer() {
       update();
     }
   }
+  cue.onclick=()=>{
+    request=current?.trance?"return":"enter";
+    showCue();
+    if(!ctx) transport("toggle");
+  };
   button.onclick=()=>transport("toggle");
   stop.onclick=()=>transport("stop");
   update();

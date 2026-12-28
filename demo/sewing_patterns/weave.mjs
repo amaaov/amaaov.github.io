@@ -1,3 +1,4 @@
+import { merges } from "./ink.mjs";
 import { boardTypes, dimensions, sumError } from "./boards.mjs";
 import { faces, pitch, numeralField } from "./numerals.mjs";
 import { carveLabyrinth } from "../siteswap_games/labyrinth.mjs";
@@ -17,14 +18,14 @@ export const rhythmHints = {
 export const mazes = ["Off","Walls","Route","Solved"];
 export const rhythms = ["Off",...boardTypes,"Digits","Throws","Holding topology"];
 export const defaultWeave = () => ({maze:"Off",rooms:8,strength:100,rhythm:"Off",word:"531",span:1,
-  width:5,height:5,sum:15,face:"Pixel",transparent:false,wall:"",route:"",foreground:"",background:"",balls:3,beats:3});
+  width:5,height:5,sum:15,face:"Pixel",merge:"Normal",transparent:false,wall:"",route:"",foreground:"",background:"",balls:3,beats:3});
 export const validWord = word => typeof word === "string" && /^[0-9]{1,16}$/.test(word) && siteswapIsValid(word);
 
 export function validWeave(w) {
   const within = (value,min,max) => Number.isInteger(value) && value>=min && value<=max;
   if(!w) return false;
   w={...defaultWeave(),...w};
-  return faces.includes(w.face) && typeof w.transparent==="boolean" &&
+  return merges.includes(w.merge) && faces.includes(w.face) && typeof w.transparent==="boolean" &&
     [w.wall,w.route,w.foreground,w.background].every(c=>typeof c==="string" && (!c || /^#[\da-f]{6}$/.test(c))) &&
     within(w.balls,2,7) && within(w.beats,2,5) && within(w.width,2,9) && within(w.height,2,9) &&
     within(w.sum,1,81) && mazes.includes(w.maze) && rhythms.includes(w.rhythm) && validWord(w.word) &&
@@ -111,7 +112,7 @@ function rhythmField(w,cols,rows,seed) {
   };
 }
 
-export function weave({weave:w,colors},seed,{cols,rows,cells,weights},external) {
+export function weave({weave:w,colors},seed,{cols,rows,cells,weights,marks},external) {
   if (w.maze==="Off" && w.rhythm==="Off") return;
   const [dark,light]=inkPair(colors);
   const rooms = roomCount(w.rooms,cols,rows);
@@ -129,7 +130,11 @@ export function weave({weave:w,colors},seed,{cols,rows,cells,weights},external) 
       }
     }
     const ink = rhythm?.(Math.floor(x/w.span),Math.floor(y/w.span));
-    if (ink!==undefined) { cells[i] = ink ? fg : bg; weights[i]=100; }
+    if (ink!==undefined) {
+      cells[i] = ink ? fg : bg;
+      weights[i]=100;
+      if(marks) marks[i]=1;
+    }
   });
 }
 

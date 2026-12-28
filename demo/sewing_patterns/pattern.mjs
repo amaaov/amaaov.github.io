@@ -133,7 +133,7 @@ export function patternSeed(text) {
   return seed;
 }
 
-export function generate(d,omit=-1) {
+export function generate(d,omit=-1,hit) {
   const seed=patternSeed(d.seed);
-  return compose(d.layout ? d : prepare(structuredClone(d)),seed,sampler,blend,omit);
+  return compose(d.layout ? d : prepare(structuredClone(d)),seed,sampler,blend,omit,hit);
 }

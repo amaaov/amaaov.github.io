@@ -1,3 +1,4 @@
+import { read } from "./faders.mjs";
 import { clarinet, rate } from "./clarinet.mjs";
 import { percussion } from "./percussion.mjs";
 import { seededRandom } from "../../pages/20260819100800_grip_algebra/siteswap_generator.js";
@@ -12,18 +13,66 @@ export function noise(context,seed,seconds=1,channels=1) {
   return buffer;
 }
 
+// Follow the center's motion between the two written pan positions.
+// The endpoints also include chord spread, stereo width and individual sway.
+function panNote(param,e,start,span,{pan,elapsed},joined=false) {
+  const tie=joined?Math.min(span,.06):0;
+  if(joined) param.linearRampToValueAtTime(e.pan,start+tie);
+  else param.setValueAtTime(e.pan,start);
+  const position=t=>Math.max(-1,Math.min(1,e.pan+e.drift*t));
+  if(pan && e.drift) {
+    const from=read(pan,elapsed),delta=read(pan,elapsed+span)-from;
+    if(Math.abs(delta)>1e-6) {
+      for(let i=1;i<pan.points.length;i++) {
+        const t=pan.span*i/(pan.points.length-1)-elapsed;
+        if(t>tie && t<span) param.linearRampToValueAtTime(position((pan.points[i]-from)/delta),start+t);
+      }
+    }
+  }
+  param.linearRampToValueAtTime(position(1),start+span);
+}
+
 export function instruments(ctx,channels,seed) {
   const wave=partials=>ctx.createPeriodicWave(new Float32Array(partials.length),Float32Array.from(partials));
   const pad=wave([0,1,.28,.16,.045,.02]);
   const bass=wave([0,1,.32,.11,.025]);
   const strike=percussion(ctx);
+  // Extend a sounding oscillator one bar at a time. Every bar schedules
+  // its release in case the next one changes pitch or exits the passage.
+  const held=new Map();
+  function sustain(e,start,span,hz,fx) {
+    const key=e.voice+":"+e.offset,end=start+span;
+    const from=e.technique==="Glide" && e.from!=null?e.from:e.note;
+    let part=held.get(key);
+    const level=e.level*(e.voice===1?.31:.11);
+    if(!part || Math.abs(part.end-start)>.00001 || part.note!==from) {
+      const osc=ctx.createOscillator(),gain=ctx.createGain(),pan=ctx.createStereoPanner();
+      osc.setPeriodicWave(e.voice===1?bass:pad);
+      osc.connect(gain).connect(pan).connect(channels[e.voice]);
+      gain.gain.setValueAtTime(0,start);
+      osc.start(start);
+      part={osc,gain:gain.gain,pan:pan.pan};
+      held.set(key,part);
+    } else {
+      part.gain.cancelScheduledValues(start);
+    }
+    part.osc.frequency.setValueAtTime(440*2**((from-69)/12),start);
+    part.osc.frequency.exponentialRampToValueAtTime(hz,start+span*.85);
+    part.gain.linearRampToValueAtTime(level,start+.14);
+    part.gain.setValueAtTime(level,end);
+    part.gain.linearRampToValueAtTime(0,end+.22);
+    panNote(part.pan,e,start,span,fx,part.end!==undefined);
+    part.osc.stop(end+.24);
+    part.end=end;
+    part.note=e.note;
+  }
   return (e,start,beat,fx)=>{
     const {technique,touch}=e;
     const span=e.length*beat;
     const hz=440*2**((e.note-69)/12);
+    if(e.sustain && ["Cloud","Round","Glide"].includes(technique)) return sustain(e,start,span,hz,fx);
     const stereo=ctx.createStereoPanner();
-    stereo.pan.setValueAtTime(e.pan,start);
-    stereo.pan.linearRampToValueAtTime(Math.max(-1,Math.min(1,e.pan+e.drift)),start+span);
+    panNote(stereo.pan,e,start,span,fx);
     stereo.connect(channels[e.voice]);
 
     function envelope(source,peak,attack,hold,end) {
@@ -78,6 +127,10 @@ export function instruments(ctx,channels,seed) {
         break;
       case 3:
         strike(e,start,fx,stereo);
+        if(e.kick && technique==="Bass") {
+          const kick=tone(null,154,.35,.004,.046,.33);
+          kick.frequency.exponentialRampToValueAtTime(52,start+.067);
+        }
         break;
       case 4: {
         const samples=clarinet(hz,span,e,seed,fx.fm);

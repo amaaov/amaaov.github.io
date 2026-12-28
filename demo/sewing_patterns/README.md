@@ -247,6 +247,44 @@ into a sparse section. Captured parts keep their original notes over changing
 chords. They reset at a new piece or a change of scale, progression or rhythm.
 Changing entry or technique resets the affected instrument alone.
 
+### Collective trance
+
+Open Mood & instruments, then Collective trance. Play trance starts with
+the selected texture. During playback, Enter trance inserts a passage at
+the next unscheduled bar. A pending rest finishes first. Return together
+cues the two-bar resolution, skipping any remaining loop and solo bars.
+The player schedules ahead, so a cue can take several seconds to be heard.
+
+Loop chance starts at 50%. The [score](music.mjs) can insert one automatic
+passage per piece once both Theme and Together have played. Set it to 0%
+for manual cues only. A manual entry replaces any remaining automatic
+entry for that piece. The music seed chooses the texture, players and
+duration on Auto. The [loop](trance.mjs) lasts 10 to 120 seconds. Fixed
+lengths use the closest whole bar count inside that range at the current
+tempo and meter. The display reports time left at each downbeat.
+
+Small group keeps two to four players in the loop while handpan or clarinet
+improvises. All players brings the ensemble onto the same cycle. The drum
+rests during Drone and Glide. Try these textures with techniques on Auto.
+
+- Trance repeats the selected rhythmic accents with interlocking chord tones.
+- Techno doubles the pulse with a falling kick, ghost strokes and offbeat bass.
+- Drone holds a bass note and a chord across bar lines.
+- Glide slides the bass between pitches under a connected clarinet line.
+- Sparse leaves space around two attacks.
+- Scale runs through the selected scale to the octave and back. When both
+  melodic instruments play, they move in opposite directions.
+- Chords changes harmony twice per bar over a two-bar cycle. Auto uses
+  fourths. An explicit progression takes precedence.
+
+After the loop, one of the five players improvises for two to four bars.
+Reunion brings everyone onto the downbeat and resolves to the tonic chord.
+The solo and reunion add time beyond the loop length. The interrupted
+phrase resumes with its saved position and captured parts. Entry modes
+pause during the passage. Meter, scale, progression and loop choices stay
+fixed until the return. Volume, techniques, effects and pan remain available.
+Playback still follows the chart seed when Link music to stitches is on.
+
 ### Nature mix
 
 Nature sounds starts 1.2 seconds before the first notes and continues
@@ -307,12 +345,34 @@ ratio and cutoff reaches 600 Hz. Other trims can fall to zero. The
 [instruments](instruments.mjs) apply pitch-tracking FM with a decaying
 index to oscillator tones. On clarinet the FM control changes vibrato depth.
 
+### Fader movement
+
+Open Shape the sound and adjust Fader speed from 50% to 200%. The music
+seed repeats the [fader movements](faders.mjs) for the same settings and
+cues. The tempo, passage and each instrument's role set the pace. Drift,
+Drone and Glide favor long moves. Free play and Techno favor shorter ones.
+With Occasional quick drops enabled, the ensemble can briefly dip in
+volume as cutoff, echo and drive fall more quickly. Uncheck it to keep
+the regular transitions. The separate fade and silence settings still apply.
+
+Each voice's Auto percentage multiplies its volume setting before the dry
+sound and effects sends split. The percentage describes gain, so it can
+remain above zero while a player rests. Moving the volume slider or muting
+a voice still works during an automatic sweep.
+
+The readouts follow the audio clock and freeze on pause. Each move eases
+in and out and carries its last value across the bar line. Delay time
+changes by at most 150 ms per second. Faster sweeps reduce feedback, which
+recovers more slowly than it falls. Compression and bass pan also have
+speed limits. Filter frequencies move on a logarithmic scale. Notes take
+their FM settings and drum wetness at the instant they start.
+
 ### Pan & space
 
 The [stereo positions](stage.mjs) follow separate paths for the five
 instruments. A music seed repeats the paths. Even a captured loop keeps
-moving. Auto shows the center of each part at the start of the bar, before
-width scaling. Chord tones fan out around that center. Bass travels over a
+moving. Auto shows the moving center of each part before width
+scaling. Chord tones fan out around that center. Bass travels over a
 narrower range. Drag a pan slider to lock the entire part from L 100 through
 Center to R 100. Check Auto to follow the score again.
 
@@ -415,6 +475,69 @@ stitches. The seed selects one draw from a 32-bit initial state, so at most
 Seed-dependent grain, maze paths and the separate Generate colors sequence
 are outside the count.
 
+## Try a pattern in 3D
+
+Select 3D beside Preview and Chart. Choose a hat, shirt, jacket, hoodie,
+pair of pants or socks. The [fitting view](fitting.mjs) uses your current
+stitch preview, including its lettering and layers. You can keep editing
+in the settings panel. Switching views preserves the flat design.
+
+- Repeat tiles the swatch around the garment. At 100% its nominal size
+  comes from the stitch and row gauges or the embroidery density.
+- Single motif centers one copy on each main panel. Use Across to move it
+  around the garment and Down to move it along the panel. Very large
+  motifs can extend beyond a panel.
+- Wrap once stretches the chart to cover each selected piece once at 100%.
+  The left and right edges meet at the back seam. Adjust Scale to compare
+  smaller repeats and larger crops.
+- Apply to isolates a part such as the sleeves or hood. Plain areas and
+  ribbing use the first color of the base layer.
+
+Drag or use the arrow keys to turn and tilt the model. Front and Back
+give straight views. Zoom with the plus and minus buttons. Select the
+hand to pan instead of turning. Reset view recenters the camera and
+resets pattern scale and position.
+
+The [garment forms](models.mjs) use approximate dimensions. Each piece
+has its own surface coordinates, so a motif can stretch over curves or
+break at a seam. The view does not simulate tension, fabric drape or
+tailoring. Fitting settings last until reload. They do not change the
+shared recipe, printout, stitch count, material estimate or music seed.
+
+## Design on the canvas
+
+Choose Hat, Shirt, Jacket, Hoodie, Pants or Socks in 2D mask. The
+[template](garments.mjs) clips the design to that silhouette. The trim
+uses a contrasting shade from the base layer. Background stitches outside
+the outline still count toward the rectangular chart, yarn and time.
+Switch back to Rectangle to see the complete pattern. The 3D view skips
+this global mask so the full design wraps around the model. Use Add element
+and choose Clothing to place an individual garment over another pattern.
+
+Add element also offers text, shapes, presets, mazes and all the siteswap
+patterns. Each new element gets its own layer and can move across the
+whole canvas without changing existing tiles. Turn off Place across the
+whole canvas under Layer size & position to include it in the layout.
+Library changes a shape or preset on the selected layer.
+
+- In Preview or Chart, select a stitch to edit the top layer that supplied
+  it. Transparent areas let you pick through to the layer below. Use the
+  element list for covered layers. Edit opens the settings. Canvas returns
+  to the work area on a phone.
+- Drag an element to move it. Pull the lower right corner to resize its
+  frame. Escape cancels a drag. Use the arrow keys on the selected canvas
+  or the corner control to move or resize in stitch increments. A motif
+  filling a pane moves inside its frame. Dragging text on a patterned
+  layer moves the text anchor. Font size is a separate setting.
+- Duplicate element copies the selected layer. Change its settings separately.
+  Move up, Move down and Remove are under Layer size & position. The
+  seven-layer limit includes free elements.
+- Turn on Pan canvas to scroll a zoomed view without moving elements.
+
+The link and saved recipes include the outlines, placement and ink settings.
+Generate keeps the chosen outlines, free placement switch and color merge
+modes. Use generation locks to keep the size, position or other settings.
+
 ## Compose layers
 
 Select a numbered layer before changing its motif, palette, text, maze or
@@ -443,6 +566,15 @@ fill and outline. The browser samples the glyphs inside the selected pane.
 Text can cover other artwork. Character coverage and metrics depend on device
 fonts. The share link includes the text. Keep a chart SVG or PDF to preserve
 the exact stitches on another device.
+
+Text color merge applies to both the fill and outline in every typeface.
+Numeral color merge controls the foreground and any opaque background
+of Digits, Crossword, Sudoku and Sum grid. Normal uses the chosen inks.
+Contrast chooses the shade furthest from the underlying stitch in RGB.
+Multiply, Screen, Difference, Lighten and Darken combine the channels
+and select the nearest available shade. The [ink choices](ink.mjs)
+are the applied ink, layer palette and underlying stitch. On an ink-only
+layer, the underlying stitch comes from the layers below or the ground.
 
 ## Labyrinth and siteswap
 
@@ -626,8 +758,17 @@ isolate the six nature layers and check the background across transitions.
 Muting the five instruments and the nature bus silences the output.
 The audio tests compare the open handpan attack and tail with Grip Algebra,
 measure the shift in djembe resonance and check a full free passage with
-maximum effect trims.
-Delivery checks stage the studio files (210 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+maximum effect trims. Additional renders check all seven collective textures,
+bass pitch during a glide and the phase of a panning drone across a bar line.
+Fader tests cover continuity, speed limits, feedback recovery and rare
+drops. Browser tests measure a level sweep against a steady tone and check
+the moving readouts, manual controls, pause and resume.
+Canvas tests cover garment masks, transparent selection, text and numeral
+merging, moving and resizing, duplicate tiles, touch, drag cancellation,
+recipe replay and printing.
+Fitting tests check depth, seams, panel selection, projected colors, touch
+and keyboard controls, zoom, invalid input and the return to a flat chart.
+Delivery checks stage the studio files (270 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
 percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
 
 ## Sources and rights review
