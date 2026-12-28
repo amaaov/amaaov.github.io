@@ -511,8 +511,8 @@ test("linking music reads the last valid stitch chart and preserves an independe
   const diamonds=await music.inputValue();
   const opening=await page.evaluate(async seed=>{
     const {score}=await import("./music.mjs");
-    const {mood,phase,bpm}=score(seed)();
-    return mood+" · "+phase+" · "+bpm+" bpm";
+    const {mood,phase,bpm,genre}=score(seed)({blend:{}});
+    return mood+" · "+phase+" · "+bpm+" bpm · "+genre;
   },diamonds);
   await field("larger").click();
   await field("seed").fill("");
@@ -749,4 +749,78 @@ test("every pitch in a moving drone keeps its phase across the bar line",async({
     return whole.slice(-rate/10).reduce((max,x,i)=>Math.max(max,Math.abs(x-split[i+rate*1.9])),0);
   });
   expect(error).toBeLessThan(.001);
+});
+
+test("genre blend previews the seeded mix and pins chosen parameters for playback",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const field=id=>page.locator("#"+id);
+  await page.locator("#musicOptions > summary").click();
+  await expect(field("nowPlaying")).toContainText(" × ");
+  await field("musicSeed").fill("warp");
+  await page.locator("#genreOptions > summary").click();
+  await expect(field("blendEnabled")).toBeChecked();
+  const tempo=page.getByRole("slider",{name:"Tempo",exact:true});
+  await tempo.fill("168");
+  await page.getByRole("slider",{name:"Breaks",exact:true}).fill("95");
+  await expect(page.getByLabel("Auto Tempo",{exact:true})).not.toBeChecked();
+  const preview=await field("genreName").textContent();
+  expect(preview).toContain(" × ");
+  await expect(field("nowPlaying")).toContainText(preview);
+  await field("musicPlay").click();
+  await expect(field("nowPlaying")).toContainText("168 bpm");
+  await expect(field("genreName")).toHaveText(preview);
+  await expect(field("nowPlaying")).toContainText(preview);
+  await expect(tempo).toBeDisabled();
+  for(const width of [1280,375]) {
+    await page.setViewportSize({width,height:900});
+    expect(await field("music").evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0);
+    await field("genreOptions").screenshot({path:"../tmp/sewing-research/blend-"+width+".png"});
+  }
+  await field("musicStop").click();
+  await expect(tempo).toBeEnabled();
+  await expect(tempo).toHaveValue("168");
+  await field("genreOptions").screenshot({path:"../tmp/sewing-research/blend-edit-375.png"});
+  await page.getByRole("slider",{name:"Breaks",exact:true}).fill("0");
+  await expect(field("genreName")).not.toHaveText(preview);
+  await field("blendReset").click();
+  await expect(page.getByLabel("Auto Tempo",{exact:true})).toBeChecked();
+  await field("blendEnabled").uncheck();
+  await expect(field("genreName")).toBeHidden();
+  await expect(field("nowPlaying")).toContainText("Ambient dub");
+  await field("musicPlay").click();
+  const classic=await page.evaluate(async()=>{
+    const {score}=await import("./music.mjs");
+    const {mood,phase,bpm}=score("warp")();
+    return mood+" · "+phase+" · "+bpm+" bpm";
+  });
+  await expect(field("nowPlaying")).toHaveText(classic);
+  await field("musicStop").click();
+});
+
+test("blended ensemble renders distinct quiet and dense performances at the same tempo",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const levels=await page.evaluate(async()=>{
+    const {score}=await import("./music.mjs");
+    const {ensemble}=await import("./mix.mjs");
+    const render=async x=>{
+      const next=score("weft");
+      const blend={tempo:180,breaks:x,syncopation:x,swing:x,runs:x,attack:x,repeat:1,color:x};
+      let bar;
+      do { bar=next({blend,tranceChance:0}); } while(bar.phase!=="Together");
+      const ctx=new OfflineAudioContext(2,48000,24000);
+      const mix=ensemble(ctx,"weft");
+      mix.channels.at(-1).gain.value=0;
+      mix.out.connect(ctx.destination);
+      mix.play({...bar,fadeIn:0},0);
+      return (await ctx.startRendering()).getChannelData(0);
+    };
+    const a=await render(0),b=await render(1);
+    const rms=line=>Math.sqrt(line.reduce((sum,n)=>sum+n*n,0)/line.length);
+    return {soft:rms(a),dense:rms(b),difference:rms(a.map((v,i)=>v-b[i])),
+      peak:b.reduce((peak,v,i)=>Math.max(peak,Math.abs(v),Math.abs(a[i])),0)};
+  });
+  expect(levels.soft).toBeGreaterThan(.001);
+  expect(levels.dense).toBeGreaterThan(.001);
+  expect(levels.difference).toBeGreaterThan(.001);
+  expect(levels.peak).toBeLessThan(.95);
 });

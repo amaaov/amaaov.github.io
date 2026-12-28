@@ -171,6 +171,74 @@ change the seed, its source or the mood. The music follows the pattern seed
 by default. Type a separate music seed or press New music seed to play an
 independent score. Use pattern seed restores the default.
 
+### Genre blend
+
+Genre blend starts on. The player previews the first piece's two style
+names. Press Play to hear it. To change the mix, stop playback and open
+Mood & instruments → Genre blend. Move a slider to keep its value across
+pieces. Auto releases one slider. Reset to Auto releases all sixteen.
+Uncheck Generate a blend for each piece to play the original ambient dub
+score. Stop returns the preview to the opening piece.
+
+Try the seed `warp` with Tempo at 168 bpm and Breaks at 95%. Leave the
+other sliders on Auto. Turn Breaks down to hear the opening with fewer
+drum subdivisions. Then alternate Cross-rhythm between 0% and 100% to
+compare the regular bass line with three bass notes across two beats.
+
+The [blend](blend.mjs) draws every value from the music seed and piece
+number before applying your settings. The two names describe the strongest
+stylistic affinities of those values. They never select notes or sections.
+All styles use the same five instruments. Their names are listening hints.
+The score can combine any of the controls, including settings that do not
+fit a named style.
+
+- Tempo sets 60–180 quarter notes per minute. Swing delays the second
+  eighth up to the last triplet. Syncopation moves bass, chords and melody
+  off the beat. The Breaks slider adds subdivisions and ghost strokes. Half-time
+  moves the backbeat toward beat three and thins the accompaniment.
+- Chord pace holds each harmony for one to four bars. Chord color adds
+  voices and extensions. Drone and PLR keep their own voicings.
+- Raise Melodic runs to add passing notes and lengthen solos. A linked chart
+  keeps its four theme notes. Attack shortens notes and favors plucked
+  bass, muted handpan, tongued clarinet and a stronger kick.
+- Repetition brings back one-, two-, four- or eight-bar figures over
+  changing chords. At zero each bar draws fresh decisions. Above 60%
+  the whole ensemble returns for a second Together section.
+- Cross-rhythm increases the chance of a 3:2 bass figure. Raise Gaps to leave
+  space in the kick and chord patterns. Dense breaks with a sharp attack
+  add short ghost strokes between sixteenths.
+- Interlock lets the handpan and clarinet alternate attacks in Together
+  and Theme. Phase shift rotates the answering pitches in steps as the
+  section unfolds. The chart keeps its lead contour.
+- Sustain lets a chord ring through a bar and connects matching tones
+  across bars with Cloud. Ambience scales the delay return and reverb
+  before the individual effect trims.
+
+The [players](groove.mjs) start on a four-beat grid. Choosing a Rhythm
+replaces that grid and its swing and drum subdivisions with the selected
+accents. An explicit instrument entry takes over that part. Collective
+trance keeps the tempo and uses its own patterns until the group returns.
+
+#### Listening references
+
+Each link explains one musical idea behind the controls. The mappings
+and weights are choices for this radio. These sketches leave out the
+original instruments, repertoire and performance traditions.
+
+- [Footwork percussion](https://www.mcgill.ca/timbre-orchestration/research/projects/collaborative-student-projects/footwork-percussion) contrasts triplets in the low end
+  with binary subdivisions above. [Gqom](https://norient.com/stories/soundtrack-of-the-townships-gqom-from-durban) offers an example of a
+  four-beat pulse with space in the kick part. [Breakcore processing](https://www.ableton.com/fr/blog/mentalist-selector-instant-breakcore-max-live-ned-rush/)
+  inspired the short fills here, which use generated drum strokes.
+- [Gong kebyar](https://www.citystgeorges.ac.uk/__data/assets/pdf_file/0004/876775/Music-and-Dance-from-Bali-Programme-notes-29th-May-2025.pdf#page=1) uses interlocking embellishments.
+  [Shona mbira](https://mbira.org/what-is-mbira/mbira-music/shona-mbira-music/) weaves melodies through a repeating cycle.
+  [Ghanaian highlife](https://www.cambridge.org/core/journals/popular-music/article/ghanaian-highlife-sound-recordings-of-the-1970s-the-legacy-of-francis-kwakye-and-the-ghana-film-studio/CC4AE025388AA3CA6ED5CCEC9C99AB4D) provided a reference for balancing bass,
+  midrange parts and high percussion.
+- [Minimalist phase shifting](https://musictheory.pugetsound.edu/mt21c/PhaseShifting.html) inspired the shifting replies.
+  This player rotates degrees at bar boundaries and keeps one tempo.
+- [Dub techno](https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/) places echoes around chords.
+  [Drone music](https://www.ableton.com/de/blog/drone-tutorials/) explores continuous pitches.
+  [Shoegaze](https://www.guitarworld.com/gear/guitar-pedals/these-5-pedals-offer-a-shortcut-to-shoegaze-tones) suggested combining sustain, distortion and reverb.
+
 ### Link music to stitches
 
 With playback stopped, open Mood & instruments and check Link music to
@@ -196,8 +264,8 @@ theme values. Different charts can share a seed.
 
 ### Independent seeds
 
-Open Mood & instruments, choose Wistful and leave the other controls on Auto.
-Try these music seeds with the updated generator. Earlier versions produced
+Open Mood & instruments, choose Wistful, turn off Genre blend and leave
+the other controls on Auto. Earlier versions produced
 different arrangements for the same seeds.
 
 - `pond` starts with solo bass and moves in quarter tones.
@@ -212,7 +280,8 @@ Journey rotates through the three moods. Auto often pairs Joyful with major,
 Wistful with Dorian and Sad with minor, and also draws from the full palette.
 The [phrases](phrases.mjs) give each instrument a solo turn before the next
 shuffle. In Theme the handpan passes a four-bar figure to the clarinet.
-Drift, Solo and Free play use independent clocks that meet at the bar line.
+With Genre blend off, Drift, Solo and Free play use independent clocks
+that meet at the bar line.
 
 Silence chance defaults to 40%. At 0% the next piece starts on the next
 downbeat. At 100% each piece ends with four beats of echoes followed by
@@ -749,7 +818,10 @@ Node tests pin a small v1 chart. Browser tests compare printed symbols with
 the generated grid and exercise duplex layouts. The Lean results concern
 the base model. The overlays and print layout have executable checks.
 Score tests cover seed replay, solo rotation, meter, entry patterns, pitch
-sets, moving roots, common tones, pauses and parameter bounds. Clarinet tests check tuning, changes in harmonic balance with touch
+sets, moving roots, common tones, pauses and parameter bounds. Blend tests
+check slider independence, rhythmic displacement, harmony, form, chart
+themes and replay. Chromium compares two rendered blends at the same tempo.
+Clarinet tests check tuning, changes in harmonic balance with touch
 and the attack and release of tongued notes. Chromium renders a full piece
 in an offline audio context to compare side and mid energy and check peak
 amplitude, echo decay, silence with nature muted and return. Separate
@@ -768,7 +840,7 @@ merging, moving and resizing, duplicate tiles, touch, drag cancellation,
 recipe replay and printing.
 Fitting tests check depth, seams, panel selection, projected colors, touch
 and keyboard controls, zoom, invalid input and the return to a flat chart.
-Delivery checks stage the studio files (270 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+Delivery checks stage the studio files (280 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
 percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
 
 ## Sources and rights review

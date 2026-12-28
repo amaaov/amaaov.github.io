@@ -4,6 +4,7 @@ import { chartTheme } from "./chart-music.mjs";
 import { stage } from "./stage.mjs";
 import { effects } from "./music-effects.mjs";
 import { passage } from "./trance.mjs";
+import { arrange, blendFor, genre, pattern } from "./blend.mjs";
 import { phrase } from "./phrases.mjs";
 import { harmony, scales, progressions } from "./harmony.mjs";
 import { meter, parts, rhythms } from "./rhythms.mjs";
@@ -39,7 +40,11 @@ export function score(seed,choice="Journey") {
   let bar=0,index,bag=[],solo,roles,mood,mode,bpm,key,theme,tap;
   let plan,players,defaults,reopen=true;
   let duet,groove,register,style,touch,skin,character;
-  function begin() {
+  let piece=-1,blend,description;
+  function begin(pins) {
+    piece++;
+    blend=pins && blendFor(seed,piece,pins);
+    description=blend && {blend,genre:genre(blend)};
     mood=choice==="Journey"?moods[journey]:choice;
     journey=(journey+direction+3)%3;
     mode=modes[mood];
@@ -56,6 +61,11 @@ export function score(seed,choice="Journey") {
       const [phase]=remaining.splice(Math.floor(random()*remaining.length),1);
       form.push({phase,count:pick(lengths[phase])});
     }
+    if(blend) {
+      bpm=blend.tempo;
+      defaults.rhythm="Straight";
+      arrange(form,blend);
+    }
     // A shuffled bag gives each instrument a turn before the next round.
     if(!bag.length) bag=voices.map((_,i)=>i);
     solo=bag.splice(Math.floor(random()*bag.length),1)[0];
@@ -65,6 +75,7 @@ export function score(seed,choice="Journey") {
     register=pick([0,-12,-12]);
     skin=random()*.9;
     character=random();
+    if(blend) character=blend.attack;
     style=regular.map(pick);
   }
   function cast(phase) {
@@ -82,7 +93,7 @@ export function score(seed,choice="Journey") {
     const {techniques:overrides=[],entries=[],tranceChance=.5,
       silence=.4,rest=2,fadeIn=1,fadeOut=2}=options;
     const start=!form.length && !interlude;
-    if(start) begin();
+    if(start) begin(options.blend);
     const scale=options.scale||defaults.scale,progression=options.progression||defaults.progression;
     const rhythm=options.rhythm||defaults.rhythm;
     if(!interlude && (!plan || scale!==plan.scale || progression!==plan.progression || rhythm!==plan.rhythm)) {
@@ -98,9 +109,9 @@ export function score(seed,choice="Journey") {
     if(interlude) {
       const {notes,done,...part}=interlude(options);
       if(done) interlude=null;
-      const fx=effects(conduct,mode.brightness,character,45/bpm,options.skin??skin,false,options);
+      const fx=effects(conduct,mode.brightness,character,45/bpm,options.skin??skin,false,options,blend);
       const events=place(notes,{...part,bpm,fx,style:part.trance.style},options);
-      const result={...part,mood,bpm,tonic:key,scale:plan.scale,rhythm:plan.rhythm,fx,events,start,duration:part.beats*60/bpm};
+      const result={...description,...part,mood,bpm,tonic:key,scale:plan.scale,rhythm:plan.rhythm,fx,events,start,duration:part.beats*60/bpm};
       if(reopen) result.fadeIn=Math.min(fadeIn,part.beats);
       reopen=false;
       return result;
@@ -116,13 +127,15 @@ export function score(seed,choice="Journey") {
     }
     const grid=meter(plan.rhythm,index);
     const beats=pause??grid.beats;
-    const chord=harmony(plan,index);
+    const hold=blend?Math.round(4-3*blend.pace):1;
+    const chord=harmony(plan,Math.floor(index/hold));
     const surge=phase==="Free play" && bar===1 || phase==="Solo" && bar===2 && random()<.45;
-    const fx=effects(random,mode.brightness,character,tap,options.skin??skin,surge,options);
+    const fx=effects(random,mode.brightness,character,tap,options.skin??skin,surge,options,blend);
     const playing=touch.map((name,i)=>overrides[i]||name);
     const castRoles=roles.slice();
     const notes=quiet?[]:phrase({phase,bar,roles:castRoles,theme,
       playing,groove,low:register,overrides,entries,parts:players,clocks,
+      blend,pattern:blend && pattern(seed,piece,index,blend),progression,
       meter:grid,harmony:chord,rhythm:plan.rhythm});
     const events=place(notes,{beats,bpm,fx,phase,roles:castRoles},options);
     // Reuse touch so an ornament never shifts the following notes.
@@ -130,7 +143,7 @@ export function score(seed,choice="Journey") {
       const reed=events.findLast(e=>e.voice===4 && e.length>=.4);
       if(reed?.touch>.5) reed.technique=extendedReed[Math.floor((reed.touch-.5)*2*extendedReed.length)];
     }
-    const result={mood,phase,bar,bpm,beats,duration:beats*60/bpm,roles:castRoles,fx,events,tonic:key,
+    const result={...description,mood,phase,bar,bpm,beats,duration:beats*60/bpm,roles:castRoles,fx,events,tonic:key,
       start,scale,progression,rhythm};
     if(reopen) result.fadeIn=Math.min(fadeIn,beats);
     if(phase==="Echoes") result.fadeOut=Math.min(fadeOut,beats);

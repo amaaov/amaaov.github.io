@@ -1,3 +1,5 @@
+import { groovePart } from "./groove.mjs";
+
 const floating=[Math.SQRT2,(1+Math.sqrt(5))/2,Math.sqrt(3)/2];
 function loose(random,step,offset,beats) {
   const times=[];
@@ -18,8 +20,9 @@ function fourNotes(accents,beats) {
   return line.sort((a,b)=>a-b);
 }
 
-export function phrase({phase,bar,roles,theme,playing,groove,low,overrides,entries,
-  parts,clocks,meter:{beats,accents},harmony:{pitch,chord,pad,size,drone},rhythm}) {
+export function phrase(frame) {
+  const {phase,bar,roles,theme,playing,groove,low,overrides,entries,
+    parts,clocks,meter:{beats,accents},harmony:{pitch,chord,pad,size,drone},rhythm}=frame;
   const events=[];
   for(const [voice,role] of roles.entries()) {
     const random=clocks[voice],pick=a=>a[Math.floor(random()*a.length)];
@@ -36,15 +39,19 @@ export function phrase({phase,bar,roles,theme,playing,groove,low,overrides,entri
       const sway=voice===1?0:.12*(random()-.5);
       const tilt=voice===1?0:.16*(random()-.5);
       const technique=playing[voice];
-      function play(beat,note,length,accent=1,stroke=technique,offset=0) {
+      function play(beat,note,length,accent=1,stroke=technique,offset=0,extra) {
         const level=(lead?.94:.62)*(.82+.18*random())*accent;
-        notes.push({voice,beat,note,length,level,offset,sway,tilt,technique:stroke,touch:.25+.75*random()});
+        notes.push({voice,beat,note,length,level,offset,sway,tilt,technique:stroke,touch:.25+.75*random(),...extra});
+      }
+      const motif=rhythm==="Dub"?groove:fourNotes(accents,beats);
+      if(frame.blend && !mode) {
+        groovePart({...frame,voice,lead,play,motif,override:overrides[voice]});
+        return notes;
       }
       const times=()=>loose(random,pick(floating)*(lead?.72:1.55),voice===2||lead?0:random()*.65,beats);
       // Move each entrance within its own subdivision, preserving order.
       const pulse=unique?accents.map(t=>t+.19*random()):accents;
       const hook=phase==="Theme" && !mode;
-      const motif=rhythm==="Dub"?groove:fourNotes(accents,beats);
       switch(voice) {
         case 0: {
           const cluster=pad.map(n=>register(n,67));

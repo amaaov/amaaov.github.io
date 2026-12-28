@@ -1,6 +1,6 @@
 {
   "artifact": "stitch-studio",
-  "ceiling_bytes": 276480,
+  "ceiling_bytes": 286720,
   "paths": [
     "index.html",
     "style.css",
@@ -43,6 +43,8 @@
     "music.mjs",
     "music-effects.mjs",
     "trance.mjs",
+    "blend.mjs",
+    "groove.mjs",
     "phrases.mjs",
     "stage.mjs",
     "faders.mjs",

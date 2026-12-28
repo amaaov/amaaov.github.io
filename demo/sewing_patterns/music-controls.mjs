@@ -1,3 +1,4 @@
+import { axes, blendFor, genre } from "./blend.mjs";
 import { voices, techniques } from "./music.mjs";
 import { scales, progressions } from "./harmony.mjs";
 import { rhythms, entries } from "./rhythms.mjs";
@@ -35,28 +36,69 @@ function slider(group,id,name,value,max=100,step=1,unit="%",min=0) {
   return input;
 }
 
+function automatic(input,name,factor=100) {
+  const row=document.createElement("div"),label=document.createElement("label");
+  const auto=Object.assign(document.createElement("input"),{type:"checkbox",checked:true});
+  auto.setAttribute("aria-label","Auto "+name);
+  label.className="tick";
+  label.append(auto," Auto");
+  const knob=input.parentElement;
+  knob.replaceWith(row);
+  row.append(knob,label);
+  input.addEventListener("input",()=>{ auto.checked=false; });
+  return {
+    auto,
+    value:()=>auto.checked?undefined:input.valueAsNumber/factor,
+    show(n) {
+      if(!auto.checked || n===undefined) return;
+      if(input.valueAsNumber===Math.round(n*factor)) return;
+      input.value=Math.round(n*factor);
+      input.oninput();
+    }
+  };
+}
+
+export function genreControls(seed,status) {
+  const panel=$("blendPanel"),enabled=$("blendEnabled"),reset=$("blendReset"),name=$("genreName");
+  const controls=Object.entries(axes).map(([key,label])=>{
+    const tempo=key==="tempo";
+    const knob=tempo?slider("blendSliders","blendTempo",label,120,180,1," bpm",60):
+      slider("blendSliders","blend"+key,label,50);
+    return [key,automatic(knob,label,tempo?1:100)];
+  });
+  const settings=()=>enabled.checked?Object.fromEntries(controls.map(([k,c])=>[k,c.value()])):undefined;
+  function show(blend,title) {
+    name.textContent=title;
+    for(const [k,c] of controls) c.show(blend[k]);
+  }
+  function preview() {
+    if(panel.disabled) return;
+    name.hidden=$("blendSliders").hidden=reset.hidden=!enabled.checked;
+    if(enabled.checked) {
+      const blend=blendFor(seed.value,0,settings());
+      show(blend,genre(blend));
+    }
+    status.textContent=enabled.checked?name.textContent:"Ambient dub · Generative music";
+  }
+  panel.oninput=preview;
+  reset.onclick=()=>{
+    for(const [,c] of controls) c.auto.checked=true;
+    preview();
+  };
+  return {
+    settings,preview,
+    lock(playing) {
+      panel.disabled=playing;
+      $("blendHint").hidden=!playing;
+    },
+    display(bar) {
+      if(bar.start && bar.blend) show(bar.blend,bar.genre);
+    }
+  };
+}
+
 function spatialControls() {
   const format=n=>n===0?"Center":(n<0?"L ":"R ")+Math.abs(n);
-  function automatic(input,name) {
-    const row=document.createElement("div"),label=document.createElement("label");
-    const auto=Object.assign(document.createElement("input"),{type:"checkbox",checked:true});
-    auto.setAttribute("aria-label","Auto "+name);
-    label.className="tick";
-    label.append(auto," Auto");
-    const knob=input.parentElement;
-    knob.replaceWith(row);
-    row.append(knob,label);
-    input.addEventListener("input",()=>{ auto.checked=false; });
-    return {
-      value:()=>auto.checked?undefined:amount(input),
-      show(n) {
-        if(!auto.checked || n===undefined) return;
-        if(input.valueAsNumber===Math.round(n*100)) return;
-        input.value=Math.round(n*100);
-        input.oninput();
-      }
-    };
-  }
   const pans=voices.map((voice,i)=>{
     const pan=slider("pans","pan"+i,voice,0,100,1,format,-100);
     pan.setAttribute("aria-label",voice+" pan");

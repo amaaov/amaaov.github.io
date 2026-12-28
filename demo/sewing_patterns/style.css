@@ -225,6 +225,14 @@ aside label input[type=color]::-webkit-color-swatch { border-radius:7px }
 #nowPlaying,#music p { font-size:13px; color:#4c6056 }
 .transport label { width:22%; max-width:142px; font-size:12px }
 #music input[type=range] { display:block; height:18px; margin:4px 0 0 }
+#genreName { color:var(--teal); font:normal 22px/1.3 Georgia,serif; margin-top:12px }
+#blendPanel:disabled :is(#blendHelp,#blendReset) { display:none }
+#blendPanel { border:0; margin:0 0 12px; padding:0; min-width:0 }
+#blendPanel .tick { display:flex; align-items:center; gap:6px; font-size:13px }
+#blendPanel .radioGrid { margin:16px 0; gap:18px }
+#blendSliders .tick { margin-top:5px; color:var(--teal) }
+#blendSliders label { font-size:13px }
+#blendPanel :disabled { cursor:default }
 #musicOptions { border:0; font-variant-numeric:tabular-nums }
 #musicOptions summary { font:500 14px/1.5 Arial,sans-serif; padding:14px 0; color:var(--teal); letter-spacing:0 }
 #musicOptions details:not([open]) summary:after { transform:rotate(45deg) }

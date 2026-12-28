@@ -112,6 +112,17 @@
           <label class="tick" id="chartLink"><input type="checkbox" id="linkMusic" autocomplete="off"> Link music to stitches</label>
           <div class="row"><button id="useSeed">Use pattern seed</button><button id="newMusic">New music seed</button></div>
           <p id="musicHint"></p>
+          <details id="genreOptions">
+            <summary>Genre blend</summary>
+            <fieldset id="blendPanel" aria-label="Genre blend">
+              <label class="tick"><input id="blendEnabled" type="checkbox" checked autocomplete="off"> Generate a blend for each piece</label>
+              <strong id="genreName" hidden></strong>
+              <p id="blendHelp">Move a slider to keep its setting across pieces. Auto follows the music seed. The two style names describe the result.</p>
+              <p id="blendHint" hidden>Stop the music to change the blend.</p>
+              <div id="blendSliders" class="radioGrid" hidden></div>
+              <div class="row"><button id="blendReset" hidden>Reset to Auto</button></div>
+            </fieldset>
+          </details>
           <details id="composition">
             <summary>Harmony, rhythm &amp; pauses</summary>
             <div class="radioGrid" id="harmony"></div>

@@ -9,6 +9,7 @@ export const rhythms={
 };
 
 export function meter(rhythm,index) {
+  if(rhythm==="Straight") return {beats:4,accents:[0,1,2,3]};
   const cycle=rhythms[rhythm];
   const groups=cycle[index%cycle.length];
   let beats=0;

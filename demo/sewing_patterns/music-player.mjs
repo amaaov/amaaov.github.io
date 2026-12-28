@@ -1,6 +1,6 @@
 import { read } from "./faders.mjs";
 import { chartSeed } from "./chart-music.mjs";
-import { mixerControls } from "./music-controls.mjs";
+import { genreControls, mixerControls } from "./music-controls.mjs";
 import { score, moods } from "./music.mjs";
 import { ensemble } from "./mix.mjs";
 
@@ -28,7 +28,7 @@ export function musicPlayer() {
     progress.textContent=!trip?"":group+" · "+trip.style+" · "+(current.phase==="Trance"?
       Math.ceil(trip.remaining)+" s left":current.phase);
   }
-  const panel=mixerControls();
+  const panel=mixerControls(),genres=genreControls(key,status);
   const {channels}=panel;
   const faders=[...channels.map(c=>c.slider),$("nature")];
   faders.forEach((slider,i)=>{
@@ -40,7 +40,7 @@ export function musicPlayer() {
   for(const [name,slider] of panel.nature) {
     slider.oninput=()=>{ if(mix) ramp(mix.layers[name],slider.valueAsNumber/100); };
   }
-  key.oninput=()=>{ manual=key.value; };
+  key.oninput=()=>{ manual=key.value; genres.preview(); };
   $("useSeed").onclick=()=>{ manual=undefined; syncSeed(); };
   $("newMusic").onclick=()=>{
     manual=String(crypto.getRandomValues(new Uint32Array(1))[0]);
@@ -53,6 +53,7 @@ export function musicPlayer() {
     $("newMusic").disabled=$("useSeed").disabled=!!ctx || link.checked;
     if(link.checked && grid) linked??=chartSeed(design.stitch,grid);
     if(!ctx) key.value=link.checked?linked:manual??design?.seed??"";
+    genres.preview();
     const hint=$("musicHint");
     if(link.checked && ctx && key.value!==linked)
       hint.textContent="Chart changed. Stop and play again to hear the new stitches.";
@@ -69,10 +70,10 @@ export function musicPlayer() {
     button.setAttribute("aria-label",button.textContent+" music");
     stop.disabled=!ctx;
     key.disabled=mood.disabled=!!ctx;
+    genres.lock(!!ctx);
     syncSeed();
     showCue();
     if(!ctx) {
-      status.textContent="Ambient dub · Generative music";
       for(const {role,level} of channels) role.textContent=level.textContent="";
       meters.replaceChildren();
     }
@@ -85,7 +86,8 @@ export function musicPlayer() {
     showCue();
     const {mood,phase,bpm,tonic,scale,progression,rhythm}=bar;
     const key=["C","C♯","D","D♯","E","F","F♯","G"][tonic-36];
-    status.textContent=mood+" · "+phase+" · "+bpm+" bpm";
+    status.textContent=[mood,phase,bpm+" bpm",bar.genre].filter(Boolean).join(" · ");
+    genres.display(bar);
     panel.display(bar);
     heading=key+" "+scale+" · "+progression+" · "+rhythm;
   }
@@ -119,7 +121,7 @@ export function musicPlayer() {
     const now=ctx.currentTime;
     if(next<now) next=now+.06;
     while(next<now+2.5) {
-      const bar=compose({...panel.settings(),cue:request});
+      const bar=compose({...panel.settings(),blend:genres.settings(),cue:request});
       request=undefined;
       mix.play(bar,next);
       queue.push({bar,at:next});
@@ -151,6 +153,7 @@ export function musicPlayer() {
     try {
       if(!ctx) {
         if(!key.value.trim()) {key.focus(); throw Error("seed");}
+        genres.lock(true);
         ctx=new AudioContext();
         await ctx.resume();
         mix=ensemble(ctx,key.value);
