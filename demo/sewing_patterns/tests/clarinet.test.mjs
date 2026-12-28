@@ -8,18 +8,18 @@ const rms=(data,start,end)=>Math.sqrt(data.subarray(start*rate,end*rate)
   .reduce((power,x)=>power+x*x,0)/((end-start)*rate));
 
 // Measure the sustained part of A3, leaving room either side for vibrato.
-function band(data,center,width=12) {
+function band(data,center,width=12,start=.25,end=.75) {
   let power=0;
   for(let hz=center-width;hz<=center+width;hz+=2) {
     let c=0,s=0;
-    for(let i=rate*.25;i<rate*.75;i++) {
+    for(let i=rate*start;i<rate*end;i++) {
       const phase=2*Math.PI*hz*i/rate;
       c+=data[i]*Math.cos(phase);
       s+=data[i]*Math.sin(phase);
     }
     power+=c*c+s*s;
   }
-  return Math.sqrt(power)*4/rate;
+  return Math.sqrt(power)*2/((end-start)*rate);
 }
 
 test("the clarinet carries the theme in a low register with a strong third partial",()=>{
@@ -81,4 +81,46 @@ test("Auto reserves the extended techniques for occasional free solo notes",()=>
     }
   }
   assert.equal(heard.size,4);
+});
+
+const colours=["Saxophone","Accordion","Flute","Wind","Noise","Vargan","Reed slap"];
+
+test("reed colours have distinct acoustic signatures at the same written A3",()=>{
+  const fundamental=x=>band(x,220);
+  const sax=play("Saxophone"),flute=play("Flute"),plain=play("Legato");
+  assert.ok(band(sax,440)>.15*fundamental(sax),"even partials");
+  assert.ok(fundamental(flute)>.04 && band(flute,660)<.15*fundamental(flute),"flute air column");
+  const pair=play("Accordion");
+  const windows=Array.from({length:14},(_,j)=>rms(pair,.15+.05*j,.19+.05*j));
+  assert.ok(Math.max(...windows)>1.3*Math.min(...windows),"beating reeds");
+  const wind=play("Wind"),noise=play("Noise");
+  assert.ok(fundamental(wind)<.3*fundamental(plain) && rms(wind,.25,.75)>.006,"gusts");
+  assert.ok(rms(noise,0,.06)>4*rms(noise,.45,.6),"noise burst");
+  assert.ok(band(noise,2750,60,0,.06)>band(wind,2750,60,0,.06),"broadband attack");
+  const strike=play("Reed slap");
+  assert.ok(rms(strike,0,.025)>.02 && rms(strike,.2,.4)<.001,"dry impact");
+  const twang=play("Vargan");
+  assert.ok(rms(twang,.03,.13)>2*rms(twang,.75,.9) && rms(twang,.25,.4)>.004,"plucked tongue");
+});
+
+test("depth returns to the reed, and changing the resonant partial moves energy",()=>{
+  const render=(name,depth,partial)=>clarinet(220,1,{technique:name,touch:.65,level:1},43,0,{depth,partial});
+  for(const name of colours) {
+    assert.ok(techniques[4].includes(name),name);
+    assert.deepEqual(render(name,0,undefined),play("Legato"));
+    assert.deepEqual(render(name,1,7),render(name,1,7));
+  }
+  const low=render("Vargan",1,3),high=render("Vargan",1,7);
+  assert.ok(band(low,660)>2*band(high,660));
+  assert.ok(band(high,1540)>2*band(low,1540));
+});
+
+test("extreme colours release cleanly across registers, note lengths and pressure",()=>{
+  for(const technique of colours) for(const [hz,span,touch,partial] of [[130.81,.06,.25,2],[220,1,.65,6],[698.46,.4,1,12]]) {
+    const data=clarinet(hz,span,{touch,technique,level:1},43,2,{depth:1,partial});
+    const peak=data.reduce((p,x)=>Math.max(p,Math.abs(x)),0);
+    assert.ok(peak>.005 && peak<.5,technique+" peak "+peak);
+    assert.ok(Math.abs(data.at(-1))===0);
+    assert.ok(rms(data,0,span)<.14,technique);
+  }
 });

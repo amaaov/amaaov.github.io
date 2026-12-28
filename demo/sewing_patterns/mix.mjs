@@ -39,9 +39,13 @@ export function ensemble(ctx,seed) {
   }
   const bus=gain(),send=gain(),out=gain(),gate=gain(0);
   const expression=voices.map(()=>gain());
+  // Keep the sustained cloud behind the dub bass, including its effect sends.
+  const cloud=filter("lowshelf",220);
+  cloud.gain.value=-4;
   const channels=voices.map((_,i)=>{
     const channel=gain();
-    channel.connect(expression[i]).connect(bus);
+    const source=i===0?channel.connect(cloud):channel;
+    source.connect(expression[i]).connect(bus);
     // Send less bass into the long feedback path.
     expression[i].connect(gain([.74,.085,.54,.24,.81][i])).connect(send);
     return channel;
@@ -55,7 +59,9 @@ export function ensemble(ctx,seed) {
   repeat.connect(echo).connect(bus);
   // Crossfade two fixed impulse responses so resizing never cuts off a tail.
   const space=gain(),diffuse=filter("lowpass",3700);
-  diffuse.connect(space).connect(bus);
+  const roomCut=filter("highpass",155);
+  roomCut.Q.value=-3;
+  diffuse.connect(roomCut).connect(space).connect(bus);
   const rooms=[.65,3.8].map(seconds=>{
     const hall=room(ctx,seedNumber("room/"+seconds+"/"+seed),seconds);
     const level=gain();
@@ -129,9 +135,11 @@ export function ensemble(ctx,seed) {
         gate.gain.linearRampToValueAtTime(1,at+bar.fadeIn*beat);
       } else gate.gain.setValueAtTime(1,at);
     }
+    const reed=bar.fx.reed;
     for(const event of bar.events) {
       const elapsed=event.beat*beat;
-      note(event,at+elapsed,beat,{elapsed,pan:m["pan"+event.voice],
+      note(event,at+elapsed,beat,{elapsed,reed,
+        pan:m["pan"+event.voice],
         fm:read(m.fm,elapsed),ratio:read(m.ratio,elapsed),skin:read(m.skin,elapsed)});
     }
   }

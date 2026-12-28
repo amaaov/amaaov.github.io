@@ -126,8 +126,18 @@ export function createCourtSoundEngine({
     lowpass.connect(wet);
     wet.connect(delayTone);
     delayTone.connect(delay);
-    delay.connect(feedback);
-    feedback.connect(delay);
+    // Preserve the first repeat of the 41–87 Hz state tones. Attenuate only
+    // recirculated bass, especially in the short, high-feedback scatter loop.
+    function connectFeedback(line, level) {
+      const bass = context.createBiquadFilter();
+      bass.type = "lowshelf";
+      bass.frequency.value = 100;
+      bass.gain.value = -5;
+      line.connect(bass);
+      bass.connect(level);
+      level.connect(line);
+    }
+    connectFeedback(delay, feedback);
     const delayReturn = context.createGain();
     delayReturn.gain.value = 1;
     const tapeDry = context.createGain();
@@ -135,8 +145,7 @@ export function createCourtSoundEngine({
     delay.connect(delayReturn);
     delayReturn.connect(tapeDry);
     lowpass.connect(scatter);
-    scatter.connect(scatterFeedback);
-    scatterFeedback.connect(scatter);
+    connectFeedback(scatter, scatterFeedback);
     scatter.connect(scatterGain);
     scatterGain.connect(tapeDry);
     dry.connect(tapeDry);

@@ -824,3 +824,75 @@ test("blended ensemble renders distinct quiet and dense performances at the same
   expect(levels.difference).toBeGreaterThan(.001);
   expect(levels.peak).toBeLessThan(.95);
 });
+
+test("clarinet colours can be auditioned, tuned and returned to Auto",async({page},info)=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  await page.locator("#musicOptions > summary").click();
+  const voice=page.getByLabel("Clarinet technique");
+  await voice.selectOption("Vargan");
+  await page.locator("#reedOptions > summary").click();
+  const focus=page.getByRole("slider",{name:"Harmonic focus"});
+  const auto=page.getByLabel("Auto harmonic focus");
+  await expect(auto).toBeChecked();
+  await focus.fill("7");
+  await expect(auto).not.toBeChecked();
+  await page.getByLabel("Colour depth").fill("85");
+  for(const width of [1280,375]) {
+    await page.setViewportSize({width,height:900});
+    await page.locator("#reedOptions").screenshot({path:info.outputPath("reed-"+width+".png")});
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  const preview=page.locator("#reedPreview");
+  await preview.click();
+  await expect(preview).toBeDisabled();
+  await expect(preview).toBeEnabled();
+  await expect(page.locator("#musicPlay")).toHaveText("Play");
+  await auto.check();
+  await voice.selectOption("Reed slap");
+  await page.locator("#musicPlay").click();
+  await expect(preview).toBeDisabled();
+  await expect(page.locator("#musicPlay")).toHaveText("Pause");
+  await page.locator("#musicStop").click();
+  await expect(preview).toBeEnabled();
+  await expect(page.locator("#musicError")).toBeEmpty();
+});
+
+test("every clarinet colour reaches the radio output, depth zero restores the dry reed",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const levels=await page.evaluate(async()=>{
+    const {score}=await import("./music.mjs");
+    const {ensemble}=await import("./mix.mjs");
+    const rate=24000;
+    async function render(technique,reedDepth,solo=true) {
+      const next=score("reed","Wistful");
+      let bar;
+      do {
+        bar=next({techniques:{4:technique},entries:{4:"Unique"},reedDepth,experiment:1,
+          tranceChance:0,blend:{tempo:120,sustain:.5,attack:.8,ambience:1}});
+      } while(bar.phase!=="Together");
+      const ctx=new OfflineAudioContext(2,rate*3,rate);
+      const mix=ensemble(ctx,"reed");
+      if(solo) mix.channels.forEach((g,i)=>g.gain.value=Number(i===4));
+      mix.out.connect(ctx.destination);
+      mix.play({...bar,fadeIn:0},0);
+      return (await ctx.startRendering()).getChannelData(0);
+    }
+    const rms=data=>Math.sqrt(data.reduce((s,v)=>s+v*v,0)/data.length);
+    const dry=await render("Legato",1);
+    const distance=data=>rms(data.map((x,i)=>x-dry[i]));
+    const results=[];
+    for(const name of ["Saxophone","Accordion","Wind","Flute","Vargan","Noise","Reed slap"]) {
+      const wet=await render(name,1),band=await render(name,1,false);
+      results.push({name,level:rms(wet),change:distance(wet),dry:distance(await render(name,0)),
+        peak:band.reduce((p,x)=>Math.max(p,Math.abs(x)),0),power:rms(band)});
+    }
+    return results;
+  });
+  for(const {name,level,change,dry,peak,power} of levels) {
+    expect(level,name).toBeGreaterThan(.0001);
+    expect(change,name).toBeGreaterThan(.001);
+    expect(dry,name).toBeLessThan(.000001);
+    expect(peak,name).toBeLessThan(.95);
+    expect(power,name).toBeLessThan(.22);
+  }
+});

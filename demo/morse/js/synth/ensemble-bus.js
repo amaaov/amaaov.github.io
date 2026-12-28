@@ -18,6 +18,24 @@ export function makeReverbImpulse(context, seconds = 1.6, decay = 2.2) {
   return buffer;
 }
 
+// Leave space for the next mark at the selected pitch. Each repeat passes
+// through the cut again, while the keyed signal keeps its original spectrum.
+export function keyedEcho(context, delay, frequency = 700) {
+  const tone = context.createBiquadFilter();
+  const pitch = hz => clamp(hz, 1, context.sampleRate / 2, 700);
+  tone.type = "peaking";
+  tone.frequency.value = pitch(frequency);
+  tone.Q.value = 1.5;
+  tone.gain.value = -5;
+  delay.connect(tone);
+  return {
+    output: tone,
+    tune(hz) {
+      tone.frequency.setTargetAtTime(pitch(hz), context.currentTime, 0.01);
+    },
+  };
+}
+
 /** Master bus: compressor into dry/wet convolver reverb. */
 export function createEnsembleMaster(context, defaults = {}) {
   const input = context.createGain();
@@ -26,12 +44,17 @@ export function createEnsembleMaster(context, defaults = {}) {
   const wet = context.createGain();
   const convolver = context.createConvolver();
   convolver.buffer = makeReverbImpulse(context);
+  const roomCut = context.createBiquadFilter();
+  roomCut.type = "highpass";
+  roomCut.frequency.value = 160;
+  roomCut.Q.value = -3;
   const output = context.createGain();
   output.gain.value = defaults.outputGain ?? 0.45;
 
   input.connect(compressor);
   compressor.connect(dry);
-  compressor.connect(convolver);
+  compressor.connect(roomCut);
+  roomCut.connect(convolver);
   convolver.connect(wet);
   dry.connect(output);
   wet.connect(output);
@@ -71,6 +94,7 @@ export function createTrackDelay(context) {
   const input = context.createGain();
   const dry = context.createGain();
   const delay = context.createDelay(1.5);
+  const echo = keyedEcho(context, delay);
   const feedback = context.createGain();
   const wet = context.createGain();
   const output = context.createGain();
@@ -78,17 +102,19 @@ export function createTrackDelay(context) {
   input.connect(dry);
   dry.connect(output);
   input.connect(delay);
-  delay.connect(feedback);
+  echo.output.connect(feedback);
   feedback.connect(delay);
-  delay.connect(wet);
+  echo.output.connect(wet);
   wet.connect(output);
 
   function set({
+    frequency = 700,
     delayMix = 0,
     delayMs = 180,
     delayFeedback = 0.2,
   } = {}) {
     const mix = clamp(delayMix, 0, 0.95, 0);
+    echo.tune(frequency);
     wet.gain.value = mix;
     dry.gain.value = 1 - mix * 0.4;
     delay.delayTime.value = clamp(delayMs, 1, 1200, 180) / 1000;
@@ -102,7 +128,7 @@ export function createTrackDelay(context) {
     output,
     set,
     disconnect() {
-      for (const node of [input, dry, delay, feedback, wet, output]) {
+      for (const node of [input, dry, delay, echo.output, feedback, wet, output]) {
         try {
           node.disconnect();
         } catch {

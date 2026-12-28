@@ -32,6 +32,14 @@ function panNote(param,e,start,span,{pan,elapsed},joined=false) {
   param.linearRampToValueAtTime(position(1),start+span);
 }
 
+export function reedSource(ctx,hz,span,event,seed,fx) {
+  const samples=clarinet(hz,span,event,seed,fx.fm,fx.reed);
+  const source=ctx.createBufferSource();
+  source.buffer=ctx.createBuffer(1,samples.length,rate);
+  source.buffer.copyToChannel(samples,0);
+  return source;
+}
+
 export function instruments(ctx,channels,seed) {
   const wave=partials=>ctx.createPeriodicWave(new Float32Array(partials.length),Float32Array.from(partials));
   const pad=wave([0,1,.28,.16,.045,.02]);
@@ -133,10 +141,7 @@ export function instruments(ctx,channels,seed) {
         }
         break;
       case 4: {
-        const samples=clarinet(hz,span,e,seed,fx.fm);
-        const source=ctx.createBufferSource();
-        source.buffer=ctx.createBuffer(1,samples.length,rate);
-        source.buffer.copyToChannel(samples,0);
+        const source=reedSource(ctx,hz,span,e,seed,fx);
         source.connect(stereo);
         source.start(start);
         break;

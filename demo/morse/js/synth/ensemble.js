@@ -92,6 +92,7 @@ export function createEnsemble({ createRuntime, onTrackProgress } = {}) {
       runtime.pan.pan.value = track.pan;
     }
     runtime.delay?.set?.({
+      frequency: track.frequency,
       delayMix: track.delayMix,
       delayMs: track.delayMs,
       delayFeedback: track.delayFeedback,

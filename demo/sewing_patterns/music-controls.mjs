@@ -141,6 +141,18 @@ export function mixerControls() {
   const fadeIn=slider("pauses","fadeIn","Fade in",1,4,.5," beats");
   const fadeOut=slider("pauses","fadeOut","Fade out",2,4,.5," beats");
   const nature=layers.map(name=>[name,slider("natureLayers","nature"+name,name,100)]);
+  const wind=$("natureWind");
+  const depth=slider("reedControls","reedDepth","Colour depth",100);
+  const focus=slider("reedControls","reedPartial","Harmonic focus",5,12,1,"",2);
+  const partial=automatic(focus,"harmonic focus",1);
+  const reflectFocus=()=>{
+    const text=partial.auto.checked?"Auto":focus.value;
+    focus.setAttribute("aria-valuetext",text);
+    focus.previousElementSibling.textContent=text;
+  };
+  partial.auto.onchange=reflectFocus;
+  focus.addEventListener("input",reflectFocus);
+  reflectFocus();
   const channels=voices.map((voice,i)=>{
     const row=document.createElement("div"),label=document.createElement("label");
     const role=document.createElement("span"),level=document.createElement("small");
@@ -177,15 +189,17 @@ export function mixerControls() {
   return {
     channels,nature,
     settings:()=>({...spatial.settings(),faderSpeed:amount(speed),quick:$("quickMoves").checked,
+      reedDepth:amount(depth),partial:partial.value(),wind:amount(wind)*amount($("nature")),
       experiment:amount(experiment),skin:auto.checked?undefined:amount(skin),
       scale:selectors.radioScale.value,progression:selectors.progression.value,rhythm:selectors.radioRhythm.value,
       tranceChance:amount(chance),tranceStyle:selectors.tranceStyle.value,tranceGroup:selectors.tranceGroup.value,
       tranceSeconds:Number(selectors.tranceSeconds.value),silence:amount(silence),rest:rest.valueAsNumber,fadeIn:fadeIn.valueAsNumber,fadeOut:fadeOut.valueAsNumber,
       entries:channels.map(c=>c.entry.value),techniques:channels.map(c=>c.technique.value),trims}),
-    display({roles,events}) {
+    display({roles,events,fx}) {
       channels.forEach(({role},i)=>{
         const names=new Set(events.filter(e=>e.voice===i).map(e=>e.technique));
         role.textContent=roles[i]+(names.size?" · "+(names.size===1?[...names][0]:"Mixed"):"");
+        if(i===4 && fx.reed?.name) role.textContent+=" → "+fx.reed.name;
       });
     },
     monitor(fx) {

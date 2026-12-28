@@ -3,6 +3,8 @@ import { chartSeed } from "./chart-music.mjs";
 import { genreControls, mixerControls } from "./music-controls.mjs";
 import { score, moods } from "./music.mjs";
 import { ensemble } from "./mix.mjs";
+import { reedSource } from "./instruments.mjs";
+import { seedNumber } from "./layout.mjs";
 
 const $=id=>document.getElementById(id);
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -30,6 +32,37 @@ export function musicPlayer() {
   }
   const panel=mixerControls(),genres=genreControls(key,status);
   const {channels}=panel;
+  const preview=$("reedPreview"),reading=$("reedStatus");
+  let audition;
+  function stopPreview() {
+    audition?.close().catch(()=>{});
+    audition=null;
+    preview.disabled=!!ctx;
+    reading.textContent="";
+  }
+  preview.onclick=async()=>{
+    preview.disabled=true;
+    let audio;
+    const {techniques,reedDepth,partial}=panel.settings();
+    const technique=techniques[4]||"Legato";
+    reading.textContent=technique;
+    try {
+      audio=audition=new AudioContext();
+      await audio.resume();
+      if(audio!==audition) return;
+      const tone=reedSource(audio,220,1,{technique,touch:.65,level:1},seedNumber(key.value),
+        {fm:0,reed:{depth:reedDepth,partial}});
+      const gain=audio.createGain();
+      gain.gain.value=master()*channels[4].slider.valueAsNumber/100;
+      tone.connect(gain).connect(audio.destination);
+      tone.onended=()=>{ if(audio===audition) stopPreview(); };
+      tone.start();
+    } catch {
+      if(audio && audio!==audition) return;
+      stopPreview();
+      reading.textContent="Audio unavailable. Check your sound settings and try again.";
+    }
+  };
   const faders=[...channels.map(c=>c.slider),$("nature")];
   faders.forEach((slider,i)=>{
     slider.oninput=()=>{
@@ -69,6 +102,7 @@ export function musicPlayer() {
     button.textContent=!ctx?"Play":paused?"Resume":"Pause";
     button.setAttribute("aria-label",button.textContent+" music");
     stop.disabled=!ctx;
+    preview.disabled=!!ctx || !!audition;
     key.disabled=mood.disabled=!!ctx;
     genres.lock(!!ctx);
     syncSeed();
@@ -152,6 +186,8 @@ export function musicPlayer() {
     $("musicError").textContent="";
     try {
       if(!ctx) {
+        stopPreview();
+        preview.disabled=true;
         if(!key.value.trim()) {key.focus(); throw Error("seed");}
         genres.lock(true);
         ctx=new AudioContext();

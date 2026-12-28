@@ -5,6 +5,8 @@ import { stage } from "./stage.mjs";
 import { effects } from "./music-effects.mjs";
 import { passage } from "./trance.mjs";
 import { arrange, blendFor, genre, pattern } from "./blend.mjs";
+import { colours } from "./reed-colour.mjs";
+import { reedPlayer } from "./reed-score.mjs";
 import { phrase } from "./phrases.mjs";
 import { harmony, scales, progressions } from "./harmony.mjs";
 import { meter, parts, rhythms } from "./rhythms.mjs";
@@ -15,7 +17,7 @@ const regular=[
   ["Cloud","Pulse","Broken"],["Round","Glide","Pluck"],["Open","Muted","Harmonics"],
   ["Bass","Tone","Slap","Ghost"],["Breathy","Legato","Tongued"]
 ];
-export const techniques=regular.map((list,i)=>i===4?[...list,...extendedReed]:list);
+export const techniques=regular.map((list,i)=>i===4?[...list,...extendedReed,...colours]:list);
 export const moods=["Joyful","Wistful","Sad"];
 // Scale degrees start at zero. Each cadence leads back to the tonic.
 const modes={
@@ -33,7 +35,7 @@ export function score(seed,choice="Journey") {
   let journey=pick([0,1,2]);
   const direction=pick([-1,1]);
   const clocks=voices.map(name=>seededRandom(seedNumber(name+"/"+seed)));
-  const place=stage(seed),form=[];
+  const place=stage(seed),colour=reedPlayer(),form=[];
   // An inserted loop suspends the phrase and leaves its clocks untouched.
   const conduct=seededRandom(seedNumber("trance/"+seed));
   let interlude,automatic,requested=false;
@@ -114,7 +116,7 @@ export function score(seed,choice="Journey") {
       const result={...description,...part,mood,bpm,tonic:key,scale:plan.scale,rhythm:plan.rhythm,fx,events,start,duration:part.beats*60/bpm};
       if(reopen) result.fadeIn=Math.min(fadeIn,part.beats);
       reopen=false;
-      return result;
+      return colour(result,options);
     }
     const {phase,count,beats:pause}=form[0];
     const quiet=phase==="Echoes" || phase==="Rest";
@@ -160,6 +162,6 @@ export function score(seed,choice="Journey") {
       if(!form.length && phase!=="Rest" && random()<silence && rest>0)
         form.push({phase:"Echoes",count:1,beats:4},{phase:"Rest",count:1,beats:rest});
     }
-    return result;
+    return colour(result,options);
   };
 }

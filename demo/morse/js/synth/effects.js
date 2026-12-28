@@ -1,4 +1,5 @@
 import { getAudioContext } from "./context.js";
+import { keyedEcho } from "./ensemble-bus.js";
 import { createModulatorBank } from "./modulation.js";
 import { MOD_DEFAULTS } from "./mod-params.js";
 
@@ -6,6 +7,7 @@ export function createEffectsChain(defaults = {}, context = getAudioContext()) {
   const input = context.createGain();
   const filter = context.createBiquadFilter();
   const delay = context.createDelay(2);
+  const echo = keyedEcho(context, delay, defaults.frequency);
   const feedback = context.createGain();
   const delayWet = context.createGain();
   const shaper = context.createWaveShaper();
@@ -30,9 +32,9 @@ export function createEffectsChain(defaults = {}, context = getAudioContext()) {
   filter.connect(modulators.tremolo);
   modulators.tremolo.connect(dry);
   modulators.tremolo.connect(delay);
-  delay.connect(feedback);
+  echo.output.connect(feedback);
   feedback.connect(delay);
-  delay.connect(delayWet);
+  echo.output.connect(delayWet);
   modulators.tremolo.connect(shaper);
   shaper.connect(wet);
   dry.connect(output);
@@ -50,6 +52,7 @@ export function createEffectsChain(defaults = {}, context = getAudioContext()) {
     nodes,
     set(params) {
       const now = context.currentTime;
+      if (params.frequency != null) echo.tune(params.frequency);
       if (params.filterHz != null) {
         filter.frequency.setTargetAtTime(params.filterHz, now, 0.02);
       }

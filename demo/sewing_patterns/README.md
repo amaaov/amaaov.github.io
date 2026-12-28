@@ -386,6 +386,39 @@ in Free play. Choose a technique to apply it to every clarinet note.
 - Voiced adds a synthesized hum to the player's breath pressure. It uses
   no microphone.
 
+Open Clarinet colours and choose a technique in the Clarinet row. With the
+radio stopped, Preview A3 plays a dry note at 220 Hz through the clarinet
+and master volume settings. Auto previews Legato. Move Colour depth from
+0% to 100% to blend the reed into one of seven new sounds.
+
+- Saxophone couples an octave bore to the reed and emphasizes even partials
+  through asymmetric closure.
+- Accordion opens two slightly detuned reed slots under the same breath.
+- Flute sustains an air-column resonance with a saturating jet.
+- Wind uses turbulence to excite a moving cavity. Noise turns that breath
+  into a short, broad burst.
+- Vargan models a plucked tongue passing a narrow gap. Its mouth resonance
+  sweeps down the harmonic series as the vibration decays.
+- Reed slap excites three damped modes with a single impact.
+
+Harmonic focus selects a resonance from the second through the twelfth
+harmonic. For example, try Vargan on Auto and then at 3 and 7. Check Auto
+to restore the sweep. The focus control can also emphasize partials of
+ordinary reed techniques. These are [acoustic approximations](reed-colour.mjs).
+
+With technique and entry on Auto, the [player](reed-score.mjs) can colour
+one exposed note in Solo, Drift, Free play or Improvisation. The next bar
+rests from these changes. The theme, captured loops and bars with a split
+tone or other extended gesture keep their original articulation. Experiment
+at zero turns off the seven new automatic colours.
+
+The player looks for a held note before the end of a run or a short gap
+between drum attacks. Swing favors Saxophone, sustain favors Accordion,
+and sharp attacks with breaks favor Noise. Mood, space and the active wind
+level shape the choice. More overlapping notes, a larger space or stronger
+wind reduce the blend to keep more of the written pitch. Manual technique
+choices apply to every clarinet note.
+
 Volume changes apply immediately. Other changes enter
 when the next unscheduled bar is composed, which may take several seconds.
 
@@ -821,8 +854,10 @@ Score tests cover seed replay, solo rotation, meter, entry patterns, pitch
 sets, moving roots, common tones, pauses and parameter bounds. Blend tests
 check slider independence, rhythmic displacement, harmony, form, chart
 themes and replay. Chromium compares two rendered blends at the same tempo.
-Clarinet tests check tuning, changes in harmonic balance with touch
-and the attack and release of tongued notes. Chromium renders a full piece
+Clarinet tests check tuning, harmonic balance, beating, cavity focus, noise
+and transient decay. They compare score events across settings. Chromium
+checks the seven colours in isolation and in the ensemble, compares zero
+depth to Legato and exercises the preview. Chromium renders a full piece
 in an offline audio context to compare side and mid energy and check peak
 amplitude, echo decay, silence with nature muted and return. Separate
 renders check pan locks, reflection timing, room decay and fades. They also
@@ -840,7 +875,7 @@ merging, moving and resizing, duplicate tiles, touch, drag cancellation,
 recipe replay and printing.
 Fitting tests check depth, seams, panel selection, projected colors, touch
 and keyboard controls, zoom, invalid input and the return to a flat chart.
-Delivery checks stage the studio files (280 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+Delivery checks stage the studio files (290 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
 percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
 
 ## Sources and rights review

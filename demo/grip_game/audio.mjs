@@ -74,6 +74,9 @@ export class Sounds{
     const c=this.ctx
     const out=this.gain(1,this.master)
     const delay=c.createDelay(.8),low=c.createBiquadFilter()
+    const sendCut=c.createBiquadFilter()
+    sendCut.type='highpass';sendCut.frequency.value=145;sendCut.Q.value=-3
+    sendCut.connect(delay)
     low.type='lowpass';low.frequency.value=room.cutoff
     delay.delayTime.value=room.delay
     delay.connect(low);low.connect(out)
@@ -81,10 +84,12 @@ export class Sounds{
     low.connect(feedback)
     const parts=this.mix.map((v,i)=>{
       const part=this.gain(v,out)
-      part.connect(this.gain(send[i],delay))
+      part.connect(this.gain(send[i],sendCut))
       return part
     })
-    return {out,parts,feedback,delay}
+    // The score and catches share the player's faders, but only the score ducks.
+    const backing={parts:parts.map(part=>this.gain(1,part))}
+    return {out,parts,backing,feedback,delay}
   }
   volume(i,v){
     this.mix[i]=v
@@ -139,7 +144,7 @@ export class Sounds{
       const when=event=>t.origin+(b*4+event.at)*60/t.bpm
       const inside=e=>b*4+e.at>=from&&b*4+e.at<to
       if(jam||this.backing){
-        for(const e of t.bank.events)if(inside(e))this.voice(e,when(e),t.bus,jam?(t.quiet?.19:.54):.31)
+        for(const e of t.bank.events)if(inside(e))this.voice(e,when(e),t.bus?.backing,jam?(t.quiet?.19:.54):.31)
       }
       if(t.extra)for(const e of t.extra(b))if(inside(e))this.voice(e,when(e),t.bus,.94)
     }
@@ -189,11 +194,20 @@ export class Sounds{
     const {notes}=harmony(beat,seed,this.edo)
     const answer=perfect?harmony(beat+.047*bpm/60,seed,this.edo).notes:null
     this.heat=Math.min(1,combo/8)
+    const bus=this.clock?.bus,now=this.time()
+    const hand=id=>mask===2?1:mask===1?0:id%2
+    if(bus&&this.enabled&&this.backing&&ids.some(id=>this.mix[hand(id)]||(perfect&&this.mix[0]))){
+      for(const {gain} of bus.backing.parts){
+        gain.cancelScheduledValues(now)
+        gain.setTargetAtTime(.71,now,.005)
+        gain.setTargetAtTime(1,now+.055,.065)
+      }
+    }
     for(const id of ids){
-      const voice=mask===2?1:mask===1?0:id%2
+      const voice=hand(id)
       const pitch=notes[id%notes.length]+12*Math.floor(id/notes.length)
-      this.voice({voice,key:pitch+(voice?0:12),vel:.91,pan:voice?.25:-.25},this.time(),this.clock?.bus)
-      if(perfect)this.voice({voice:0,key:answer[3+id%2],vel:.41,pan:.18},this.time()+.047,this.clock?.bus)
+      this.voice({voice,key:pitch+(voice?0:12),vel:.91,pan:voice?.25:-.25},now,bus)
+      if(perfect)this.voice({voice:0,key:answer[3+id%2],vel:.41,pan:.18},now+.047,bus)
     }
   }
   menu(){this.voice({voice:0,key:harmony(0,this.seed,this.edo).notes[2]+12,vel:.37})}
