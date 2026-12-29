@@ -174,7 +174,10 @@ export function score(seed,choice="Journey") {
       // Preserve the same form when the listener pins a different tempo.
       const flash=phase==="Drift" && seedNumber("flash/"+piece+"/"+seed)%8===0;
       if(turn) form[0].count=exchange.length*(blend?2:1);
-      else if(evolution && !flash) form[0].count=phraseBars(form[0].count,blend?6:3);
+      else if(evolution && !flash) {
+        const minimum=!blend?3:blend.repeat>=.8?6:phase==="Drift"?2:4;
+        form[0].count=phraseBars(form[0].count,minimum);
+      }
       tap=60/bpm*(free?pick([Math.SQRT1_2,Math.sqrt(2),.75]):pick([.5,.75,1.5]));
     }
     if(turn) roles=turn.roles;
@@ -203,7 +206,12 @@ export function score(seed,choice="Journey") {
     const fx=effects(random,mode.brightness,lerp(character,energy,evolution*.6),tap,options.skin??skin,surge,options,blend);
     const playing=touch.map((name,i)=>overrides[i]||name);
     const castRoles=roles.slice();
-    const notes=quiet?[]:phrase({phase,bar,index,turn,reed,named:options.rhythm,roles:castRoles,theme,
+    // Let a resting drummer announce the change without disturbing a written part.
+    const pickup=blend && evolution && !options.rhythm && !entries[3] && roles[3]==="Rest"
+      && (phase==="Solo" || phase==="Drift") && bar+1===form[0].count && form.length>1;
+    if(pickup) castRoles[3]="Support";
+    const reprise=turn && bar>=exchange.length;
+    const notes=quiet?[]:phrase({phase,bar,index,turn,reprise,pickup,reed,named:options.rhythm,roles:castRoles,theme,
       playing,groove,low:register,overrides,entries,parts:players,clocks,
       blend,pattern:blend && pattern(seed,piece,index,blend),progression:adaptive?"Adaptive":progression,
       evolution:options.rhythm?0:evolution,state:memory.state,

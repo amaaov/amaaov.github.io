@@ -1,6 +1,6 @@
 {
   "artifact": "stitch-studio",
-  "ceiling_bytes": 364544,
+  "ceiling_bytes": 365568,
   "paths": [
     "index.html",
     "manifest.webmanifest",

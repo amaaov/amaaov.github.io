@@ -24,8 +24,8 @@ export function blendFor(seed,piece,pins) {
   const style=palette[name];
   const blend=Object.fromEntries(Object.keys(axes).map(key=>{
     const x=random();
-    // Keep a fast tail without spending half the pieces above 120 bpm.
-    const value=key==="tempo"?Math.round(60+75*x+45*x**6):Math.round(100*x)/100;
+    // Slow the slope around 120, keeping both tails and the same random clock.
+    const value=key==="tempo"?Math.round(60+120*x+12*Math.sin(2*Math.PI*x)):Math.round(100*x)/100;
     return [key,pins[key]??style?.pins[key]??value];
   }));
   if(style) blend.style=name;
@@ -67,6 +67,8 @@ export function genre({style,tempo,syncopation,swing,breaks,half,color,pace,runs
     Shoegaze:sustain+ambience+attack+color+(1-breaks),
     Breakcore:breaks+attack+fast+(1-repeat)+(1-sustain)
   };
+  // A 40 bpm gap costs one full trait. A strong match can still cross tempos.
+  for(const name in hints) hints[name]-=Math.abs(tempo-palette[name].pins.tempo)/40;
   return Object.keys(hints).sort((a,b)=>hints[b]-hints[a]).slice(0,2).join(" × ");
 }
 

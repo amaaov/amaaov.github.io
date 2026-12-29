@@ -40,8 +40,12 @@ pulse-warp.domain sat
 pulse-warp unsat
 phrase-floor.domain sat
 phrase-floor unsat
-ordinary-blend.domain sat
-ordinary-blend unsat
+blend-2-bars.domain sat
+blend-2-bars unsat
+blend-4-bars.domain sat
+blend-4-bars unsat
+blend-6-bars.domain sat
+blend-6-bars unsat
 meter.domain sat
 meter unsat
 pulse-order.domain sat

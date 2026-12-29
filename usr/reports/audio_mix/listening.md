@@ -46,11 +46,13 @@ of a person's attention, comfort or taste.
 ## Design choices
 
 The following numbers are artistic choices. The [blend](../../../demo/sewing_patterns/blend.mjs)
-maps its existing draw x in [0,1) to round(60 + 75x + 45x^6) bpm.
-Both powers increase from zero to one, so rounding stays within 60–180.
-The upper tail gets steeper. No extra random draw shifts another control.
-Pinned tempos, style tempos and the separate mood tempos take precedence
-in their respective modes. The same seed may now sound slower than before.
+maps its existing draw x in [0,1) to round(60 + 120x + 12 sin(2 pi x)) bpm.
+The slope before rounding is at least 120 - 24 pi, so the curve rises
+from 60 to 180 and flattens near 120. It uses no extra random draw.
+A pinned tempo takes precedence over a selected style's tempo. The mood
+tempos apply when blending is off. For an unnamed blend each 40 bpm of
+distance from a style's preset costs one point in its hint score.
+The hints describe the result and never alter the sound.
 
 The [score](../../../demo/sewing_patterns/music.mjs) gives the first
 handpan, drum and plucked bass attacks of each bar their written weight.
@@ -79,6 +81,16 @@ within 0.7–1 for Evolution in [0,1], never decreases with spacing, and
 equals one at zero Evolution or at least 150 ms spacing. The checks do
 not predict perceived loudness or musical enjoyment.
 
+The broadcast test counts time in every phase, including inserted
+passages and pauses, across eight pieces for each seed from `listening/0`
+through `listening/63`. It counts phase changes within each stream.
+The slower curve and six-bar minimum at `8df4437` gave 8.7% of time at
+140 bpm or above, 66.1% below 100 bpm and 3.41 changes per minute.
+The balanced curve and [variable minima](ensemble.md#repetition-and-exchange)
+give 16.4%, 36.6% and 4.32 changes per minute. The test keeps fast time
+above 14%, slow time below half and changes above four per minute.
+These are composition preferences for this sample.
+
 Run from the checkout root.
 
 ```sh
@@ -100,7 +112,8 @@ to its executable before the browser run.
 [Paired samples](listening.jsonl) cover the first blend of 512 seeds
 from `listening/0` to `listening/511`. Each cue uses all players with
 Drone or Techno and automatic duration. The first row precedes this
-change. The second includes both the tempo and duration changes. Tempo is
+change. The second includes the slower curve and the loop duration
+change. The third uses the balanced curve with the same loop rule. Tempo is
 in bpm. Loop seconds exclude the solo and return. The [section sample](ensemble.md#repetition-and-exchange)
 excludes inserted loops. Both measure the score before audio rendering.
 

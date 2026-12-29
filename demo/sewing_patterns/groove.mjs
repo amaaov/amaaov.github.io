@@ -8,7 +8,7 @@ function swingTime(t,swing) {
   return t+Math.min(fraction,1-fraction)*swing/3;
 }
 
-export function groovePart({blend,evolution,state,pattern,voice,lead,play,override,theme,bar,index,reed,phase,low,
+export function groovePart({blend,evolution,state,pattern,voice,lead,play,override,theme,bar,index,reed,phase,low,pickup,
   motif,meter:{beats,accents},rhythm,harmony:{pitch,chord,pad,size,drone},progression}) {
   const {swing,syncopation,breaks,half,attack,color,runs,repeat}=blend;
   const {cross,interlock,shift,gaps,sustain}=blend;
@@ -24,6 +24,12 @@ export function groovePart({blend,evolution,state,pattern,voice,lead,play,overri
     function drum(t,stroke,weight) {
       const bass=stroke==="Bass";
       play(bend(t),bass?42:51,bass?.4:.18,weight,override||stroke,0,bass && attack>.45?{kick:true}:null);
+    }
+    if(pickup) {
+      drum(3,"Tone",.55);
+      if(breaks>.5) drum(3.25,"Ghost",.45);
+      drum(3.5,attack>.5?"Slap":"Tone",1);
+      return;
     }
     if(!automatic) {
       accents.forEach((t,i)=>drum(t,i%2?"Slap":"Bass",1));

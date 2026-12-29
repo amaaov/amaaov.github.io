@@ -100,11 +100,15 @@ sequence of rapid changes in the default blend.
   are different variables. The particular ratios, lengths and order here
   are compositional choices.
 
-At the start of an evolving section, the score applies a lower bound to the
-adjusted count. Ordinary blended sections in four quarter notes last at
-least eight seconds through 180 bpm. The bound excludes short Drift bridges,
-manual meters, inserted passages and pauses. With blending off the floor
-is three bars. The bridge exception uses one of eight seed hash residues.
+At the start of an evolving section, the score sets a minimum for the
+adjusted count. In a blend, Drift gets two bars, Solo and Together four.
+At Repetition of 80% or higher the minimum rises to six for all three.
+At four quarter notes per bar through 180 bpm, these minima give at least
+8/3, 16/3 and 8 seconds respectively. The solver checks each duration.
+The bounds exclude short Drift bridges, manual meters, inserted passages
+and pauses. With blending off the minimum is three bars. The bridge
+exception uses one of eight seed hash residues. Pinning a different
+tempo leaves the bar counts alone.
 
 ### Meter and independent clocks
 
@@ -173,8 +177,9 @@ Run `node demo/sewing_patterns/tests/sections.mjs` to sample the first
 piece for seeds `section/0` through `section/63` with automatic blends,
 silence disabled and inserted loops disabled. [Samples](sections.jsonl)
 cover the original score at `00833c0`, the fixed five-bar exchange,
-the procedural exchange and the [new tempo distribution](listening.md),
-in that order. Median is in seconds. A return
+the procedural exchange, the slower tempo curve and the
+[balanced curve](listening.md) with variable section minima, in that order.
+Median is in seconds. A return
 counts a section once if a nonempty pattern of bass and drum onsets recurs
 within it, ignoring pitches and accents. Longer sections offer more chances
 to match. Neither measure estimates listener preference.

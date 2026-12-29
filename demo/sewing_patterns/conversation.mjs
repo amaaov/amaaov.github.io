@@ -41,11 +41,13 @@ function turn(grid,bass,drums,lines,answer,ornament,key,scale) {
   const n=grid.accents.length;
   const roles=["Support","Support",lines[2]?"Solo":"Rest","Support",lines[4]?"Solo":"Rest"];
   function part(voice,play,override,frame={}) {
-    const {harmony:chord,blend={},meter:{beats}=grid}=frame;
+    const {harmony:chord,blend={},meter:{beats}=grid,reprise}=frame;
     if(voice===0) {
       for(let i=0;i<n;i++) {
-        const note=chord.pad[i%chord.pad.length];
-        play(attackAt(i,beats,n),note>67?note-12:note,beats/n,i?.52:.85,override||"Pulse");
+        const j=i%chord.pad.length;
+        const note=reprise?chord.pad.at(-1-j):chord.pad[j];
+        play(attackAt(i,beats,n),note>67?note-12:note,beats/n*(reprise?.55:1),
+          i?.52:.85,override||(reprise?"Broken":"Pulse"));
       }
     } else if(voice===1) {
       const root=chord.chord[0];
@@ -58,6 +60,8 @@ function turn(grid,bass,drums,lines,answer,ornament,key,scale) {
       const count=reed?reed.line.length:line.length,step=reed?reed.step:beats/count;
       const {micro=0,improvise=0}=blend;
       const split=lines[2] && lines[4] && lines[2]!==lines[4];
+      const shared=reprise && lines[2]===lines[4];
+      const colour=shared?(voice===2?"Harmonics":"Tongued"):undefined;
       const random=improvise && frame.pattern("gesture/"+frame.index+"/"+voice);
       for(let i=0;i<count;i++) {
         const last=i===count-1;
@@ -73,7 +77,7 @@ function turn(grid,bass,drums,lines,answer,ornament,key,scale) {
         }
         const note=key+12+scale[degree];
         const tuned=vary?inflect(note,voice===4?-1:1,micro):note;
-        play(t,tuned,Math.min(step,beats-t)*.86,i?.86:1);
+        play(t,tuned,Math.min(step,beats-t)*.86,i?.86:1,override||colour);
       }
     }
   }

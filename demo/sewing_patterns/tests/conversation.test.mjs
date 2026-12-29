@@ -22,9 +22,10 @@ function pieces(seed,options=settings,count=2) {
   assert.fail("piece did not finish");
 }
 
-test("fast blends give sections time to settle, with occasional short drifts",()=>{
+test("fast blends with high repetition settle for eight seconds except for short bridges",()=>{
   let short=0;
-  for(let i=0;i<32;i++) for(const section of pieces("pace/"+i).flat()) {
+  const repeated={...settings,blend:{tempo:180,repeat:1}};
+  for(let i=0;i<32;i++) for(const section of pieces("pace/"+i,repeated).flat()) {
     const seconds=section.reduce((n,b)=>n+b.duration,0);
     if(seconds<8-1e-8) {
       assert.equal(section[0].phase,"Drift");
@@ -34,7 +35,61 @@ test("fast blends give sections time to settle, with occasional short drifts",()
   assert.ok(short>0 && short<=12);
 });
 
+test("automatic forms alternate quick bridges, four-bar phrases and longer statements",()=>{
+  const lengths={Drift:new Set(),Solo:new Set(),Together:new Set()};
+  for(let i=0;i<32;i++) for(const section of pieces("pace/"+i).flat()) {
+    const {phase,blend}=section[0];
+    if(phase==="Theme") assert.equal(section.length,8);
+    if(!lengths[phase]) continue;
+    lengths[phase].add(section.length);
+    if(phase!=="Drift") assert.ok(section.length>=(blend.repeat>=.8?6:4));
+  }
+  for(const [phase,counts] of Object.entries(lengths)) {
+    assert.ok(counts.has(phase==="Drift"?2:4),phase);
+    assert.ok(counts.has(6),phase);
+  }
+});
+
+test("resting drums can pick up into a new section without replacing manual parts",()=>{
+  const bridges=[];
+  for(let i=0;i<32;i++) {
+    const seed="bridge/"+i;
+    const piece=pieces(seed,settings,1)[0];
+    for(const [j,section] of piece.entries()) {
+      const last=section.at(-1);
+      if(!["Solo","Drift"].includes(last.phase) || section.length<2 || part(section[0],3).length) continue;
+      const fill=part(last,3);
+      if(!fill.length) continue;
+      assert.ok(j+1<piece.length);
+      assert.equal(last.roles[3],"Support");
+      assert.ok(fill.every(e=>e.beat>=last.beats-1 && e.beat+e.length<=last.beats));
+      assert.ok(fill.at(-1).level>fill[0].level);
+      bridges.push(seed);
+    }
+  }
+  assert.ok(bridges.length>1);
+  for(const options of [{techniques:{3:"Tone"}},{entries:{3:"Loop"}},{rhythm:"Aksak"}]) {
+    const bars=pieces(bridges[0],{...settings,...options},1)[0].flat();
+    for(const b of bars) {
+      if(options.techniques) assert.ok(part(b,3).every(e=>e.technique==="Tone"));
+      if(options.entries) assert.deepEqual(times(b,3),times(bars[0],3));
+      if(options.rhythm && part(b,3).length) assert.deepEqual(times(b,3),[0,1,2]);
+    }
+  }
+});
+
 const free=piece=>piece.find(section=>section[0].phase==="Free play");
+test("the return changes the accompaniment and handpan colour without rewriting the call",()=>{
+  const bars=free(pieces("loom0",settings,1)[0]),period=bars.length/2;
+  const first=bars.slice(0,period),second=bars.slice(period);
+  assert.ok(first.every(b=>part(b,0).every(e=>e.technique==="Pulse")));
+  assert.ok(second.every(b=>part(b,0).every(e=>e.technique==="Broken")));
+  assert.ok(second.some(b=>part(b,2).some(e=>e.technique==="Harmonics")));
+  for(const [i,b] of second.entries()) {
+    assert.deepEqual(line(b,2),line(first[i],2));
+    assert.ok(part(b,0)[0].length<part(first[i],0)[0].length);
+  }
+});
 test("two passes repeat the generated meters, playing patterns and melodic pitches",()=>{
   for(const piece of pieces("exchange")) {
     const bars=free(piece),period=bars.length/2;

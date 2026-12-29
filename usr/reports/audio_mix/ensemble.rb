@@ -59,8 +59,10 @@ module EnsembleProof
     query "phrase-floor", "x m", "(and (> x 0) (> m 0))",
       "(and (>= (phraseBars x m) m) (>= (phraseBars x m) x)
             (or (= (phraseBars x m) m) (= (phraseBars x m) x)))"
-    query "ordinary-blend", "x t", "(and (> x 0) (<= 60 t 180))",
-      "(>= (* 240 (phraseBars x 6)) (* 8 t))"
+    [2, 4, 6].each do |bars|
+      query "blend-#{bars}-bars", "x t", "(and (> x 0) (<= 60 t 180))",
+        "(>= (* 3 240 (phraseBars x #{bars})) (* #{4 * bars} t))"
+    end
     query "meter", "n d", "(and (> n 0) (> d 0))",
       "(and (barBeatsDefined n d) (> (barBeats n d) 0)
             (= (* d (barBeats n d)) (* 4 n)))"

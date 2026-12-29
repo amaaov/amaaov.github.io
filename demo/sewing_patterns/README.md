@@ -347,9 +347,10 @@ instruments. A name describes the starting point for an arrangement.
 - Chip wave blends the atmosphere with odd harmonics of a square wave.
   Noise replaces a share of that mix with seeded noise. These textures
   rearticulate sustained chords at each bar line.
-- Tempo sets 60–180 quarter notes per minute. Seeded blend favours a
-  moderate pulse and still visits both ends of the dial. Pin a tempo or
-  choose a style to keep its tempo. Swing delays the second
+- Tempo sets 60–180 quarter notes per minute. Seeded blend favours
+  tempos around 120 and visits both ends of the dial. The two style
+  hints weigh tempo alongside the other traits. Pin a tempo or choose
+  a style to keep its tempo. Swing delays the second
   eighth up to the last triplet. Syncopation moves bass, chords and melody
   off the beat. The Breaks slider adds subdivisions and ghost strokes. Half-time
   moves the backbeat toward beat three and thins the accompaniment.
@@ -448,9 +449,17 @@ or rhythm takes precedence. Journey rotates through the three moods. Auto often 
 Wistful with Dorian and Sad with minor, and also draws from the full palette.
 The [phrases](phrases.mjs) give each instrument a solo turn before the next
 shuffle. In Theme the handpan passes a four-bar figure to the clarinet.
-With Evolution above zero, ordinary sections run at least six bars with
-Genre blend or three without it. An occasional short Drift can bridge two
-longer sections. Evolution at zero keeps the earlier form.
+With Evolution above zero, Genre blend gives Solo and Together at least
+four bars and Drift at least two. At 80% Repetition or above, all three
+get at least six bars. With Genre blend off the minimum is three bars.
+An occasional short Drift can bridge longer sections in either mode.
+Evolution at zero keeps the earlier form.
+
+Try Journey and Seeded blend with music seed `listen39`. The djembe
+enters just before the six-second mark. Drift lasts three seconds before
+the whole ensemble comes in. A resting djembe can play the last beat
+of Solo or Drift ahead of the next section. A named rhythm or manual
+djembe entry takes priority.
 
 With Evolution above zero, closely spaced djembe, handpan and plucked
 bass strokes get lighter after the first attack in each bar. The rhythm
@@ -469,8 +478,10 @@ note of one instrument becoming the first note of the other. The players
 also share the opening call, briefly separate by a small interval on
 different rhythms and finish on the tonic. The seed sets the leader, the
 number of replies, the point of disagreement and the length of the cycle.
-The five to seven bars repeat with changing accompaniment. With Genre blend
-off the slower arrangement plays one pass.
+On the second pass the pad plays the chord in reverse order with shorter
+notes. When the two players share a line, listen for handpan harmonics
+and tongued clarinet. Manual technique choices still take priority.
+With Genre blend off the slower arrangement plays one pass.
 
 The atmosphere marks the units of the generated meter. A 3/5 bar lasts
 three fifths of a whole note. The generator favours odd eighth-note groups
@@ -1101,7 +1112,7 @@ merging, moving and resizing, duplicate tiles, touch, drag cancellation,
 recipe replay and printing.
 Fitting tests check depth, seams, panel selection, projected colors, touch
 and keyboard controls, zoom, invalid input and the return to a flat chart.
-Delivery checks stage the studio files (356 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+Delivery checks stage the studio files (357 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
 percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
 
 ## Sources and rights review
