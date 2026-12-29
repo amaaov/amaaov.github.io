@@ -102,6 +102,12 @@
           <label>Volume<input type="range" id="musicVolume" value="50"></label>
           <button id="musicStop" aria-label="Stop music" disabled>Stop</button>
         </div>
+        <div class="row" id="musicPosition">
+          <span role="timer" aria-label="Music position" id="musicTime">00:00</span>
+          <button id="musicBack" aria-label="Back 4 bars" disabled>−4 bars</button>
+          <button id="musicForward" aria-label="Forward 4 bars" disabled>+4 bars</button>
+          <small id="musicBar"></small>
+        </div>
         <p id="musicError" role="alert"></p>
         <details id="musicOptions">
           <summary>Mood &amp; instruments</summary>
@@ -112,6 +118,32 @@
           <label class="tick" id="chartLink"><input type="checkbox" id="linkMusic" autocomplete="off"> Link music to stitches</label>
           <div class="row"><button id="useSeed">Use pattern seed</button><button id="newMusic">New music seed</button></div>
           <p id="musicHint"></p>
+          <details id="fieldOptions">
+            <summary>Deep stereo</summary>
+            <div class="row">
+              <label class="tick"><input id="fieldEnabled" type="checkbox" checked> Shared room</label>
+              <button id="fieldReset">Reset room</button>
+            </div>
+            <p>Depth brings the room forward. Spread widens its reflections. Breathing lets the room swell between notes.</p>
+            <div class="radioGrid" id="fieldLevels"></div>
+            <p>Grains scatter short fragments. Resonators ring in key. Tape softens the sound. Pitch drift separates two copies of a note. Radio haze adds flickering static.</p>
+            <div class="row">
+              <button id="fieldHold" disabled>Hold spectrum</button>
+              <span role="status" id="fieldStatus"></span>
+            </div>
+            <p>Hold a sounding chord or solo to sustain its strongest frequencies. Release it or jump to another bar to clear it.</p>
+          </details>
+          <details id="patchOptions">
+            <summary>Echo patches &amp; EQ</summary>
+            <div class="pair">
+              <label>Echo patch<select id="echoPatch" aria-describedby="patchHint"></select></label>
+              <div id="patchLevel" class="radioGrid"></div>
+            </div>
+            <p id="patchHint"></p>
+            <div class="radioGrid" id="equalizer"></div>
+            <div class="row"><button id="resetTone">Reset patch &amp; EQ</button></div>
+            <p>Changes apply immediately to the music. Nature sounds keep their own mix.</p>
+          </details>
           <details id="performanceOptions">
             <summary>Ensemble &amp; materials</summary>
             <p>Evolution lets earlier phrases shape the next one. Listening makes room for a solo where pitches overlap.</p>

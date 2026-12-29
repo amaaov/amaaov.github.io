@@ -1,3 +1,5 @@
+import { stereo } from "./stereo.mjs";
+import { colour } from "./patches.mjs";
 import { musicClock } from "./chart-music.mjs";
 import { masking } from "./performance.mjs";
 import { wallTime } from "./ensemble-laws.mjs";
@@ -21,8 +23,37 @@ function room(ctx,seed,seconds) {
   return convolver;
 }
 
-export function ensemble(ctx,seed) {
+export function ensemble(ctx,seed,onFieldError) {
   seed=musicClock(seed);
+  const out=ctx.createGain();
+  // Keep the landscape outside the musical gate and delay, under master volume.
+  const background=ctx.createGain();
+  background.gain.value=.5;
+  background.connect(out);
+  const landscape=Object.fromEntries(layers.map(name=>{
+    const level=ctx.createGain();
+    level.connect(background);
+    return [name,level];
+  }));
+  const shore=nature(ctx,seedNumber("nature/"+seed),landscape);
+  let music=section(ctx,seed,out,onFieldError);
+  return {
+    out,layers:landscape,
+    get field() { return music.field; },
+    get channels() { return [...music.channels,background]; },
+    tone(settings) { music.tone(settings); },
+    restart() {
+      music.release();
+      music=section(ctx,seed,out,onFieldError);
+    },
+    play(bar,at) {
+      shore(at+bar.duration);
+      music.play(bar,at);
+    }
+  };
+}
+
+function section(ctx,seed,out,onFieldError) {
   function gain(level=1) {
     const g=ctx.createGain();
     g.gain.value=level;
@@ -41,7 +72,7 @@ export function ensemble(ctx,seed) {
     shaper.oversample="2x";
     return shaper;
   }
-  const bus=gain(),send=gain(),out=gain(),gate=gain(0);
+  const bus=gain(),send=gain(),gate=gain();
   const expression=voices.map(()=>gain());
   // Keep the sustained cloud behind the dub bass, including its effect sends.
   const cloud=filter("lowshelf",220);
@@ -54,6 +85,13 @@ export function ensemble(ctx,seed) {
     expression[i].connect(gain([.74,.085,.54,.24,.81][i])).connect(send);
     return channel;
   });
+  let field;
+  if(onFieldError) {
+    try {
+      const feed=send.connect(filter("highpass",155));
+      field=stereo(ctx,feed,bus,seedNumber(seed),onFieldError);
+    } catch { onFieldError(); }
+  }
   const note=instruments(ctx,channels,seedNumber(seed));
   const delay=ctx.createDelay(2),echo=gain(.34),feedback=gain(.3);
   delay.delayTime.value=.5;
@@ -93,22 +131,15 @@ export function ensemble(ctx,seed) {
   compressor.ratio.value=3;
   compressor.attack.value=.012;
   compressor.release.value=.32;
-  bus.connect(filter("highpass",28)).connect(bass).connect(cutoff);
+  const rack=colour(ctx,send,bus,{gain,filter,saturate});
+  bus.connect(filter("highpass",28)).connect(bass).connect(rack.low);
+  rack.high.connect(cutoff);
   cutoff.connect(compressor);
   cutoff.connect(saturate(4,.4)).connect(drive).connect(compressor);
   compressor.connect(saturate(1.42,.85)).connect(gate).connect(out);
 
-  // Keep the landscape outside the musical gate and delay, under master volume.
-  const background=gain(.5);
-  background.connect(out);
-  const landscape=Object.fromEntries(layers.map(name=>{
-    const level=gain();
-    level.connect(background);
-    return [name,level];
-  }));
-  const shore=nature(ctx,seedNumber("nature/"+seed),landscape);
   function play(bar,at) {
-    shore(at+bar.duration);
+    field?.tune(bar,at);
     const beat=60/bar.bpm,m=bar.fx.moves;
     sweep(cutoff.frequency,m.cutoff,at);
     sweep(cutoff.Q,m.resonance,at);
@@ -151,5 +182,11 @@ export function ensemble(ctx,seed) {
         fm:read(m.fm,elapsed),ratio:read(m.ratio,elapsed),skin:read(m.skin,elapsed)});
     }
   }
-  return {out,layers:landscape,channels:[...channels,background],play};
+  function release() {
+    gate.disconnect();
+    feedback.disconnect();
+    rack.release();
+    field?.close();
+  }
+  return {channels,play,field,tone:rack.tone,release};
 }

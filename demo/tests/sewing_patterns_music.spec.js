@@ -41,6 +41,9 @@ test("sewing radio plays independently of chart edits, pauses, resumes and stops
 });
 
 test("the actual stereo graph produces soft phrases, decaying echoes, silence with nature muted and a return",async ({page})=>{
+  // Rendering the entire seeded piece through the first rest takes over
+  // 30 seconds on some hosts, even with no extra patch selected.
+  test.setTimeout(90000);
   await page.goto("/demo/sewing_patterns/index.html");
   const result=await page.evaluate(async()=>{
     const {score}=await import("./music.mjs");
@@ -1105,4 +1108,160 @@ test("radio credits identify each data licence without opening third-party pages
   await expect(credits.locator("#music")).toBeInViewport();
   await expect(credits.locator("#message")).not.toContainText("invalid settings");
   await expect(page.locator("#genreOptions")).toHaveAttribute("open","");
+});
+
+test("radio clock and four-bar jumps work during playback and pause",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const field=id=>page.locator("#"+id);
+  await expect(field("musicTime")).toHaveText("00:00");
+  await expect(field("musicForward")).toBeDisabled();
+  await field("musicOptions").locator(":scope > summary").click();
+  await field("musicSeed").fill("shuttle");
+  await field("musicMood").selectOption("Wistful");
+  await field("musicPlay").click();
+  await expect(field("musicTime")).toHaveText("00:01");
+  await field("musicPlay").click();
+  await expect(field("musicPlay")).toHaveText("Resume");
+  await field("musicForward").click();
+  await expect(field("musicTime")).not.toHaveText(/00:0[01]/);
+  await expect(field("musicBar")).toHaveText("Bar 5");
+  const target=await field("musicTime").textContent();
+  await page.waitForTimeout(1100);
+  await expect(field("musicTime")).toHaveText(target);
+  await field("musicBack").click();
+  await expect(field("musicTime")).toHaveText("00:00");
+  await expect(field("musicBar")).toHaveText("Bar 1");
+  await expect(field("musicPlay")).toHaveText("Resume");
+  await field("musicPlay").click();
+  await field("musicForward").click();
+  await expect(field("musicTime")).toHaveText(target);
+  await expect(field("musicPlay")).toHaveText("Pause");
+  await field("musicBack").click();
+  await expect(field("musicTime")).toHaveText("00:00");
+  await expect(field("musicTime")).toHaveText("00:01");
+  await field("musicStop").click();
+  await expect(field("musicTime")).toHaveText("00:00");
+  await expect(field("musicBack")).toBeDisabled();
+  await expect(field("musicError")).toBeEmpty();
+});
+
+test("patch returns have distinct timing and a fresh mid-piece start opens the gate",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const results=await page.evaluate(async()=>{
+    const {ensemble}=await import("./mix.mjs");
+    const {score}=await import("./music.mjs");
+    const rate=24000;
+    async function render(patch,low=0,mid=0,high=0) {
+      const ctx=new OfflineAudioContext(2,rate*6,rate),mix=ensemble(ctx,"loom");
+      mix.out.connect(ctx.destination);
+      mix.channels.at(-1).gain.value=0;
+      mix.tone({patch,amount:1,low,mid,high,focus:900});
+      const bar=score("loom")({trims:{room:0,echo:0,drive:0,compression:0,cutoff:2}});
+      mix.play({...bar,events:[],fadeIn:undefined},0);
+      for(const frequency of [65,900,5200]) {
+        const osc=ctx.createOscillator(),level=ctx.createGain();
+        osc.frequency.value=frequency;
+        level.gain.value=.008;
+        osc.connect(level).connect(mix.channels[2]);
+        osc.start(.04);
+        osc.stop(.12);
+      }
+      const audio=await ctx.startRendering();
+      const left=audio.getChannelData(0),right=audio.getChannelData(1);
+      const power=(a,b)=>left.slice(a*rate,b*rate).reduce((sum,v,i)=>sum+v*v+right[Math.floor(a*rate)+i]**2,0);
+      const bands=[65,900,5200].map(hz=>{
+        let x=0,y=0;
+        for(let i=.055*rate;i<.115*rate;i++) {
+          const phase=i*2*Math.PI*hz/rate;
+          x+=left[i]*Math.cos(phase);
+          y+=left[i]*Math.sin(phase);
+        }
+        return Math.hypot(x,y);
+      });
+      return {bands,dry:power(.05,.12),slap:power(.14,.29),cross:power(.33,.64),drift:power(1.3,1.65),tail:power(5,6)};
+    }
+    return Promise.all([render("Off"),render("Tape slap"),render("Cross stitch"),render("Drift"),
+      render("Off",-6,-6,-6),render("Off",6,6,6)]);
+  });
+  const [off,tape,cross,drift,cut,boost]=results;
+  expect(off.dry).toBeGreaterThan(.001);
+  for(const [key,patch] of [["slap",tape],["cross",cross],["drift",drift]]) {
+    expect(patch[key]).toBeGreaterThan(off[key]+.0001);
+    expect(patch.tail).toBeLessThan(patch[key]);
+  }
+  expect(drift.cross).toBeLessThan(cross.cross*.01);
+  expect(cross.slap).toBeLessThan(tape.slap*.01);
+  off.bands.forEach((v,i)=>{
+    expect(cut.bands[i]).toBeLessThan(.8*v);
+    expect(boost.bands[i]).toBeGreaterThan(1.2*v);
+  });
+});
+
+test("live patch and EQ controls survive a jump, reset and fit small screens",async({page})=>{
+  const errors=await withConsoleGuard(page,async()=>{
+    await page.goto("/demo/sewing_patterns/index.html");
+    const field=id=>page.locator("#"+id);
+    await page.locator("#musicOptions > summary").click();
+    await page.locator("#patchOptions > summary").click();
+    await expect(field("patchAmount")).toBeDisabled();
+    await field("musicPlay").click();
+    for(const name of ["Tape slap","Cross stitch","Drift"]) {
+      await field("echoPatch").selectOption(name);
+      await expect(field("patchAmount")).toBeEnabled();
+      await field("patchAmount").fill("75");
+    }
+    await field("eqLow").fill("-3.5");
+    await field("eqFocus").fill("2100");
+    await field("eqMid").fill("2");
+    await field("eqHigh").fill("6");
+    await field("musicForward").click();
+    await expect(field("musicPlay")).toBeEnabled();
+    await expect(field("musicPlay")).toHaveText("Pause");
+    await expect(field("echoPatch")).toHaveValue("Drift");
+    await expect(field("eqLow")).toHaveAttribute("aria-valuetext","-3.5 dB");
+    for(const width of [1280,375]) {
+      await page.setViewportSize({width,height:960});
+      await field("music").evaluate(el=>el.scrollIntoView());
+      await page.screenshot({path:"../tmp/sewing-research/patches-"+width+".png"});
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+    await field("resetTone").click();
+    await expect(field("patchAmount")).toBeDisabled();
+    await expect(field("eqFocus")).toHaveValue("900");
+    for(const id of ["eqLow","eqMid","eqHigh"]) await expect(field(id)).toHaveValue("0");
+    await field("musicStop").click();
+    await expect(field("musicError")).toBeEmpty();
+  });
+  expect(errors).toEqual([]);
+});
+
+test("maximum patch return and EQ boosts stay within the ensemble peak limit",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const peaks=await page.evaluate(async()=>{
+    const {ensemble}=await import("./mix.mjs");
+    const {score}=await import("./music.mjs");
+    const {patches}=await import("./patches.mjs");
+    const peaks=[];
+    for(const patch of Object.keys(patches)) {
+      const rate=24000,ctx=new OfflineAudioContext(2,rate*12,rate);
+      const mix=ensemble(ctx,"steel"),next=score("steel","Wistful");
+      mix.out.connect(ctx.destination);
+      mix.tone({patch,amount:1,low:6,mid:6,high:6,focus:200});
+      const trims={drive:2,resonance:2,compression:2,echo:2,room:2,cutoff:2};
+      for(let t=0;t<12;) {
+        const bar=next({experiment:1,trims,blend:{tempo:120,gaps:0,attack:1,ambience:1}});
+        mix.play(bar,t);
+        t+=bar.duration;
+      }
+      const audio=await ctx.startRendering();
+      let peak=0;
+      for(const side of [0,1]) for(const x of audio.getChannelData(side)) peak=Math.max(peak,Math.abs(x));
+      peaks.push(peak);
+    }
+    return peaks;
+  });
+  for(const peak of peaks) {
+    expect(peak).toBeGreaterThan(.01);
+    expect(peak).toBeLessThan(.95);
+  }
 });

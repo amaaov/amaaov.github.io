@@ -1,3 +1,4 @@
+import { patches } from "./patches.mjs";
 import { styleBrowser } from "./palette.mjs";
 import { axes, extensions, blendFor, genre } from "./blend.mjs";
 import { voices, techniques } from "./music.mjs";
@@ -22,7 +23,7 @@ function choices(name,options) {
   return select;
 }
 
-function slider(group,id,name,value,max=100,step=1,unit="%",min=0) {
+export function slider(group,id,name,value,max=100,step=1,unit="%",min=0) {
   const label=document.createElement("label"),readout=document.createElement("span");
   const input=Object.assign(document.createElement("input"),{type:"range",id,min,max,step,value});
   input.setAttribute("aria-label",name);
@@ -95,8 +96,8 @@ export function genreControls(seed,status) {
       panel.disabled=playing;
       $("blendHint").hidden=!playing;
     },
-    display(bar) {
-      if(bar.start && bar.blend) show(bar.blend,bar.genre);
+    display(bar,seek) {
+      if((bar.start || seek) && bar.blend) show(bar.blend,bar.genre);
     }
   };
 }
@@ -120,6 +121,38 @@ function spatialControls() {
       space.show(fx.space);
     }
   };
+}
+
+export function patchControls(change) {
+  const select=$("echoPatch");
+  for(const name of Object.keys(patches)) select.add(new Option(name,name));
+  const level=slider("patchLevel","patchAmount","Return",50);
+  const db=n=>(n>0?"+":"")+n+" dB";
+  const low=slider("equalizer","eqLow","Bass",0,6,.5,db,-6);
+  const mid=slider("equalizer","eqMid","Mid",0,6,.5,db,-6);
+  const focus=slider("equalizer","eqFocus","Mid freq.",900,4000,50," Hz",200);
+  const high=slider("equalizer","eqHigh","Treble",0,6,.5,db,-6);
+  function settings() {
+    return {patch:select.value,amount:amount(level),low:low.valueAsNumber,mid:mid.valueAsNumber,
+      focus:focus.valueAsNumber,high:high.valueAsNumber};
+  }
+  function apply() {
+    const hint=$("patchHint");
+    if(hint.textContent!==patches[select.value]) hint.textContent=patches[select.value];
+    level.disabled=select.value==="Off";
+    change(settings());
+  }
+  $("patchOptions").oninput=apply;
+  $("resetTone").onclick=()=>{
+    select.value="Off";
+    for(const input of [level,low,mid,focus,high]) {
+      input.value=input===level?50:input===focus?900:0;
+      input.oninput();
+    }
+    apply();
+  };
+  apply();
+  return settings;
 }
 
 export function mixerControls() {

@@ -1,6 +1,8 @@
+import { roomControls } from "./room-controls.mjs";
+import { timeline, clock } from "./timeline.mjs";
 import { read } from "./faders.mjs";
 import { chartSeed, musicClock } from "./chart-music.mjs";
-import { genreControls, mixerControls } from "./music-controls.mjs";
+import { genreControls, mixerControls, patchControls } from "./music-controls.mjs";
 import { score, moods } from "./music.mjs";
 import { ensemble } from "./mix.mjs";
 import { reedShape } from "./reed-score.mjs";
@@ -13,7 +15,10 @@ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 export function musicPlayer() {
   const button=$("musicPlay"),stop=$("musicStop"),volume=$("musicVolume");
   const mood=$("musicMood"),key=$("musicSeed"),status=$("nowPlaying");
-  let ctx,mix,timer,compose,next,queue,paused=false;
+  const time=$("musicTime"),back=$("musicBack"),forward=$("musicForward");
+  let ctx,mix,timer,line,position,next,queue,paused=false;
+  const room=roomControls();
+  const tone=patchControls(settings=>mix?.tone(settings));
   const link=$("linkMusic");
   for(const name of moods) mood.add(new Option(name,name));
   let design,grid,manual,linked;
@@ -23,7 +28,7 @@ export function musicPlayer() {
   function showCue() {
     const returning=current?.phase==="Reunion";
     const queued=request || (!current?.trance && queue?.some(x=>x.bar.trance));
-    cue.disabled=button.disabled || paused || !!queued || returning;
+    cue.disabled=button.disabled || paused || !!queued || returning || !!line?.replaying;
     cue.textContent=queued?"Queued…":!ctx?"Play trance":returning?"Rejoining…":
       current?.trance?"Return together":"Enter trance";
     const trip=current?.trance;
@@ -102,7 +107,10 @@ export function musicPlayer() {
   function update() {
     button.textContent=!ctx?"Play":paused?"Resume":"Pause";
     button.setAttribute("aria-label",button.textContent+" music");
+    room.update(!!ctx,paused);
     stop.disabled=!ctx;
+    forward.disabled=!ctx;
+    back.disabled=!position || position.index===line.first;
     preview.disabled=!!ctx || !!audition;
     key.disabled=mood.disabled=!!ctx;
     genres.lock(!!ctx);
@@ -110,12 +118,19 @@ export function musicPlayer() {
     showCue();
     if(!ctx) {
       for(const {role,level} of channels) role.textContent=level.textContent="";
+      time.textContent=clock(0);
+      $("musicBar").textContent="";
       meters.replaceChildren();
       $("ensembleState").textContent="";
     }
   }
 
-  function display({bar,at}) {
+  function display(entry) {
+    const seek=position && entry.index!==position.index+1;
+    position=entry;
+    $("musicBar").textContent="Bar "+(entry.index+1);
+    const {bar,at}=entry;
+    back.disabled=button.disabled || entry.index===line.first;
     current=bar;
     began=at;
     lastUpdate=-Infinity;
@@ -123,7 +138,7 @@ export function musicPlayer() {
     const {mood,phase,bpm,tonic,scale,progression,rhythm}=bar;
     const key=["C","C♯","D","D♯","E","F","F♯","G"][tonic-36];
     status.textContent=[mood,phase,bpm+" bpm",bar.genre].filter(Boolean).join(" · ");
-    genres.display(bar);
+    genres.display(bar,seek);
     panel.display(bar);
     heading=key+" "+scale+" · "+progression+" · "+rhythm;
   }
@@ -133,6 +148,8 @@ export function musicPlayer() {
     while(queue.length && queue[0].at<=now) display(queue.shift());
     if(!current || now-lastUpdate<1/30) return;
     lastUpdate=now;
+    const stamp=clock(position.seconds+Math.min(current.duration,Math.max(0,now-began)));
+    if(time.textContent!==stamp) time.textContent=stamp;
     const fx={};
     for(const [name,line] of Object.entries(current.fx.moves)) fx[name]=read(line,now-began);
     panel.monitor(fx);
@@ -157,11 +174,10 @@ export function musicPlayer() {
     const now=ctx.currentTime;
     if(next<now) next=now+.06;
     while(next<now+2.5) {
-      const bar=compose({...panel.settings(),blend:genres.settings(),cue:request});
-      request=undefined;
-      mix.play(bar,next);
-      queue.push({bar,at:next});
-      next+=bar.duration;
+      const entry=line.take();
+      mix.play(entry.bar,next);
+      queue.push({...entry,at:next});
+      next+=entry.bar.duration;
     }
     monitor();
   }
@@ -178,14 +194,27 @@ export function musicPlayer() {
     clearInterval(timer);
     cancelAnimationFrame(frame);
     ctx?.close().catch(()=>{});
-    ctx=mix=queue=null;
+    ctx=mix=queue=line=position=null;
     current=request=undefined;
     paused=false;
     update();
   }
+  function levels() {
+    room.attach(mix.field);
+    mix.tone(tone());
+    faders.forEach((slider,i)=>mix.channels[i].gain.value=slider.valueAsNumber/100);
+  }
+  async function resume() {
+    await ctx.resume();
+    paused=false;
+    ramp(mix.out,master());
+    run();
+  }
   async function transport(action) {
-    button.disabled=stop.disabled=cue.disabled=true;
+    const index=position?.index??0;
+    button.disabled=stop.disabled=cue.disabled=forward.disabled=back.disabled=true;
     $("musicError").textContent="";
+    room.busy();
     try {
       if(!ctx) {
         stopPreview();
@@ -194,26 +223,42 @@ export function musicPlayer() {
         genres.lock(true);
         ctx=new AudioContext();
         await ctx.resume();
-        mix=ensemble(ctx,key.value);
+        mix=ensemble(ctx,key.value,await room.load(ctx));
         mix.out.gain.value=master();
-        faders.forEach((slider,i)=>mix.channels[i].gain.value=slider.valueAsNumber/100);
+        levels();
         for(const [name,slider] of panel.nature) mix.layers[name].gain.value=slider.valueAsNumber/100;
         mix.out.connect(ctx.destination);
-        compose=score(key.value,mood.value);
+        const compose=score(key.value,mood.value);
+        line=timeline(()=>{
+          const bar=compose({...panel.settings(),blend:genres.settings(),cue:request});
+          request=undefined;
+          return bar;
+        });
         queue=[];
         next=ctx.currentTime+($("nature").valueAsNumber?1.2:.06);
         run();
-      } else if(action==="stop" || !paused) {
+      } else if(action==="toggle" && paused) {
+        await resume();
+      } else {
         clearInterval(timer);
         if(!paused) {ramp(mix.out,0);await wait(88);}
         cancelAnimationFrame(frame);
-        if(action==="stop") reset();
-        else {await ctx.suspend();paused=true;}
-      } else {
-        await ctx.resume();
-        paused=false;
-        ramp(mix.out,master());
-        run();
+        if(action==="stop") return reset();
+        if(!paused) await ctx.suspend();
+        if(action==="toggle") {
+          monitor();
+          paused=true;
+          return;
+        }
+        // Discard scheduled notes and tails together. The nature bus keeps
+        // its own clock and doesn't replay the introduction after a jump.
+        line.jump(index,action);
+        mix.restart();
+        levels();
+        queue=[];
+        next=ctx.currentTime;
+        schedule();
+        if(!paused) await resume();
       }
     } catch {
       reset();
@@ -228,6 +273,8 @@ export function musicPlayer() {
     showCue();
     if(!ctx) transport("toggle");
   };
+  back.onclick=()=>transport(-4);
+  forward.onclick=()=>transport(4);
   button.onclick=()=>transport("toggle");
   stop.onclick=()=>transport("stop");
   update();

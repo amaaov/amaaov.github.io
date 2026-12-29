@@ -248,6 +248,10 @@ aside label input[type=color]::-webkit-color-swatch { border-radius:7px }
 #chartLink { display:flex; align-items:center; gap:7px; cursor:pointer }
 #musicSeed:read-only { color:var(--teal) }
 @media(max-width:500px) { #musicOptions > .pair:first-of-type { grid-template-columns:1fr } }
+#musicPosition { margin-top:12px; color:var(--teal); font-variant-numeric:tabular-nums }
+#musicTime { min-width:7ch; font-weight:550 }
+#music #musicPosition button { border-color:#c8d9cc; color:inherit }
+#patchLevel { margin:0; grid-template-columns:1fr }
 #music .row { flex-wrap:wrap }
 #music .row button { padding:7px 10px }
 #trance .row { margin-bottom:14px; color:var(--teal); font-size:14px }
@@ -360,3 +364,7 @@ aside label input[type=color]::-webkit-color-swatch { border-radius:7px }
   #view3d { min-width:30px }
   .tools .switch button { padding-inline:6px }
 }
+
+#fieldOptions .tick { display:flex; align-items:center; gap:7px; color:var(--teal) }
+#fieldOptions .row { justify-content:space-between }
+#fieldStatus { font-size:13px; color:var(--teal) }

@@ -171,6 +171,75 @@ change the seed, its source or the mood. The music follows the pattern seed
 by default. Type a separate music seed or press New music seed to play an
 independent score. Use pattern seed restores the default.
 
+The timer starts with the first bar, after any nature introduction.
+There is no fixed end time. Use −4 bars or +4 bars while playing or paused.
+The timer shows the new position. Four bars take different lengths of time
+as the tempo and meter change.
+
+The [timeline](timeline.mjs) keeps the last 128 composed bars in memory,
+including the bars already queued for playback. Back stops at the oldest
+one. Forward composes any missing bars with the current settings. Stop
+clears the history. Replaying a bar restores the notes and automatic
+movements. Edits to the score and new trance cues take effect when the
+radio composes again. Each jump clears sounding notes and effect tails.
+Nature continues on its own clock. Volume, patch and EQ remain live.
+
+### Deep stereo
+
+Under Mood & instruments, open Deep stereo. The five instruments share
+a set of four fading reflections. Switch Shared room off and on to compare
+the same passage. The original delay, reverb, pan and nature controls
+continue to work. A browser without audio worklet support keeps playing
+the regular mix.
+
+- Depth sets the return level. Spread moves the return from a shared centre
+  to two different reflections. Breathing pulls the return down during
+  strong notes and lets it rise between phrases.
+- The Grains control redistributes short fragments across the stereo field.
+  The Resonators control lets notes and drum strokes excite four pitches related to
+  the tonic. Tape adds a softened, slightly uneven copy of the signal.
+  Pitch drift brings two copies in and out of tune. Radio haze adds
+  filtered noise that follows the music and starts at zero by default.
+- Press Hold spectrum while a note sounds. The radio sustains up to twelve
+  prominent frequencies from the combined instruments. Lower other voices
+  before capturing to isolate one. Release spectrum lets the held tones
+  fade. Pause keeps them. Reset room, switching the room off, lowering
+  Depth to zero, jumping or stopping clears the hold.
+
+To try the [listening comparison](../../usr/reports/audio_mix/field.md),
+start with seed `pulse`, Wistful, Genre blend at 98 bpm and Nature sounds
+at zero. Listen for the handpan and clarinet exchanging the theme.
+The first eight bars use the same notes in both comparison files.
+The spatial effects use two channels. The player does not track the
+listener's head or encode individual sound objects.
+
+### Echo patches & EQ
+
+Open Mood & instruments, then Echo patches & EQ. Start with Cross stitch
+at 50% Return. Listen for the handpan on alternate sides. To bring out
+the clarinet, try Mid at +2 dB and move Mid freq. while it plays. Reset
+patch & EQ switches the extra echo off and returns all three bands to
+0 dB. The score still controls its own bass lift, delay and room.
+
+The [patches](patches.mjs) take a parallel send after the voice faders,
+with less bass in the send. Return blends in the extra echoes. The
+[mix](mix.mjs) applies EQ to the instruments and their returns before
+the moving low-pass filter, parallel drive, compression and final soft
+clipping. The shelves sit at 120 Hz and 3.6 kHz. The middle band sweeps
+from 200 Hz to 4 kHz. Each band allows a cut or boost of up to 6 dB.
+
+The EQ sits outside the feedback loops, so a boost applies once to the
+mix. Each patch filters the send to keep the low end clear.
+
+- Tape slap adds one soft, saturated repeat after 104 ms. The delay
+  varies by up to 0.9 ms, giving the repeat a slight pitch wobble.
+- Cross stitch delays the left channel by 310 ms and the right by
+  470 ms. Each side sends 42% of its filtered echo to the other side.
+  Each pass rolls off more treble.
+- Drift uses two longer delays of 1.37 and 2.11 seconds. Each moves
+  at its own rate, so the echoes shift against each other. Feedback
+  is 55%. Try it on a sparse phrase to hear the tail fade.
+
 ### Ensemble & materials
 
 Try music seed `shuttle`, Wistful and Genre blend with tempo at 112 bpm.
@@ -578,9 +647,9 @@ next unscheduled bar.
 Space size varies automatically until you move its slider. The [mix](mix.mjs)
 changes the timing of the first reflections and blends a short room response
 with a longer hall response. Reverb under Shape the sound controls how much
-of the room you hear. Set it to zero to remove the reflections and tail.
+of this room you hear. Deep stereo has a separate return.
 
-The output is two-channel stereo without Dolby Atmos encoding. The score
+The output is two-channel stereo. Headphones or two speakers reproduce the spatial mix. The score
 automates filter cutoff and resonance, compression, distortion, echo and
 reverb. The reflections stay outside the delay loop. Delay feedback
 stays below 0.8 even with maximum trims. The master has soft limiting.
@@ -966,7 +1035,7 @@ merging, moving and resizing, duplicate tiles, touch, drag cancellation,
 recipe replay and printing.
 Fitting tests check depth, seams, panel selection, projected colors, touch
 and keyboard controls, zoom, invalid input and the return to a flat chart.
-Delivery checks stage the studio files (325 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+Delivery checks stage the studio files (346 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
 percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
 
 ## Sources and rights review
