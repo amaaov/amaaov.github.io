@@ -1,0 +1,14 @@
+63 labels, 5 clusters
+0 labels with an identical quantized neighbour
+distance2 leaders
+Harsh noise 1830000
+Musique concrète 1830000
+Free jazz 1677089
+Polytempo 1595281
+Drone metal 1466289
+fifth_distance2 leaders
+Free improvisation 2379025
+Musique concrète 2345089
+Harsh noise 2292025
+Acousmatic 2150000
+Drone metal 2023289

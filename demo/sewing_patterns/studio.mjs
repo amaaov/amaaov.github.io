@@ -17,8 +17,9 @@ function message(text) {
   clearTimeout(timer);
   timer = setTimeout(() => $("message").textContent = "", 4000);
 }
+const openRadio=location.hash==="#music";
 try {
-  design = location.hash ? decode(location.hash) : defaults();
+  design = location.hash && !openRadio ? decode(location.hash) : defaults();
 } catch(error) {
   design = defaults();
   keepOriginalLink=error instanceof LayerLimitError;
@@ -173,6 +174,7 @@ $("booklet").onclick = () => location.assign("print.html"+encode(rendered));
 prepare(design);
 const followMusic=musicPlayer();
 controls(design,render,hit,preview);
+if(openRadio) $("music").scrollIntoView();
 keepOriginalLink=false;
 window.addEventListener("hashchange",() => location.reload());
 new ResizeObserver(layout).observe($("viewport"));

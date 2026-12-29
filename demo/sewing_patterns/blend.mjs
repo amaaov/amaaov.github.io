@@ -1,3 +1,4 @@
+import { palette, ranked } from "./palette.mjs";
 import { seededRandom } from "../../pages/20260819100800_grip_algebra/siteswap_generator.js";
 import { musicClock } from "./chart-music.mjs";
 import { seedNumber } from "./layout.mjs";
@@ -8,18 +9,35 @@ export const axes={
   cross:"Cross-rhythm",interlock:"Interlock",shift:"Phase shift",gaps:"Gaps",sustain:"Sustain",ambience:"Ambience"
 };
 
+export const extensions={
+  improvise:"Improvisation",micro:"Quarter tones",polytempo:"Polytempo",noise:"Noise",chip:"Chip wave"
+};
+
 // Draw every axis even when pinned so one edit leaves the other draws alone.
 export function blendFor(seed,piece,pins) {
   const random=seededRandom(seedNumber("blend/"+piece+"/"+musicClock(seed)));
-  return Object.fromEntries(Object.keys(axes).map(key=>{
+  let name=pins.style;
+  if(pins.tour) {
+    const list=ranked(pins.tour);
+    name=list[(Math.max(0,list.indexOf(name))+piece)%list.length];
+  }
+  const style=palette[name];
+  const blend=Object.fromEntries(Object.keys(axes).map(key=>{
     const value=key==="tempo"?60+Math.round(120*random()):Math.round(100*random())/100;
-    return [key,pins[key]??value];
+    return [key,pins[key]??style?.pins[key]??value];
   }));
+  if(style) blend.style=name;
+  for(const key of Object.keys(extensions)) {
+    const value=pins[key]??style?.pins[key];
+    if(value) blend[key]=value;
+  }
+  return blend;
 }
 
-// Listening hints only. Nothing in the score reads a genre name.
-export function genre({tempo,syncopation,swing,breaks,half,color,pace,runs,repeat,attack,
+// Without a selected arrangement, describe the seeded blend with two hints.
+export function genre({style,tempo,syncopation,swing,breaks,half,color,pace,runs,repeat,attack,
   cross,interlock,shift,gaps,sustain,ambience}) {
+  if(style) return style;
   const fast=(tempo-60)/120,soft=1-attack,straight=1-swing,steady=1-breaks;
   const hints={
     Funk:syncopation+attack+repeat+(1-half)+steady,

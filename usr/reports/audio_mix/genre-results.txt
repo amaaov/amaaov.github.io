@@ -1,0 +1,23 @@
+// The reed clock uses integer hundredths of a pulse, then converts to beats.
+export const clockBeat=(t,r)=>t/r;
+export const inflect=(p,s,m)=>p+s*m/2;
+export const gesture=(t,u,a)=>t+0.2*u*a;
+export const texture=(p,c,n,x,y)=>(1-x)*((1-y)*p+y*c)+x*n;
+reed-clock.domain sat
+reed-clock unsat
+quarter-tones.domain sat
+quarter-tones unsat
+free-entrance.domain sat
+free-entrance unsat
+texture.domain sat
+texture unsat
+distance-order.domain sat
+distance-order unsat
+tag-overlap.domain sat
+tag-overlap unsat
+grouped-rarity.domain sat
+grouped-rarity unsat
+agreement.domain sat
+agreement unsat
+leave-one-group.domain sat
+leave-one-group unsat

@@ -1,0 +1,800 @@
+sample	style	partner	value
+lastfm-train			566710
+lastfm-train	Afrobeat		561
+lastfm-train	Afrobeat	Folk	4
+lastfm-train	Afrobeat	Funk	78
+lastfm-train	Afrobeat	Jazz	40
+lastfm-train	Afrobeat	Rock	3
+lastfm-train	Baroque		650
+lastfm-train	Baroque	Folk	4
+lastfm-train	Baroque	Funk	1
+lastfm-train	Baroque	Jazz	1
+lastfm-train	Baroque	Post-punk	1
+lastfm-train	Baroque	Rock	2
+lastfm-train	Bebop		2875
+lastfm-train	Bebop	Bossa nova	16
+lastfm-train	Bebop	Free jazz	104
+lastfm-train	Bebop	Funk	3
+lastfm-train	Bebop	Hard bop	386
+lastfm-train	Bossa nova		1363
+lastfm-train	Bossa nova	Drum and bass	3
+lastfm-train	Bossa nova	Folk	1
+lastfm-train	Bossa nova	Free jazz	3
+lastfm-train	Bossa nova	Funk	12
+lastfm-train	Bossa nova	Hard bop	1
+lastfm-train	Bossa nova	Rock	22
+lastfm-train	Breakcore		754
+lastfm-train	Breakcore	Chiptune	17
+lastfm-train	Breakcore	Drum and bass	64
+lastfm-train	Breakcore	Dubstep	13
+lastfm-train	Breakcore	Glitch	18
+lastfm-train	Breakcore	Jazz	2
+lastfm-train	Breakcore	Jungle	23
+lastfm-train	Breakcore	Rock	2
+lastfm-train	Breakcore	Techno	1
+lastfm-train	Chiptune		735
+lastfm-train	Chiptune	Drum and bass	7
+lastfm-train	Chiptune	Dubstep	9
+lastfm-train	Chiptune	Glitch	1
+lastfm-train	Chiptune	Rock	20
+lastfm-train	Chiptune	Techno	21
+lastfm-train	Drum and bass		3935
+lastfm-train	Drum and bass	Dubstep	224
+lastfm-train	Drum and bass	Folk	3
+lastfm-train	Drum and bass	Funk	2
+lastfm-train	Drum and bass	Glitch	2
+lastfm-train	Drum and bass	Jazz	36
+lastfm-train	Drum and bass	Jungle	655
+lastfm-train	Drum and bass	Post-hardcore	2
+lastfm-train	Drum and bass	Punk	2
+lastfm-train	Drum and bass	Rock	22
+lastfm-train	Drum and bass	Screamo	1
+lastfm-train	Drum and bass	Techno	43
+lastfm-train	Dubstep		2618
+lastfm-train	Dubstep	Funk	2
+lastfm-train	Dubstep	Glitch	34
+lastfm-train	Dubstep	Hard rock	2
+lastfm-train	Dubstep	Jazz	12
+lastfm-train	Dubstep	Jungle	6
+lastfm-train	Dubstep	Post-hardcore	8
+lastfm-train	Dubstep	Punk	1
+lastfm-train	Dubstep	Rock	39
+lastfm-train	Dubstep	Screamo	1
+lastfm-train	Dubstep	Techno	45
+lastfm-train	Folk		22720
+lastfm-train	Folk	Funk	7
+lastfm-train	Folk	Hard rock	14
+lastfm-train	Folk	Jazz	98
+lastfm-train	Folk	Post-punk	9
+lastfm-train	Folk	Punk	134
+lastfm-train	Folk	Rock	5729
+lastfm-train	Folk	Techno	3
+lastfm-train	Folk	Thrash metal	5
+lastfm-train	Free jazz		1199
+lastfm-train	Free jazz	Funk	3
+lastfm-train	Free jazz	Hard bop	44
+lastfm-train	Free jazz	Math rock	1
+lastfm-train	Free jazz	Post-punk	1
+lastfm-train	Free jazz	Rock	20
+lastfm-train	Funk		8075
+lastfm-train	Funk	Glitch	1
+lastfm-train	Funk	Hard bop	3
+lastfm-train	Funk	Hard rock	12
+lastfm-train	Funk	Hardcore punk	1
+lastfm-train	Funk	Jazz	690
+lastfm-train	Funk	Post-punk	25
+lastfm-train	Funk	Punk	8
+lastfm-train	Funk	Rock	551
+lastfm-train	Funk	Techno	4
+lastfm-train	Glitch		930
+lastfm-train	Glitch	Jazz	6
+lastfm-train	Glitch	Math rock	1
+lastfm-train	Glitch	Rock	36
+lastfm-train	Glitch	Techno	3
+lastfm-train	Hard bop		1282
+lastfm-train	Hard bop	Rock	2
+lastfm-train	Hard rock		15939
+lastfm-train	Hard rock	Hardcore punk	3
+lastfm-train	Hard rock	Jazz	5
+lastfm-train	Hard rock	Post-hardcore	15
+lastfm-train	Hard rock	Post-punk	3
+lastfm-train	Hard rock	Punk	380
+lastfm-train	Hard rock	Screamo	12
+lastfm-train	Hard rock	Thrash metal	114
+lastfm-train	Hardcore punk		1161
+lastfm-train	Hardcore punk	Post-hardcore	15
+lastfm-train	Hardcore punk	Punk	762
+lastfm-train	Hardcore punk	Screamo	8
+lastfm-train	Hardcore punk	Thrash metal	51
+lastfm-train	Jazz		34985
+lastfm-train	Jazz	Jungle	6
+lastfm-train	Jazz	Math rock	2
+lastfm-train	Jazz	Post-hardcore	2
+lastfm-train	Jazz	Post-punk	4
+lastfm-train	Jazz	Punk	7
+lastfm-train	Jazz	Rock	653
+lastfm-train	Jazz	Techno	14
+lastfm-train	Jungle		835
+lastfm-train	Jungle	Rock	5
+lastfm-train	Jungle	Techno	4
+lastfm-train	Math rock		637
+lastfm-train	Math rock	Post-hardcore	13
+lastfm-train	Math rock	Post-punk	12
+lastfm-train	Math rock	Punk	16
+lastfm-train	Math rock	Rock	69
+lastfm-train	Math rock	Screamo	1
+lastfm-train	Post-hardcore		1263
+lastfm-train	Post-hardcore	Post-punk	13
+lastfm-train	Post-hardcore	Punk	145
+lastfm-train	Post-hardcore	Rock	205
+lastfm-train	Post-hardcore	Thrash metal	1
+lastfm-train	Post-punk		6038
+lastfm-train	Post-punk	Punk	544
+lastfm-train	Post-punk	Screamo	1
+lastfm-train	Post-punk	Techno	9
+lastfm-train	Punk		17796
+lastfm-train	Punk	Screamo	75
+lastfm-train	Punk	Techno	14
+lastfm-train	Punk	Thrash metal	93
+lastfm-train	Rock		148713
+lastfm-train	Rock	Screamo	254
+lastfm-train	Rock	Techno	168
+lastfm-train	Rock	Thrash metal	139
+lastfm-train	Screamo		1261
+lastfm-train	Screamo	Techno	1
+lastfm-train	Screamo	Thrash metal	5
+lastfm-train	Techno		6626
+lastfm-train	Thrash metal		7273
+lastfm-validation			120268
+lastfm-validation	Afrobeat		101
+lastfm-validation	Afrobeat	Funk	15
+lastfm-validation	Afrobeat	Jazz	3
+lastfm-validation	Baroque		96
+lastfm-validation	Bebop		571
+lastfm-validation	Bebop	Bossa nova	2
+lastfm-validation	Bebop	Free jazz	12
+lastfm-validation	Bebop	Funk	2
+lastfm-validation	Bebop	Hard bop	73
+lastfm-validation	Bossa nova		271
+lastfm-validation	Bossa nova	Drum and bass	1
+lastfm-validation	Bossa nova	Funk	2
+lastfm-validation	Bossa nova	Rock	2
+lastfm-validation	Breakcore		167
+lastfm-validation	Breakcore	Drum and bass	27
+lastfm-validation	Breakcore	Dubstep	4
+lastfm-validation	Breakcore	Funk	1
+lastfm-validation	Breakcore	Glitch	5
+lastfm-validation	Breakcore	Jungle	2
+lastfm-validation	Breakcore	Post-hardcore	2
+lastfm-validation	Breakcore	Rock	3
+lastfm-validation	Breakcore	Screamo	1
+lastfm-validation	Breakcore	Techno	1
+lastfm-validation	Chiptune		153
+lastfm-validation	Chiptune	Dubstep	1
+lastfm-validation	Chiptune	Glitch	2
+lastfm-validation	Chiptune	Jazz	1
+lastfm-validation	Chiptune	Math rock	2
+lastfm-validation	Chiptune	Techno	3
+lastfm-validation	Drum and bass		828
+lastfm-validation	Drum and bass	Dubstep	25
+lastfm-validation	Drum and bass	Folk	1
+lastfm-validation	Drum and bass	Funk	1
+lastfm-validation	Drum and bass	Glitch	3
+lastfm-validation	Drum and bass	Jazz	13
+lastfm-validation	Drum and bass	Jungle	109
+lastfm-validation	Drum and bass	Rock	6
+lastfm-validation	Drum and bass	Techno	4
+lastfm-validation	Dubstep		372
+lastfm-validation	Dubstep	Folk	1
+lastfm-validation	Dubstep	Glitch	10
+lastfm-validation	Dubstep	Post-hardcore	2
+lastfm-validation	Dubstep	Rock	6
+lastfm-validation	Dubstep	Techno	13
+lastfm-validation	Folk		4609
+lastfm-validation	Folk	Hard rock	2
+lastfm-validation	Folk	Jazz	19
+lastfm-validation	Folk	Math rock	1
+lastfm-validation	Folk	Punk	38
+lastfm-validation	Folk	Rock	1142
+lastfm-validation	Free jazz		196
+lastfm-validation	Free jazz	Hard bop	7
+lastfm-validation	Free jazz	Hardcore punk	1
+lastfm-validation	Free jazz	Punk	1
+lastfm-validation	Free jazz	Rock	2
+lastfm-validation	Funk		1858
+lastfm-validation	Funk	Hard rock	2
+lastfm-validation	Funk	Jazz	123
+lastfm-validation	Funk	Post-punk	1
+lastfm-validation	Funk	Punk	9
+lastfm-validation	Funk	Rock	141
+lastfm-validation	Glitch		160
+lastfm-validation	Glitch	Jazz	1
+lastfm-validation	Glitch	Rock	3
+lastfm-validation	Glitch	Techno	2
+lastfm-validation	Hard bop		239
+lastfm-validation	Hard rock		3296
+lastfm-validation	Hard rock	Hardcore punk	2
+lastfm-validation	Hard rock	Post-hardcore	2
+lastfm-validation	Hard rock	Post-punk	2
+lastfm-validation	Hard rock	Punk	69
+lastfm-validation	Hard rock	Screamo	2
+lastfm-validation	Hard rock	Thrash metal	26
+lastfm-validation	Hardcore punk		339
+lastfm-validation	Hardcore punk	Post-hardcore	1
+lastfm-validation	Hardcore punk	Punk	256
+lastfm-validation	Hardcore punk	Thrash metal	6
+lastfm-validation	Jazz		8000
+lastfm-validation	Jazz	Jungle	1
+lastfm-validation	Jazz	Punk	3
+lastfm-validation	Jazz	Rock	128
+lastfm-validation	Jazz	Techno	2
+lastfm-validation	Jungle		141
+lastfm-validation	Jungle	Techno	3
+lastfm-validation	Math rock		129
+lastfm-validation	Math rock	Post-hardcore	4
+lastfm-validation	Math rock	Punk	2
+lastfm-validation	Math rock	Rock	8
+lastfm-validation	Math rock	Screamo	1
+lastfm-validation	Post-hardcore		306
+lastfm-validation	Post-hardcore	Post-punk	2
+lastfm-validation	Post-hardcore	Punk	21
+lastfm-validation	Post-hardcore	Rock	39
+lastfm-validation	Post-punk		1161
+lastfm-validation	Post-punk	Punk	150
+lastfm-validation	Post-punk	Techno	2
+lastfm-validation	Punk		3731
+lastfm-validation	Punk	Screamo	22
+lastfm-validation	Punk	Thrash metal	19
+lastfm-validation	Rock		32059
+lastfm-validation	Rock	Screamo	55
+lastfm-validation	Rock	Techno	36
+lastfm-validation	Rock	Thrash metal	21
+lastfm-validation	Screamo		276
+lastfm-validation	Screamo	Techno	1
+lastfm-validation	Techno		1395
+lastfm-validation	Thrash metal		1475
+discogs-train			904944
+discogs-train	Acid house		747
+discogs-train	Acid house	Afrobeat	1
+discogs-train	Acid house	Drum and bass	31
+discogs-train	Acid house	Dubstep	28
+discogs-train	Acid house	Funk	144
+discogs-train	Acid house	Jazz	56
+discogs-train	Acid house	Post-punk	3
+discogs-train	Acid house	Rock	74
+discogs-train	Acid house	Techno	226
+discogs-train	Acid house	Tribal	4
+discogs-train	Afrobeat		894
+discogs-train	Afrobeat	Bossa nova	2
+discogs-train	Afrobeat	Drum and bass	1
+discogs-train	Afrobeat	Free improvisation	18
+discogs-train	Afrobeat	Free jazz	34
+discogs-train	Afrobeat	Funk	198
+discogs-train	Afrobeat	Hard bop	7
+discogs-train	Afrobeat	Punk	2
+discogs-train	Afrobeat	Rock	61
+discogs-train	Afrobeat	Tribal	16
+discogs-train	Baroque		10162
+discogs-train	Baroque	Breakcore	25
+discogs-train	Baroque	Folk	73
+discogs-train	Baroque	Jazz	29
+discogs-train	Baroque	Rock	10
+discogs-train	Bossa nova		2187
+discogs-train	Bossa nova	Chiptune	7
+discogs-train	Bossa nova	Drum and bass	17
+discogs-train	Bossa nova	Dubstep	1
+discogs-train	Bossa nova	Folk	143
+discogs-train	Bossa nova	Free improvisation	16
+discogs-train	Bossa nova	Free jazz	110
+discogs-train	Bossa nova	Funk	140
+discogs-train	Bossa nova	Hard bop	2
+discogs-train	Bossa nova	Jazz	239
+discogs-train	Bossa nova	Rock	325
+discogs-train	Bossa nova	Tribal house	2
+discogs-train	Bossa nova	UK garage	2
+discogs-train	Breakcore		1835
+discogs-train	Breakcore	Chiptune	61
+discogs-train	Breakcore	Drum and bass	399
+discogs-train	Breakcore	Dubstep	109
+discogs-train	Breakcore	Glitch	94
+discogs-train	Breakcore	Jungle	215
+discogs-train	Breakcore	Punk	35
+discogs-train	Breakcore	Rock	153
+discogs-train	Breakcore	Speedcore	80
+discogs-train	Breakcore	Techno	59
+discogs-train	Chiptune		2088
+discogs-train	Chiptune	Drum and bass	136
+discogs-train	Chiptune	Dubstep	31
+discogs-train	Chiptune	Free improvisation	11
+discogs-train	Chiptune	Free jazz	11
+discogs-train	Chiptune	Glitch	42
+discogs-train	Chiptune	Hard rock	38
+discogs-train	Chiptune	Jazz	100
+discogs-train	Chiptune	Math rock	11
+discogs-train	Chiptune	Post-hardcore	13
+discogs-train	Chiptune	Punk	28
+discogs-train	Chiptune	Rock	181
+discogs-train	Chiptune	Shoegaze	19
+discogs-train	Chiptune	Synthwave	5
+discogs-train	Chiptune	Techno	55
+discogs-train	Chiptune	Tribal	40
+discogs-train	Drum and bass		8685
+discogs-train	Drum and bass	Dub techno	56
+discogs-train	Drum and bass	Dubstep	891
+discogs-train	Drum and bass	Folk	20
+discogs-train	Drum and bass	Funk	74
+discogs-train	Drum and bass	Glitch	89
+discogs-train	Drum and bass	Hard rock	18
+discogs-train	Drum and bass	Jazz	230
+discogs-train	Drum and bass	Jungle	591
+discogs-train	Drum and bass	Math rock	9
+discogs-train	Drum and bass	Post-punk	1
+discogs-train	Drum and bass	Punk	41
+discogs-train	Drum and bass	Rock	608
+discogs-train	Drum and bass	Shoegaze	3
+discogs-train	Drum and bass	Speedcore	18
+discogs-train	Drum and bass	Techno	494
+discogs-train	Drum and bass	Tribal	80
+discogs-train	Drum and bass	Tribal house	11
+discogs-train	Drum and bass	UK garage	150
+discogs-train	Dub techno		770
+discogs-train	Dub techno	Dubstep	63
+discogs-train	Dub techno	Glitch	34
+discogs-train	Dub techno	Jazz	19
+discogs-train	Dub techno	Rock	1
+discogs-train	Dub techno	Techno	156
+discogs-train	Dub techno	Tribal house	1
+discogs-train	Dub techno	UK garage	2
+discogs-train	Dubstep		5223
+discogs-train	Dubstep	Folk	7
+discogs-train	Dubstep	Funk	22
+discogs-train	Dubstep	Glitch	361
+discogs-train	Dubstep	Hard rock	31
+discogs-train	Dubstep	Jazz	51
+discogs-train	Dubstep	Jungle	34
+discogs-train	Dubstep	Math rock	4
+discogs-train	Dubstep	Musique concrète	3
+discogs-train	Dubstep	Post-hardcore	28
+discogs-train	Dubstep	Punk	1
+discogs-train	Dubstep	Rock	295
+discogs-train	Dubstep	Speedcore	2
+discogs-train	Dubstep	Techno	490
+discogs-train	Dubstep	Tribal	67
+discogs-train	Dubstep	Tribal house	5
+discogs-train	Dubstep	UK garage	421
+discogs-train	Folk		21879
+discogs-train	Folk	Free improvisation	62
+discogs-train	Folk	Free jazz	111
+discogs-train	Folk	Funk	126
+discogs-train	Folk	Glitch	5
+discogs-train	Folk	Hard rock	2
+discogs-train	Folk	Jazz	875
+discogs-train	Folk	Post-punk	11
+discogs-train	Folk	Punk	160
+discogs-train	Folk	Rock	5771
+discogs-train	Folk	Shoegaze	43
+discogs-train	Folk	Techno	21
+discogs-train	Folk	Tribal	149
+discogs-train	Folk	Tribal house	24
+discogs-train	Folk	UK garage	1
+discogs-train	Free improvisation		2012
+discogs-train	Free improvisation	Free jazz	398
+discogs-train	Free improvisation	Funk	1
+discogs-train	Free improvisation	Hard bop	17
+discogs-train	Free improvisation	Math rock	48
+discogs-train	Free improvisation	Musique concrète	6
+discogs-train	Free improvisation	Punk	42
+discogs-train	Free improvisation	Rock	406
+discogs-train	Free improvisation	Shoegaze	1
+discogs-train	Free improvisation	Speedcore	1
+discogs-train	Free jazz		3068
+discogs-train	Free jazz	Funk	136
+discogs-train	Free jazz	Glitch	9
+discogs-train	Free jazz	Hard bop	220
+discogs-train	Free jazz	Hard rock	8
+discogs-train	Free jazz	Math rock	94
+discogs-train	Free jazz	Musique concrète	27
+discogs-train	Free jazz	Punk	40
+discogs-train	Free jazz	Rock	509
+discogs-train	Free jazz	Tribal	20
+discogs-train	Funk		7404
+discogs-train	Funk	Glitch	63
+discogs-train	Funk	Hard rock	56
+discogs-train	Funk	Jazz	1082
+discogs-train	Funk	Jungle	1
+discogs-train	Funk	Post-punk	2
+discogs-train	Funk	Punk	36
+discogs-train	Funk	Rock	1415
+discogs-train	Funk	Shoegaze	4
+discogs-train	Funk	Techno	43
+discogs-train	Funk	UK garage	5
+discogs-train	Glitch		2870
+discogs-train	Glitch	Hard rock	8
+discogs-train	Glitch	Jazz	22
+discogs-train	Glitch	Jungle	28
+discogs-train	Glitch	Musique concrète	52
+discogs-train	Glitch	Rock	214
+discogs-train	Glitch	Shoegaze	3
+discogs-train	Glitch	Techno	90
+discogs-train	Glitch	Tribal	6
+discogs-train	Glitch	UK garage	19
+discogs-train	Hard bop		3470
+discogs-train	Hard rock		23731
+discogs-train	Hard rock	Jazz	155
+discogs-train	Hard rock	Post-hardcore	36
+discogs-train	Hard rock	Post-punk	72
+discogs-train	Hard rock	Punk	851
+discogs-train	Hard rock	Shoegaze	4
+discogs-train	Hard rock	Speedcore	27
+discogs-train	Hard rock	Techno	9
+discogs-train	Hard rock	Tribal	16
+discogs-train	Jazz		66084
+discogs-train	Jazz	Jungle	54
+discogs-train	Jazz	Math rock	108
+discogs-train	Jazz	Musique concrète	18
+discogs-train	Jazz	Post-punk	13
+discogs-train	Jazz	Punk	67
+discogs-train	Jazz	Rock	8793
+discogs-train	Jazz	Shoegaze	4
+discogs-train	Jazz	Techno	109
+discogs-train	Jazz	Tribal	56
+discogs-train	Jazz	Tribal house	13
+discogs-train	Jazz	UK garage	14
+discogs-train	Jungle		1326
+discogs-train	Jungle	Punk	54
+discogs-train	Jungle	Rock	52
+discogs-train	Jungle	Speedcore	18
+discogs-train	Jungle	Techno	147
+discogs-train	Jungle	UK garage	12
+discogs-train	Math rock		2329
+discogs-train	Math rock	Musique concrète	5
+discogs-train	Math rock	Post-hardcore	6
+discogs-train	Math rock	Post-punk	64
+discogs-train	Math rock	Punk	100
+discogs-train	Math rock	Shoegaze	12
+discogs-train	Math rock	Techno	15
+discogs-train	Musique concrète		804
+discogs-train	Musique concrète	Punk	27
+discogs-train	Musique concrète	Rock	142
+discogs-train	Musique concrète	Techno	52
+discogs-train	Post-hardcore		577
+discogs-train	Post-hardcore	Punk	32
+discogs-train	Post-hardcore	Techno	1
+discogs-train	Post-punk		2980
+discogs-train	Post-punk	Punk	312
+discogs-train	Post-punk	Shoegaze	83
+discogs-train	Post-punk	Techno	10
+discogs-train	Post-punk	Tribal	1
+discogs-train	Punk		38028
+discogs-train	Punk	Shoegaze	92
+discogs-train	Punk	Speedcore	1
+discogs-train	Punk	Techno	47
+discogs-train	Rock		383495
+discogs-train	Rock	Speedcore	75
+discogs-train	Rock	Techno	830
+discogs-train	Rock	Tribal	269
+discogs-train	Rock	Tribal house	15
+discogs-train	Rock	UK garage	30
+discogs-train	Shoegaze		4796
+discogs-train	Shoegaze	Techno	1
+discogs-train	Speedcore		288
+discogs-train	Speedcore	Techno	33
+discogs-train	Synthwave		248
+discogs-train	Synthwave	Techno	6
+discogs-train	Techno		14687
+discogs-train	Techno	Tribal	252
+discogs-train	Techno	Tribal house	17
+discogs-train	Techno	UK garage	118
+discogs-train	Tribal		3864
+discogs-train	Tribal	Tribal house	53
+discogs-train	Tribal house		298
+discogs-train	Tribal house	UK garage	9
+discogs-train	UK garage		1467
+discogs-validation			193392
+discogs-validation	Acid house		162
+discogs-validation	Acid house	Funk	1
+discogs-validation	Acid house	Rock	25
+discogs-validation	Acid house	Techno	15
+discogs-validation	Afrobeat		201
+discogs-validation	Afrobeat	Free improvisation	1
+discogs-validation	Afrobeat	Free jazz	25
+discogs-validation	Afrobeat	Funk	29
+discogs-validation	Afrobeat	Punk	1
+discogs-validation	Afrobeat	Rock	9
+discogs-validation	Baroque		2703
+discogs-validation	Baroque	Jazz	27
+discogs-validation	Baroque	Rock	21
+discogs-validation	Bossa nova		536
+discogs-validation	Bossa nova	Drum and bass	13
+discogs-validation	Bossa nova	Folk	42
+discogs-validation	Bossa nova	Free jazz	32
+discogs-validation	Bossa nova	Funk	32
+discogs-validation	Bossa nova	Hard bop	9
+discogs-validation	Bossa nova	Jazz	94
+discogs-validation	Bossa nova	Rock	55
+discogs-validation	Breakcore		344
+discogs-validation	Breakcore	Chiptune	14
+discogs-validation	Breakcore	Drum and bass	52
+discogs-validation	Breakcore	Glitch	13
+discogs-validation	Breakcore	Jungle	12
+discogs-validation	Breakcore	Punk	1
+discogs-validation	Breakcore	Rock	31
+discogs-validation	Breakcore	Speedcore	33
+discogs-validation	Breakcore	Techno	10
+discogs-validation	Chiptune		368
+discogs-validation	Chiptune	Dubstep	38
+discogs-validation	Chiptune	Funk	2
+discogs-validation	Chiptune	Glitch	6
+discogs-validation	Chiptune	Jungle	6
+discogs-validation	Chiptune	Punk	1
+discogs-validation	Chiptune	Rock	14
+discogs-validation	Chiptune	Shoegaze	12
+discogs-validation	Chiptune	Synthwave	4
+discogs-validation	Chiptune	Techno	51
+discogs-validation	Chiptune	UK garage	16
+discogs-validation	Drum and bass		2009
+discogs-validation	Drum and bass	Dub techno	1
+discogs-validation	Drum and bass	Dubstep	251
+discogs-validation	Drum and bass	Funk	34
+discogs-validation	Drum and bass	Glitch	4
+discogs-validation	Drum and bass	Hard rock	1
+discogs-validation	Drum and bass	Jazz	41
+discogs-validation	Drum and bass	Jungle	24
+discogs-validation	Drum and bass	Punk	28
+discogs-validation	Drum and bass	Rock	78
+discogs-validation	Drum and bass	Techno	78
+discogs-validation	Drum and bass	Tribal	1
+discogs-validation	Drum and bass	UK garage	2
+discogs-validation	Dub techno		197
+discogs-validation	Dub techno	Dubstep	11
+discogs-validation	Dub techno	Folk	1
+discogs-validation	Dub techno	Funk	1
+discogs-validation	Dub techno	Techno	54
+discogs-validation	Dub techno	Tribal	14
+discogs-validation	Dubstep		1113
+discogs-validation	Dubstep	Glitch	83
+discogs-validation	Dubstep	Jazz	1
+discogs-validation	Dubstep	Jungle	4
+discogs-validation	Dubstep	Punk	12
+discogs-validation	Dubstep	Rock	42
+discogs-validation	Dubstep	Techno	61
+discogs-validation	Dubstep	Tribal	8
+discogs-validation	Dubstep	UK garage	113
+discogs-validation	Folk		4318
+discogs-validation	Folk	Free improvisation	16
+discogs-validation	Folk	Free jazz	45
+discogs-validation	Folk	Funk	35
+discogs-validation	Folk	Hard rock	1
+discogs-validation	Folk	Jazz	168
+discogs-validation	Folk	Punk	26
+discogs-validation	Folk	Rock	1138
+discogs-validation	Folk	Shoegaze	9
+discogs-validation	Folk	Techno	11
+discogs-validation	Free improvisation		395
+discogs-validation	Free improvisation	Free jazz	119
+discogs-validation	Free improvisation	Hard bop	3
+discogs-validation	Free improvisation	Math rock	13
+discogs-validation	Free improvisation	Punk	1
+discogs-validation	Free improvisation	Rock	61
+discogs-validation	Free jazz		618
+discogs-validation	Free jazz	Funk	33
+discogs-validation	Free jazz	Hard bop	22
+discogs-validation	Free jazz	Math rock	13
+discogs-validation	Free jazz	Rock	88
+discogs-validation	Free jazz	Techno	1
+discogs-validation	Funk		1487
+discogs-validation	Funk	Hard rock	26
+discogs-validation	Funk	Jazz	214
+discogs-validation	Funk	Jungle	9
+discogs-validation	Funk	Punk	2
+discogs-validation	Funk	Rock	291
+discogs-validation	Funk	Synthwave	13
+discogs-validation	Funk	Techno	42
+discogs-validation	Glitch		554
+discogs-validation	Glitch	Jazz	10
+discogs-validation	Glitch	Jungle	6
+discogs-validation	Glitch	Musique concrète	2
+discogs-validation	Glitch	Rock	22
+discogs-validation	Glitch	Techno	31
+discogs-validation	Glitch	Tribal	4
+discogs-validation	Glitch	UK garage	1
+discogs-validation	Hard bop		637
+discogs-validation	Hard rock		4888
+discogs-validation	Hard rock	Jazz	27
+discogs-validation	Hard rock	Math rock	1
+discogs-validation	Hard rock	Post-punk	4
+discogs-validation	Hard rock	Punk	261
+discogs-validation	Jazz		14129
+discogs-validation	Jazz	Math rock	32
+discogs-validation	Jazz	Punk	25
+discogs-validation	Jazz	Rock	1715
+discogs-validation	Jazz	Techno	20
+discogs-validation	Jungle		119
+discogs-validation	Jungle	Punk	14
+discogs-validation	Jungle	Rock	16
+discogs-validation	Jungle	Techno	5
+discogs-validation	Math rock		524
+discogs-validation	Math rock	Musique concrète	4
+discogs-validation	Math rock	Post-hardcore	1
+discogs-validation	Math rock	Post-punk	1
+discogs-validation	Math rock	Punk	23
+discogs-validation	Musique concrète		60
+discogs-validation	Musique concrète	Rock	4
+discogs-validation	Post-hardcore		109
+discogs-validation	Post-punk		590
+discogs-validation	Post-punk	Punk	64
+discogs-validation	Post-punk	Shoegaze	14
+discogs-validation	Punk		8192
+discogs-validation	Punk	Shoegaze	6
+discogs-validation	Punk	Synthwave	5
+discogs-validation	Punk	Techno	2
+discogs-validation	Rock		82833
+discogs-validation	Rock	Speedcore	37
+discogs-validation	Rock	Synthwave	6
+discogs-validation	Rock	Techno	117
+discogs-validation	Rock	Tribal	60
+discogs-validation	Shoegaze		1092
+discogs-validation	Speedcore		96
+discogs-validation	Synthwave		50
+discogs-validation	Techno		3032
+discogs-validation	Techno	Tribal	119
+discogs-validation	Techno	UK garage	16
+discogs-validation	Tribal		802
+discogs-validation	Tribal house		53
+discogs-validation	UK garage		309
+tagtraum-train			486740
+tagtraum-train	Afrobeat		795
+tagtraum-train	Afrobeat	Funk	8
+tagtraum-train	Afrobeat	Jazz	21
+tagtraum-train	Baroque		921
+tagtraum-train	Baroque	Bebop	4
+tagtraum-train	Baroque	Jazz	8
+tagtraum-train	Bebop		2110
+tagtraum-train	Bebop	Hard bop	357
+tagtraum-train	Breakcore		642
+tagtraum-train	Breakcore	Drum and bass	34
+tagtraum-train	Breakcore	Dubstep	6
+tagtraum-train	Breakcore	Glitch	16
+tagtraum-train	Breakcore	Jungle	26
+tagtraum-train	Breakcore	Techno	7
+tagtraum-train	Drum and bass		1066
+tagtraum-train	Drum and bass	Dubstep	29
+tagtraum-train	Drum and bass	Glitch	5
+tagtraum-train	Drum and bass	Techno	4
+tagtraum-train	Dubstep		2340
+tagtraum-train	Dubstep	Glitch	56
+tagtraum-train	Dubstep	Jungle	4
+tagtraum-train	Dubstep	Techno	9
+tagtraum-train	Folk		13697
+tagtraum-train	Folk	Jazz	9
+tagtraum-train	Folk	Punk	170
+tagtraum-train	Funk		2953
+tagtraum-train	Funk	Jazz	220
+tagtraum-train	Funk	Post-punk	1
+tagtraum-train	Funk	Punk	19
+tagtraum-train	Glitch		1020
+tagtraum-train	Glitch	Jungle	2
+tagtraum-train	Glitch	Punk	2
+tagtraum-train	Glitch	Techno	25
+tagtraum-train	Hard bop		1662
+tagtraum-train	Hard rock		13141
+tagtraum-train	Hard rock	Jazz	1
+tagtraum-train	Hard rock	Post-hardcore	18
+tagtraum-train	Hard rock	Punk	142
+tagtraum-train	Hard rock	Thrash metal	4
+tagtraum-train	Hardcore punk		172
+tagtraum-train	Hardcore punk	Punk	138
+tagtraum-train	Jazz		26681
+tagtraum-train	Jazz	Punk	21
+tagtraum-train	Jungle		1798
+tagtraum-train	Post-hardcore		998
+tagtraum-train	Post-hardcore	Post-punk	2
+tagtraum-train	Post-hardcore	Punk	232
+tagtraum-train	Post-punk		1609
+tagtraum-train	Post-punk	Punk	134
+tagtraum-train	Post-punk	Shoegaze	9
+tagtraum-train	Punk		33158
+tagtraum-train	Punk	Shoegaze	1
+tagtraum-train	Shoegaze		699
+tagtraum-train	Techno		2045
+tagtraum-train	Thrash metal		2492
+tagtraum-validation			102843
+tagtraum-validation	Afrobeat		148
+tagtraum-validation	Afrobeat	Folk	1
+tagtraum-validation	Afrobeat	Funk	14
+tagtraum-validation	Afrobeat	Jazz	1
+tagtraum-validation	Baroque		147
+tagtraum-validation	Baroque	Folk	1
+tagtraum-validation	Bebop		348
+tagtraum-validation	Bebop	Hard bop	78
+tagtraum-validation	Breakcore		104
+tagtraum-validation	Breakcore	Drum and bass	4
+tagtraum-validation	Breakcore	Dubstep	1
+tagtraum-validation	Drum and bass		153
+tagtraum-validation	Drum and bass	Dubstep	3
+tagtraum-validation	Drum and bass	Jazz	1
+tagtraum-validation	Dubstep		383
+tagtraum-validation	Dubstep	Glitch	4
+tagtraum-validation	Dubstep	Techno	4
+tagtraum-validation	Folk		2607
+tagtraum-validation	Folk	Glitch	2
+tagtraum-validation	Folk	Jazz	4
+tagtraum-validation	Folk	Punk	37
+tagtraum-validation	Funk		672
+tagtraum-validation	Funk	Jazz	50
+tagtraum-validation	Funk	Post-punk	1
+tagtraum-validation	Glitch		215
+tagtraum-validation	Glitch	Techno	9
+tagtraum-validation	Hard bop		317
+tagtraum-validation	Hard rock		2692
+tagtraum-validation	Hard rock	Punk	8
+tagtraum-validation	Hardcore punk		65
+tagtraum-validation	Hardcore punk	Punk	47
+tagtraum-validation	Jazz		5604
+tagtraum-validation	Jazz	Punk	11
+tagtraum-validation	Jungle		379
+tagtraum-validation	Post-hardcore		246
+tagtraum-validation	Post-hardcore	Punk	16
+tagtraum-validation	Post-punk		345
+tagtraum-validation	Post-punk	Punk	33
+tagtraum-validation	Punk		7062
+tagtraum-validation	Punk	Shoegaze	5
+tagtraum-validation	Shoegaze		175
+tagtraum-validation	Techno		483
+tagtraum-validation	Thrash metal		517
+references	Acid house		440
+references	Afrobeat		38
+references	Baroque		71
+references	Bebop		37
+references	Bossa nova		130
+references	Breakcore		783
+references	Chiptune		194
+references	Dark jazz		0
+references	Drone metal		7
+references	Drum and bass		5577
+references	Dub techno		240
+references	Dubstep		456
+references	Folk		7076
+references	Footwork		0
+references	Free improvisation		151
+references	Free jazz		350
+references	Funk		2089
+references	Glitch		636
+references	Hard bop		192
+references	Hard rock		5935
+references	Hardcore punk		157
+references	Harsh noise		6
+references	Highlife		5
+references	Industrial hardcore		7
+references	Jazz		14362
+references	Jungle		843
+references	Math rock		119
+references	Musique concrète		82
+references	Post-hardcore		161
+references	Post-punk		455
+references	Punk		12974
+references	Rock		65222
+references	Screamo		65
+references	Shoegaze		110
+references	Speedcore		57
+references	Synthwave		0
+references	Techno		11887
+references	Thrash metal		707
+references	Thrashcore		3
+references	Tribal house		227
+references	UK garage		355
+profiles	Acousmatic		2
+profiles	Afrobeat		10
+profiles	Bossa nova		4
+profiles	Breakcore		3
+profiles	Drum and bass		8
+profiles	Folk		12
+profiles	Funk		9
+profiles	Jazz		11
+profiles	Jungle		5
+profiles	Post-punk		1
+profiles	Punk		14
+profiles	Rock		15
+profiles	Screamo		7
+profiles	Shoegaze		6
+profiles	Techno		13

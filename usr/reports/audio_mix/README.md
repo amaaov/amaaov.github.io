@@ -5,6 +5,12 @@ edition is frozen in [tables.json](./tables.json).
 [The model](./theorems.rb) uses exact real arithmetic.
 [The table checker](./tables.rb) uses rational numbers.
 
+## Sewing radio data
+
+See [credits and licences](../../../demo/sewing_patterns/genre-credits.html)
+before redistributing the statistics. The [play-count and arrangement study](genres.md)
+and [noncommercial tag study](signals.md) have separate sources and terms.
+
 ## Replay
 
 Run from the repository root with Ruby and Z3 on the executable search path.

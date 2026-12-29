@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radio data credits · Stitch Studio</title>
+  <style>
+    body { margin:2rem auto; padding:0 1.25rem 3rem; max-width:42rem; color:#213c35; background:#fffefa; font:1rem/1.6 system-ui,sans-serif }
+    h1,h2 { font:normal 2.2rem/1.2 Georgia,serif }
+    h2 { margin-top:1.75rem; font-size:1.5rem }
+    a { color:#00665b; text-underline-offset:.18em }
+    code { overflow-wrap:anywhere }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./index.html#music">Back to Sewing radio</a>
+    <h1>Radio data credits</h1>
+    <p>The radio generates its music locally. These sources supply statistics for browsing.
+      Keep the credits, licence links and change descriptions with copies of the data.</p>
+    <h2>Rarity, tag isolation and confidence</h2>
+    <p><strong>Noncommercial use only.</strong> The adapted statistics in
+      <code>genre-signals.mjs</code> are shared under
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+      Credit the sources below, identify further changes and share adaptations under
+      the same terms. The general site licence does not grant commercial rights to these data.</p>
+    <ul>
+      <li>Dmitry Bogdanov, Alastair Porter, Julián Urbano and Hendrik Schreiber,
+        <a href="https://doi.org/10.5281/zenodo.2553414">MediaEval AcousticBrainz Genre</a>,
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.
+        We matched and counted tags and pairs in the Last.fm, Discogs and Tagtraum
+        annotations, then ranked frequency and overlap. See Bogdanov D, Porter A,
+        Schreiber H, Urbano J and Oramas S (2019),
+        <a href="https://zenodo.org/records/3527818">The AcousticBrainz Genre Dataset:
+        Multi-Source, Multi-Level, Multi-Label, and Large-Scale</a>, ISMIR 2019.</li>
+      <li>MusicBrainz contributors, <a href="https://github.com/metabrainz/genre-matching/blob/master/mapping/mb_tags.csv">genre reference counts</a>
+        from the MetaBrainz genre-matching project.
+        <a href="https://musicbrainz.org/doc/MusicBrainz_Database#Supplementary_data">Supplementary data</a>
+        under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.
+        We selected genre rows and converted counts to relative ranks.</li>
+      <li>Silver D, Lee M, Childress CC (2016).
+        <a href="https://doi.org/10.1371/journal.pone.0155471">Genre Complexes in Popular Music</a>,
+        PLOS ONE 11(5), e0155471, figure 1. © 2016 Silver et al.,
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        We transcribed the order of matching labels from the published Myspace survey.
+        We combined the three groups of ranks and measured their agreement.</li>
+    </ul>
+    <h2>Popularity and style distance</h2>
+    <p>Michaël Defferrard, Kirell Benzi, Pierre Vandergheynst and Xavier Bresson,
+      <a href="https://arxiv.org/abs/1612.01840">FMA: A Dataset for Music Analysis</a>, ISMIR 2017.
+      We grouped <a href="https://github.com/mdeff/fma#acknowledgments-and-licenses">track metadata</a>
+      by genre, took median play counts and ranked them
+      across matching styles. These values in <code>genre-data.mjs</code> use
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+      We used no recordings. Style distances come from the radio’s own controls.</p>
+    <p>Source licences include their warranty disclaimers. The data are provided
+      as is. No endorsement by the sources is implied.</p>
+  </main>
+</body>
+</html>

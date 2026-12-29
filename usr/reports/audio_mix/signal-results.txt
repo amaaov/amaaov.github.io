@@ -1,0 +1,15 @@
+Verified 63 styles, 34 rarity and confidence, 35 isolation
+Rarest [("Synthwave", 99, 65), ("Speedcore", 86, 52), ("Musique concrète", 74, 58), ("Hardcore punk", 70, 46), ("Math rock", 69, 59)]
+Widest gaps [("Post-punk", 68), ("Breakcore", 63), ("Acid house", 52), ("Afrobeat", 51), ("Jungle", 51)]
+Held-out profiles: n=14, mean absolute errors (recordings, refs, mean) [0.162, 0.261, 0.206]
+Replace recording samples with validation: retained 34/34, reversals 13/551, new ties 7
+Median play rank and arrangement distance: n=17, Spearman -0.213
+lastfm: 73/120 pairs recur, strongest ("Drum and bass", "Jungle"), 655/109 rows, Jaccard 0.159/0.127
+discogs: 109/205 pairs recur, strongest ("Free improvisation", "Free jazz"), 398/119 rows, Jaccard 0.085/0.133
+tagtraum: 19/35 pairs recur, strongest ("Bebop", "Hard bop"), 357/78 rows, Jaccard 0.105/0.133
+Without lastfm: retained 34/34, reversals 31/551, new ties 5
+Without discogs: retained 26/34, reversals 13/320, new ties 4
+Without tagtraum: retained 34/34, reversals 18/551, new ties 11
+Without references: retained 14/34, reversals 14/88, new ties 1
+Without profiles: retained 34/34, reversals 28/551, new ties 2
+Without recordings: retained 14/34, reversals 9/88, new ties 1

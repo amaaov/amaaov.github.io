@@ -230,6 +230,9 @@ aside label input[type=color]::-webkit-color-swatch { border-radius:7px }
 #blendPanel { border:0; margin:0 0 12px; padding:0; min-width:0 }
 #blendPanel .tick { display:flex; align-items:center; gap:6px; font-size:13px }
 #blendPanel .radioGrid { margin:16px 0; gap:18px }
+#styleBrowser .radioGrid { grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)) }
+#styleDetail:not(:empty) { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:12px; margin:14px 0; font-size:13px }
+#styleDetail strong { display:block; font-size:16px; color:var(--teal); margin-top:4px }
 #blendSliders .tick { margin-top:5px; color:var(--teal) }
 #blendSliders label { font-size:13px }
 #blendPanel :disabled { cursor:default }

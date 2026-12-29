@@ -971,3 +971,138 @@ test("the actual audio path responds to material settings and yields to a compet
   for(const change of result.changes) expect(change).toBeGreaterThan(.01);
   expect(result.ratio).toBeLessThan(.95);
 });
+
+test("the style browser separates historical scores from distance and keeps manual pins",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  await page.locator("#musicOptions > summary").click();
+  await page.locator("#genreOptions > summary").click();
+  const order=page.getByLabel("Browse by"),style=page.getByLabel("Starting style");
+  const detail=page.locator("#styleDetail");
+  await order.selectOption("distance");
+  await expect(style.locator("option").nth(1)).toContainText("Harsh noise");
+  await style.selectOption("Harsh noise");
+  await expect(detail).toContainText("Popularity —");
+  await order.selectOption("rarity");
+  await expect(style.locator("option").nth(1)).toContainText("Synthwave");
+  await style.selectOption("Jungle");
+  await expect(detail).toContainText("Popularity 56/100");
+  await expect(detail).toContainText("Rarity 53/100");
+  await order.selectOption("confidence");
+  await expect(style.locator("option").nth(1)).toContainText("Rock");
+  await style.selectOption("Dark jazz");
+  await expect(detail).toContainText("Confidence —");
+  await order.selectOption("isolation");
+  await expect(style.locator("option").nth(1)).toContainText("Synthwave");
+  await style.selectOption("Harsh noise");
+  await order.selectOption("popularity");
+  await expect(style).toHaveValue("Harsh noise");
+  await style.selectOption("Musique concrète");
+  await expect(detail).toContainText("Popularity 0/100");
+  await page.locator("#blendTempo").fill("112");
+  await style.selectOption("Free jazz");
+  await expect(page.locator("#blendTempo")).toHaveValue("112");
+  await expect(page.locator("#blendimprovise")).toHaveValue("100");
+  for(const width of [375,1280]) {
+    await page.setViewportSize({width,height:900});
+    const panel=page.locator("#genreOptions");
+    expect(await panel.evaluate(el=>el.scrollWidth-el.clientWidth)).toBe(0);
+    await panel.screenshot({path:"../tmp/sewing-research/styles-"+width+".png"});
+  }
+  await page.locator("#musicPlay").click();
+  await expect(style).toBeDisabled();
+  await expect(page.locator("#nowPlaying")).toContainText("112 bpm · Free jazz");
+  await page.locator("#musicStop").click();
+  await page.locator("#blendReset").click();
+  await expect(style).toHaveValue("");
+  await expect(page.locator("#blendimprovise")).toHaveValue("0");
+  await page.locator("#styleTour").check();
+  await expect(page.locator("#genreName")).toHaveText("Musique concrète");
+  await order.selectOption("distance");
+  await expect(page.locator("#genreName")).toHaveText("Harsh noise");
+  await page.locator("#blendReset").click();
+  await expect(page.locator("#styleTour")).not.toBeChecked();
+});
+
+test("noise and chip wave change the rendered pad while the score and bus stay fixed",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const result=await page.evaluate(async()=>{
+    const {score}=await import("./music.mjs");
+    const {ensemble}=await import("./mix.mjs");
+    async function render(extra) {
+      const next=score("loom");
+      let bar;
+      do {bar=next({blend:{style:"Jazz",tempo:120,sustain:0,attack:.9,...extra},tranceChance:0});}
+      while(bar.phase!=="Together");
+      const ctx=new OfflineAudioContext(2,48000,24000);
+      const mix=ensemble(ctx,"loom");
+      mix.channels.forEach((c,i)=>c.gain.value=i?0:1);
+      mix.out.connect(ctx.destination);
+      mix.play({...bar,fadeIn:0},0);
+      return (await ctx.startRendering()).getChannelData(0);
+    }
+    const a=await render({}),b=await render({noise:1}),c=await render({chip:1});
+    const rms=x=>Math.sqrt(x.reduce((s,v)=>s+v*v,0)/x.length);
+    return {levels:[a,b,c].map(rms),differences:[[a,b],[a,c],[b,c]].map(([x,y])=>rms(x.map((v,i)=>v-y[i]))),
+      peaks:[a,b,c].map(x=>x.reduce((s,v)=>Math.max(s,Math.abs(v)),0))};
+  });
+  for(const difference of result.differences) expect(difference).toBeGreaterThan(.001);
+  for(const level of result.levels) expect(level).toBeGreaterThan(.001);
+  for(const peak of result.peaks) expect(peak).toBeLessThan(.95);
+});
+
+test("every starting style produces a distinct stereo render at 120 bpm",async({page})=>{
+  test.setTimeout(90000);
+  await page.goto("/demo/sewing_patterns/index.html");
+  const readings=await page.evaluate(async()=>{
+    const {score}=await import("./music.mjs");
+    const {ensemble}=await import("./mix.mjs");
+    const {palette}=await import("./styles.mjs");
+    const samples=[];
+    for(const style of Object.keys(palette)) {
+      const next=score("weft");
+      let bar;
+      do {bar=next({blend:{style,tempo:120},tranceChance:0,silence:0});}
+      while(bar.phase!=="Together");
+      const ctx=new OfflineAudioContext(2,48000,24000);
+      const mix=ensemble(ctx,"weft");
+      mix.channels.at(-1).gain.value=0;
+      mix.out.connect(ctx.destination);
+      mix.play({...bar,fadeIn:0},0);
+      const audio=await ctx.startRendering();
+      samples.push([audio.getChannelData(0),audio.getChannelData(1)]);
+    }
+    const rms=(a,b)=>Math.sqrt(a.reduce((sum,x,c)=>{
+      for(let i=0;i<x.length;i++) sum+=(x[i]-(b?b[c][i]:0))**2;
+      return sum;
+    },0)/(2*a[0].length));
+    let closest=Infinity;
+    for(const [i,a] of samples.entries())
+      for(let j=0;j<i;j++) closest=Math.min(closest,rms(a,samples[j]));
+    return {closest,quietest:Math.min(...samples.map(a=>rms(a))),
+      peak:Math.max(...samples.flat().map(x=>x.reduce((p,v)=>Math.max(p,Math.abs(v)),0)))};
+  });
+  expect(readings.quietest).toBeGreaterThan(.001);
+  expect(readings.closest).toBeGreaterThan(.001);
+  expect(readings.peak).toBeLessThan(.95);
+});
+
+test("radio credits identify each data licence without opening third-party pages",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  await page.locator("#musicOptions > summary").click();
+  await page.locator("#genreOptions > summary").click();
+  await expect(page.locator("#genreOptions")).toContainText("noncommercial use only");
+  const opening=page.waitForEvent("popup");
+  await page.getByRole("link",{name:/Data credits and licences/}).click();
+  const credits=await opening;
+  await expect(credits.getByRole("main")).toContainText("CC BY-NC-SA 4.0");
+  await expect(credits.getByRole("main")).toContainText("CC BY 4.0");
+  for(const width of [375,1280]) {
+    await credits.setViewportSize({width,height:900});
+    expect(await credits.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
+    await credits.screenshot({fullPage:true,path:"../tmp/sewing-research/credits-"+width+".png"});
+  }
+  await credits.getByRole("link",{name:"Back to Sewing radio"}).click();
+  await expect(credits.locator("#music")).toBeInViewport();
+  await expect(credits.locator("#message")).not.toContainText("invalid settings");
+  await expect(page.locator("#genreOptions")).toHaveAttribute("open","");
+});

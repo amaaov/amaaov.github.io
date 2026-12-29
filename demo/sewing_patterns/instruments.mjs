@@ -1,3 +1,4 @@
+import { texture } from "./genre-laws.mjs";
 import { partials, resonate } from "./materials.mjs";
 import { read } from "./faders.mjs";
 import { clarinet, rate } from "./clarinet.mjs";
@@ -44,7 +45,7 @@ export function reedSource(ctx,hz,span,event,seed,fx) {
 export function instruments(ctx,channels,seed) {
   const wave=partials=>ctx.createPeriodicWave(new Float32Array(partials.length),Float32Array.from(partials));
   const base=[0,1,.28,.16,.045,.02],padWave=wave(base);
-  let current,pad=padWave;
+  let current,pad=padWave,hiss,pulse;
   function projection(e,start,source,fx) {
     if(!fx.cut?.depth && !e.sustain) return source.connect(channels[e.voice]);
     const filter=ctx.createBiquadFilter();
@@ -134,7 +135,23 @@ export function instruments(ctx,channels,seed) {
     }
     switch(e.voice) {
       case 0:
-        if(e.length<1) tone(pad,hz,.085,.014,0,span*1.65,.6);
+        if(e.noise || e.chip) {
+          const amount=(p,c,n)=>texture(p,c,n,e.noise,e.chip);
+          const end=span+.09,hold=span*.9;
+          if(e.noise) {
+            const source=ctx.createBufferSource();
+            source.buffer=hiss??=noise(ctx,seed,2);
+            source.loop=true;
+            envelope(source,amount(0,0,.14),.008,hold,end);
+            source.start(start,touch);
+            source.stop(start+end+.02);
+          }
+          if(e.chip && e.noise<1) {
+            pulse??=wave([0,1,0,1/3,0,.2,0,1/7,0,1/9]);
+            tone(pulse,hz,amount(0,.085,0),.005,hold,end);
+          }
+          if(e.chip<1 && e.noise<1) tone(pad,hz,amount(.085,0,0),.014,hold,end,.6);
+        } else if(e.length<1) tone(pad,hz,.085,.014,0,span*1.65,.6);
         else if(technique==="Broken") tone(pad,hz,.10,.043,.16,span+1.1,1.3);
         else for(const side of [-1,1])
           tone(pad,hz*(1+side*(.0007+touch*.003)),.049,.65,span*.74,span+1.75,.4);

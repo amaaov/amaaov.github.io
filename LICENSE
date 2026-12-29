@@ -25,3 +25,25 @@ Suggested credit:
 
 Third-party works (fonts, logos, linked programmes, quoted research) remain
 under their own licences unless stated otherwise on the page.
+
+Sewing radio data exception
+---------------------------
+
+The general site grant does not cover the separately licensed data below.
+Keep demo/sewing_patterns/genre-credits.html with the data for attribution,
+source links, modifications and licence notices.
+
+* demo/sewing_patterns/genre-signals.mjs and the adapted tag statistics in
+  usr/reports/audio_mix/signals.tsv and signal-results.txt are for
+  noncommercial use only, under CC BY-NC-SA 4.0.
+  https://creativecommons.org/licenses/by-nc-sa/4.0/
+  Source rows retain their original terms as detailed in
+  usr/reports/audio_mix/signals.md.
+* The adapted play-count data in demo/sewing_patterns/genre-data.mjs and
+  usr/reports/audio_mix/archive-counts.tsv are under CC BY 4.0.
+  https://creativecommons.org/licenses/by/4.0/
+  See usr/reports/audio_mix/genres.md.
+
+The radio software and original arrangements retain the site licence.
+The bundled radio includes noncommercial data. Commercial reuse must
+exclude those data or obtain separate permission from the rights holders.

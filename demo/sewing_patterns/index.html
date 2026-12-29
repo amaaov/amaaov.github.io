@@ -123,8 +123,26 @@
             <summary>Genre blend</summary>
             <fieldset id="blendPanel" aria-label="Genre blend">
               <label class="tick"><input id="blendEnabled" type="checkbox" checked autocomplete="off"> Generate a blend for each piece</label>
+              <div id="styleBrowser" hidden>
+                <div class="radioGrid">
+                  <label>Browse by<select id="styleOrder">
+                    <option value="family">Style family</option>
+                    <option value="distance">Most distinct first</option>
+                    <option value="rarity">Rarest labels first</option>
+                    <option value="isolation">Most isolated first</option>
+                    <option value="confidence">Highest confidence first</option>
+                    <option value="popularity">Lowest popularity first</option>
+                  </select></label>
+                  <label>Starting style<select id="styleChoice"></select></label>
+                </div>
+                <label class="tick"><input id="styleTour" type="checkbox" autocomplete="off"> Next style each piece in list order</label>
+                <p>Tag statistics are for noncommercial use only. <a href="genre-credits.html" target="_blank" rel="noopener">Data credits and licences (new tab)</a></p>
+                <div id="styleDetail" aria-live="polite"></div>
+                <p>Style distance compares the radio settings of neighbouring styles. Popularity ranks median track plays in one archive.</p>
+                <p>Rarity compares label frequencies. High isolation means little overlap with even the closest tag. Confidence measures how widely sources cover a label and agree on rarity. A dash means insufficient data.</p>
+              </div>
               <strong id="genreName" hidden></strong>
-              <p id="blendHelp">Move a slider to keep its setting across pieces. Auto follows the music seed. The two style names describe the result.</p>
+              <p id="blendHelp">Move a slider to keep its setting across pieces. Auto follows the starting style and seed. With no style selected, two names describe the blend.</p>
               <p id="blendHint" hidden>Stop the music to change the blend.</p>
               <div id="blendSliders" class="radioGrid" hidden></div>
               <div class="row"><button id="blendReset" hidden>Reset to Auto</button></div>

@@ -210,7 +210,8 @@ checks](../../usr/reports/audio_mix/ensemble.md).
 Genre blend starts on. The player previews the first piece's two style
 names. Press Play to hear it. To change the mix, stop playback and open
 Mood & instruments → Genre blend. Move a slider to keep its value across
-pieces. Auto releases one slider. Reset to Auto releases all sixteen.
+pieces. Auto releases one slider. Reset to Auto releases all sliders,
+clears the starting style and stops the tour.
 Uncheck Generate a blend for each piece to play the ambient dub
 score. Stop returns the preview to the opening piece.
 
@@ -219,13 +220,50 @@ other sliders on Auto. Turn Breaks down to hear the opening with fewer
 drum subdivisions. Then alternate Cross-rhythm between 0% and 100% to
 compare the regular bass line with three bass notes across two beats.
 
-The [blend](blend.mjs) draws every value from the music seed and piece
-number before applying your settings. The two names describe the strongest
-stylistic affinities of those values. They never select notes or sections.
-All styles use the same five instruments. Their names are listening hints.
-The score can combine any of the controls, including settings that do not
-fit a named style.
+Choose a **Starting style** to play one of 63 arrangements. Select
+**Next style each piece in list order** to start a tour there. After the
+last item the tour continues from the top of the list.
+Browse by family or sort by one of five measures. For a listening
+comparison, choose Most distinct first, leave the starting point at
+First in list and hold Tempo at 120. Harsh noise and Musique concrète
+open the tour. Rarest labels first starts with Synthwave and Speedcore.
 
+- Style distance compares each arrangement's starting controls with the
+  nearest other arrangement. Changing a slider leaves this ranking intact.
+- Popularity ranks median track plays within the matched genres of one
+  [archive snapshot](../../usr/reports/audio_mix/genres.md).
+- Rarity compares label frequencies across recording metadata, reference
+  counts and musicians' genre choices. A high score means the label
+  appears infrequently relative to other matched styles.
+- Tag isolation compares how much a style overlaps with its most closely
+  associated tag. High isolation means weaker overlap.
+- Confidence describes coverage and agreement on rarity. A commonly
+  used tag can have high confidence and low rarity.
+
+A dash means insufficient evidence. The list puts styles missing the
+selected score last. A popularity rank of zero means the lowest observed
+median. Speedcore has a rarity score but no play-count estimate.
+See the [sources, tests and data terms](../../usr/reports/audio_mix/signals.md)
+for coverage and limits. None of the rankings measures current listeners.
+
+The [blend](blend.mjs) draws the original sixteen values from the music
+seed and piece number. The selected [style](styles.mjs) sets some of those
+values and can introduce the five controls below. A manual setting wins
+even at zero. With Seeded blend the two names describe the strongest
+affinities of the original controls. All styles use the same five
+instruments. A name describes the starting point for an arrangement.
+
+- Improvisation loosens the timing of free handpan and reed phrases
+  and lets the players pick fresh scale degrees, even over repeating bars.
+- Quarter tones raises the handpan and lowers the clarinet by up to
+  50 cents each outside Theme. An answering player can still resolve
+  to a chord tone. The Scale menu remains independent.
+- Polytempo gives the clarinet a separate pulse up to 1.5 times the
+  main tempo. Its position carries across bars. Try it alongside
+  Cross-rhythm to hear three clocks. Theme keeps its original melody.
+- Chip wave blends the atmosphere with odd harmonics of a square wave.
+  Noise replaces a share of that mix with seeded noise. These textures
+  rearticulate sustained chords at each bar line.
 - Tempo sets 60–180 quarter notes per minute. Swing delays the second
   eighth up to the last triplet. Syncopation moves bass, chords and melody
   off the beat. The Breaks slider adds subdivisions and ghost strokes. Half-time
@@ -268,7 +306,7 @@ original instruments, repertoire and performance traditions.
   [Ghanaian highlife](https://www.cambridge.org/core/journals/popular-music/article/ghanaian-highlife-sound-recordings-of-the-1970s-the-legacy-of-francis-kwakye-and-the-ghana-film-studio/CC4AE025388AA3CA6ED5CCEC9C99AB4D) provided a reference for balancing bass,
   midrange parts and high percussion.
 - [Minimalist phase shifting](https://musictheory.pugetsound.edu/mt21c/PhaseShifting.html) inspired the shifting replies.
-  This player rotates degrees at bar boundaries and keeps one tempo.
+  Phase shift rotates degrees at bar boundaries. Polytempo independently changes the reed pulse.
 - [Dub techno](https://www.ableton.com/en/blog/designing-dub-chords-in-ableton-live-with-el-chooppizza-hotline/) places echoes around chords.
   [Drone music](https://www.ableton.com/de/blog/drone-tutorials/) explores continuous pitches.
   [Shoegaze](https://www.guitarworld.com/gear/guitar-pedals/these-5-pedals-offer-a-shortcut-to-shoegaze-tones) suggested combining sustain, distortion and reverb.
@@ -857,6 +895,7 @@ Run from `demo/sewing_patterns/` with Lean 4.19.0, Julia and Node.
 
 ```sh
 lean Stitch.lean
+lean Genres.lean
 lean Knitting.lean
 node tests/samples.mjs | julia --startup-file=no check.jl
 cd ..
@@ -905,11 +944,11 @@ the base model. The overlays and print layout have executable checks.
 Score tests cover seed replay, solo rotation, meter, entry patterns, pitch
 sets, moving roots, common tones, pauses and parameter bounds. Blend tests
 check slider independence, rhythmic displacement, harmony, form, chart
-themes and replay. Chromium compares two rendered blends at the same tempo.
+themes and replay. Browser tests compare two rendered blends at the same tempo.
 Clarinet tests check tuning, harmonic balance, beating, cavity focus, noise
-and transient decay. They compare score events across settings. Chromium
-checks mixed and extreme settings through the radio graph, compares zero
-depth to Legato and exercises the preview. Chromium renders a full piece
+and transient decay. They compare score events across settings. Browser tests
+check mixed and extreme settings through the radio graph, compare zero
+depth to Legato and exercise the preview. They render a full piece
 in an offline audio context to compare side and mid energy and check peak
 amplitude, echo decay, silence with nature muted and return. Separate
 renders check pan locks, reflection timing, room decay and fades. They also
@@ -927,14 +966,19 @@ merging, moving and resizing, duplicate tiles, touch, drag cancellation,
 recipe replay and printing.
 Fitting tests check depth, seams, panel selection, projected colors, touch
 and keyboard controls, zoom, invalid input and the return to a flat chart.
-Delivery checks stage the studio files (310 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+Delivery checks stage the studio files (325 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
 percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
 
 ## Sources and rights review
 
+[Radio data credits and licences](genre-credits.html) travel with the demo.
+The bundled tag statistics are for noncommercial use only under CC BY-NC-SA
+4.0. The archive play ranks use CC BY 4.0. Preserve the separate notices
+when sharing the radio. See the [data exception](../../LICENSE).
+
 Reviewed 2026-12-27. The motifs, palette values, thread rendering and icons
 are drawn here in code. No chart scans, vendor shade databases, imported
-artwork, external fonts or runtime packages are bundled. The demo follows
+artwork, external fonts or runtime packages are bundled. The original software follows
 the [repository license](../../LICENSE).
 
 - The Met marks its [Log Cabin, Straight Furrow quilt](https://www.metmuseum.org/art/collection/search/13901)

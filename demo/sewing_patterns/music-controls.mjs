@@ -1,4 +1,5 @@
-import { axes, blendFor, genre } from "./blend.mjs";
+import { styleBrowser } from "./palette.mjs";
+import { axes, extensions, blendFor, genre } from "./blend.mjs";
 import { voices, techniques } from "./music.mjs";
 import { scales, progressions } from "./harmony.mjs";
 import { rhythms, entries } from "./rhythms.mjs";
@@ -60,20 +61,22 @@ function automatic(input,name,factor=100) {
 
 export function genreControls(seed,status) {
   const panel=$("blendPanel"),enabled=$("blendEnabled"),reset=$("blendReset"),name=$("genreName");
-  const controls=Object.entries(axes).map(([key,label])=>{
+  const style=styleBrowser();
+  const controls=Object.entries({...axes,...extensions}).map(([key,label])=>{
     const tempo=key==="tempo";
     const knob=tempo?slider("blendSliders","blendTempo",label,120,180,1," bpm",60):
       slider("blendSliders","blend"+key,label,50);
     return [key,automatic(knob,label,tempo?1:100)];
   });
-  const settings=()=>enabled.checked?Object.fromEntries(controls.map(([k,c])=>[k,c.value()])):undefined;
+  const settings=()=>enabled.checked?{...style.settings(),...Object.fromEntries(controls.map(([k,c])=>[k,c.value()]))}:undefined;
   function show(blend,title) {
     name.textContent=title;
-    for(const [k,c] of controls) c.show(blend[k]);
+    style.display(blend.style);
+    for(const [k,c] of controls) c.show(blend[k]??0);
   }
   function preview() {
     if(panel.disabled) return;
-    name.hidden=$("blendSliders").hidden=reset.hidden=!enabled.checked;
+    $("styleBrowser").hidden=name.hidden=$("blendSliders").hidden=reset.hidden=!enabled.checked;
     if(enabled.checked) {
       const blend=blendFor(seed.value,0,settings());
       show(blend,genre(blend));
@@ -82,6 +85,7 @@ export function genreControls(seed,status) {
   }
   panel.oninput=preview;
   reset.onclick=()=>{
+    style.reset();
     for(const [,c] of controls) c.auto.checked=true;
     preview();
   };

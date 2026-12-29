@@ -162,7 +162,7 @@ export function score(seed,choice="Journey") {
     const fx=effects(random,mode.brightness,lerp(character,energy,evolution*.6),tap,options.skin??skin,surge,options,blend);
     const playing=touch.map((name,i)=>overrides[i]||name);
     const castRoles=roles.slice();
-    const notes=quiet?[]:phrase({phase,bar,roles:castRoles,theme,
+    const notes=quiet?[]:phrase({phase,bar,index,roles:castRoles,theme,
       playing,groove,low:register,overrides,entries,parts:players,clocks,
       blend,pattern:blend && pattern(seed,piece,index,blend),progression:adaptive?"Adaptive":progression,
       evolution:options.rhythm?0:evolution,state:memory.state,
