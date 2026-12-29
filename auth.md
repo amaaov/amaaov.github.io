@@ -8,12 +8,11 @@ Readers and agents that need the article index, Markdown mirrors, demos list, an
 
 ## Registration
 
-There is no machine registration endpoint. Humans reach the author through the public contacts on the homepage (Telegram). Agents do not receive credentials from this hostname.
+There is no machine registration endpoint. Agents do not receive credentials from this hostname.
 
 ## Methods
 
 - anonymous read of public HTML, Markdown mirrors (`.md` beside many essays), `llms.txt`, feed, and sitemap
-- homepage contacts for human messages only
 
 ## Credentials
 

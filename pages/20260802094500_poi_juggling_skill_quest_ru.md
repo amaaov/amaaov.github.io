@@ -1,7 +1,7 @@
 # Квест навыков: жонглирование пои — накопительный BN-устав
 
 **Published:** 2 August 2026, Helsinki  
-**Modified:** 25 декабря 2026
+**Modified:** 29 декабря 2026
 **Author:** Boris Fontanov  
 **Language:** Русский  
 **HTML:** [20260802094500_poi_juggling_skill_quest_ru.html](20260802094500_poi_juggling_skill_quest_ru.html)  
@@ -422,7 +422,5 @@ Entry открывает журнал квеста. безбитовый кас�
 *Квест навыков: жонглирование пои* (текст, структура программы, HTML, CSS и JavaScript на этой странице) лицензирован по [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Вы можете копировать, изменять, распространять и исполнять работу, в том числе коммерчески, если укажете авторство Бориса Фонтанова, дадите ссылку на лицензию и отметите, если были внесены изменения.
 
 Предлагаемое указание авторства: Борис Фонтанов, *Квест навыков: жонглирование пои*, [amaaov.github.io](https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest_ru.html), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-Если вы адаптируете эту программу для клуба, фестиваля или прогона в федеративном стиле, пожалуйста, свяжитесь через [Telegram](https://t.me/e56d6a756c6b696e656e) (указан в [публичных контактах](https://amaaov.github.io/#contacts)). Эта просьба — вежливость, не условие лицензии: юридическое требование — атрибуция по CC BY.
 
 Имена третьих сторон, связанные страницы, видео и PDF остаются на своих условиях. Шрифты страницы — Shippori Mincho, Source Serif 4, Source Sans 3, JetBrains Mono — лица SIL Open Font License, загруженные с Google Fonts.

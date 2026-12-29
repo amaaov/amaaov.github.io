@@ -17,7 +17,7 @@
         "operationId": "getHome",
         "responses": {
           "200": {
-            "description": "HTML homepage with contacts and internet evidence"
+            "description": "HTML homepage with guidance on public replies and internet evidence"
           }
         }
       }

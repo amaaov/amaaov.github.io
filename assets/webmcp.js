@@ -18,7 +18,7 @@
   var tools = [
     {
       name: "open_home",
-      description: "Open the amaaov homepage with contacts and internet evidence.",
+      description: "Open the amaaov homepage with guidance on public replies and internet evidence.",
       inputSchema: { type: "object", properties: {}, additionalProperties: false },
       execute: function () { return go("/"); }
     },

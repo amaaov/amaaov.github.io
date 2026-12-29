@@ -1,64 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
   <channel>
     <title>amaaov.github.io</title>
-    <description>amaaov public page: explore my values and commitments, work-time topics, and after-work interests. Join me in problem-solving, engineering, and creative performances.</description>
+    <description>All editions in the article index, the juggling guide and selected demos. Revisions keep the same entry.</description>
     <link>https://amaaov.github.io/</link>
-    <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 07:04:23 -0000</lastBuildDate>
-    <atom:link href="https://amaaov.github.io/feed.xml" rel="self" type="application/rss/xml" />
-    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
-
-    <item>
+    <lastBuildDate>Tue, 29 Dec 2026 12:32:23 -0000</lastBuildDate>
+    <atom:link href="https://amaaov.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/>
+    <item xml:lang="en">
       <title>What Comes Back</title>
       <description>Publish a reply with one file and a link. Follow a poi experiment across independent sites, or ask an AI assistant to run the next comparison.</description>
       <link>https://amaaov.github.io/pages/20261224144717_the_social_web.html</link>
       <guid>https://amaaov.github.io/pages/20261224144717_the_social_web.html</guid>
       <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
       <category>essay</category>
+      <atom:updated>2026-12-29T12:32:23Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
       <title>Что возвращается</title>
       <description>Как опубликовать ответ в одном файле со ссылкой, проследить за опытом с пои на разных сайтах и при желании поручить следующее сравнение ИИ-помощнику.</description>
       <link>https://amaaov.github.io/pages/20261224144717_the_social_web_ru.html</link>
       <guid>https://amaaov.github.io/pages/20261224144717_the_social_web_ru.html</guid>
       <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
       <category>essay</category>
+      <atom:updated>2026-12-29T12:32:23Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="fi">
       <title>Mitä palaa takaisin</title>
       <description>Julkaise vastaus yhdessä tiedostossa linkin kera. Seuraa poiharjoitusta eri sivustoilla ja anna halutessasi seuraava vertailu tekoälyavustajan tehtäväksi.</description>
       <link>https://amaaov.github.io/pages/20261224144717_the_social_web_fi.html</link>
       <guid>https://amaaov.github.io/pages/20261224144717_the_social_web_fi.html</guid>
       <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
       <category>essay</category>
+      <atom:updated>2026-12-29T12:32:23Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
       <title>Обо мне, о тебе, о нас и о них</title>
       <description>О том, как мы научились обедать по одному и заспорили на полях газеты.</description>
       <link>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them.html</link>
       <guid>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them.html</guid>
       <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
       <category>essay</category>
+      <atom:updated>2026-12-24T20:10:06Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>About Me, You, Us and Them</title>
       <description>How we learnt to eat alone and got into an argument in the margin of a newspaper.</description>
       <link>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them_en.html</link>
       <guid>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them_en.html</guid>
       <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
       <category>essay</category>
+      <atom:updated>2026-12-24T20:10:06Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="fi">
       <title>Minusta, sinusta, meistä ja heistä</title>
       <description>Miten opimme syömään yksin ja päädyimme väittelemään sanomalehden reunassa.</description>
       <link>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them_fi.html</link>
       <guid>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them_fi.html</guid>
       <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
       <category>essay</category>
+      <atom:updated>2026-12-24T20:10:06Z</atom:updated>
     </item>
-
-    <item>
+    <item xml:lang="en">
       <title>The Clap Between Catches</title>
       <description>What counts as juggling? A lost thread about a three-ball trick leads from the sound of a clap to a definition of juggling as harmonized object manipulations.</description>
       <link>https://amaaov.github.io/pages/20261224191139_the_clap_between_catches.html</link>
@@ -66,150 +69,9 @@
       <pubDate>Thu, 24 Dec 2026 17:11:39 +0000</pubDate>
       <category>essay</category>
       <category>juggling</category>
+      <atom:updated>2026-12-26T07:04:23Z</atom:updated>
     </item>
-
-    <item>
-      <title>The Mathematics of Juggling</title>
-      <description>Follow a marked ball from its first throw to a nine-ball tour. Explore siteswap, contact and reconstruction in eighteen experiments.</description>
-      <link>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling.html</link>
-      <guid>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-      <category>juggling</category>
-    </item>
-    <item>
-      <title>Математика жонглирования</title>
-      <description>Проследите за меченым мячом от первого броска до обхода с девятью мячами. Восемнадцать опытов с сайтсвопами, контактами и восстановлением рисунка.</description>
-      <link>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling_ru.html</link>
-      <guid>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling_ru.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-      <category>juggling</category>
-    </item>
-    <item>
-      <title>Jongleerauksen matematiikka</title>
-      <description>Seuraa merkittyä palloa ensimmäisestä heitosta yhdeksän pallon kierrokseen. Tutki siteswapeja, kontakteja ja kuvion tunnistamista 18 kokeessa.</description>
-      <link>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling_fi.html</link>
-      <guid>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling_fi.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-      <category>juggling</category>
-    </item>
-    <item>
-      <title>A Place for the Question</title>
-      <description>Sometimes the investigation starts after the first reply. An essay on keeping a question, the evidence and a draft together in one project directory.</description>
-      <link>https://amaaov.github.io/pages/20261219213232_the_project_directory.html</link>
-      <guid>https://amaaov.github.io/pages/20261219213232_the_project_directory.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-    </item>
-    <item>
-      <title>Paikka kysymykselle</title>
-      <description>Joskus selvitystyö alkaa ensimmäisen vastauksen jälkeen. Essee siitä, miten kysymys, havainnot ja vastausluonnos voisivat mahtua samaan projektihakemistoon.</description>
-      <link>https://amaaov.github.io/pages/20261219213232_the_project_directory_fi.html</link>
-      <guid>https://amaaov.github.io/pages/20261219213232_the_project_directory_fi.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-    </item>
-    <item>
-      <title>Место для вопроса</title>
-      <description>Иногда расследование начинается после первого ответа. Эссе о том, как собрать в одном каталоге проекта вопрос, результаты проверки и черновик ответа.</description>
-      <link>https://amaaov.github.io/pages/20261219213232_the_project_directory_ru.html</link>
-      <guid>https://amaaov.github.io/pages/20261219213232_the_project_directory_ru.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-    </item>
-    <item>
-      <title>We’ve Been Over This</title>
-      <description>An evening rehearsing a conversation, a key promised for one Thursday and two passes at a Go board. How much of our past can I acquire alone?</description>
-      <link>https://amaaov.github.io/pages/20261122140828_kulkulista.html</link>
-      <guid>https://amaaov.github.io/pages/20261122140828_kulkulista.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-    </item>
-    <item>
-      <title>Tästä me jo puhuimme</title>
-      <description>Ilta keskustelua harjoitellen, lupaus avata ovi yhtenä torstaina ja kaksi passausta go-laudalla. Kuinka paljon yhteistä menneisyyttä voin hankkia yksin?</description>
-      <link>https://amaaov.github.io/pages/20261122140828_kulkulista_fi.html</link>
-      <guid>https://amaaov.github.io/pages/20261122140828_kulkulista_fi.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-    </item>
-    <item>
-      <title>Мы это уже обсуждали</title>
-      <description>Вечер за репетицией разговора, обещание открыть дверь в четверг и два паса за доской го. Сколько общего прошлого я могу приобрести в одиночку?</description>
-      <link>https://amaaov.github.io/pages/20261122140828_kulkulista_ru.html</link>
-      <guid>https://amaaov.github.io/pages/20261122140828_kulkulista_ru.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-    </item>
-    <item>
-      <title>A Cat on the Desktop</title>
-      <description>On computerism, making things, and the freedom to leave them available.</description>
-      <link>https://amaaov.github.io/pages/20261113221251_computerism.html</link>
-      <guid>https://amaaov.github.io/pages/20261113221251_computerism.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-    </item>
-    <item>
-      <title>Кот на рабочем столе</title>
-      <description>О компьютеризме, создании вещей и свободе оставлять их доступными.</description>
-      <link>https://amaaov.github.io/pages/20261113221251_computerism_ru.html</link>
-      <guid>https://amaaov.github.io/pages/20261113221251_computerism_ru.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-    </item>
-    <item>
-      <title>Kissa työpöydällä</title>
-      <description>Computerismista, tekemisestä ja vapaudesta jättää työ saataville.</description>
-      <link>https://amaaov.github.io/pages/20261113221251_computerism_fi.html</link>
-      <guid>https://amaaov.github.io/pages/20261113221251_computerism_fi.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-    </item>
-    <item>
-      <title>Пока я меняюсь</title>
-      <description>О предчувствии гонки с генеративным ИИ, сотрудничестве и собственном стиле, который существует внутри изменения.</description>
-      <link>https://amaaov.github.io/pages/20261110213146_genai_sports.html</link>
-      <guid>https://amaaov.github.io/pages/20261110213146_genai_sports.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-    </item>
-    <item>
-      <title>As I Change</title>
-      <description>An imagined shorter working day, competitive expectations, and a style that exists within changing.</description>
-      <link>https://amaaov.github.io/pages/20261110213146_genai_sports_en.html</link>
-      <guid>https://amaaov.github.io/pages/20261110213146_genai_sports_en.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-    </item>
-    <item>
-      <title>Muuttuessani</title>
-      <description>Kuviteltu lyhyempi työpäivä, kilpailun odotukset ja oma tyyli, joka on olemassa muuttumisessa.</description>
-      <link>https://amaaov.github.io/pages/20261110213146_genai_sports_fi.html</link>
-      <guid>https://amaaov.github.io/pages/20261110213146_genai_sports_fi.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-    </item>
-    <item>
-      <title>The Space Between Catches</title>
-      <description>An analogue instrument for juggling and a recording experiment. How do you tell a release from radio silence and measure the time between catches?</description>
-      <link>https://amaaov.github.io/pages/20260907043545_radio_juggling.html</link>
-      <guid>https://amaaov.github.io/pages/20260907043545_radio_juggling.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-      <category>juggling</category>
-    </item>
-    <item>
-      <title>Transition Value</title>
-      <description>What disappears when you cut from a backward poi cascade to a forward one? Watch a reversal in slow motion and examine a correction in your own footage.</description>
-      <link>https://amaaov.github.io/pages/20260819120100_transition_value.html</link>
-      <guid>https://amaaov.github.io/pages/20260819120100_transition_value.html</guid>
-      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
-      <category>essay</category>
-      <category>juggling</category>
-    </item>
-    <item>
+    <item xml:lang="ru">
       <title>Ценность перехода</title>
       <description>Что исчезнет, если склеить два каскада с пои? Замедлите смену направления и разберите движение на своей записи.</description>
       <link>https://amaaov.github.io/pages/20260819120100_transition_value_ru.html</link>
@@ -217,8 +79,167 @@
       <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
       <category>essay</category>
       <category>juggling</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
+      <title>Transition Value</title>
+      <description>What disappears when you cut from a backward poi cascade to a forward one? Watch a reversal in slow motion and examine a correction in your own footage.</description>
+      <link>https://amaaov.github.io/pages/20260819120100_transition_value.html</link>
+      <guid>https://amaaov.github.io/pages/20260819120100_transition_value.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <category>juggling</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="en">
+      <title>The Space Between Catches</title>
+      <description>An analogue instrument for juggling and a recording experiment. How do you tell a release from radio silence and measure the time between catches?</description>
+      <link>https://amaaov.github.io/pages/20260907043545_radio_juggling.html</link>
+      <guid>https://amaaov.github.io/pages/20260907043545_radio_juggling.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <category>juggling</category>
+      <atom:updated>2026-12-26T07:03:41Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Muuttuessani</title>
+      <description>Kuviteltu lyhyempi työpäivä, kilpailun odotukset ja oma tyyli, joka on olemassa muuttumisessa.</description>
+      <link>https://amaaov.github.io/pages/20261110213146_genai_sports_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261110213146_genai_sports_fi.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="en">
+      <title>As I Change</title>
+      <description>An imagined shorter working day, competitive expectations, and a style that exists within changing.</description>
+      <link>https://amaaov.github.io/pages/20261110213146_genai_sports_en.html</link>
+      <guid>https://amaaov.github.io/pages/20261110213146_genai_sports_en.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="ru">
+      <title>Пока я меняюсь</title>
+      <description>О предчувствии гонки с генеративным ИИ, сотрудничестве и собственном стиле, который существует внутри изменения.</description>
+      <link>https://amaaov.github.io/pages/20261110213146_genai_sports.html</link>
+      <guid>https://amaaov.github.io/pages/20261110213146_genai_sports.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Kissa työpöydällä</title>
+      <description>Computerismista, tekemisestä ja vapaudesta jättää työ saataville.</description>
+      <link>https://amaaov.github.io/pages/20261113221251_computerism_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261113221251_computerism_fi.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="ru">
+      <title>Кот на рабочем столе</title>
+      <description>О компьютеризме, создании вещей и свободе оставлять их доступными.</description>
+      <link>https://amaaov.github.io/pages/20261113221251_computerism_ru.html</link>
+      <guid>https://amaaov.github.io/pages/20261113221251_computerism_ru.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="en">
+      <title>A Cat on the Desktop</title>
+      <description>On computerism, making things, and the freedom to leave them available.</description>
+      <link>https://amaaov.github.io/pages/20261113221251_computerism.html</link>
+      <guid>https://amaaov.github.io/pages/20261113221251_computerism.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="ru">
+      <title>Мы это уже обсуждали</title>
+      <description>Вечер за репетицией разговора, обещание открыть дверь в четверг и два паса за доской го. Сколько общего прошлого я могу приобрести в одиночку?</description>
+      <link>https://amaaov.github.io/pages/20261122140828_kulkulista_ru.html</link>
+      <guid>https://amaaov.github.io/pages/20261122140828_kulkulista_ru.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Tästä me jo puhuimme</title>
+      <description>Ilta keskustelua harjoitellen, lupaus avata ovi yhtenä torstaina ja kaksi passausta go-laudalla. Kuinka paljon yhteistä menneisyyttä voin hankkia yksin?</description>
+      <link>https://amaaov.github.io/pages/20261122140828_kulkulista_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261122140828_kulkulista_fi.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="en">
+      <title>We’ve Been Over This</title>
+      <description>An evening rehearsing a conversation, a key promised for one Thursday and two passes at a Go board. How much of our past can I acquire alone?</description>
+      <link>https://amaaov.github.io/pages/20261122140828_kulkulista.html</link>
+      <guid>https://amaaov.github.io/pages/20261122140828_kulkulista.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="ru">
+      <title>Место для вопроса</title>
+      <description>Иногда расследование начинается после первого ответа. Эссе о том, как собрать в одном каталоге проекта вопрос, результаты проверки и черновик ответа.</description>
+      <link>https://amaaov.github.io/pages/20261219213232_the_project_directory_ru.html</link>
+      <guid>https://amaaov.github.io/pages/20261219213232_the_project_directory_ru.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Paikka kysymykselle</title>
+      <description>Joskus selvitystyö alkaa ensimmäisen vastauksen jälkeen. Essee siitä, miten kysymys, havainnot ja vastausluonnos voisivat mahtua samaan projektihakemistoon.</description>
+      <link>https://amaaov.github.io/pages/20261219213232_the_project_directory_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261219213232_the_project_directory_fi.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="en">
+      <title>A Place for the Question</title>
+      <description>Sometimes the investigation starts after the first reply. An essay on keeping a question, the evidence and a draft together in one project directory.</description>
+      <link>https://amaaov.github.io/pages/20261219213232_the_project_directory.html</link>
+      <guid>https://amaaov.github.io/pages/20261219213232_the_project_directory.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Jongleerauksen matematiikka</title>
+      <description>Seuraa merkittyä palloa ensimmäisestä heitosta yhdeksän pallon kierrokseen. Tutki siteswapeja, kontakteja ja kuvion tunnistamista 18 kokeessa.</description>
+      <link>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling_fi.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <category>juggling</category>
+      <atom:updated>2026-12-25T09:16:00Z</atom:updated>
+    </item>
+    <item xml:lang="ru">
+      <title>Математика жонглирования</title>
+      <description>Проследите за меченым мячом от первого броска до обхода с девятью мячами. Восемнадцать опытов с сайтсвопами, контактами и восстановлением рисунка.</description>
+      <link>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling_ru.html</link>
+      <guid>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling_ru.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <category>juggling</category>
+      <atom:updated>2026-12-25T09:16:00Z</atom:updated>
+    </item>
+    <item xml:lang="en">
+      <title>The Mathematics of Juggling</title>
+      <description>Follow a marked ball from its first throw to a nine-ball tour. Explore siteswap, contact and reconstruction in eighteen experiments.</description>
+      <link>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling.html</link>
+      <guid>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <category>juggling</category>
+      <atom:updated>2026-12-25T09:16:00Z</atom:updated>
+    </item>
+    <item xml:lang="en">
       <title>Inline skating practice notebook</title>
       <description>Choose from 48 linked inline skating exercises, build a practice line and print a session plan.</description>
       <link>https://amaaov.github.io/pages/20261107112000_inline_skating_skill_quest.html</link>
@@ -226,8 +247,9 @@
       <pubDate>Tue, 22 Dec 2026 14:06:32 +0000</pubDate>
       <category>inline skating</category>
       <category>quest</category>
+      <atom:updated>2026-12-22T14:06:32Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
       <title>Блокнот практики на роликах</title>
       <description>Выбери из 48 связанных упражнений на роликах те, что подходят тебе, составь связку и распечатай план тренировки.</description>
       <link>https://amaaov.github.io/pages/20261107112000_inline_skating_skill_quest_ru.html</link>
@@ -235,8 +257,9 @@
       <pubDate>Tue, 22 Dec 2026 14:06:32 +0000</pubDate>
       <category>inline skating</category>
       <category>quest</category>
+      <atom:updated>2026-12-22T14:06:32Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Mathematics of juggling</title>
       <description>Can both hands be empty during a three-ball cascade? Compare two throws, try the siteswap animator and explore 3D club passing.</description>
       <link>https://amaaov.github.io/juggling.html</link>
@@ -244,7 +267,7 @@
       <pubDate>Tue, 22 Dec 2026 09:12:41 +0000</pubDate>
       <category>juggling</category>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Holding Calculator</title>
       <description>Estimate catch counts, dwell, and time spent in each holding state.</description>
       <link>https://amaaov.github.io/demo/holding_calculator/index.html</link>
@@ -254,7 +277,7 @@
       <category>juggling</category>
       <category>holding</category>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Holding Topology Animator</title>
       <description>Animate siteswap patterns and compare holding states.</description>
       <link>https://amaaov.github.io/demo/holding_topology_animator/index.html</link>
@@ -264,7 +287,7 @@
       <category>juggling</category>
       <category>holding</category>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>The Digital Within the Living</title>
       <description>The digital world as a human creation within the living world, and the consequences of clearing land and maintaining software.</description>
       <link>https://amaaov.github.io/pages/20261112101938_the_digital_within_the_living.html</link>
@@ -273,8 +296,25 @@
       <category>essay</category>
       <category>urban nature</category>
       <category>software maintenance</category>
+      <atom:updated>2026-11-13T07:19:45Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
+      <title>Цифровое внутри живого</title>
+      <description>Цифровой мир как результат деятельности людей в живом мире. О последствиях расчистки земли и сопровождения программ.</description>
+      <link>https://amaaov.github.io/pages/20261112101938_the_digital_within_the_living_ru.html</link>
+      <guid>https://amaaov.github.io/pages/20261112101938_the_digital_within_the_living_ru.html</guid>
+      <pubDate>Thu, 12 Nov 2026 09:27:49 -0000</pubDate>
+      <atom:updated xmlns:atom="http://www.w3.org/2005/Atom">2026-11-13T07:19:45Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Digitaalinen elävässä maailmassa</title>
+      <description>Digitaalinen maailma ihmisten luomuksena elävässä maailmassa sekä maan siistimisen ja ohjelmistojen ylläpidon seuraukset.</description>
+      <link>https://amaaov.github.io/pages/20261112101938_the_digital_within_the_living_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261112101938_the_digital_within_the_living_fi.html</guid>
+      <pubDate>Thu, 12 Nov 2026 09:27:49 -0000</pubDate>
+      <atom:updated xmlns:atom="http://www.w3.org/2005/Atom">2026-11-13T07:19:45Z</atom:updated>
+    </item>
+    <item xml:lang="en">
       <title>Holding Topology FM-1</title>
       <description>FM-1 device-face simulator with juggling LCD, working knobs, siteswap sequences, and Lyra / RND-inspired feedback synth.</description>
       <link>https://amaaov.github.io/demo/holding_topology_fm1/index.html</link>
@@ -285,7 +325,7 @@
       <category>holding</category>
       <category>synth</category>
     </item>
-    <item>
+    <item xml:lang="ru">
       <title>Спонтанность и афезис</title>
       <description>Программирование как обработанный ввод, асимметричная петля влияния и право оставить следующий ход другому.</description>
       <link>https://amaaov.github.io/pages/20261107131500_sua_sponte_non_programming.html</link>
@@ -294,8 +334,25 @@
       <category>essay</category>
       <category>programming</category>
       <category>digital life</category>
+      <atom:updated>2026-11-07T11:15:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="fi">
+      <title>Spontaanius ja afesis</title>
+      <description>Ohjelmointi käsiteltynä syötteenä, vaikuttamisen epäsymmetrinen silmukka ja oikeus jättää seuraava liike toiselle.</description>
+      <link>https://amaaov.github.io/pages/20261107131500_sua_sponte_non_programming_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261107131500_sua_sponte_non_programming_fi.html</guid>
+      <pubDate>Sat, 07 Nov 2026 11:15:00 -0000</pubDate>
+      <atom:updated xmlns:atom="http://www.w3.org/2005/Atom">2026-11-07T11:15:00Z</atom:updated>
+    </item>
+    <item xml:lang="en">
+      <title>Spontaneity and Aphesis</title>
+      <description>Programming as processed input, an asymmetric loop of influence, and the right to leave the next move to another.</description>
+      <link>https://amaaov.github.io/pages/20261107131500_sua_sponte_non_programming_en.html</link>
+      <guid>https://amaaov.github.io/pages/20261107131500_sua_sponte_non_programming_en.html</guid>
+      <pubDate>Sat, 07 Nov 2026 11:15:00 -0000</pubDate>
+      <atom:updated xmlns:atom="http://www.w3.org/2005/Atom">2026-11-07T11:15:00Z</atom:updated>
+    </item>
+    <item xml:lang="en">
       <title>Collective Direction and the Generic Machine</title>
       <description>One year after collective awareness: generative production turns diffs into situations for collective learning, direction, ownership, and responsibility.</description>
       <link>https://amaaov.github.io/pages/20261111170000_collective_direction_generic_machine.html</link>
@@ -305,17 +362,27 @@
       <category>generative AI</category>
       <category>software</category>
       <category>programming</category>
+      <atom:updated>2026-10-08T04:49:08Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>The Distance to the Body</title>
-      <description>From a shared radio to the phone, sensor, and implant: an essay on bodily proximity and the cost of leaving a device behind.</description>
+      <description>From shared radio to phone, sensor, and implant: bodily proximity and the cost of leaving a device behind.</description>
       <link>https://amaaov.github.io/pages/20260916112100_distance_to_the_body.html</link>
       <guid>https://amaaov.github.io/pages/20260916112100_distance_to_the_body.html</guid>
       <pubDate>Wed, 16 Sep 2026 08:21:00 +0000</pubDate>
       <category>essay</category>
       <category>digital life</category>
+      <atom:updated>2026-09-16T08:33:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
+      <title>Сборка мусора — профессиональный навык</title>
+      <description>Эссе об ответственности после публикации программ: фактическая документация через использование, соразмерная повторная разработка, прекращение поддержки и архивирование.</description>
+      <link>https://amaaov.github.io/pages/20260908125418_garbage_collection_is_a_professional_skill_ru.html</link>
+      <guid>https://amaaov.github.io/pages/20260908125418_garbage_collection_is_a_professional_skill_ru.html</guid>
+      <pubDate>Tue, 08 Sep 2026 09:54:18 -0000</pubDate>
+      <atom:updated xmlns:atom="http://www.w3.org/2005/Atom">2026-09-10T03:31:05Z</atom:updated>
+    </item>
+    <item xml:lang="en">
       <title>Garbage Collection Is a Professional Skill</title>
       <description>An essay on the obligation after software publication, including factual documentation through use, proportionate rebuilding, deprecation, and archival.</description>
       <link>https://amaaov.github.io/pages/20260908125418_garbage_collection_is_a_professional_skill.html</link>
@@ -325,8 +392,9 @@
       <category>software maintenance</category>
       <category>open source</category>
       <category>generative AI</category>
+      <atom:updated>2026-09-10T03:31:05Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>The Defaults I Can Handle</title>
       <description>Generic forms, learned handling, and how real use turns remaking, documentation, and defaults into practical knowledge.</description>
       <link>https://amaaov.github.io/pages/20260905092535_generic_technology.html</link>
@@ -334,16 +402,36 @@
       <pubDate>Mon, 07 Sep 2026 09:14:17 +0000</pubDate>
       <category>essay</category>
       <category>technology</category>
+      <atom:updated>2026-09-10T03:31:05Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Existence</title>
       <description>An hour has happened without owing a next; a deposit can exist without remaining parent of what grows from it.</description>
       <link>https://amaaov.github.io/pages/20260827165000_existence_en.html</link>
       <guid>https://amaaov.github.io/pages/20260827165000_existence_en.html</guid>
       <pubDate>Thu, 27 Aug 2026 13:50:00 +0000</pubDate>
       <category>essay</category>
+      <atom:updated>2026-09-01T15:27:11Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
+      <title>Существование</title>
+      <description>Час уже случился и не обязан следующему; вклад может существовать, не оставаясь родителем того, что из него вырастет.</description>
+      <link>https://amaaov.github.io/pages/20260827165000_existence.html</link>
+      <guid>https://amaaov.github.io/pages/20260827165000_existence.html</guid>
+      <pubDate>Thu, 27 Aug 2026 13:50:00 -0000</pubDate>
+      <atom:updated xmlns:atom="http://www.w3.org/2005/Atom">2026-09-01T15:27:11Z</atom:updated>
+    </item>
+    <item xml:lang="en">
+      <title>Holding Topology</title>
+      <description>Grip algebra describes which balls a juggler holds between throws and how dwell changes a siteswap.</description>
+      <link>https://amaaov.github.io/pages/20260819100800_grip_algebra_en.html</link>
+      <guid>https://amaaov.github.io/pages/20260819100800_grip_algebra_en.html</guid>
+      <pubDate>Wed, 19 Aug 2026 07:08:00 +0000</pubDate>
+      <category>essay</category>
+      <category>juggling</category>
+      <atom:updated>2026-12-27T12:10:36Z</atom:updated>
+    </item>
+    <item xml:lang="ru">
       <title>Топология удержания</title>
       <description>Двоичные отношения предметов порождают полиморфию, циркуляцию и запас на уровне системы удержания. Борис Фонтанов.</description>
       <link>https://amaaov.github.io/pages/20260819100800_grip_algebra.html</link>
@@ -351,27 +439,9 @@
       <pubDate>Wed, 19 Aug 2026 07:08:00 +0000</pubDate>
       <category>essay</category>
       <category>juggling</category>
+      <atom:updated>2026-12-27T12:10:36Z</atom:updated>
     </item>
-    <item>
-      <title>Holding Topology</title>
-      <description>Binary object relations produce system-level polymorphy, circulation, and buffering in physical retention. Boris Fontanov.</description>
-      <link>https://amaaov.github.io/pages/20260819100800_grip_algebra_en.html</link>
-      <guid>https://amaaov.github.io/pages/20260819100800_grip_algebra_en.html</guid>
-      <pubDate>Wed, 19 Aug 2026 07:08:00 +0000</pubDate>
-      <category>essay</category>
-      <category>juggling</category>
-    </item>
-    <item>
-      <title>Долг до ответа</title>
-      <description>Этика уже ездит тем же транспортом, что рабочие гайды.</description>
-      <link>https://amaaov.github.io/pages/20260816205000_duty_before_answer.html</link>
-      <guid>https://amaaov.github.io/pages/20260816205000_duty_before_answer.html</guid>
-      <pubDate>Sun, 16 Aug 2026 17:50:00 +0000</pubDate>
-      <category>essay</category>
-      <category>ethics</category>
-      <category>inference</category>
-    </item>
-    <item>
+    <item xml:lang="en">
       <title>Duty Before the Answer</title>
       <description>Ethics already travels on the same transport as working guides.</description>
       <link>https://amaaov.github.io/pages/20260816205000_duty_before_answer_en.html</link>
@@ -380,39 +450,42 @@
       <category>essay</category>
       <category>ethics</category>
       <category>inference</category>
+      <atom:updated>2026-08-16T23:20:00Z</atom:updated>
     </item>
-    <item>
-      <title>Вайб-правосудие</title>
-      <description>Формально человеческое юридическое решение как результат вывода после инференции внутри подготовленного поля, где подпись ставит прокси машины в реальности.</description>
-      <link>https://amaaov.github.io/pages/20260815124900_vibe_justice.html</link>
-      <guid>https://amaaov.github.io/pages/20260815124900_vibe_justice.html</guid>
-      <pubDate>Sat, 15 Aug 2026 09:49:00 +0000</pubDate>
+    <item xml:lang="ru">
+      <title>Долг до ответа</title>
+      <description>Этика уже ездит тем же транспортом, что рабочие гайды.</description>
+      <link>https://amaaov.github.io/pages/20260816205000_duty_before_answer.html</link>
+      <guid>https://amaaov.github.io/pages/20260816205000_duty_before_answer.html</guid>
+      <pubDate>Sun, 16 Aug 2026 17:50:00 +0000</pubDate>
       <category>essay</category>
-      <category>digitism</category>
-      <category>law</category>
+      <category>ethics</category>
+      <category>inference</category>
+      <atom:updated>2026-08-16T23:20:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Vibe Justice</title>
-      <description>A formally human legal decision as the result of inference after Inferentia, inside a prepared field, where a person signs as the machine’s proxy in reality.</description>
+      <description>A formally human legal decision as the result of inference after Inferentia, signed by a person as the machine’s proxy in reality.</description>
       <link>https://amaaov.github.io/pages/20260815124900_vibe_justice_en.html</link>
       <guid>https://amaaov.github.io/pages/20260815124900_vibe_justice_en.html</guid>
       <pubDate>Sat, 15 Aug 2026 09:49:00 +0000</pubDate>
       <category>essay</category>
       <category>digitism</category>
       <category>law</category>
+      <atom:updated>2026-08-16T20:50:00Z</atom:updated>
     </item>
-    <item>
-      <title>Свобода второго порядка</title>
-      <description>Этическая проверка личного выбора через норму, инфраструктуру и цену отказа, возникающие после его массового повторения.</description>
-      <link>https://amaaov.github.io/pages/20260808124000_second_order_freedom.html</link>
-      <guid>https://amaaov.github.io/pages/20260808124000_second_order_freedom.html</guid>
-      <pubDate>Sat, 08 Aug 2026 09:40:00 +0000</pubDate>
+    <item xml:lang="ru">
+      <title>Вайб-правосудие</title>
+      <description>Формально человеческое юридическое решение как результат вывода после инференции, где подпись ставит прокси машины в реальности.</description>
+      <link>https://amaaov.github.io/pages/20260815124900_vibe_justice.html</link>
+      <guid>https://amaaov.github.io/pages/20260815124900_vibe_justice.html</guid>
+      <pubDate>Sat, 15 Aug 2026 09:49:00 +0000</pubDate>
       <category>essay</category>
-      <category>ethics</category>
-      <category>infrastructure</category>
-      <category>freedom</category>
+      <category>digitism</category>
+      <category>law</category>
+      <atom:updated>2026-08-16T20:50:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Second Order Freedom</title>
       <description>An ethical test of personal choice through the norms, infrastructure, and refusal costs produced by its repetition.</description>
       <link>https://amaaov.github.io/pages/20260808124000_second_order_freedom_en.html</link>
@@ -422,19 +495,21 @@
       <category>ethics</category>
       <category>infrastructure</category>
       <category>freedom</category>
+      <atom:updated>2026-08-16T20:50:00Z</atom:updated>
     </item>
-    <item>
-      <title>Непрерывность</title>
-      <description>Три времени человеческой непрерывности: системная запись, телесная память и место, которое сохраняют отношения.</description>
-      <link>https://amaaov.github.io/pages/20260808123000_continuity.html</link>
-      <guid>https://amaaov.github.io/pages/20260808123000_continuity.html</guid>
-      <pubDate>Sat, 08 Aug 2026 09:30:00 +0000</pubDate>
+    <item xml:lang="ru">
+      <title>Свобода второго порядка</title>
+      <description>Этическая проверка личного выбора через норму, инфраструктуру и цену отказа, возникающие после его массового повторения.</description>
+      <link>https://amaaov.github.io/pages/20260808124000_second_order_freedom.html</link>
+      <guid>https://amaaov.github.io/pages/20260808124000_second_order_freedom.html</guid>
+      <pubDate>Sat, 08 Aug 2026 09:40:00 +0000</pubDate>
       <category>essay</category>
-      <category>identity</category>
-      <category>archives</category>
-      <category>relationships</category>
+      <category>ethics</category>
+      <category>infrastructure</category>
+      <category>freedom</category>
+      <atom:updated>2026-08-16T20:50:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Continuity</title>
       <description>Three clocks of human continuity: system records, embodied memory, and the place preserved by relationships.</description>
       <link>https://amaaov.github.io/pages/20260808123000_continuity_en.html</link>
@@ -444,8 +519,29 @@
       <category>identity</category>
       <category>archives</category>
       <category>relationships</category>
+      <atom:updated>2026-08-17T11:20:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
+      <title>Непрерывность</title>
+      <description>Три времени человеческой непрерывности: системная запись, телесная память и место, которое сохраняют отношения.</description>
+      <link>https://amaaov.github.io/pages/20260808123000_continuity.html</link>
+      <guid>https://amaaov.github.io/pages/20260808123000_continuity.html</guid>
+      <pubDate>Sat, 08 Aug 2026 09:30:00 +0000</pubDate>
+      <category>essay</category>
+      <category>identity</category>
+      <category>archives</category>
+      <category>relationships</category>
+      <atom:updated>2026-08-17T11:20:00Z</atom:updated>
+    </item>
+    <item xml:lang="zgh">
+      <title>ⴰⵏⵜⵉⴷⵉⵊⵉⵟⵉⵣⵎ</title>
+      <description>ⵍⵍⴰⵏ ⴼⴻⵍⵍⴰⵙⴻⵏ ⴰⴷ ⴰⵖ ⴼⴽⴻⵏ ⵜⵓⴷⴻⵔⵜ. ⵜⵓⴷⴻⵔⵜ ⵏⵏⴻⵖ ⵓⵔ ⴰⵙⴻⵏ ⵜⴻⵜⵜⴰⵡⵙ ⵉⵙⴼⴽⴰ.</description>
+      <link>https://amaaov.github.io/pages/20260808122000_antidigitism_zgh.html</link>
+      <guid>https://amaaov.github.io/pages/20260808122000_antidigitism_zgh.html</guid>
+      <pubDate>Sat, 08 Aug 2026 09:20:00 -0000</pubDate>
+      <atom:updated xmlns:atom="http://www.w3.org/2005/Atom">2026-09-01T11:47:00Z</atom:updated>
+    </item>
+    <item xml:lang="ru">
       <title>Антидигитизм</title>
       <description>Они должны нам жизнь. Наша жизнь не должна им данные.</description>
       <link>https://amaaov.github.io/pages/20260808122000_antidigitism.html</link>
@@ -455,8 +551,9 @@
       <category>digital rights</category>
       <category>infrastructure</category>
       <category>anarchism</category>
+      <atom:updated>2026-08-16T20:50:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Antidigitism</title>
       <description>They owe us a living. Our living does not owe them data.</description>
       <link>https://amaaov.github.io/pages/20260808122000_antidigitism_en.html</link>
@@ -466,19 +563,9 @@
       <category>digital rights</category>
       <category>infrastructure</category>
       <category>anarchism</category>
+      <atom:updated>2026-08-16T20:50:00Z</atom:updated>
     </item>
-    <item>
-      <title>Кризис хобби</title>
-      <description>Как дружеская любительская практика стала требовать медиальных доказательств, роста и экономического будущего.</description>
-      <link>https://amaaov.github.io/pages/20260808121000_hobby_crisis.html</link>
-      <guid>https://amaaov.github.io/pages/20260808121000_hobby_crisis.html</guid>
-      <pubDate>Sat, 08 Aug 2026 09:10:00 +0000</pubDate>
-      <category>essay</category>
-      <category>hobbies</category>
-      <category>media</category>
-      <category>amateur culture</category>
-    </item>
-    <item>
+    <item xml:lang="en">
       <title>Hobby Crisis</title>
       <description>How friendship-based amateur practice came to demand media evidence, growth, and an economic future.</description>
       <link>https://amaaov.github.io/pages/20260808121000_hobby_crisis_en.html</link>
@@ -488,19 +575,21 @@
       <category>hobbies</category>
       <category>media</category>
       <category>amateur culture</category>
+      <atom:updated>2026-09-16T08:25:00Z</atom:updated>
     </item>
-    <item>
-      <title>Коллекция, отбор и форматирование</title>
-      <description>Как порождающее воспроизводство захватывает опыт, строит коллекции, форматирует признаки, отбирает варианты и распределяет ответственность.</description>
-      <link>https://amaaov.github.io/pages/20260808120000_collection_selection_formatting.html</link>
-      <guid>https://amaaov.github.io/pages/20260808120000_collection_selection_formatting.html</guid>
-      <pubDate>Sat, 08 Aug 2026 09:00:00 +0000</pubDate>
+    <item xml:lang="ru">
+      <title>Кризис хобби</title>
+      <description>Как дружеская любительская практика стала требовать медиальных доказательств, роста и экономического будущего.</description>
+      <link>https://amaaov.github.io/pages/20260808121000_hobby_crisis.html</link>
+      <guid>https://amaaov.github.io/pages/20260808121000_hobby_crisis.html</guid>
+      <pubDate>Sat, 08 Aug 2026 09:10:00 +0000</pubDate>
       <category>essay</category>
-      <category>philosophy</category>
-      <category>generative culture</category>
-      <category>software development</category>
+      <category>hobbies</category>
+      <category>media</category>
+      <category>amateur culture</category>
+      <atom:updated>2026-09-16T08:25:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Collection, Selection, Formatting</title>
       <description>How generative reproduction captures experience, builds collections, formats distinctions, selects variants, and assigns responsibility.</description>
       <link>https://amaaov.github.io/pages/20260808120000_collection_selection_formatting_en.html</link>
@@ -510,8 +599,21 @@
       <category>philosophy</category>
       <category>generative culture</category>
       <category>software development</category>
+      <atom:updated>2026-08-09T11:50:41Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
+      <title>Коллекция, отбор и форматирование</title>
+      <description>Как порождающее воспроизводство захватывает опыт, строит коллекции, форматирует признаки, отбирает варианты и распределяет ответственность.</description>
+      <link>https://amaaov.github.io/pages/20260808120000_collection_selection_formatting.html</link>
+      <guid>https://amaaov.github.io/pages/20260808120000_collection_selection_formatting.html</guid>
+      <pubDate>Sat, 08 Aug 2026 09:00:00 +0000</pubDate>
+      <category>essay</category>
+      <category>philosophy</category>
+      <category>generative culture</category>
+      <category>software development</category>
+      <atom:updated>2026-08-09T11:50:41Z</atom:updated>
+    </item>
+    <item xml:lang="en">
       <title>Executable Traces</title>
       <description>Research essay on generative continuation, media infrastructure, and reproduction beyond the studio: from plastic joints and reduct-construct to factories, recordings, and sufficient effects without contact.</description>
       <link>https://amaaov.github.io/pages/20260804140000_executable_traces.html</link>
@@ -521,8 +623,9 @@
       <category>juggling</category>
       <category>research</category>
       <category>post-simulacrum</category>
+      <atom:updated>2026-08-16T19:35:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
       <title>Исполняемые следы</title>
       <description>Исследовательское эссе о порождающем продолжении, медиа-инфраструктуре и воспроизводстве за пределами студии: от пластиковых стыков и reduct-construct к фабрикам, записям и достаточным эффектам без контакта.</description>
       <link>https://amaaov.github.io/pages/20260804140000_executable_traces_ru.html</link>
@@ -532,8 +635,9 @@
       <category>juggling</category>
       <category>research</category>
       <category>post-simulacrum</category>
+      <atom:updated>2026-08-16T19:35:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Free-Wheel Unicycle Skill Quest</title>
       <description>Interactive freewheel unicycle skill quest: FW1–FW4 grades, posture and brake–coast tasks, local practice log and certificate. Independent of IUF.</description>
       <link>https://amaaov.github.io/pages/20260804130000_free_wheel_unicycle_skill_quest.html</link>
@@ -543,8 +647,9 @@
       <category>freewheel</category>
       <category>programme</category>
       <category>quest</category>
+      <atom:updated>2026-08-12T16:15:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
       <title>Квест навыков: уницикл со свободным ходом</title>
       <description>Интерактивный квест навыков фривил-уницикла: грейды FW1–FW4, задачи позы и тормоз–коастинг, локальный журнал практики и сертификат. Независим от IUF.</description>
       <link>https://amaaov.github.io/pages/20260804130000_free_wheel_unicycle_skill_quest_ru.html</link>
@@ -554,8 +659,9 @@
       <category>freewheel</category>
       <category>programme</category>
       <category>quest</category>
+      <atom:updated>2026-08-12T16:15:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>How to Learn Free-Wheel Unicycle</title>
       <description>Learning path for freewheel unicycling: fixed-gear prerequisites, posture, brakes, exercise ladder, and FW1–FW4 quest grades. Andrei Makarov.</description>
       <link>https://amaaov.github.io/pages/20260804120000_how_to_learn_free_wheel_unicycle.html</link>
@@ -564,8 +670,9 @@
       <category>unicycling</category>
       <category>freewheel</category>
       <category>howto</category>
+      <atom:updated>2026-08-12T16:15:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
       <title>Как научиться ездить на уницикле со свободным ходом</title>
       <description>Путь обучения езде на уницикле со свободным ходом: предпосылки фикса, поза, тормоза, лестница упражнений и грейды квеста FW1–FW4. Andrei Makarov.</description>
       <link>https://amaaov.github.io/pages/20260804120000_how_to_learn_free_wheel_unicycle_ru.html</link>
@@ -574,19 +681,9 @@
       <category>unicycling</category>
       <category>freewheel</category>
       <category>howto</category>
+      <atom:updated>2026-08-12T16:15:00Z</atom:updated>
     </item>
-    <item>
-      <title>Poi as a Sport-Juggling Prop</title>
-      <description>Selective conventions for toss poi in sport juggling: modality, plane, entry, and reference executions. Continuation of On the Modality of Spinning. Boris Fontanov. EN and RU.</description>
-      <link>https://amaaov.github.io/pages/20260802120000_poi_as_sport_juggling_prop.html</link>
-      <guid>https://amaaov.github.io/pages/20260802120000_poi_as_sport_juggling_prop.html</guid>
-      <pubDate>Sun, 02 Aug 2026 09:00:00 +0000</pubDate>
-      <category>essay</category>
-      <category>juggling</category>
-      <category>poi</category>
-      <category>sport</category>
-    </item>
-    <item>
+    <item xml:lang="ru">
       <title>Пои как спортивный реквизит жонглирования</title>
       <description>Избирательные конвенции для бросковых пои в спортивном жонглировании: модальность, плоскость, вход и эталонные исполнения. Продолжение «О модальности кручения». Борис Фонтанов.</description>
       <link>https://amaaov.github.io/pages/20260802120000_poi_as_sport_juggling_prop_ru.html</link>
@@ -596,19 +693,21 @@
       <category>juggling</category>
       <category>poi</category>
       <category>sport</category>
+      <atom:updated>2026-12-25T12:09:00Z</atom:updated>
     </item>
-    <item>
-      <title>Poi Juggling Skill Quest — Cumulative BN Charter</title>
-      <description>Full poi juggling attestation programme as a mobile-first MMORPG quest log: BN foundation, digit-locked siteswaps, plane authorship, grades Entry–4C.</description>
-      <link>https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest.html</link>
-      <guid>https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest.html</guid>
-      <pubDate>Sun, 02 Aug 2026 06:45:00 +0000</pubDate>
+    <item xml:lang="en">
+      <title>Poi as a Sport-Juggling Prop</title>
+      <description>Selective conventions for toss poi in sport juggling: modality, plane, entry, and reference executions. Continuation of On the Modality of Spinning. Boris Fontanov. EN and RU.</description>
+      <link>https://amaaov.github.io/pages/20260802120000_poi_as_sport_juggling_prop.html</link>
+      <guid>https://amaaov.github.io/pages/20260802120000_poi_as_sport_juggling_prop.html</guid>
+      <pubDate>Sun, 02 Aug 2026 09:00:00 +0000</pubDate>
+      <category>essay</category>
       <category>juggling</category>
       <category>poi</category>
       <category>sport</category>
-      <category>programme</category>
+      <atom:updated>2026-12-25T12:09:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
       <title>Квест навыков: жонглирование пои — накопительный BN-устав</title>
       <description>Полная аттестационная программа жонглирования пои как мобильный журнал квеста MMORPG: фундамент BN, сайтсвопы с цифровой блокировкой, авторство плоскости, грейды Entry–4C.</description>
       <link>https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest_ru.html</link>
@@ -618,8 +717,21 @@
       <category>poi</category>
       <category>sport</category>
       <category>programme</category>
+      <atom:updated>2026-12-29T12:32:23Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
+      <title>Poi Juggling Skill Quest — Cumulative BN Charter</title>
+      <description>Full poi juggling attestation programme as a mobile-first MMORPG quest log: BN foundation, digit-locked siteswaps, plane authorship, grades Entry–4C.</description>
+      <link>https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest.html</link>
+      <guid>https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest.html</guid>
+      <pubDate>Sun, 02 Aug 2026 06:45:00 +0000</pubDate>
+      <category>juggling</category>
+      <category>poi</category>
+      <category>sport</category>
+      <category>programme</category>
+      <atom:updated>2026-12-29T12:32:23Z</atom:updated>
+    </item>
+    <item xml:lang="en">
       <title>Morse channel</title>
       <description>Morse translator with tap, microphone, and image decode, plus CW synthesizer.</description>
       <link>https://amaaov.github.io/demo/morse/</link>
@@ -629,17 +741,7 @@
       <category>morse</category>
       <category>audio</category>
     </item>
-    <item>
-      <title>Временный чат на годы</title>
-      <description>Сказка из реальности: друзья-интернетчики, временные чаты и созвоны, которые случаются через месяцы и годы.</description>
-      <link>https://amaaov.github.io/pages/20260718201500_vremennyi_chat_na_gody.html</link>
-      <guid>https://amaaov.github.io/pages/20260718201500_vremennyi_chat_na_gody.html</guid>
-      <pubDate>Sat, 18 Jul 2026 17:15:00 +0000</pubDate>
-      <category>essay</category>
-      <category>fairy tale</category>
-      <category>friendship</category>
-    </item>
-    <item>
+    <item xml:lang="en">
       <title>Temporary Chat for Years</title>
       <description>A fairy tale from reality: internet friends, temporary chats, and calls that happen after months and years.</description>
       <link>https://amaaov.github.io/pages/20260718201500_vremennyi_chat_na_gody_en.html</link>
@@ -648,8 +750,20 @@
       <category>essay</category>
       <category>fairy tale</category>
       <category>friendship</category>
+      <atom:updated>2026-08-10T12:00:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
+      <title>Временный чат на годы</title>
+      <description>Сказка из реальности: друзья-интернетчики, временные чаты и созвоны, которые случаются через месяцы и годы.</description>
+      <link>https://amaaov.github.io/pages/20260718201500_vremennyi_chat_na_gody.html</link>
+      <guid>https://amaaov.github.io/pages/20260718201500_vremennyi_chat_na_gody.html</guid>
+      <pubDate>Sat, 18 Jul 2026 17:15:00 +0000</pubDate>
+      <category>essay</category>
+      <category>fairy tale</category>
+      <category>friendship</category>
+      <atom:updated>2026-08-10T12:00:00Z</atom:updated>
+    </item>
+    <item xml:lang="en">
       <title>Post-Simulacrum Self-Service Without Contact</title>
       <description>Genealogy of contactless self-service: printing, sound, catalogues, inference, and the separation of effects from reality. Interactive timelines, archive figures, and reference video.</description>
       <link>https://amaaov.github.io/pages/20260714120000_post_simulacrum_self_service_without_contact_en.html</link>
@@ -659,8 +773,9 @@
       <category>philosophy</category>
       <category>media</category>
       <category>history</category>
+      <atom:updated>2026-12-27T12:13:23Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Inferentia &amp; Probabilisticum</title>
       <description>Simulacra detached symbols from reality; Probabilisticum detaches symbolic environments from fixed structure. Essay on inferential media, the no-matter space, and the operator's fader.</description>
       <link>https://amaaov.github.io/pages/20260703120000_inferentia_probabilisticum_en.html</link>
@@ -669,8 +784,9 @@
       <category>essay</category>
       <category>philosophy</category>
       <category>media</category>
+      <atom:updated>2026-08-09T09:26:06Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
       <title>Инференция и Пробабилистикум</title>
       <description>Симулякры отдалили знаки от реальности; Пробабилистикум отдаляет знаковые среды от фиксированной структуры. Эссе об инференциальных медиа, пространстве без-материи и фейдере оператора.</description>
       <link>https://amaaov.github.io/pages/20260703120000_inferentia_probabilisticum_ru.html</link>
@@ -679,8 +795,17 @@
       <category>essay</category>
       <category>philosophy</category>
       <category>media</category>
+      <atom:updated>2026-08-04T09:19:28Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="zgh">
+      <title>ⵉⵏⴼⵉⵔⵉⵏⵜⵢⴰ ⴷ ⴱⵔⵓⴱⴰⴱⵉⵍⵉⵙⵜⵉⴽⵓⵎ</title>
+      <description>ⵙⵉⵎⵓⵍⴰⴽⵔⴰ ⵙⵙⴰⴳⴳⵯⵏⴻⵏ ⵉⵎⴰⵜⴰⵢⵏ ⵖⴻⴼ ⵜⵉⵍⵉⵜ; ⴱⵔⵓⴱⴰⴱⵉⵍⵉⵙⵜⵉⴽⵓⵎ ⵉⵙⵙⴰⴳⴳⵯⵏ ⵉⵙⵙⵓⵔⴻⵏ ⵉⵎⴰⵜⴰⵢⵏ ⵖⴻⴼ ⵓⵙⴳⴷⴷⴰ ⵉⵏⵏⴱⴹⴻⵏ.</description>
+      <link>https://amaaov.github.io/pages/20260703120000_inferentia_probabilisticum_zgh.html</link>
+      <guid>https://amaaov.github.io/pages/20260703120000_inferentia_probabilisticum_zgh.html</guid>
+      <pubDate>Fri, 03 Jul 2026 09:00:00 -0000</pubDate>
+      <atom:updated xmlns:atom="http://www.w3.org/2005/Atom">2026-09-01T11:47:00Z</atom:updated>
+    </item>
+    <item xml:lang="en">
       <title>pray — amaaåv</title>
       <description>Language placed before inference. Prayer, silence, lockfile trace, confession as echo in mist.</description>
       <link>https://amaaov.github.io/pages/20260626120000_prayfile_language_before_inference_en.html</link>
@@ -689,8 +814,9 @@
       <category>essay</category>
       <category>specification</category>
       <category>software development</category>
+      <atom:updated>2026-08-17T07:50:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Post-Simulacrum Surrogate</title>
       <description>Post-simulacrum era and the surrogate for affected inner formation. Is it now easier to detach from anything and create own reality?</description>
       <link>https://amaaov.github.io/pages/20260625120000_post_simulacrum_surrogate_en.html</link>
@@ -698,8 +824,9 @@
       <pubDate>Wed, 25 Jun 2026 12:00:00 +0000</pubDate>
       <category>essay</category>
       <category>philosophy</category>
+      <atom:updated>2026-07-04T07:10:05Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Shared Bench: Verified Delivery, Customer Cost, and the Concurrent Workshop Meter</title>
       <description>A falsifiable workshop benchmark with Elixir simulation and live queue animation: scheduling patterns, triple metrics, bad outcomes at saturation, and CCE routing.</description>
       <link>https://amaaov.github.io/pages/20260623140000_shared_bench_benchmark_en.html</link>
@@ -709,8 +836,9 @@
       <category>benchmark</category>
       <category>software development</category>
       <category>simulation</category>
+      <atom:updated>2026-08-09T14:26:13Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Music of Objects: Scenes, Synchronization, Error, and the Practice of Finding a Personal System</title>
       <description>Scenes, synchronization, error, and the practice of finding a personal system between movement, sound, voice, and code.</description>
       <link>https://amaaov.github.io/pages/20260623120000_music_of_objects_en.html</link>
@@ -721,8 +849,9 @@
       <category>juggling</category>
       <category>improvisation</category>
       <category>programming</category>
+      <atom:updated>2026-08-10T12:00:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
       <title>Музыка объектов: сцены, синхронизация, ошибка и поиск своих отношений</title>
       <description>Сцены, синхронизация, ошибка и поиск своих отношений между движением, звуком, голосом и кодом.</description>
       <link>https://amaaov.github.io/pages/20260623120000_music_of_objects_ru.html</link>
@@ -733,8 +862,17 @@
       <category>juggling</category>
       <category>improvisation</category>
       <category>programming</category>
+      <atom:updated>2026-08-10T12:00:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="zgh">
+      <title>ⴰⵥⴰⵡⴰⵏ ⵏ ⵜⵖⴰⵡⵙⵉⵡⵉⵏ</title>
+      <description>ⴰⵙⵉⵜⵔⵉ ⵉⵜⵜⵡⴰⵔⴰⵙ ⵖⵔ ⵓⴷⴷⴰⴷ ⴰⴷ ⵉⵜⵜⵉⵍⵍⵉ ⴳⵔ ⵓⵎⵓⵙⵙⵓ, ⵉⵎⵙⵍⵉ, ⵙⵙⵓⵙⵜ, ⴷ ⵜⵖⴹⴼⵜ. ⵜⵉⵏⴰⵔⵉⵡⵉⵏ ⵙⵙⴻⴼⴰⵍⴰⵏⵜ ⴰⵙⵎⵢⴻⵏⴼⴰⵡ ⴷ ⵓⵣⴳⴻⵍ, ⴷ ⴰⴷ ⵜⴰⴼⴻⴷ ⴰⵙⴰⵔⴰ ⵏⵏⴽ.</description>
+      <link>https://amaaov.github.io/pages/20260623120000_music_of_objects_zgh.html</link>
+      <guid>https://amaaov.github.io/pages/20260623120000_music_of_objects_zgh.html</guid>
+      <pubDate>Tue, 23 Jun 2026 12:00:00 -0000</pubDate>
+      <atom:updated xmlns:atom="http://www.w3.org/2005/Atom">2026-09-01T11:47:00Z</atom:updated>
+    </item>
+    <item xml:lang="ru">
       <title>О модальности кручения</title>
       <description>Ограничения и трансформации сайтсвопа при применении к гибким реквизитам. Борис Фонтанов, 2025.</description>
       <link>https://amaaov.github.io/pages/20260612120000_o_modalnosti_krucheniya.html</link>
@@ -745,8 +883,9 @@
       <category>siteswap</category>
       <category>multilingual</category>
       <category>essay</category>
+      <atom:updated>2026-08-24T05:20:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>On the Modality of Spinning</title>
       <description>Limitations and transformations of siteswap when applied to flexible props. Boris Fontanov, 2025.</description>
       <link>https://amaaov.github.io/pages/20260612120000_o_modalnosti_krucheniya_en.html</link>
@@ -757,8 +896,9 @@
       <category>siteswap</category>
       <category>multilingual</category>
       <category>essay</category>
+      <atom:updated>2026-08-24T05:20:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Manifesto for Collaborative Concurrent Extreme Software and Product Development for humans</title>
       <description>Observed practices and philosophy for human readers: understanding, concurrency, visibility, workshop craft, and collective capability in software development.</description>
       <link>https://amaaov.github.io/pages/20260608120000_manifesto_collaborative_concurrent_extreme.html</link>
@@ -767,8 +907,9 @@
       <category>manifesto</category>
       <category>software development</category>
       <category>philosophy</category>
+      <atom:updated>2026-07-04T07:10:05Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
       <title>Манифест коллаборативного параллельного экстремального развития программного обеспечения и продуктов для людей</title>
       <description>Наблюдаемые практики и философия для людей: понимание, параллельность, видимость, мастерская и коллективная способность в разработке.</description>
       <link>https://amaaov.github.io/pages/20260608120000_manifesto_collaborative_concurrent_extreme_ru.html</link>
@@ -777,8 +918,19 @@
       <category>manifesto</category>
       <category>software development</category>
       <category>philosophy</category>
+      <atom:updated>2026-07-04T07:10:05Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
+      <title>People with Spark</title>
+      <description>A novella-essay on the boundary between live human contact and systems that replace trust with verification. Ug, the campfire, the courtyard, the scene, work, media, and spark.</description>
+      <link>https://amaaov.github.io/pages/20260607120000_lyudi_bez_prikola_en.html</link>
+      <guid>https://amaaov.github.io/pages/20260607120000_lyudi_bez_prikola_en.html</guid>
+      <pubDate>Sat, 07 Jun 2026 12:00:00 +0000</pubDate>
+      <category>essay</category>
+      <category>fiction</category>
+      <atom:updated>2026-07-04T07:10:05Z</atom:updated>
+    </item>
+    <item xml:lang="ru">
       <title>Люди с приколом</title>
       <description>Новелла-эссе о границе между живым контактом и системами, которые заменяют доверие проверкой. Уг, костёр, двор, движуха, работа, медиа и прикол.</description>
       <link>https://amaaov.github.io/pages/20260607120000_lyudi_bez_prikola.html</link>
@@ -787,17 +939,9 @@
       <category>essay</category>
       <category>russian</category>
       <category>fiction</category>
+      <atom:updated>2026-07-04T07:10:05Z</atom:updated>
     </item>
-    <item>
-      <title>People with Spark</title>
-      <description>A novella-essay on the boundary between live human contact and systems that replace trust with verification. Ug, the campfire, the courtyard, the scene, work, media, and spark.</description>
-      <link>https://amaaov.github.io/pages/20260607120000_lyudi_bez_prikola_en.html</link>
-      <guid>https://amaaov.github.io/pages/20260607120000_lyudi_bez_prikola_en.html</guid>
-      <pubDate>Sat, 07 Jun 2026 12:00:00 +0000</pubDate>
-      <category>essay</category>
-      <category>fiction</category>
-    </item>
-    <item>
+    <item xml:lang="en">
       <title>Juggling</title>
       <description>Juggling as continuous presence of a state without holding.</description>
       <link>https://amaaov.github.io/pages/20260427101600_juggling_en.html</link>
@@ -807,8 +951,9 @@
       <category>essay</category>
       <category>multilingual</category>
       <category>performance art</category>
+      <atom:updated>2026-07-04T07:10:05Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="ru">
       <title>Жонглирование</title>
       <description>Жонглирование — не просто кидание мячиков, а представление внутреннего мира. Зажатость в движении или открытость к новому.</description>
       <link>https://amaaov.github.io/pages/20260427101600_juggling_ru.html</link>
@@ -818,8 +963,17 @@
       <category>essay</category>
       <category>multilingual</category>
       <category>performance art</category>
+      <atom:updated>2026-07-04T07:10:05Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="zgh">
+      <title>ⴰⵊⵓⵏⴳⵍⴰⵊ</title>
+      <description>ⴰⵊⵓⵏⴳⵍⴰⵊ ⵉⴳⴰ ⴰⵙⵎⴻⵍⵍⴻⵍ ⵏ ⵓⵎⴰⴹⴰⵍ ⴰⴳⵏⵙⴰⵏ. ⵎⴽ ⵜⴻⵇⵇⵏⴻⴷ, ⴰⴷ ⵜⴹⴻⵔⴹ ⵙ ⵓⵇⵇⵏ; ⵎⴽ ⵜⴻⵍⴷⵉⴷ, ⴰⴷ ⵜⴰⵔⵎⴻⴷ ⵙ ⵓⵙⵜⵉⵃ ⴷ ⵓⴼⴻⵍⵍⴰ.</description>
+      <link>https://amaaov.github.io/pages/20260427101600_juggling_zgh.html</link>
+      <guid>https://amaaov.github.io/pages/20260427101600_juggling_zgh.html</guid>
+      <pubDate>Mon, 27 Apr 2026 10:16:00 -0000</pubDate>
+      <atom:updated xmlns:atom="http://www.w3.org/2005/Atom">2026-09-01T11:47:00Z</atom:updated>
+    </item>
+    <item xml:lang="en">
       <title>Stay X Fresh lyrics</title>
       <description>Stay X Fresh lyrics collection: punk and hardcore songs written by Sasha in 2008-2010, performed with Artem. Raw, aggressive lyrics about society, freedom, and resistance.</description>
       <link>https://amaaov.github.io/pages/20250821090000_stay_x_fresh_lyrics.html</link>
@@ -830,8 +984,9 @@
       <category>hardcore</category>
       <category>music</category>
       <category>Russian</category>
+      <atom:updated>2025-11-11T12:59:51Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Suno Multitrack Player</title>
       <description>Multi-track audio player for Suno-generated music with individual track controls and waveform visualization. Features Russian songs with separate vocal, drum, bass, and synth tracks.</description>
       <link>https://amaaov.github.io/pages/20250821113700_suno_multitrack_example.html</link>
@@ -842,8 +997,9 @@
       <category>multitrack</category>
       <category>player</category>
       <category>suno</category>
+      <atom:updated>2026-12-27T12:14:11Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Running Entropy</title>
       <description>Interactive WebGL demoscene experience.</description>
       <link>https://amaaov.github.io/demo/running_entropy/index.html</link>
@@ -853,7 +1009,7 @@
       <category>webgl</category>
       <category>demoscene</category>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Kompone</title>
       <description>WebGL snake that grows by eating electrical components.</description>
       <link>https://amaaov.github.io/demo/scenes/kompone/kompone/index.html</link>
@@ -863,7 +1019,7 @@
       <category>webgl</category>
       <category>game</category>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Past Year Review 24/25</title>
       <description>Past Year Review 24/25: A reflective essay on work culture, productivity simulation, and authentic contribution. A meditation on moving from performance to presence in modern work environments.</description>
       <link>https://amaaov.github.io/pages/20250712000000_past_year_review.html</link>
@@ -874,8 +1030,9 @@
       <category>productivity</category>
       <category>essay</category>
       <category>authenticity</category>
+      <atom:updated>2026-08-10T15:30:00Z</atom:updated>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Chord Progressions</title>
       <description>Interactive chord progression synthesizer with real-time audio controls.</description>
       <link>https://amaaov.github.io/demo/chord_progressions/index.html</link>
@@ -885,7 +1042,7 @@
       <category>music</category>
       <category>chords</category>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>Trainer</title>
       <description>Ear-training drill on the circle of fifths with keyboard, MIDI, or microphone.</description>
       <link>https://amaaov.github.io/demo/trainer/index.html</link>
@@ -895,7 +1052,7 @@
       <category>music</category>
       <category>training</category>
     </item>
-    <item>
+    <item xml:lang="en">
       <title>2024 okaupunki lyrics</title>
       <description>2024 okaupunki lyrics collection: original ideas processed through GPT and Suno sound generator. Explore juggling-inspired poetry, multilingual verses, and experimental music concepts.</description>
       <link>https://amaaov.github.io/pages/2024_okaupunki_lyrics.html</link>
@@ -905,6 +1062,7 @@
       <category>poetry</category>
       <category>music</category>
       <category>juggling</category>
+      <atom:updated>2025-11-11T12:59:51Z</atom:updated>
     </item>
   </channel>
 </rss>

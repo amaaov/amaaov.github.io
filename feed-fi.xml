@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>amaaov · Suomi</title>
+    <description>Kaikki artikkeliluettelon suomenkieliset kirjoitukset.</description>
+    <link>https://amaaov.github.io/pages.html</link>
+    <language>fi</language>
+    <lastBuildDate>Tue, 29 Dec 2026 12:32:23 -0000</lastBuildDate>
+    <atom:link href="https://amaaov.github.io/feed-fi.xml" rel="self" type="application/rss+xml"/>
+    <item xml:lang="fi">
+      <title>Mitä palaa takaisin</title>
+      <description>Julkaise vastaus yhdessä tiedostossa linkin kera. Seuraa poiharjoitusta eri sivustoilla ja anna halutessasi seuraava vertailu tekoälyavustajan tehtäväksi.</description>
+      <link>https://amaaov.github.io/pages/20261224144717_the_social_web_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261224144717_the_social_web_fi.html</guid>
+      <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-29T12:32:23Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Minusta, sinusta, meistä ja heistä</title>
+      <description>Miten opimme syömään yksin ja päädyimme väittelemään sanomalehden reunassa.</description>
+      <link>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261222213836_about_me_you_us_and_them_fi.html</guid>
+      <pubDate>Thu, 24 Dec 2026 20:10:06 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-24T20:10:06Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Jongleerauksen matematiikka</title>
+      <description>Seuraa merkittyä palloa ensimmäisestä heitosta yhdeksän pallon kierrokseen. Tutki siteswapeja, kontakteja ja kuvion tunnistamista 18 kokeessa.</description>
+      <link>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261221163750_the_mathematics_of_juggling_fi.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <category>juggling</category>
+      <atom:updated>2026-12-25T09:16:00Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Paikka kysymykselle</title>
+      <description>Joskus selvitystyö alkaa ensimmäisen vastauksen jälkeen. Essee siitä, miten kysymys, havainnot ja vastausluonnos voisivat mahtua samaan projektihakemistoon.</description>
+      <link>https://amaaov.github.io/pages/20261219213232_the_project_directory_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261219213232_the_project_directory_fi.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Tästä me jo puhuimme</title>
+      <description>Ilta keskustelua harjoitellen, lupaus avata ovi yhtenä torstaina ja kaksi passausta go-laudalla. Kuinka paljon yhteistä menneisyyttä voin hankkia yksin?</description>
+      <link>https://amaaov.github.io/pages/20261122140828_kulkulista_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261122140828_kulkulista_fi.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Kissa työpöydällä</title>
+      <description>Computerismista, tekemisestä ja vapaudesta jättää työ saataville.</description>
+      <link>https://amaaov.github.io/pages/20261113221251_computerism_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261113221251_computerism_fi.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Muuttuessani</title>
+      <description>Kuviteltu lyhyempi työpäivä, kilpailun odotukset ja oma tyyli, joka on olemassa muuttumisessa.</description>
+      <link>https://amaaov.github.io/pages/20261110213146_genai_sports_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261110213146_genai_sports_fi.html</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:53 +0000</pubDate>
+      <category>essay</category>
+      <atom:updated>2026-12-23T08:00:53Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Digitaalinen elävässä maailmassa</title>
+      <description>Digitaalinen maailma ihmisten luomuksena elävässä maailmassa sekä maan siistimisen ja ohjelmistojen ylläpidon seuraukset.</description>
+      <link>https://amaaov.github.io/pages/20261112101938_the_digital_within_the_living_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261112101938_the_digital_within_the_living_fi.html</guid>
+      <pubDate>Thu, 12 Nov 2026 09:27:49 -0000</pubDate>
+      <atom:updated xmlns:atom="http://www.w3.org/2005/Atom">2026-11-13T07:19:45Z</atom:updated>
+    </item>
+    <item xml:lang="fi">
+      <title>Spontaanius ja afesis</title>
+      <description>Ohjelmointi käsiteltynä syötteenä, vaikuttamisen epäsymmetrinen silmukka ja oikeus jättää seuraava liike toiselle.</description>
+      <link>https://amaaov.github.io/pages/20261107131500_sua_sponte_non_programming_fi.html</link>
+      <guid>https://amaaov.github.io/pages/20261107131500_sua_sponte_non_programming_fi.html</guid>
+      <pubDate>Sat, 07 Nov 2026 11:15:00 -0000</pubDate>
+      <atom:updated xmlns:atom="http://www.w3.org/2005/Atom">2026-11-07T11:15:00Z</atom:updated>
+    </item>
+  </channel>
+</rss>

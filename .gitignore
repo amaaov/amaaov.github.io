@@ -51,3 +51,5 @@ coverage/
 *.sqlite*
 usr/templates
 *-delivery.json
+/scripts
+/scripts/playwright

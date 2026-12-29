@@ -1,7 +1,7 @@
 # Poi Juggling Skill Quest — Cumulative BN Charter
 
 **Published:** 2 August 2026, Helsinki  
-**Modified:** 25 December 2026
+**Modified:** 29 December 2026
 **Author:** Boris Fontanov  
 **Language:** English  
 **HTML:** [20260802094500_poi_juggling_skill_quest.html](20260802094500_poi_juggling_skill_quest.html)  
@@ -421,7 +421,5 @@ Living practice and published programmes this charter reads against. Linked work
 *Poi Juggling Skill Quest* (text, programme structure, HTML, CSS, and JavaScript on this page) is licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). You may copy, modify, distribute, and perform the work, including commercially, if you give appropriate credit to Boris Fontanov, provide a link to the license, and indicate if changes were made.
 
 Suggested credit: Boris Fontanov, *Poi Juggling Skill Quest*, [amaaov.github.io](https://amaaov.github.io/pages/20260802094500_poi_juggling_skill_quest.html), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-If you adapt this programme for a club, festival, or federation-style run, please get in touch via [Telegram](https://t.me/e56d6a756c6b696e656e) (listed under [public contacts](https://amaaov.github.io/#contacts)). That request is courtesy, not a license condition — attribution under CC BY is the legal requirement.
 
 Third-party names, linked pages, videos, and PDFs remain under their own terms. Page fonts — Shippori Mincho, Source Serif 4, Source Sans 3, JetBrains Mono — are SIL Open Font License faces loaded from Google Fonts.
