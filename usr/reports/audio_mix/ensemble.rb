@@ -19,6 +19,7 @@ module EnsembleProof
     puts source
     MixProof.check(definitions) do
       composition
+      conversation
       materials
       spatial
     end
@@ -45,6 +46,46 @@ module EnsembleProof
       "(and (> b 0) (<= 0 x y b) (<= (- 0.32) a 0.32))",
       "(and (warpDefined x b a) (= (warp 0 b a) 0) (= (warp b b a) b)
             (<= (* 0.68 (- y x)) (- (warp y b a) (warp x b a)) (* 1.32 (- y x))))"
+  end
+
+  def conversation
+    query "phrase-floor", "x m", "(and (> x 0) (> m 0))",
+      "(and (>= (phraseBars x m) m) (>= (phraseBars x m) x)
+            (or (= (phraseBars x m) m) (= (phraseBars x m) x)))"
+    query "ordinary-blend", "x t", "(and (> x 0) (<= 60 t 180))",
+      "(>= (* 240 (phraseBars x 6)) (* 8 t))"
+    query "meter", "n d", "(and (> n 0) (> d 0))",
+      "(and (barBeatsDefined n d) (> (barBeats n d) 0)
+            (= (* d (barBeats n d)) (* 4 n)))"
+    query "pulse-order", "b n i", "(and (> b 0) (>= n 1) (<= 0 i (- n 1)))",
+      "(and (attackAtDefined i b n) (= (attackAt 0 b n) 0) (= (attackAt n b n) b)
+            (<= 0 (attackAt i b n)) (< (attackAt i b n) (attackAt (+ i 1) b n))
+            (<= (attackAt (+ i 1) b n) b)
+            (= (* n (- (attackAt (+ i 1) b n) (attackAt i b n))) b))"
+    query "crossing", "b n m i j", "(and (> b 0) (> n 0) (> m 0) (<= 0 i n) (<= 0 j m))",
+      "(= (= (attackAt i b n) (attackAt j b m)) (= (* i m) (* j n)))"
+    query "fractional-phase", "k p q i",
+      "(and (<= 2 k 7) (<= 0 p 75) (<= 0 q 75) (<= 0 i (- k 1)))",
+      "(let ((r (pulseTicks k p q)) (t (+ (* 100 i) p)))
+         (and (<= 125 r 775) (<= 0 t) (< t r)
+              (= (- (+ (* 100 k) p) r) q)))"
+    query "phase-time", "b k p q",
+      "(and (> b 0) (<= 2 k 7) (<= 0 p 75) (<= 0 q 75))",
+      "(let ((r (pulseTicks k p q)))
+         (and (attackAtDefined p b r)
+              (= (* 100 (attackAt p b r)) (* p (attackAt 100 b r)))
+              (= (* 100 (- (attackAt (+ (* 100 k) p) b r) b)) (* q (attackAt 100 b r)))))"
+    query "pass-reserve", "s r b",
+      "(and (>= r 0) (>= s 0) (>= (+ s (* 5 (+ r 1))) 13.5)
+            (>= b (beatFloor s r)))",
+      "(and (<= (beatFloor s r) 5) (>= (+ s b (* 5 r)) 13.5))"
+    query "odd-fallback", "m f j",
+      "(and (<= m 5) (>= f 1) (>= f (- m 0.5)) (or (= f 1) (< f (+ m 0.5)))
+            (<= f j 5))",
+      "(and (>= (barBeats (+ (* 2 j) 1) 8) m) (<= (barBeats (+ (* 2 j) 1) 8) 5.5))"
+    query "exchange-time", "t r b",
+      "(and (>= b 13.5) (or (and (= r 2) (<= 60 t 180)) (and (= r 1) (<= 58 t 84))))",
+      "(>= (* 60 r b) (* 9 t))"
   end
 
   def materials

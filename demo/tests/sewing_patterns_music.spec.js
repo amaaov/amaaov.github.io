@@ -236,8 +236,10 @@ test("the full ensemble stays bounded during an experimental free passage",async
     let bar=next(options);
     mix.play({...bar,events:[]},0);
     while(bar.phase!=="Free play") bar=next(options);
+    let start=.1;
     for(let i=0;i<3;i++) {
-      mix.play(bar,.1+i*bar.duration);
+      mix.play(bar,start);
+      start+=bar.duration;
       bar=next(options);
     }
     const audio=await ctx.startRendering();
@@ -251,6 +253,50 @@ test("the full ensemble stays bounded during an experimental free passage",async
   expect(peak).toBeLessThan(.95);
   expect(rms).toBeGreaterThan(.001);
   expect(rms).toBeLessThan(.22);
+});
+
+test("the two changing-meter cycles sound through every bar at maximum tempo",async({page})=>{
+  await page.goto("/demo/sewing_patterns/index.html");
+  const readings=await page.evaluate(async()=>{
+    const {score}=await import("./music.mjs");
+    const {ensemble}=await import("./mix.mjs");
+    const next=score("exchange"),rate=24000;
+    const bars=[];
+    let time=0,sections=0;
+    for(let i=0;i<120;i++) {
+      const bar=next({blend:{tempo:180},silence:0,tranceChance:0});
+      if(bar.phase!=="Free play") {
+        if(sections===2) break;
+        continue;
+      }
+      if(!bar.bar) sections++;
+      bars.push({bar,time});
+      time+=bar.duration;
+    }
+    const ctx=new OfflineAudioContext(2,Math.ceil(time*rate),rate);
+    const mix=ensemble(ctx,"exchange");
+    mix.channels.at(-1).gain.value=0;
+    mix.out.connect(ctx.destination);
+    for(const entry of bars) mix.play(entry.bar,entry.time);
+    const audio=await ctx.startRendering();
+    return bars.map(({time,bar})=>{
+      let peak=0,power=0;
+      for(const channel of [0,1]) {
+        const samples=audio.getChannelData(channel).subarray(time*rate,(time+bar.duration)*rate);
+        for(const v of samples) {
+          peak=Math.max(peak,Math.abs(v));
+          power+=v*v;
+        }
+      }
+      return {peak,rms:Math.sqrt(power/(2*rate*bar.duration))};
+    });
+  });
+  expect(readings.length).toBeGreaterThanOrEqual(20);
+  expect(readings.length).toBeLessThanOrEqual(28);
+  for(const {peak,rms} of readings) {
+    expect(peak).toBeLessThan(.95);
+    expect(rms).toBeGreaterThan(.001);
+  }
 });
 
 test("clarinet pressure changes tone colour with FM off and the tongue cuts the air early",async({page})=>{

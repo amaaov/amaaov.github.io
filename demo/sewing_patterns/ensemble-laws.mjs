@@ -11,3 +11,8 @@ export const shiftBeat=(t,h,r)=>t+(h-t)*r;
 export const warp=(t,b,a)=>t+a*t*(1-t/b);
 export const climate=(x,y)=>0.5+0.3*x+0.2*y;
 export const transfer=(x,y,k)=>(1-k)*x+k*y;
+export const barBeats=(n,d)=>4*n/d;
+export const attackAt=(i,b,n)=>i*b/n;
+export const phraseBars=(x,m)=>x<m ? m : x;
+export const pulseTicks=(k,p,q)=>100*k+p-q;
+export const beatFloor=(s,r)=>13.5-s-5*r;

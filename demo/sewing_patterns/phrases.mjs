@@ -43,6 +43,10 @@ export function phrase(frame) {
         const level=(lead?.94:.62)*(.82+.18*random())*accent;
         notes.push({voice,beat,note,length,level,offset,sway,tilt,technique:stroke,touch:.25+.75*random(),...extra});
       }
+      if(frame.turn) {
+        frame.turn.part(voice,play,overrides[voice],frame.harmony);
+        return notes;
+      }
       const motif=rhythm==="Dub"?groove:fourNotes(accents,beats);
       if(frame.blend && !mode) {
         groovePart({...frame,voice,lead,play,motif,override:overrides[voice]});

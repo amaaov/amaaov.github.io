@@ -171,6 +171,20 @@ change the seed, its source or the mood. The music follows the pattern seed
 by default. Type a separate music seed or press New music seed to play an
 independent score. Use pattern seed restores the default.
 
+On a phone, open [Sewing radio](index.html#music) and press Play before
+switching apps or locking the screen. If the browser offers installation,
+the [Stitch Studio manifest](manifest.webmanifest) opens the radio with
+playback stopped. The studio needs a connection to load from the site.
+
+The radio requests a playback audio session and registers Play, Pause and
+Stop with the system where supported. The browser generates the music
+locally. It queues whole bars at least 2.5 seconds ahead while visible and
+12 seconds ahead while hidden. Score changes after returning can take
+longer to hear until those bars finish. The phone can still suspend audio
+or delay the next bar beyond the queue. If sound stops, return to the
+radio and press Resume. If the browser closed the audio session, Play
+starts a new performance.
+
 The timer starts with the first bar, after any nature introduction.
 There is no fixed end time. Use −4 bars or +4 bars while playing or paused.
 The timer shows the new position. Four bars take different lengths of time
@@ -243,7 +257,7 @@ mix. Each patch filters the send to keep the low end clear.
 ### Ensemble & materials
 
 Try music seed `shuttle`, Wistful and Genre blend with tempo at 112 bpm.
-The opening handpan phrase gives the clarinet an interval to answer.
+After Drift, the handpan picks up the final pitch of the clarinet call.
 Open Ensemble & materials to see Energy, Tension and Density at the current
 bar. The readouts describe the score before the volume faders. Stop clears
 them. Changes apply when the player writes the next unscheduled bar.
@@ -432,8 +446,37 @@ or rhythm takes precedence. Journey rotates through the three moods. Auto often 
 Wistful with Dorian and Sad with minor, and also draws from the full palette.
 The [phrases](phrases.mjs) give each instrument a solo turn before the next
 shuffle. In Theme the handpan passes a four-bar figure to the clarinet.
-With Genre blend off, Drift, Solo and Free play use independent clocks
-that meet at the bar line.
+With Evolution above zero, ordinary sections run at least six bars with
+Genre blend or three without it. An occasional short Drift can bridge two
+longer sections. Evolution at zero keeps the earlier form.
+
+To hear the [conversation](conversation.mjs) immediately, choose Journey
+and the default Seeded blend. Leave Rhythm and all entries on Auto.
+Music seed `loom0` opens with the clarinet and a six-bar cycle. Try
+`loom23` for a handpan opening and a seven-bar cycle.
+
+Each Free play exchange grows from the piece's theme. Listen for the last
+note of one instrument becoming the first note of the other. The players
+also share the opening call, briefly separate by a small interval on
+different rhythms and finish on the tonic. The seed sets the leader, the
+number of replies, the point of disagreement and the length of the cycle.
+The five to seven bars repeat with changing accompaniment. With Genre blend
+off the slower arrangement plays one pass.
+
+The atmosphere marks the units of the generated meter. A 3/5 bar lasts
+three fifths of a whole note. The generator favours odd eighth-note groups
+from 3 to 11 and also draws other meters. Plucked bass and djembe count
+independently. They might play three against five or carry part of a pulse
+across a bar line. Both clocks return to the downbeat at the cycle boundary.
+The displayed tempo still counts quarter notes per minute.
+
+A named rhythm, a manual entry, Evolution at zero or active Improvisation,
+Quarter tones or Polytempo keeps the independent Free play parts instead.
+Changing scale, rhythm or entry during the exchange ends it for that section.
+Technique choices still apply. Drift can pair any two different players.
+With Dub, the melodic figure can start on any of three sixteenth-note
+positions in each beat while the drum accents retain their named pattern.
+See the [generator rules and timing checks](../../usr/reports/audio_mix/ensemble.md#repetition-and-exchange).
 
 Silence chance defaults to 40%. At 0% the next piece starts on the next
 downbeat. At 100% each piece ends with four beats of echoes followed by
@@ -653,7 +696,6 @@ The output is two-channel stereo. Headphones or two speakers reproduce the spati
 automates filter cutoff and resonance, compression, distortion, echo and
 reverb. The reflections stay outside the delay loop. Delay feedback
 stays below 0.8 even with maximum trims. The master has soft limiting.
-Browser suspension can interrupt playback.
 
 ## Generate with locks
 
@@ -1035,7 +1077,7 @@ merging, moving and resizing, duplicate tiles, touch, drag cancellation,
 recipe replay and printing.
 Fitting tests check depth, seams, panel selection, projected colors, touch
 and keyboard controls, zoom, invalid input and the return to a flat chart.
-Delivery checks stage the studio files (346 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+Delivery checks stage the studio files (353 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
 percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
 
 ## Sources and rights review

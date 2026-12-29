@@ -23,7 +23,7 @@ bundle exec polyrun spec/usr/reports/{audio_mix,reed_laws}_spec.rb
 using the [reed model's arithmetic subset](reed.md). Every theorem checks
 domain satisfiability and then excludes a counterexample over the reals.
 The [freeze](ensemble-results.txt) includes the source expressions.
-[Negative controls](ensemble_challenge.rb) alter five expressions in memory.
+[Negative controls](ensemble_challenge.rb) alter ten expressions in memory.
 They must each produce a counterexample to the specified claim.
 
 The solver covers local inequalities and identities. The derivations below
@@ -71,10 +71,108 @@ is limited to one per piece. With no repeated manual cues the queue empties.
 This argument concerns advancement of the score, independent of user mutes.
 
 An unpinned lead saves its first-to-last interval limited to seven semitones
-in either direction and the final touch. Outside Theme an eligible handpan
+in either direction and the final touch. Outside Theme and the generated exchange, an eligible handpan
 or clarinet replies on the nearest in-register chord tone to its own note
 plus that interval. Eligibility requires the other instrument's call and
 touch at most 0.25 + 0.75 Evolution. The reply blends toward the saved touch.
+
+## Repetition and exchange
+
+The old form could leave Drift after one bar and change the lead on every
+Free play bar. A longer section alone can still sound fragmented if no
+figure returns. The new form keeps some short bridges and repeats a whole
+sequence of rapid changes in the default blend.
+
+- [Margulis](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2013.00167/full)
+  reports that listeners identified progressively larger repeated units
+  over successive hearings. That experiment does not establish a minimum
+  duration in seconds for a section during one hearing.
+- [Trading fours](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0088665)
+  documents jazz players exchanging four-measure phrases. Here a shared
+  pitch links successive turns. The players also share a call, briefly
+  diverge and return to the tonic.
+- [Beat perception in polyrhythms](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0252174)
+  tested competing pulses including 3 against 4 and 3 against 5. Listeners
+  can follow different pulses. The atmosphere gives a separate meter cue.
+- [Witek and colleagues](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0094446)
+  found the strongest ratings for movement and pleasure at intermediate
+  syncopation in their drum patterns. Syncopation, meter and phrase duration
+  are different variables. The particular ratios, lengths and order here
+  are compositional choices.
+
+At the start of an evolving section, the score applies a lower bound to the
+adjusted count. Ordinary blended sections in four quarter notes last at
+least eight seconds through 180 bpm. The bound excludes short Drift bridges,
+manual meters, inserted passages and pauses. With blending off the floor
+is three bars. The bridge exception uses one of eight seed hash residues.
+
+### Meter and independent clocks
+
+The [exchange](../../../demo/sewing_patterns/conversation.mjs) uses a
+separate random stream per music seed and piece. Generate the cycle once
+and reuse it. The length, leader, number of solo turns, split position,
+melody walks, meter, pulse counts and accents all use this stream. Pausing
+for an interlude consumes none of it. A tuning change ends the cycle so
+the previous scale cannot supply a reply.
+
+Bar n/d lasts B = 4n/d quarter notes. The pad counts n. The denominator
+ranges from 3 to 8. Choose n to keep B between 8/7 and 5.5. An alternate
+draw favours odd eighth-note meters. To maintain the duration budget, let
+s be the beats already scheduled and r the bars left after this one.
+Require B >= 13.5 - s - 5r. At entry the five or more bars can cover 13.5
+beats. The solver checks the induction step. If a candidate is too short,
+choose an odd eighth count whose duration meets the bound. The first
+eligible duration is max(1, ceil(minimum - 0.5)) + 0.5. Even the largest
+required minimum of five beats fits. A full pass covers at least 13.5 beats,
+so two passes at 60 to 180 bpm or one at 58 to 84 bpm last at least nine
+seconds. These bounds assume uninterrupted playback.
+
+The bass and drum independently retain an offset to the next attack in
+hundredths of a pulse. With k attacks, starting offset p and ending offset q,
+the rate is (100k + p - q)/100 pulses per bar. For example, four attacks
+with p = 0 and q = 35 advance 3.65 pulses. The next bar starts 0.35 of
+its new pulse interval before its first attack. The score uses integer
+ticks until conversion to beats. Both offsets are zero at cycle boundaries.
+
+For 2 <= k <= 7 and 0 <= p,q <= 75 the solver proves that the tick span
+R = 100k + p - q is positive and each tick 100i + p for 0 <= i <= k - 1
+lies in [0,R). The next attack would be q ticks beyond the boundary.
+Mapping t to tB/R preserves order and the start and end fractions of the
+pulse. Two ticks i and j for spans R and S coincide exactly when iS = jR.
+
+[Score tests](../../../demo/sewing_patterns/tests/conversation.test.mjs)
+exhaust the four-degree contours of each tuning at one tonic with one
+seed per contour. [Procedural tests](../../../demo/sewing_patterns/tests/procedural.test.mjs)
+check phase continuity and closure in emitted notes, diversity across seeds,
+the requested odd meters and exact pulse ratios. These samples do not
+exhaust the possible seeds or guarantee a particular listener response.
+
+### Other fixed choices
+
+- [Score](../../../demo/sewing_patterns/music.mjs) now computes a Drift
+  pair by skipping the lead in the support draw. A Dub melody draws one
+  of three sixteenth-note positions per beat. Both use a single draw each
+  to avoid shifting the other arrangement decisions.
+- Mood cadence lists and the three PLR transformation strings still limit
+  harmonic routes. A future generator could choose common-tone moves
+  subject to a target ending. Auto progression already scores candidates.
+- The eight-bar Theme and its four-bar lead transfer keep the four chart
+  bands recognizable. Variable phrase lengths here would need a rule for
+  mapping each chart band to a note and preserving edits to other bands.
+- [Collective textures](../../../demo/sewing_patterns/trance.mjs) use
+  fixed subdivisions for Techno and Sparse. Automatic textures could vary
+  those patterns once per passage. Named textures and the named
+  [rhythms](../../../demo/sewing_patterns/rhythms.mjs) have explicit
+  playback contracts. Their selected accents remain stable.
+
+Run `node demo/sewing_patterns/tests/sections.mjs` to sample the first
+piece for seeds `section/0` through `section/63` with automatic blends,
+silence disabled and inserted loops disabled. [Samples](sections.jsonl)
+cover the original score at `00833c0`, the fixed five-bar exchange and
+the procedural exchange, in that order. Median is in seconds. A return
+counts a section once if a nonempty pattern of bass and drum onsets recurs
+within it, ignoring pitches and accents. Longer sections offer more chances
+to match. Neither measure estimates listener preference.
 
 ## Harmony and time
 

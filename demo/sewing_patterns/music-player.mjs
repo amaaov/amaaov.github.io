@@ -1,4 +1,5 @@
 import { roomControls } from "./room-controls.mjs";
+import { radioSession } from "./radio-session.mjs";
 import { timeline, clock } from "./timeline.mjs";
 import { read } from "./faders.mjs";
 import { chartSeed, musicClock } from "./chart-music.mjs";
@@ -16,7 +17,8 @@ export function musicPlayer() {
   const button=$("musicPlay"),stop=$("musicStop"),volume=$("musicVolume");
   const mood=$("musicMood"),key=$("musicSeed"),status=$("nowPlaying");
   const time=$("musicTime"),back=$("musicBack"),forward=$("musicForward");
-  let ctx,mix,timer,line,position,next,queue,paused=false;
+  let ctx,mix,timer,line,position,next,queue,session,paused=false;
+  const interrupted=()=>!!ctx && !paused && ctx.state!=="running";
   const room=roomControls();
   const tone=patchControls(settings=>mix?.tone(settings));
   const link=$("linkMusic");
@@ -28,7 +30,7 @@ export function musicPlayer() {
   function showCue() {
     const returning=current?.phase==="Reunion";
     const queued=request || (!current?.trance && queue?.some(x=>x.bar.trance));
-    cue.disabled=button.disabled || paused || !!queued || returning || !!line?.replaying;
+    cue.disabled=button.disabled || paused || interrupted() || !!queued || returning || !!line?.replaying;
     cue.textContent=queued?"Queued…":!ctx?"Play trance":returning?"Rejoining…":
       current?.trance?"Return together":"Enter trance";
     const trip=current?.trance;
@@ -105,12 +107,14 @@ export function musicPlayer() {
   volume.oninput=()=>{ if(mix && !paused) ramp(mix.out,master()); };
 
   function update() {
-    button.textContent=!ctx?"Play":paused?"Resume":"Pause";
+    const silent=paused || interrupted();
+    session?.update(silent);
+    button.textContent=!ctx?"Play":silent?"Resume":"Pause";
     button.setAttribute("aria-label",button.textContent+" music");
-    room.update(!!ctx,paused);
+    room.update(!!ctx,silent);
     stop.disabled=!ctx;
-    forward.disabled=!ctx;
-    back.disabled=!position || position.index===line.first;
+    forward.disabled=!ctx || interrupted();
+    back.disabled=!position || interrupted() || position.index===line.first;
     preview.disabled=!!ctx || !!audition;
     key.disabled=mood.disabled=!!ctx;
     genres.lock(!!ctx);
@@ -130,7 +134,7 @@ export function musicPlayer() {
     position=entry;
     $("musicBar").textContent="Bar "+(entry.index+1);
     const {bar,at}=entry;
-    back.disabled=button.disabled || entry.index===line.first;
+    back.disabled=button.disabled || interrupted() || entry.index===line.first;
     current=bar;
     began=at;
     lastUpdate=-Infinity;
@@ -173,7 +177,9 @@ export function musicPlayer() {
   function schedule() {
     const now=ctx.currentTime;
     if(next<now) next=now+.06;
-    while(next<now+2.5) {
+    // Cover short timer stalls while hidden. Keep edits responsive in the foreground.
+    const ahead=document.hidden?12:2.5;
+    while(next<now+ahead) {
       const entry=line.take();
       mix.play(entry.bar,next);
       queue.push({...entry,at:next});
@@ -182,9 +188,22 @@ export function musicPlayer() {
     monitor();
   }
   function tick() {
+    if(!ctx || paused || interrupted() || button.disabled) return;
     try { schedule(); }
     catch { reset(); $("musicError").textContent="Playback stopped. Press Play to start again."; }
   }
+  function syncPlayback() {
+    if(!ctx || button.disabled) return;
+    if(ctx.state==="closed") {
+      reset();
+      $("musicError").textContent="Playback stopped. Press Play to start again.";
+      return;
+    }
+    if(!interrupted()) $("musicError").textContent="";
+    update();
+    tick();
+  }
+  document.addEventListener("visibilitychange",syncPlayback);
   function run() {
     schedule();
     timer=setInterval(tick,180);
@@ -193,6 +212,9 @@ export function musicPlayer() {
   function reset() {
     clearInterval(timer);
     cancelAnimationFrame(frame);
+    session?.close();
+    session=null;
+    if(ctx) ctx.onstatechange=null;
     ctx?.close().catch(()=>{});
     ctx=mix=queue=line=position=null;
     current=request=undefined;
@@ -211,6 +233,15 @@ export function musicPlayer() {
     run();
   }
   async function transport(action) {
+    if(button.disabled) return;
+    if(action==="toggle" && interrupted()) {
+      // The OS may keep resume pending. Leave Stop available during the interruption.
+      const audio=ctx;
+      audio.resume().catch(()=>{
+        if(ctx===audio) $("musicError").textContent="Audio interrupted. Press Resume to try again.";
+      });
+      return;
+    }
     const index=position?.index??0;
     button.disabled=stop.disabled=cue.disabled=forward.disabled=back.disabled=true;
     $("musicError").textContent="";
@@ -221,8 +252,14 @@ export function musicPlayer() {
         preview.disabled=true;
         if(!key.value.trim()) {key.focus(); throw Error("seed");}
         genres.lock(true);
+        session=radioSession({
+          play:()=>{ if(paused || interrupted()) return transport("toggle"); },
+          pause:()=>{ if(ctx && !paused && !interrupted()) return transport("toggle"); },
+          stop:()=>{ if(ctx) return transport("stop"); }
+        });
         ctx=new AudioContext();
         await ctx.resume();
+        ctx.onstatechange=syncPlayback;
         mix=ensemble(ctx,key.value,await room.load(ctx));
         mix.out.gain.value=master();
         levels();
@@ -241,7 +278,10 @@ export function musicPlayer() {
         await resume();
       } else {
         clearInterval(timer);
-        if(!paused) {ramp(mix.out,0);await wait(88);}
+        if(!paused && !interrupted()) {
+          ramp(mix.out,0);
+          if(!document.hidden) await wait(88);
+        }
         cancelAnimationFrame(frame);
         if(action==="stop") return reset();
         if(!paused) await ctx.suspend();
