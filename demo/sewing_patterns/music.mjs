@@ -10,10 +10,10 @@ import { passage } from "./trance.mjs";
 import { arrange, blendFor, genre, pattern } from "./blend.mjs";
 import { reedPlayer } from "./reed-score.mjs";
 import { conversation } from "./conversation.mjs";
-import { phraseBars } from "./ensemble-laws.mjs";
+import { phraseBars, strokeGain } from "./ensemble-laws.mjs";
 import { phrase } from "./phrases.mjs";
 import { harmony, scales, progressions } from "./harmony.mjs";
-import { meter, parts, rhythms } from "./rhythms.mjs";
+import { meter, parts, reedClock, rhythms } from "./rhythms.mjs";
 
 export const voices=["Atmosphere","Dub bass","Handpan","Djembe","Clarinet"];
 const extendedReed=["Clicks","Whistle","Multiphonics","Voiced"];
@@ -43,6 +43,22 @@ export function score(seed,choice="Journey") {
   const memory=conductor(),climate=seedNumber("nature/"+seed);
   let seconds=0,lastChord,olderRoot,step=-1;
   function perform(result,options) {
+    // Articulate rapid strokes after composition. Leave the downbeat and
+    // the stored patterns intact, even across a change of meter.
+    const last=[];
+    for(const e of result.events) {
+      const i=e.voice;
+      if(i!==3 && i!==2 && !(i===1 && e.technique==="Pluck")) continue;
+      if(e.beat>last[i]) e.level*=strokeGain((e.beat-last[i])*60/result.bpm,unit(options.evolution??.65));
+      last[i]=e.beat;
+    }
+    const {noise=0,chip=0}=result.blend??{};
+    if(noise || chip) for(const e of result.events) if(e.voice===0) {
+      // Textured pads rearticulate even on held or captured chords.
+      delete e.sustain;
+      e.noise=noise;
+      e.chip=chip;
+    }
     const wind=weather(climate,seconds);
     const cycle=.5+.5*Math.sin(seconds*.79+result.bar*.27);
     result.fx.performance=performance(memory.state,wind,options,cycle);
@@ -61,7 +77,7 @@ export function score(seed,choice="Journey") {
   let bar=0,index,bag=[],solo,roles,mood,mode,bpm,key,theme,tap;
   let plan,players,defaults,reopen=true;
   let duet,groove,register,style,touch,skin,character;
-  let piece=-1,blend,description,exchange;
+  let piece=-1,blend,description,exchange,reedTime,call;
   function begin(pins) {
     piece++;
     blend=pins && blendFor(seed,piece,pins);
@@ -72,6 +88,7 @@ export function score(seed,choice="Journey") {
     bpm=mode.bpm+pick([-4,-2,0,2,4]);
     key=pick([36,38,40,41,43]);
     index=0;
+    reedTime=reedClock();
     automatic=conduct();
     plan=null;
     const scale=pick([mode.scale,mode.scale,pick(Object.keys(scales))]);
@@ -149,13 +166,9 @@ export function score(seed,choice="Journey") {
     const {phase,beats:pause}=form[0];
     const quiet=phase==="Echoes" || phase==="Rest";
     const free=["Solo","Drift","Free play"].includes(phase);
-    // Releasing a pin mid-section cannot start a reply without its call.
-    if(!bar || retuned) exchange=null;
-    if(phase==="Free play") {
-      if(!evolution || options.rhythm || Object.values(entries).some(Boolean)) exchange=null;
-      else if(!bar && !blend?.polytempo && !blend?.improvise && !blend?.micro)
-        exchange=conversation(seededRandom(seedNumber("exchange/"+piece+"/"+seed)),key,scales[scale],theme);
-    }
+    if(!bar || retuned || !evolution) exchange=null;
+    if(!bar && phase==="Free play" && evolution)
+      exchange=conversation(seededRandom(seedNumber("exchange/"+piece+"/"+seed)),key,scales[scale],theme);
     const turn=exchange && exchange[bar%exchange.length];
     if(!bar && !quiet) {
       // Preserve the same form when the listener pins a different tempo.
@@ -169,8 +182,12 @@ export function score(seed,choice="Journey") {
       if(!turn) roles=cast(phase);
       touch=regular.map((list,i)=>random()<.58?style[i]:pick(list));
     }
-    const grid=turn || (generated?pulse(memory.state,index):meter(plan.rhythm,index));
+    // A captured bar must fit on every replay. Keep the piece meter
+    // while a Loop or Cycle is pinned, and let the other parts converse.
+    const changing=turn && !options.rhythm && !Object.values(entries).some(m=>m==="Loop" || m==="Cycle");
+    const grid=changing?turn:generated?pulse(memory.state,index):meter(plan.rhythm,index);
     const beats=pause??grid.beats;
+    const reed=!quiet && reedTime(beats,!options.rhythm && !entries[4] && phase!=="Theme" && blend?.polytempo);
     const hold=blend?Math.round(4-3*blend.pace):1;
     const tick=Math.floor(index/hold);
     const {energy,novelty,tension,repetition}=memory.state;
@@ -186,7 +203,7 @@ export function score(seed,choice="Journey") {
     const fx=effects(random,mode.brightness,lerp(character,energy,evolution*.6),tap,options.skin??skin,surge,options,blend);
     const playing=touch.map((name,i)=>overrides[i]||name);
     const castRoles=roles.slice();
-    const notes=quiet?[]:phrase({phase,bar,index,turn,roles:castRoles,theme,
+    const notes=quiet?[]:phrase({phase,bar,index,turn,reed,named:options.rhythm,roles:castRoles,theme,
       playing,groove,low:register,overrides,entries,parts:players,clocks,
       blend,pattern:blend && pattern(seed,piece,index,blend),progression:adaptive?"Adaptive":progression,
       evolution:options.rhythm?0:evolution,state:memory.state,
@@ -198,8 +215,13 @@ export function score(seed,choice="Journey") {
       if(reed?.touch>.5) reed.technique=extendedReed[Math.floor((reed.touch-.5)*2*extendedReed.length)];
     }
     const result={...description,mood,phase,bar,bpm,beats,duration:beats*60/bpm,roles:castRoles,fx,events,tonic:key,
-      start,scale,progression:adaptive?"Adaptive":progression,rhythm:turn?turn.rhythm:generated?"Generated":rhythm};
-    if(turn?.answer) result.answer={...turn.answer,note:events.find(e=>e.voice===turn.answer.voice).note};
+      start,scale,progression:adaptive?"Adaptive":progression,rhythm:changing?turn.rhythm:generated?"Generated":rhythm};
+    if(turn?.answer && call?.voice===turn.answer.from && !entries[turn.answer.voice]) {
+      const reply=events.find(e=>e.voice===turn.answer.voice);
+      reply.note=call.note;
+      result.answer={...turn.answer,note:reply.note};
+    }
+    call=turn && events.findLast(e=>(e.voice===2 || e.voice===4) && !entries[e.voice]);
     memory.develop(result,chord,turn || retuned?0:evolution,entries);
     if(bands && phase==="Theme") articulate(bands,result,entries,evolution);
     if(reopen) result.fadeIn=Math.min(fadeIn,beats);

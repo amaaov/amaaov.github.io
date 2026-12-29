@@ -16,3 +16,5 @@ export const attackAt=(i,b,n)=>i*b/n;
 export const phraseBars=(x,m)=>x<m ? m : x;
 export const pulseTicks=(k,p,q)=>100*k+p-q;
 export const beatFloor=(s,r)=>13.5-s-5*r;
+export const loopSeconds=(x,d)=>x<0.125 ? 10+880*x : 14+20*x+120/(3+d);
+export const strokeGain=(t,e)=>t<0.15 ? 1-2*e*(0.15-t) : 1;

@@ -1,4 +1,4 @@
-import { clockBeat, gesture, inflect } from "./genre-laws.mjs";
+import { gesture, inflect } from "./genre-laws.mjs";
 import { shiftBeat } from "./ensemble-laws.mjs";
 
 // Swing bends the second eighth toward the last triplet, keeping every
@@ -8,11 +8,11 @@ function swingTime(t,swing) {
   return t+Math.min(fraction,1-fraction)*swing/3;
 }
 
-export function groovePart({blend,evolution,state,pattern,voice,lead,play,override,theme,bar,index,phase,low,
+export function groovePart({blend,evolution,state,pattern,voice,lead,play,override,theme,bar,index,reed,phase,low,
   motif,meter:{beats,accents},rhythm,harmony:{pitch,chord,pad,size,drone},progression}) {
   const {swing,syncopation,breaks,half,attack,color,runs,repeat}=blend;
   const {cross,interlock,shift,gaps,sustain}=blend;
-  const {improvise=0,micro=0,polytempo=0,noise=0,chip=0}=blend;
+  const {improvise=0,micro=0}=blend;
   const random=pattern(voice);
   const automatic=rhythm==="Straight";
   const bend=t=>automatic?swingTime(t,swing):t;
@@ -71,7 +71,7 @@ export function groovePart({blend,evolution,state,pattern,voice,lead,play,overri
     const line=sustained?[0]:accents.filter((_,i)=>!i || random()>=Math.max(half*.6,gaps)).map(displace);
     for(const t of line) cluster.forEach((n,j)=>{
       const length=sustained?beats:.68-.45*attack;
-      play(t,fold(n,67),length,.74,override||(sustained?"Cloud":"Pulse"),[-.82,.54,-.54,.82][j],noise || chip?{noise,chip}:held?{sustain:true}:null);
+      play(t,fold(n,67),length,.74,override||(sustained?"Cloud":"Pulse"),[-.82,.54,-.54,.82][j],held?{sustain:true}:null);
     });
     return;
   }
@@ -90,13 +90,8 @@ export function groovePart({blend,evolution,state,pattern,voice,lead,play,overri
   const tune=n=>phase==="Theme"?n:inflect(n,voice===4?-1:1,micro);
   const melodic=(t,degree,span)=>play(t,tune(fold(pitch(degree)+24,77)+octave),span*(.96-.3*attack),level,
     override||(voice===4?(attack>.5?"Tongued":"Legato"):(attack>.5?"Muted":"Open")));
-  // Count through rests as well. A new bar need not start on a reed pulse.
-  if(voice===4 && automatic && polytempo && phase!=="Theme") {
-    const rate=100+Math.round(50*polytempo);
-    const start=index*4*rate;
-    let j=0;
-    for(let t=(100-start%100)%100;t<4*rate;t+=100)
-      melodic(clockBeat(t,rate),degrees[(offset+j++)%4],clockBeat(100,rate));
+  if(voice===4 && reed) {
+    reed.line.forEach((t,j)=>melodic(t,degrees[(offset+j)%4],reed.step));
     return;
   }
   const line=[];

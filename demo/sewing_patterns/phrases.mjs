@@ -34,7 +34,7 @@ export function phrase(frame) {
 
     function render(unique,aperiodic) {
       const notes=[];
-      const free=aperiodic || (!mode && ["Solo","Drift","Free play"].includes(phase));
+      const free=aperiodic || (!mode && !frame.turn && ["Solo","Drift","Free play"].includes(phase));
       const lead=role==="Solo";
       const sway=voice===1?0:.12*(random()-.5);
       const tilt=voice===1?0:.16*(random()-.5);
@@ -43,11 +43,11 @@ export function phrase(frame) {
         const level=(lead?.94:.62)*(.82+.18*random())*accent;
         notes.push({voice,beat,note,length,level,offset,sway,tilt,technique:stroke,touch:.25+.75*random(),...extra});
       }
-      if(frame.turn) {
-        frame.turn.part(voice,play,overrides[voice],frame.harmony);
+      if(frame.turn && !mode && (!frame.named || voice===2 || voice===4)) {
+        frame.turn.part(voice,play,overrides[voice],frame);
         return notes;
       }
-      const motif=rhythm==="Dub"?groove:fourNotes(accents,beats);
+      const motif=rhythm==="Dub" && beats===4?groove:fourNotes(accents,beats);
       if(frame.blend && !mode) {
         groovePart({...frame,voice,lead,play,motif,override:overrides[voice]});
         return notes;

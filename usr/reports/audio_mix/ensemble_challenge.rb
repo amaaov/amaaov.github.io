@@ -7,6 +7,9 @@ require "stringio"
 # This changes only the in-memory source passed to the real checker.
 source = File.read(EnsembleProof::SOURCE)
 [
+  ["880*x", "890*x", "loop-range"],
+  ["120/(3+d)", "120/(3+x)", "loop-density"],
+  ["1-2*e", "1-3*e", "stroke-gain"],
   ["x<m ? m : x", "x<m ? x : m", "phrase-floor"],
   ["100*k+p-q", "100*k+p+q", "fractional-phase"],
   ["13.5-s-5*r", "13.5-s-6*r", "pass-reserve"],

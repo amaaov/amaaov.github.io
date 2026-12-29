@@ -347,7 +347,9 @@ instruments. A name describes the starting point for an arrangement.
 - Chip wave blends the atmosphere with odd harmonics of a square wave.
   Noise replaces a share of that mix with seeded noise. These textures
   rearticulate sustained chords at each bar line.
-- Tempo sets 60–180 quarter notes per minute. Swing delays the second
+- Tempo sets 60–180 quarter notes per minute. Seeded blend favours a
+  moderate pulse and still visits both ends of the dial. Pin a tempo or
+  choose a style to keep its tempo. Swing delays the second
   eighth up to the last triplet. Syncopation moves bass, chords and melody
   off the beat. The Breaks slider adds subdivisions and ghost strokes. Half-time
   moves the backbeat toward beat three and thins the accompaniment.
@@ -450,6 +452,13 @@ With Evolution above zero, ordinary sections run at least six bars with
 Genre blend or three without it. An occasional short Drift can bridge two
 longer sections. Evolution at zero keeps the earlier form.
 
+With Evolution above zero, closely spaced djembe, handpan and plucked
+bass strokes get lighter after the first attack in each bar. The rhythm
+stays intact. For a gentle opening, try music seed `pearl` with Journey
+and Seeded blend. The two leads trade places before the theme. Try
+`bloom` for the whole ensemble first. See the [listening notes and
+measurements](../../usr/reports/audio_mix/listening.md).
+
 To hear the [conversation](conversation.mjs) immediately, choose Journey
 and the default Seeded blend. Leave Rhythm and all entries on Auto.
 Music seed `loom0` opens with the clarinet and a six-bar cycle. Try
@@ -470,10 +479,23 @@ independently. They might play three against five or carry part of a pulse
 across a bar line. Both clocks return to the downbeat at the cycle boundary.
 The displayed tempo still counts quarter notes per minute.
 
-A named rhythm, a manual entry, Evolution at zero or active Improvisation,
-Quarter tones or Polytempo keeps the independent Free play parts instead.
-Changing scale, rhythm or entry during the exchange ends it for that section.
-Technique choices still apply. Drift can pair any two different players.
+Try `loom0` with Polytempo at 66%, Improvisation and Quarter tones at
+100%, Noise at 40% and Chip wave at 70%. The clarinet counts through
+changing meters and rests. It can reach the same pitch as the handpan on
+a different beat. Each answer picks up the pitch the other player actually
+played, including any quarter-tone inflection. Improvisation varies the
+solo lines. The shared melody and final tonic keep their tuning.
+
+A named rhythm sets the accompaniment and takes priority over Polytempo.
+A manual entry replaces that instrument’s part. Loop and Cycle keep the
+piece meter so a recorded pattern fits. Unique and Aperiodic can follow
+changing meters. If either melodic part is manual, the radio only marks
+a reply when both the call and the answer were automatic. Noise and Chip
+wave apply to the atmosphere in all sections, including captured parts
+and collective passages. Changing scale or setting Evolution to zero ends
+the current exchange. Technique choices still apply.
+
+Drift can pair any two different players.
 With Dub, the melodic figure can start on any of three sixteenth-note
 positions in each beat while the drum accents retain their named pattern.
 See the [generator rules and timing checks](../../usr/reports/audio_mix/ensemble.md#repetition-and-exchange).
@@ -523,7 +545,9 @@ Loop chance starts at 50%. The [score](music.mjs) can insert one automatic
 passage per piece once both Theme and Together have played. Set it to 0%
 for manual cues only. A manual entry replaces any remaining automatic
 entry for that piece. The music seed chooses the texture, players and
-duration on Auto. The [loop](trance.mjs) lasts 10 to 120 seconds. Fixed
+duration on Auto. The [loop](trance.mjs) lasts 10 to 120 seconds.
+Auto usually lets a sparse opening linger and brings a busy pattern
+back to the solo sooner. Occasionally either can be brief or very long. Fixed
 lengths use the closest whole bar count inside that range at the current
 tempo and meter. The display reports time left at each downbeat.
 With Texture on Auto, Evolution bends the interior of successive loop bars
@@ -1077,7 +1101,7 @@ merging, moving and resizing, duplicate tiles, touch, drag cancellation,
 recipe replay and printing.
 Fitting tests check depth, seams, panel selection, projected colors, touch
 and keyboard controls, zoom, invalid input and the return to a flat chart.
-Delivery checks stage the studio files (353 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
+Delivery checks stage the studio files (356 KiB ceiling including knitting, geometry, the gallery and radio) and shared game,
 percussion, schedule and zine files (100 KiB ceiling) with separate size and timing reports.
 
 ## Sources and rights review

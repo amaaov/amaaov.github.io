@@ -255,16 +255,17 @@ test("the full ensemble stays bounded during an experimental free passage",async
   expect(rms).toBeLessThan(.22);
 });
 
-test("the two changing-meter cycles sound through every bar at maximum tempo",async({page})=>{
+for(const extended of [false,true]) test("changing meters at maximum tempo with "+(extended?"all extensions":"the default blend"),async({page})=>{
   await page.goto("/demo/sewing_patterns/index.html");
-  const readings=await page.evaluate(async()=>{
+  const readings=await page.evaluate(async extended=>{
     const {score}=await import("./music.mjs");
     const {ensemble}=await import("./mix.mjs");
     const next=score("exchange"),rate=24000;
+    const blend=extended?{tempo:180,polytempo:.66,improvise:1,micro:1,noise:.4,chip:.7}:{tempo:180};
     const bars=[];
     let time=0,sections=0;
     for(let i=0;i<120;i++) {
-      const bar=next({blend:{tempo:180},silence:0,tranceChance:0});
+      const bar=next({blend,silence:0,tranceChance:0});
       if(bar.phase!=="Free play") {
         if(sections===2) break;
         continue;
@@ -290,7 +291,7 @@ test("the two changing-meter cycles sound through every bar at maximum tempo",as
       }
       return {peak,rms:Math.sqrt(power/(2*rate*bar.duration))};
     });
-  });
+  },extended);
   expect(readings.length).toBeGreaterThanOrEqual(20);
   expect(readings.length).toBeLessThanOrEqual(28);
   for(const {peak,rms} of readings) {
@@ -1072,16 +1073,16 @@ test("the style browser separates historical scores from distance and keeps manu
   await expect(page.locator("#styleTour")).not.toBeChecked();
 });
 
-test("noise and chip wave change the rendered pad while the score and bus stay fixed",async({page})=>{
+for(const phase of ["Together","Free play"]) test("noise and chip wave change the rendered pad in "+phase,async({page})=>{
   await page.goto("/demo/sewing_patterns/index.html");
-  const result=await page.evaluate(async()=>{
+  const result=await page.evaluate(async phase=>{
     const {score}=await import("./music.mjs");
     const {ensemble}=await import("./mix.mjs");
     async function render(extra) {
       const next=score("loom");
       let bar;
       do {bar=next({blend:{style:"Jazz",tempo:120,sustain:0,attack:.9,...extra},tranceChance:0});}
-      while(bar.phase!=="Together");
+      while(bar.phase!==phase);
       const ctx=new OfflineAudioContext(2,48000,24000);
       const mix=ensemble(ctx,"loom");
       mix.channels.forEach((c,i)=>c.gain.value=i?0:1);
@@ -1093,7 +1094,7 @@ test("noise and chip wave change the rendered pad while the score and bus stay f
     const rms=x=>Math.sqrt(x.reduce((s,v)=>s+v*v,0)/x.length);
     return {levels:[a,b,c].map(rms),differences:[[a,b],[a,c],[b,c]].map(([x,y])=>rms(x.map((v,i)=>v-y[i]))),
       peaks:[a,b,c].map(x=>x.reduce((s,v)=>Math.max(s,Math.abs(v)),0))};
-  });
+  },phase);
   for(const difference of result.differences) expect(difference).toBeGreaterThan(.001);
   for(const level of result.levels) expect(level).toBeGreaterThan(.001);
   for(const peak of result.peaks) expect(peak).toBeLessThan(.95);

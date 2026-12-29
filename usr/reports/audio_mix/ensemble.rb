@@ -26,6 +26,13 @@ module EnsembleProof
   end
 
   def composition
+    query "loop-range", "x d", "(and (<= 0 x 1) (>= d 0))",
+      "(and (loopSecondsDefined x d) (<= 10 (loopSeconds x d) 120))"
+    query "loop-density", "x d h", "(and (<= 0.125 x 1) (<= 0 d) (< d h))",
+      "(< (loopSeconds x h) (loopSeconds x d))"
+    query "stroke-gain", "t h e", "(and (<= 0 t h) (<= 0 e 1))",
+      "(and (<= 0.7 (strokeGain t e) (strokeGain h e) 1)
+            (= (strokeGain t 0) 1) (=> (>= t 0.15) (= (strokeGain t e) 1)))"
     query "memory", "x y", units("x y"),
       "(and (followDefined x y) (<= 0 (follow x y) 1) (<= (- 0.25) (- (follow x y) x) 0.25)
             (= (- (follow x y) y) (* 0.75 (- x y))))"

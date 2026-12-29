@@ -9,6 +9,20 @@ MixProof.check(ReedLaws.definitions(source)) do
   MixProof.query "reed-clock", "t r", "(and (<= 100 r 150) (<= 0 t) (< t (* 4 r)))",
     "(and (clockBeatDefined t r) (<= 0 (clockBeat t r)) (< (clockBeat t r) 4)
       (= (- (clockBeat (+ t 100) r) (clockBeat t r)) (/ 100 r)))"
+  # One pulse is 42000 ticks. An offset strictly less than a pulse must
+  # fit even the shortest generated bar. The next offset is the remainder.
+  MixProof.query "variable-reed", "b r p t",
+    "(and (<= (/ 8 7) b 6) (<= 100 r 150) (<= 0 p) (< p 42000)
+          (<= p t) (< t (* 420 b r)))",
+    "(and (< p (* 420 b r)) (clockBeatDefined (/ t 420) r)
+          (<= 0 (clockBeat (/ t 420) r)) (< (clockBeat (/ t 420) r) b)
+          (= (- (clockBeat (/ (+ t 42000) 420) r) (clockBeat (/ t 420) r)) (/ 100 r))
+          (=> (>= (+ t 42000) (* 420 b r))
+              (and (<= 0 (- (+ t 42000) (* 420 b r)))
+                   (< (- (+ t 42000) (* 420 b r)) 42000))))"
+  MixProof.query "exchange-gesture", "t s u a",
+    "(and (>= t 0) (> s 0) (<= 0 u 1) (<= 0 a 1))",
+    "(and (<= t (+ t (* s (gesture 0 u a)))) (< (+ t (* s (gesture 0 u a))) (+ t s)))"
   MixProof.query "quarter-tones", "p s m", "(and (<= 29 p 89) (= (* s s) 1) (<= 0 m 1))",
     "(and (<= 28 (inflect p s m) 90) (= (- (inflect p s 1) p) (* 0.5 s))
       (= (inflect p s 0) p) (<= (- 0.5) (- (inflect p s m) p) 0.5))"

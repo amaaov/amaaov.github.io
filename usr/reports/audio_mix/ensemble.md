@@ -23,7 +23,7 @@ bundle exec polyrun spec/usr/reports/{audio_mix,reed_laws}_spec.rb
 using the [reed model's arithmetic subset](reed.md). Every theorem checks
 domain satisfiability and then excludes a counterexample over the reals.
 The [freeze](ensemble-results.txt) includes the source expressions.
-[Negative controls](ensemble_challenge.rb) alter ten expressions in memory.
+[Negative controls](ensemble_challenge.rb) alter thirteen expressions in memory.
 They must each produce a counterexample to the specified claim.
 
 The solver covers local inequalities and identities. The derivations below
@@ -125,7 +125,11 @@ choose an odd eighth count whose duration meets the bound. The first
 eligible duration is max(1, ceil(minimum - 0.5)) + 0.5. Even the largest
 required minimum of five beats fits. A full pass covers at least 13.5 beats,
 so two passes at 60 to 180 bpm or one at 58 to 84 bpm last at least nine
-seconds. These bounds assume uninterrupted playback.
+seconds. These bounds assume uninterrupted playback of the generated
+meter. A named rhythm replaces the accompaniment grid. A captured Loop
+or Cycle fixes the bar length. The other automatic parts keep their
+exchange. The [reed clock](genres.md#h4-the-transformations-respect-the-score-and-control-domains)
+uses the resulting duration, including bars when the reed rests.
 
 The bass and drum independently retain an offset to the next attack in
 hundredths of a pulse. With k attacks, starting offset p and ending offset q,
@@ -168,8 +172,9 @@ exhaust the possible seeds or guarantee a particular listener response.
 Run `node demo/sewing_patterns/tests/sections.mjs` to sample the first
 piece for seeds `section/0` through `section/63` with automatic blends,
 silence disabled and inserted loops disabled. [Samples](sections.jsonl)
-cover the original score at `00833c0`, the fixed five-bar exchange and
-the procedural exchange, in that order. Median is in seconds. A return
+cover the original score at `00833c0`, the fixed five-bar exchange,
+the procedural exchange and the [new tempo distribution](listening.md),
+in that order. Median is in seconds. A return
 counts a section once if a nonempty pattern of bass and drum onsets recurs
 within it, ignoring pitches and accents. Longer sections offer more chances
 to match. Neither measure estimates listener preference.

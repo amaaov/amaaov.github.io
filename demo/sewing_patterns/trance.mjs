@@ -1,5 +1,5 @@
 import { harmony } from "./harmony.mjs";
-import { warp } from "./ensemble-laws.mjs";
+import { loopSeconds, warp } from "./ensemble-laws.mjs";
 import { meter } from "./rhythms.mjs";
 
 export const textures=["Trance","Techno","Drone","Glide","Sparse","Scale","Chords"];
@@ -13,8 +13,8 @@ export function passage(random,plan,bpm,{tranceGroup,tranceStyle,tranceSeconds,p
   const group=tranceGroup||pick(["All","Group"]);
   const {beats}=meter(plan.rhythm,0),seconds=beats*60/bpm;
   const min=Math.ceil(10/seconds),max=Math.floor(120/seconds);
-  const count=tranceSeconds?Math.min(max,Math.max(min,Math.round(tranceSeconds/seconds))):
-    min+Math.floor(random()**2*(max-min+1));
+  const draw=tranceSeconds?0:random();
+  let count=max;
   const lead=pick([2,4]);
   const players=group==="All"?all:style==="Techno"?[3,1]:style==="Scale"?[lead===2?4:2,1]:[0,1];
   if(group==="Group") {
@@ -123,6 +123,12 @@ export function passage(random,plan,bpm,{tranceGroup,tranceStyle,tranceSeconds,p
         if(i===3) drum(0,!solo);
         if(i===2 || i===4) sing(i,0,chord.chord[i===2?2:1],beats*.8,solo?.3:.62);
       }
+    }
+    if(!index) {
+      // Measure the written opening once. A chord is one attack per player.
+      const strikes=new Set(notes.map(e=>e.voice+"/"+e.beat));
+      const target=tranceSeconds||loopSeconds(draw,strikes.size/seconds);
+      count=Math.min(max,Math.max(min,Math.round(target/seconds)));
     }
     if(looping && !tranceStyle && evolution) {
       // Warp time inside the bar only. Sustained endpoints still join.

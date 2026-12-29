@@ -5,6 +5,10 @@ export const gesture=(t,u,a)=>t+0.2*u*a;
 export const texture=(p,c,n,x,y)=>(1-x)*((1-y)*p+y*c)+x*n;
 reed-clock.domain sat
 reed-clock unsat
+variable-reed.domain sat
+variable-reed unsat
+exchange-gesture.domain sat
+exchange-gesture unsat
 quarter-tones.domain sat
 quarter-tones unsat
 free-entrance.domain sat

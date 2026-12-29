@@ -1,3 +1,5 @@
+import { clockBeat } from "./genre-laws.mjs";
+
 // Each row gives the distances in eighth notes between successive attacks.
 // Two rows alternate across the bar line.
 export const rhythms={
@@ -21,6 +23,23 @@ export function meter(rhythm,index) {
   // The two side of the clave leaves the downbeat empty.
   if(rhythm==="Son clave" && index%2) accents.shift();
   return {beats,accents};
+}
+
+// 420 units per quarter represent every 4*n/d bar (d=3..8) and every
+// named meter exactly. Count through rests, but not inserted passages.
+const units=420;
+export function reedClock() {
+  let position=0;
+  return (beats,speed)=>{
+    const start=position;
+    position+=Math.round(beats*units);
+    if(!speed) return;
+    const rate=100+Math.round(50*speed),pulse=100*units;
+    const line=[];
+    for(let t=(pulse-start*rate%pulse)%pulse;t<(position-start)*rate;t+=pulse)
+      line.push(clockBeat(t/units,rate));
+    return {line,step:clockBeat(100,rate)};
+  };
 }
 
 export const entries=["Loop","Cycle","Aperiodic","Unique"];

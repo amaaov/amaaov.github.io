@@ -73,11 +73,28 @@ The sketches use the radio ensemble, without vocal or guitar recordings.
 [Lean](../../../demo/sewing_patterns/Genres.lean) proves when squared distance
 vanishes, the uniqueness of a minimum value given a witness, the threshold
 criterion, bounded tour indexing, wrap and injectivity within a cycle.
-It also proves the first reed pulse, the six-pulse upper bound and carry to
-the next four-beat bar. For rate r from 100 to 150, the bar starts at
-4r times the score bar index, with 100 ticks per reed pulse. Offsets below
-4r convert to beat positions by division by r. Theme and manual parts take
-precedence. Trance suspends the regular index.
+Its reed timing proof covers the four-beat case. The six-pulse bound
+is specific to that bar length.
+
+The [reed clock](../../../demo/sewing_patterns/rhythms.mjs) counts 420
+units per quarter note. Each generated bar of 4n/d beats occupies an
+integer number of units because every denominator from 3 to 8 divides
+1680. The named meters have whole or half beats in their bar lengths.
+For rate r in [100,150] multiply elapsed units by r and place one pulse
+every 42000 ticks. Count through rests, Theme and manual overrides.
+Inserted collective passages suspend the clock. Each piece starts at zero.
+
+The variable-reed query covers bars of 8/7 through 6 beats. Given an
+initial offset in [0,42000), the first pulse fits and each scheduled
+tick t converts to (t/420)/r beats. After the last tick, adding a pulse
+and subtracting the bar span gives another offset in [0,42000).
+The exchange-gesture query bounds the delay inside one subdivision.
+[Integration tests](../../../demo/sewing_patterns/tests/ensemble-integration.test.mjs)
+compare the clock with cumulative pulse counts, including silent bars,
+and exercise every starting style, named rhythm and the five extensions.
+[Audio tests](../../../demo/tests/sewing_patterns_music.spec.js) render
+changing meters with all extensions together and isolate pad textures in
+Free play and Together.
 
 [Ruby and Z3](genres.rb) translate the actual [scalar expressions](../../../demo/sewing_patterns/genre-laws.mjs)
 over exact reals. The [freeze](genre-results.txt) requires a feasible domain

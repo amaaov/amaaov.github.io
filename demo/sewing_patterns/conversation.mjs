@@ -1,3 +1,4 @@
+import { gesture, inflect } from "./genre-laws.mjs";
 import { attackAt, barBeats, beatFloor, pulseTicks } from "./ensemble-laws.mjs";
 
 // Reserve enough time to finish a pass in at least 13.5 quarter notes.
@@ -11,7 +12,9 @@ function meter(draw,minimum) {
     const first=Math.max(1,Math.ceil(minimum-.5));
     n=2*(first+draw(6-first))+1;
   }
-  return {beats:barBeats(n,d),rhythm:n+"/"+d,n};
+  const beats=barBeats(n,d);
+  const accents=Array.from({length:n},(_,i)=>attackAt(i,beats,n));
+  return {beats,rhythm:n+"/"+d,accents};
 }
 
 // p and q measure time to the next attack in hundredths of a pulse.
@@ -35,9 +38,10 @@ function clock(draw) {
 }
 
 function turn(grid,bass,drums,lines,answer,ornament,key,scale) {
-  const {beats,n}=grid;
+  const n=grid.accents.length;
   const roles=["Support","Support",lines[2]?"Solo":"Rest","Support",lines[4]?"Solo":"Rest"];
-  function part(voice,play,override,chord) {
+  function part(voice,play,override,frame={}) {
+    const {harmony:chord,blend={},meter:{beats}=grid}=frame;
     if(voice===0) {
       for(let i=0;i<n;i++) {
         const note=chord.pad[i%chord.pad.length];
@@ -50,8 +54,27 @@ function turn(grid,bass,drums,lines,answer,ornament,key,scale) {
       drums(beats,(i,t,span,strong)=>play(t,strong?42:51,Math.min(span*.8,.32),strong?1:.58,
         override||(strong?"Bass":i%2?"Ghost":"Tone")));
     } else {
-      const line=lines[voice];
-      line.forEach((degree,i)=>play(attackAt(i,beats,line.length),key+12+scale[degree],beats/line.length*.86,i?.86:1));
+      const line=lines[voice],reed=voice===4 && frame.reed;
+      const count=reed?reed.line.length:line.length,step=reed?reed.step:beats/count;
+      const {micro=0,improvise=0}=blend;
+      const split=lines[2] && lines[4] && lines[2]!==lines[4];
+      const random=improvise && frame.pattern("gesture/"+frame.index+"/"+voice);
+      for(let i=0;i<count;i++) {
+        const last=i===count-1;
+        // Preserve the opening interval even if the reed has only one pulse.
+        const opening=split && i===0,vary=ornament && !opening;
+        const j=last && !opening?line.length-1:Math.floor(i*line.length/count);
+        let degree=line[j],t=reed?reed.line[i]:attackAt(i,beats,count);
+        // Keep the shared call and cadence intact. A reed pulse owns its
+        // onset even when the player improvises another pitch.
+        if(vary && improvise && !last) {
+          if(!reed) t+=step*gesture(0,random(),improvise);
+          if(i && random()<improvise) degree=Math.floor(scale.length*random());
+        }
+        const note=key+12+scale[degree];
+        const tuned=vary?inflect(note,voice===4?-1:1,micro):note;
+        play(t,tuned,Math.min(step,beats-t)*.86,i?.86:1);
+      }
     }
   }
   return {...grid,roles,part,answer,ornament};
