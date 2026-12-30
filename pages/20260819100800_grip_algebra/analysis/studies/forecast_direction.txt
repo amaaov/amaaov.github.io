@@ -1,0 +1,84 @@
+step=1 training=6657 test=7116 groups=8
+horizon model balanced wins_vs_ball wins_vs_square
+ 1 ball     0.00202968 0 -
+ 5 ball     0.01191248 0 -
+10 ball     0.03093613 0 -
+15 ball     0.05522274 0 -
+20 ball     0.08230239 0 -
+ 1 hand     0.00214028 0 -
+ 5 hand     0.01226711 2 -
+10 hand     0.03065602 4 -
+15 hand     0.05315565 6 -
+20 hand     0.07739052 7 -
+ 1 scene    0.00220815 0 -
+ 5 scene    0.01252018 2 -
+10 scene    0.03044787 4 -
+15 scene    0.05176376 8 -
+20 scene    0.07457626 8 -
+ 1 target   0.00221763 0 -
+ 5 target   0.01250988 2 -
+10 target   0.03064823 4 -
+15 target   0.05223578 7 -
+20 target   0.07510851 8 -
+ 1 both     0.00223255 1 -
+ 5 both     0.01253352 2 -
+10 both     0.03074405 4 -
+15 both     0.05262388 7 -
+20 both     0.07577280 8 -
+ 1 square   0.00211621 2 0
+ 5 square   0.01130373 7 0
+10 square   0.02878736 7 0
+15 square   0.05093162 7 0
+20 square   0.07526056 7 0
+ 1 full     0.00230070 0 0
+ 5 full     0.01217341 3 1
+10 full     0.02980739 6 0
+15 full     0.05120554 7 5
+20 full     0.07350909 8 7
+ 1 flagged  0.00231588 0 0
+ 5 flagged  0.01208150 4 0
+10 flagged  0.02991460 6 0
+15 flagged  0.05156941 7 3
+20 flagged  0.07393934 7 6
+step=-1 training=6657 test=7116 groups=8
+horizon model balanced wins_vs_ball wins_vs_square
+ 1 ball     0.00200754 0 -
+ 5 ball     0.01174835 0 -
+10 ball     0.03096951 0 -
+15 ball     0.05637362 0 -
+20 ball     0.08472297 0 -
+ 1 hand     0.00215159 1 -
+ 5 hand     0.01223412 3 -
+10 hand     0.03022864 5 -
+15 hand     0.05201882 7 -
+20 hand     0.07486782 7 -
+ 1 scene    0.00216637 0 -
+ 5 scene    0.01231897 2 -
+10 scene    0.03086762 5 -
+15 scene    0.05313589 6 -
+20 scene    0.07639653 7 -
+ 1 target   0.00217075 0 -
+ 5 target   0.01239050 2 -
+10 target   0.03100837 4 -
+15 target   0.05324277 5 -
+20 target   0.07625551 7 -
+ 1 both     0.00217345 0 -
+ 5 both     0.01241549 0 -
+10 both     0.03107418 4 -
+15 both     0.05336240 5 -
+20 both     0.07639650 7 -
+ 1 square   0.00221379 2 0
+ 5 square   0.01073059 7 0
+10 square   0.02691480 8 0
+15 square   0.04780847 8 0
+20 square   0.07185517 6 0
+ 1 full     0.00234194 1 0
+ 5 full     0.01144951 4 1
+10 full     0.02785219 6 2
+15 full     0.04726471 7 3
+20 full     0.06819113 7 5
+ 1 flagged  0.00234069 0 0
+ 5 flagged  0.01137839 4 0
+10 flagged  0.02788927 6 2
+15 flagged  0.04747965 7 3
+20 flagged  0.06825824 8 5

@@ -94,7 +94,7 @@ The [measurement script](proximity.py) checks the archive digest, reads hand lab
 
 Numbering frames from 1, the initial distance from ball 1 to the left hand in `cL.csv` is about 0.14589. At radius 0.11 the only entry is 1L at frame 28. At 0.14 the entries are 3R at frame 13 and 1L at frame 14. At 0.17 the first frame already includes 1L and only 3R enters, at frame 9. These frame numbers describe threshold crossings in a clip. They cannot establish the timing of physical catches or a drop.
 
-Across 68 CSV files and 7,847 frames, radii 0.11, 0.14 and 0.17 give 387, 547 and 398 individual entries respectively. In 64 files all three lists differ. In the other four exactly two agree. These are proximity estimates. The coordinate files contain no reference contact labels. A useful next test would compare against synchronized manual annotations, reporting timing errors and missed or extra events separately from physical drops.
+Across 68 CSV files and 7,847 frames, radii 0.11, 0.14 and 0.17 give 387, 547 and 398 individual entries respectively. In 64 files all three lists differ. In the other four exactly two agree. These are raw proximity estimates. The [trajectory audit](../../studies/forecast.md) found 140 frames with all coordinates zero. Counting entries only inside uninterrupted nonzero segments gives 254, 412 and 270 respectively. The raw hand imbalance changes direction when the tie convention changes. Keep the two counts separate. The coordinate files contain no reference contact labels. A useful next test would compare against synchronized manual annotations, reporting timing errors and missed or extra events separately from physical drops.
 
 ## Reproduce
 

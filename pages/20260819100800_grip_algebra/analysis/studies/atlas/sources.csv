@@ -20,7 +20,7 @@ Q96,Chong_et_al,Contact diagrams distinguish duty factor and phase. A required h
 Q97,RobotControl.html,The trapezoidal profile assumes bounded acceleration and speed with zero endpoint velocity.
 input:P,Henrys_Booklet,The booklet gives approximately 185 g for 76 mm. Other variants and tolerances need separate confirmation.
 input:R,J09040-06,The listing gives 320 mm diameter and 0.1 kg mass. Aperture is separate.
-input:J,2018.00807,Experiment 1 and Data Collection distinguish target intervals from 100 Hz observations. Ball mass is 130 g.
+input:J,2018.00807,Experiment 1 and Data Collection distinguish target intervals from 100 Hz observations. Ball mass is 130 g. Figure 3 reports a correlation of 0.79 between coordination index and dwell ratio across 18 jugglers. No incremental empty-time effect follows.
 input:C,0158606,The abstract reports touch above 90 percent and grasp success from 2 to 85 percent among eleven participants.
 input:A,2076-3417,The participant description gives mean length and width. A smartphone posture study cannot set a usable catch aperture.
 input:B,tro2012,The opening analysis concerns a curved paddle without ball feedback. Local stability has a restricted domain.
@@ -64,3 +64,6 @@ Q19,Mandereau.pdf,The section on homometry uses equality of the Patterson functi
 Q28,2007.05763,The introduction gives equidistribution on a subtorus of dimension equal to the rational rank. Check the frequencies first.
 Q31,1706.03977,Theorem 2.21 relates polydiagonal synchrony to balanced equivalence. Correlation alone is insufficient.
 Q49,126943.pdf,The alternative abstract at https://pubmed.ncbi.nlm.nih.gov/10664101/ reports negative lag-one correlation for consecutive catches on one hand. Figure 16 was not rechecked.
+Q31,seehuhn.de/juggling/physics/,Tables 1 and 2 give events and hand intervals for the same recording at 30 frames per second. No independent force channel.
+Q20,15474178,The abstract describes dwell and flight variability during learning in eight participants. It does not isolate a packet effect.
+Q95,benjaminoutram.com/writing/juggling-motion-tracking-data-free-download/,The introduction describes OptiTrack ball and hand positions and their use in animation. The move list describes segments. It supplies no reference contact labels or explanation of the zero rows.

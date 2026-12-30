@@ -6,6 +6,12 @@
 
 [Results across the 99 questions](open-results.md) · [Proofs and experiments on deadlines, phases and return order](frontier.md)
 
+[Do the balls take turns?](phase.md) finds a relation to hand motion from the ball alone. Independent shifts and a smooth predictor test whether the signal needs discrete states.
+
+[Where will the ball be?](forecast.md) starts from missing coordinates and a forecasting task. It finds a hand bias in the measurement rule and tests when the other tracks help.
+
+[What if holding explains nothing?](empty-hands.md) tests release timing against grip, reverses a force ranking and checks the only joint gap in a filmed sequence.
+
 [The last choice while holding C](rethrow.md) gives a sharp time for choosing between retaining and rethrowing the same ball under three jerk limits.
 
 [How late can the performer choose?](choice.md) tests whether the same preparation supports two different responses to a cue. It combines a TLA+ state graph, SMT-LIB constraints, rational paths and Lean proofs.

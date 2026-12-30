@@ -1,0 +1,7 @@
+short clips with breaks 12
+steps 21785 over 0.1 248 interior over 0.1 0
+long clips with breaks 4
+steps 17110 over 0.1 148 interior over 0.1 0
+0.11 from_zero=9 interior_L=121 interior_R=133 interior_entries=254 left_tie_L=245 left_tie_R=142 raw=387 right_tie_L=125 right_tie_R=254 runs=42 to_zero=124 zero_frames=140
+0.14 from_zero=33 interior_L=210 interior_R=202 interior_entries=412 left_tie_L=312 left_tie_R=235 raw=547 right_tie_L=236 right_tie_R=299 runs=42 to_zero=102 zero_frames=140
+0.17 from_zero=42 interior_L=133 interior_R=137 interior_entries=270 left_tie_L=219 left_tie_R=179 raw=398 right_tie_L=175 right_tie_R=223 runs=42 to_zero=86 zero_frames=140

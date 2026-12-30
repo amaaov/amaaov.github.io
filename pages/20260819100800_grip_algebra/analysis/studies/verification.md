@@ -10,6 +10,8 @@ A grip tells us what is held now. The same grip can leave different balls due ne
 
 [Research by question](open-results.md) links the latest proofs, finite tests and outstanding measurements.
 
+[What if holding explains nothing?](empty-hands.md) gives a clock-only explanation for empty time, two reversals and a test of frame uncertainty. The load and prediction questions require separate observations.
+
 ## Model assumptions
 
 1. Choose a fixed domain of labelled objects and a [criterion for holding](criteria.md). The grip examples use direct retention. Each object contributes one bit, even with several holders. A shared object's last release changes that bit. A transfer may change the holder without changing the bit. Record missing observations separately. Keep guidance, environmental support and a requirement to return separately available when a task distinguishes them.
@@ -93,7 +95,7 @@ In the [matched-flight calculations](../results/assessment.md) identical modeled
 
 The [weak-signal test](../../../20261223095701_the_observability_of_juggling/weak-signals.md) compares a trace with copies delayed by one and two beats. Write V for half the integrated squared difference at each delay. With identical nonnegative pulses of positive energy supported within two beats, 3V₂ − 5V₁ is positive for 55500 and negative for 50505. A background repeating every beat cancels. In 2,000 simulated late starts of 50505 over 160 cycles, a fixed template chose the wrong word 1,767 times. The two-delay test was correct 1,530 times and left 470 open. An added disturbance shaped exactly like the target can still fool it. See the [seeded outcomes](../../../20261223095701_the_observability_of_juggling/weak-results.json).
 
-Positions from 68 tracking files produced different candidate contact counts at three distance thresholds. They do not supply independent contact labels. The human analysis has no observations. Fatigue, perceived harmony, actual recovery, and all seven experimental siteswap predictions remain unmeasured here.
+Positions from 68 tracking files produced different candidate contact counts at three distance thresholds. The [forecast study](forecast.md) isolates 140 all-zero frames. At radius 0.14 the raw 547 entries include 135 across their boundaries. The remaining 412 are proximity entries. The [phase comparison](phase.md) uses ball acceleration alone to predict differences in hand-relative motion. Joint phase counts depend on the sampling interval. No independent contact labels are available. The human analysis has no observations. Fatigue, perceived harmony, actual recovery, and all seven experimental siteswap predictions remain unmeasured here.
 
 ## Rethrow verification, 28 December 2026
 

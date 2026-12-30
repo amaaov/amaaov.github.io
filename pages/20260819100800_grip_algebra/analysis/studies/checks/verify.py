@@ -145,6 +145,7 @@ def verify():
                               ('grip_modes', [sys.executable, '-B', 'grip_modes.py']),
                               ('flight_census', [sys.executable, '-B', 'flight_census.py']),
                               ('loss_census', [sys.executable, '-B', 'loss_census.py']),
+                              ('empty_hands', [sys.executable, '-B', 'empty_hands.py']),
                               ('retention_probes', ['node', 'retention_probes.mjs']),
                               ('unmarked', ['node', 'unmarked.mjs']),
                               ('renamed', ['node', 'renamed.mjs']),

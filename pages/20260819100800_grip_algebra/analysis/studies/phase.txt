@@ -1,0 +1,115 @@
+step=1 stride=2
+reference 0.000000000 -0.000491650 -0.000006421 log_cut -3.12332809 raw_cut 0.000752787
+train rows=6657 high=3637
+log_bins -4.2 52 74 194 1079 745 678 572 862 1280 661 269 150 41 0 0
+log_bins -4.1 82 89 661 981 770 494 682 1204 1000 359 215 105 15 0 0
+test rows=7116 high=3882
+log_bins -4.2 80 174 228 946 816 742 738 1146 1368 470 300 82 14 8 4
+log_bins -4.1 152 190 498 1056 764 656 906 1542 746 394 158 36 12 2 4
+high=false runs=466 singles=168 median=2.0 max=62
+high=true runs=474 singles=120 median=4.0 max=44
+ball lag distance_low high motion_low high groups_smaller_distance motion
+0 -16 0.177887 0.148433 0.063338 0.034691 8 8
+0 -8 0.214497 0.145653 0.068190 0.029494 8 8
+band 0.00 0.11 n_low=234 n_high=336 motion_low=0.034988 motion_high=0.022570
+band 0.11 0.14 n_low=384 n_high=1530 motion_low=0.043738 motion_high=0.022675
+band 0.14 0.17 n_low=584 n_high=1410 motion_low=0.049170 motion_high=0.025891
+band 0.17 Inf n_low=2032 n_high=606 motion_low=0.077428 motion_high=0.087213
+0 0 0.209152 0.141245 0.067268 0.028655 8 8
+0 8 0.198568 0.139315 0.063067 0.031729 8 8
+0 16 0.172620 0.141445 0.052707 0.037983 8 7
+1 0 0.141686 0.164868 0.034451 0.054338 0 1
+2 0 0.146691 0.162957 0.033433 0.056211 1 1
+source encoding ahead balanced wins_vs_base
+ball base 5 0.01130373 0
+ball base 20 0.07526056 0
+ball binary 5 0.01112827 7
+ball binary 20 0.07431865 7
+ball continuous 5 0.01120387 5
+ball continuous 20 0.07457101 5
+ball smooth 5 0.01109143 7
+ball smooth 20 0.07408151 8
+scene base 5 0.01217341 0
+scene base 20 0.07350909 0
+scene binary 5 0.01206551 7
+scene binary 20 0.07316428 6
+scene continuous 5 0.01209794 6
+scene continuous 20 0.07325872 5
+scene smooth 5 0.01205049 6
+scene smooth 20 0.07306310 6
+step=1 stride=1
+reference 0.000000000 -0.000441700 -0.000000000 log_cut -2.95052976 raw_cut 0.001120651
+train rows=6657 high=3317
+log_bins -4.2 16 42 81 347 848 1168 661 853 1172 665 263 200 154 113 74
+log_bins -4.1 28 57 181 635 1237 638 756 1099 961 436 193 180 141 65 50
+test rows=7116 high=3380
+log_bins -4.2 30 76 144 428 880 1056 868 1220 1312 354 194 144 190 164 56
+log_bins -4.1 50 116 238 694 1098 818 1044 1446 736 234 142 212 196 54 38
+high=false runs=688 singles=232 median=2.0 max=64
+high=true runs=686 singles=272 median=2.0 max=36
+ball lag distance_low high motion_low high groups_smaller_distance motion
+0 -16 0.161781 0.148478 0.058348 0.034915 8 8
+0 -8 0.194447 0.145543 0.063675 0.029490 8 8
+band 0.00 0.11 n_low=300 n_high=270 motion_low=0.034127 motion_high=0.022996
+band 0.11 0.14 n_low=528 n_high=1386 motion_low=0.039032 motion_high=0.022811
+band 0.14 0.17 n_low=794 n_high=1200 motion_low=0.043136 motion_high=0.025986
+band 0.17 Inf n_low=2114 n_high=524 motion_low=0.078004 motion_high=0.084479
+0 0 0.190131 0.140841 0.063033 0.028524 8 8
+0 8 0.183290 0.139681 0.059749 0.033497 8 8
+0 16 0.165423 0.142985 0.050394 0.040354 8 8
+1 0 0.145210 0.165428 0.036414 0.055391 0 1
+2 0 0.147336 0.164919 0.036869 0.057551 2 0
+same_class=6102
+source encoding ahead balanced wins_vs_base
+ball base 5 0.01130373 0
+ball base 20 0.07526056 0
+ball binary 5 0.01115747 7
+ball binary 20 0.07435490 8
+ball continuous 5 0.01116591 7
+ball continuous 20 0.07484615 5
+ball smooth 5 0.01113148 7
+ball smooth 20 0.07427652 8
+scene base 5 0.01217341 0
+scene base 20 0.07350909 0
+scene binary 5 0.01206761 7
+scene binary 20 0.07319584 6
+scene continuous 5 0.01210825 7
+scene continuous 20 0.07353637 4
+scene smooth 5 0.01206850 7
+scene smooth 20 0.07321051 6
+step=-1 stride=2
+source encoding ahead balanced wins_vs_base
+ball base 5 0.01073059 0
+ball base 20 0.07185517 0
+ball binary 5 0.01064656 7
+ball binary 20 0.06984792 6
+ball continuous 5 0.01055904 7
+ball continuous 20 0.06793147 6
+ball smooth 5 0.01058288 7
+ball smooth 20 0.06894840 6
+scene base 5 0.01144951 0
+scene base 20 0.06819113 0
+scene binary 5 0.01140420 4
+scene binary 20 0.06780869 5
+scene continuous 5 0.01134894 4
+scene continuous 20 0.06733438 5
+scene smooth 5 0.01137925 4
+scene smooth 20 0.06763008 6
+step=-1 stride=1
+source encoding ahead balanced wins_vs_base
+ball base 5 0.01073059 0
+ball base 20 0.07185517 0
+ball binary 5 0.01070440 5
+ball binary 20 0.06985648 7
+ball continuous 5 0.01059023 6
+ball continuous 20 0.06853898 7
+ball smooth 5 0.01063505 5
+ball smooth 20 0.06884967 7
+scene base 5 0.01144951 0
+scene base 20 0.06819113 0
+scene binary 5 0.01142026 4
+scene binary 20 0.06747240 6
+scene continuous 5 0.01136598 4
+scene continuous 20 0.06722155 6
+scene smooth 5 0.01138395 5
+scene smooth 20 0.06702852 6
